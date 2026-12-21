@@ -568,16 +568,3 @@ body:not(.won) :is(h1, #wish, #unwrap),
     opacity: 0.35;
   }
 }
-
-.lobby {
-  position: fixed;
-  right: 72px;
-  top: max(16px, env(safe-area-inset-top));
-  background: #201449d9;
-  color: #ffdf90;
-  border: 1px solid;
-  padding: 6px 12px;
-  text-decoration: none;
-  border-radius: 22px;
-  z-index: 4;
-}

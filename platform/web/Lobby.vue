@@ -3,7 +3,9 @@ const modules = import.meta.glob('../../games/*/manifest.js', {
   eager: true,
   import: 'default',
 })
-const games = Object.values(modules).filter((g) => g.platforms.includes('web')).sort((a,b) => Number(b.platforms.includes('cli')) - Number(a.platforms.includes('cli')))
+const games = Object.values(modules)
+  .filter((g) => !g.hidden && g.platforms.includes('web'))
+  .sort((a, b) => Number(b.platforms.includes('cli')) - Number(a.platforms.includes('cli')))
 const covers = import.meta.glob('../../games/*/web/cover.svg', {
   eager: true,
   import: 'default',

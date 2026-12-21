@@ -74,6 +74,5 @@ node_modules/                 安装的依赖，不提交
 | --- | --- | --- |
 | [异常物融合所](https://t13max.github.io/mini-games/fusion/) | Web、CLI | 两端各自保存 |
 | [五大鱼池](https://t13max.github.io/mini-games/fish/) | Web | 首次读取同源旧档 fishingGameState，之后写入 mini-games:fish:v1 |
-| [兽兽生日快乐](https://t13max.github.io/mini-games/shoushou26.html) | Web | 独立互动页面 |
 
 钓鱼入口为 games/fish/web/index.html，鱼池与鱼类权重见 [ponds.json](games/fish/config/ponds.json)。生日页入口为 games/shoushou26/web/index.html，素材、配置与交互详见 [生日页维护说明](games/shoushou26/README.md)。旧站的 Cocos 导出包 fiction-editor 单独维护。
