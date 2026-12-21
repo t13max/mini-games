@@ -1,0 +1,30 @@
+{
+  "name": "mini-games",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "apps/*",
+    "games/*"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "cli": "node apps/cli/index.js",
+    "test": "vitest run",
+    "build": "vite build",
+    "build:web": "vite build",
+    "preview": "vite preview",
+    "create-game": "node tools/create-game.js"
+  },
+  "dependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vitest": "^4.0.0"
+  }
+}
