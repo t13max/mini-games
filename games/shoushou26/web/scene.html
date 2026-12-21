@@ -1,0 +1,62 @@
+<a href="./" class="lobby">‹ 大厅</a>
+<main>
+  <img id="ambient" alt="" />
+  <section id="scene" aria-label="七日世界生日派对">
+    <img id="art" alt="星空下的生日城堡" />
+    <header>
+      <div class="eyebrow" lang="en">ONCE HUMAN</div>
+      <div id="intro">
+        <strong>集齐星星</strong>
+        <div id="guide" role="status">点点带星星的朋友和异常物</div>
+      </div>
+      <h1 aria-label="兽兽生日快乐">
+        <span>兽</span><span>兽</span><span>生</span><span>日</span
+        ><span>快</span><span>乐</span>
+      </h1>
+      <button id="wish">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M10 2Q9 12 1 13Q9 14 10 23Q11 14 19 13Q11 12 10 2Z"
+            fill="#fff9df"
+          />
+          <path d="M19 1V9M15 5H23" />
+        </svg>
+        许个愿</button
+      ><button id="unwrap">拆礼物</button>
+    </header>
+    <div id="friends"></div>
+    <div id="speech" role="status"></div>
+  </section>
+</main>
+<div id="tools" hidden>
+  <b id="target"></b><button id="swap">换图</button
+  ><button id="reset">复位</button
+  ><button id="close" aria-label="取消选中">×</button>
+</div>
+<button id="stars" aria-label="查看生日寻宝进度">✦</button>
+<dialog id="letter">
+  <form method="dialog"><button aria-label="关闭">×</button></form>
+  <div id="content"></div>
+</dialog>
+<button id="music" aria-label="生日歌" aria-pressed="false">
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M9 6L20 3V16H18V7L10 9V18H8V6Z" />
+    <ellipse cx="6.5" cy="18" rx="3.5" ry="2.7" />
+    <ellipse cx="16.5" cy="16" rx="3.5" ry="2.7" />
+    <path class="slash" stroke="currentColor" stroke-width="2" d="M3 3L21 21" />
+  </svg>
+</button>
+<div id="sky" aria-hidden="true"></div>

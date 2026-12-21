@@ -1,0 +1,436 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Microsoft YaHei', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1a2980, #26d0ce);
+  color: #333;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  padding: 20px 0;
+  margin-bottom: 30px;
+}
+
+h1 {
+  color: white;
+  font-size: 2.8rem;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #e0f7fa;
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 15px 15px 0 0;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.tab {
+  flex: 1;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  color: #1a2980;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  background: #1a2980;
+  color: white;
+}
+
+.content-area {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 0 0 15px 15px;
+  padding: 25px;
+  min-height: 500px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.stats-bar {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-around;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #1a2980;
+}
+
+.ponds-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.pond {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.pond:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.pond.selected {
+  border: 3px solid #1a2980;
+}
+
+.pond-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eee;
+}
+
+.pond-icon {
+  width: 50px;
+  height: 50px;
+  margin-right: 15px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.pond-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1a2980;
+}
+
+.fish-list {
+  list-style-type: none;
+  padding: 0;
+  margin-bottom: 15px;
+}
+
+.fish-item {
+  padding: 8px 12px;
+  margin: 8px 0;
+  background: rgba(30, 144, 255, 0.1);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  transition: background 0.3s;
+}
+
+.fish-item:hover {
+  background: rgba(30, 144, 255, 0.2);
+}
+
+.fish-name {
+  font-weight: bold;
+}
+
+.fish-rarity {
+  font-size: 0.85rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: white;
+}
+
+.common {
+  background: #4caf50;
+}
+.uncommon {
+  background: #2196f3;
+}
+.rare {
+  background: #9c27b0;
+}
+.epic {
+  background: #ff9800;
+}
+.legendary {
+  background: #f44336;
+}
+
+.pond-footer {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.water-effect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: rgba(30, 144, 255, 0.3);
+  border-radius: 0 0 15px 15px;
+}
+
+.fishing-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.fish-btn {
+  background: #1a2980;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.fish-btn:hover {
+  background: #26d0ce;
+  transform: scale(1.05);
+}
+
+.fish-btn:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bait-count {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  color: #1a2980;
+  font-size: 1.1rem;
+}
+
+.bait-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 5px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%231a2980" d="M17,4C18.44,4 19.61,4.92 19.92,6.23L22,14.24C21.65,14.05 21.3,13.9 20.92,13.79L19,7.74C18.94,7.31 18.56,7 18.11,7H5.89C5.44,7 5.06,7.31 5,7.74L3.08,13.79C2.7,13.9 2.35,14.05 2,14.24L4.08,6.23C4.39,4.92 5.56,4 7,4H17M16.5,9C15.67,9 15,9.67 15,10.5C15,11.33 15.67,12 16.5,12C17.33,12 18,11.33 18,10.5C18,9.67 17.33,9 16.5,9M7,20C8.1,20 9,19.1 9,18C9,16.9 8.1,16 7,16C5.9,16 5,16.9 5,18C5,19.1 5.9,20 7,20M17,20C18.1,20 19,19.1 19,18C19,16.9 18.1,16 17,16C15.9,16 15,16.9 15,18C15,19.1 15.9,20 17,20Z"/></svg>');
+}
+
+.special-function {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 30px;
+}
+
+.special-title {
+  color: #1a2980;
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+.input-group {
+  display: flex;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.magic-input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 2px solid #1a2980;
+  border-radius: 25px 0 0 25px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.magic-btn {
+  background: #1a2980;
+  color: white;
+  border: none;
+  padding: 0 25px;
+  border-radius: 0 25px 25px 0;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.magic-btn:hover {
+  background: #26d0ce;
+}
+
+.result-container {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-height: 150px;
+  text-align: center;
+}
+
+.result-title {
+  color: #1a2980;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.fish-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fish-image {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 15px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.fish-name-large {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1a2980;
+  margin-bottom: 5px;
+}
+
+.fish-info {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.infinite-mode {
+  animation: infiniteGlow 2s infinite alternate;
+}
+
+@keyframes infiniteGlow {
+  from {
+    box-shadow: 0 0 5px #ffeb3b;
+  }
+  to {
+    box-shadow:
+      0 0 20px #ffeb3b,
+      0 0 30px #ff9800;
+  }
+}
+
+.fish-basket {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.basket-fish {
+  background: rgba(30, 144, 255, 0.1);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.basket-fish-count {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 5px;
+}
+
+.get-bait-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: background 0.3s;
+}
+
+.get-bait-btn:hover {
+  background: #45a049;
+}
+
+@media (max-width: 768px) {
+  .ponds-container {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-bar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .magic-input {
+    border-radius: 25px;
+    margin-bottom: 10px;
+  }
+
+  .magic-btn {
+    border-radius: 25px;
+    padding: 12px;
+  }
+
+  .tabs {
+    flex-direction: column;
+  }
+}
+
+.pond-icon {
+  background-image: url('./pond.svg');
+}

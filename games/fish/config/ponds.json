@@ -1,0 +1,167 @@
+[
+  {
+    "id": 0,
+    "name": "清泉湖",
+    "description": "平静水域，适合新手钓鱼",
+    "baitCost": 1,
+    "fish": [
+      {
+        "name": "鲤鱼",
+        "rarity": "common",
+        "weight": 40
+      },
+      {
+        "name": "鲫鱼",
+        "rarity": "common",
+        "weight": 35
+      },
+      {
+        "name": "草鱼",
+        "rarity": "common",
+        "weight": 30
+      },
+      {
+        "name": "青鱼",
+        "rarity": "uncommon",
+        "weight": 15
+      },
+      {
+        "name": "银龙鱼",
+        "rarity": "rare",
+        "weight": 5
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "name": "激流溪",
+    "description": "水流湍急，需要技巧",
+    "baitCost": 2,
+    "fish": [
+      {
+        "name": "溪哥",
+        "rarity": "common",
+        "weight": 35
+      },
+      {
+        "name": "虹鳟鱼",
+        "rarity": "uncommon",
+        "weight": 30
+      },
+      {
+        "name": "马口鱼",
+        "rarity": "uncommon",
+        "weight": 20
+      },
+      {
+        "name": "鲑鱼",
+        "rarity": "rare",
+        "weight": 10
+      },
+      {
+        "name": "金鳟王",
+        "rarity": "epic",
+        "weight": 5
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "深海湾",
+    "description": "深海区域，有大型鱼类",
+    "baitCost": 3,
+    "fish": [
+      {
+        "name": "带鱼",
+        "rarity": "common",
+        "weight": 30
+      },
+      {
+        "name": "石斑鱼",
+        "rarity": "uncommon",
+        "weight": 25
+      },
+      {
+        "name": "金枪鱼",
+        "rarity": "rare",
+        "weight": 20
+      },
+      {
+        "name": "旗鱼",
+        "rarity": "epic",
+        "weight": 15
+      },
+      {
+        "name": "深海巨鳗",
+        "rarity": "legendary",
+        "weight": 10
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "荷花塘",
+    "description": "荷花环绕，有珍稀观赏鱼",
+    "baitCost": 2,
+    "fish": [
+      {
+        "name": "泥鳅",
+        "rarity": "common",
+        "weight": 35
+      },
+      {
+        "name": "黄鳝",
+        "rarity": "uncommon",
+        "weight": 30
+      },
+      {
+        "name": "锦鲤",
+        "rarity": "rare",
+        "weight": 20
+      },
+      {
+        "name": "金蟾",
+        "rarity": "epic",
+        "weight": 10
+      },
+      {
+        "name": "七彩神仙鱼",
+        "rarity": "legendary",
+        "weight": 5
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "冰封湖",
+    "description": "寒冷水域，需要特殊装备",
+    "baitCost": 3,
+    "fish": [
+      {
+        "name": "冰鲈鱼",
+        "rarity": "common",
+        "weight": 35
+      },
+      {
+        "name": "北极鳕鱼",
+        "rarity": "uncommon",
+        "weight": 30
+      },
+      {
+        "name": "雪鱼",
+        "rarity": "rare",
+        "weight": 20
+      },
+      {
+        "name": "寒冰龙鱼",
+        "rarity": "epic",
+        "weight": 10
+      },
+      {
+        "name": "冰晶凤凰鱼",
+        "rarity": "legendary",
+        "weight": 5
+      }
+    ]
+  }
+]

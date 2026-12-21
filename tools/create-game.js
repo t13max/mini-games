@@ -7,8 +7,8 @@ const id = process.argv[2]
 if (!id || !/^[a-z][a-z0-9-]*$/.test(id))
   throw Error('用法 npm run create-game -- fishing')
 const dir = 'games/' + id
-const page = 'apps/web/' + id
-if ([dir, page].some((p) => existsSync(resolve(root, p))))
+const page = dir + '/web'
+if (existsSync(resolve(root, dir)))
   throw Error('游戏目录或网页入口已存在')
 function put(path, contents) {
   const full = resolve(root, path)
@@ -64,7 +64,7 @@ put(
   `<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${id}</title><body><a href="../">返回大厅</a><button>计分</button>
-<script type="module">import "../../../games/${id}/web/main.js"</script></body></html>`,
+<script type="module" src="/games/${id}/web/main.js"></script></body></html>`,
 )
 console.log(
   '已创建 ' + dir + '。运行 npm install 更新锁文件，然后重启开发服务。',

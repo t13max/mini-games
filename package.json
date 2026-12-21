@@ -7,12 +7,12 @@
     "node": ">=22.13"
   },
   "workspaces": [
-    "apps/*",
+    "platform/*",
     "games/*"
   ],
   "scripts": {
     "dev": "vite",
-    "cli": "node apps/cli/index.js",
+    "cli": "node platform/cli/index.js",
     "test": "vitest run",
     "build": "vite build",
     "build:web": "vite build",

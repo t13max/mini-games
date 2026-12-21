@@ -2,6 +2,31 @@
 
 独立的 JavaScript 小游戏合集，网页大厅使用 Vue 3 和 Vite，命令行大厅使用 Node.js。每个游戏的两个入口共用同一份规则和数值。
 
+## 目录怎么读
+
+**改游戏只进 `games/<游戏名>/`，改大厅才进 `platform/`。** 两者都是源码。网页构建产物在 `dist/`，不要手动修改。
+
+```text
+games/                        游戏源码，一款游戏一个目录
+  shoushou26/                 兽兽生日
+    manifest.js               大厅里显示的名称、简介和入口
+    assets/                   角色、道具和背景原图
+    config/                   台词、布局、生日信和乐谱
+    core/                     寻宝规则
+    web/                      index.html、网页交互、样式、封面
+    tests/                    规则和资源测试
+  fish/                       五大鱼池
+  fusion/                     异常物融合，另有 cli/ 命令行玩法
+platform/                     共用的启动程序
+  web/                        网页大厅和导航
+  cli/                        终端大厅和存档读写
+tools/                        新游戏脚手架
+dist/                         网页构建产物，不提交
+node_modules/                 安装的依赖，不提交
+```
+
+例如改生日页，换图看 [角色目录](games/shoushou26/assets/actors)，改位置和台词看 [角色配置](games/shoushou26/config/actors.json)，改玩法看 [寻宝规则](games/shoushou26/core/treasure.js)。各款游戏按需使用子目录。
+
 ## 启动
 
 推荐 Node.js 24 LTS。在仓库根目录执行 `npm ci` 安装依赖，然后任选一个入口。
@@ -34,7 +59,7 @@
 - games/<id>/manifest.js 声明名称、标签和支持的平台，id 与目录名一致。
 - games/<id>/core/ 和 config/ 放共享规则与配置，避免依赖 DOM 与文件系统。
 - games/<id>/cli/index.js 接收 ask、load、save、args。
-- games/<id>/web/ 放网页表现，cover.svg 为可选封面，入口在 apps/web/<id>/index.html。
+- games/<id>/web/ 放网页表现，cover.svg 为可选封面，入口在 games/<id>/web/index.html。
 - games/<id>/tests/ 保存测试。两个大厅按 manifest 自动发现游戏。
 
 ## 独立发布
@@ -51,4 +76,4 @@
 | [五大鱼池](https://t13max.github.io/mini-games/fish/) | Web | 首次读取同源旧档 fishingGameState，之后写入 mini-games:fish:v1 |
 | [兽兽生日快乐](https://t13max.github.io/mini-games/shoushou26.html) | Web | 独立互动页面 |
 
-钓鱼使用 apps/web/fish/index.html。生日页含内嵌素材，通过 apps/web/public 原样发布。旧站的 Cocos 导出包 fiction-editor 单独维护。
+钓鱼入口为 games/fish/web/index.html，鱼池与鱼类权重见 [ponds.json](games/fish/config/ponds.json)。生日页入口为 games/shoushou26/web/index.html，素材、配置与交互详见 [生日页维护说明](games/shoushou26/README.md)。旧站的 Cocos 导出包 fiction-editor 单独维护。

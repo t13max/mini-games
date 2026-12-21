@@ -1,0 +1,119 @@
+<div class="container">
+  <header>
+    <a href="../" style="color: inherit">‹ 返回大厅</a>
+    <h1>钓鱼系统</h1>
+    <p class="subtitle">探索五大特色鱼池，捕获珍稀鱼类，体验钓鱼乐趣！</p>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-label">当前鱼饵</div>
+      <div class="stat-value" id="bait-count">20</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">已钓到鱼类</div>
+      <div class="stat-value" id="fish-count">0</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">钓鱼次数</div>
+      <div class="stat-value" id="fish-times">0</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">当前等级</div>
+      <div class="stat-value" id="player-level">1</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="ponds">选择鱼池</div>
+    <div class="tab" data-tab="fishing">开始钓鱼</div>
+    <div class="tab" data-tab="basket">查看鱼笼</div>
+    <div class="tab" data-tab="bait">获取鱼饵</div>
+  </div>
+
+  <div class="content-area">
+    <!-- 选择鱼池标签 -->
+    <div class="tab-content active" id="ponds-tab">
+      <h2>选择鱼池</h2>
+      <p>点击选择一个鱼池开始钓鱼：</p>
+
+      <div class="ponds-container" id="ponds-list">
+        <!-- 鱼池将通过JavaScript动态生成 -->
+      </div>
+
+      <div class="special-function">
+        <h2 class="special-title">特殊功能</h2>
+        <div class="input-group">
+          <input
+            type="text"
+            class="magic-input"
+            id="magic-input"
+            placeholder="输入神秘咒语..."
+          />
+          <button class="magic-btn">激活</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 开始钓鱼标签 -->
+    <div class="tab-content" id="fishing-tab">
+      <h2>开始钓鱼</h2>
+      <div id="selected-pond-info">
+        <p>请先在选择鱼池标签中选择一个鱼池</p>
+      </div>
+
+      <div class="fishing-controls">
+        <div class="bait-count">
+          <div class="bait-icon"></div>
+          <span>消耗: <span id="bait-cost">0</span> 鱼饵</span>
+        </div>
+        <button class="fish-btn" id="fish-btn" disabled>开始钓鱼</button>
+      </div>
+
+      <div class="result-container" id="result-container">
+        <h2 class="result-title">钓鱼结果</h2>
+        <div class="fish-result" id="fish-result">
+          <p>选择一个鱼池开始钓鱼吧！</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 查看鱼笼标签 -->
+    <div class="tab-content" id="basket-tab">
+      <h2>我的鱼笼</h2>
+      <p>这是您目前收集到的所有鱼类：</p>
+
+      <div class="fish-basket" id="fish-basket">
+        <!-- 鱼类将通过JavaScript动态生成 -->
+      </div>
+    </div>
+
+    <!-- 获取鱼饵标签 -->
+    <div class="tab-content" id="bait-tab">
+      <h2>获取鱼饵</h2>
+      <p>您可以通过以下方式获取鱼饵：</p>
+
+      <div style="margin-top: 20px">
+        <h3>每日登录奖励</h3>
+        <p>每日首次登录可获得 <strong>5个鱼饵</strong></p>
+        <button class="get-bait-btn">领取今日鱼饵</button>
+      </div>
+
+      <div style="margin-top: 30px">
+        <h3>任务奖励</h3>
+        <p>完成以下任务可获得鱼饵：</p>
+        <ul style="margin-top: 10px; margin-left: 20px">
+          <li>首次钓鱼：+3鱼饵</li>
+          <li>钓到稀有鱼：+2鱼饵</li>
+          <li>达到5级：+10鱼饵</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 30px">
+        <h3>自动恢复</h3>
+        <p>每5分钟自动恢复 <strong>1个鱼饵</strong></p>
+        <p id="next-recovery">下次恢复: 计算中...</p>
+      </div>
+    </div>
+  </div>
+</div>
