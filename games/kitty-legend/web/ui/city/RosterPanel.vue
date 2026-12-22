@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import {RosterAction} from '../../../core/defines/GameplayActions.ts'
+import SkillIcon from '../components/SkillIcon.vue'
+import {createCatalog} from '../../../core/gameplay/unit/UnitCatalogBuilder.ts'
 import HeroCard from '../components/HeroCard.vue'
 import ItemIcon from '../components/ItemIcon.vue'
 import DrawPanel from './DrawPanel.vue'
@@ -34,6 +36,11 @@ const emit = defineEmits<{
 const tables = content.value?.tables ?? vanillaTables
 const selected = ref(props.current.units[0]?.id)
 const unit = computed(() => props.current.units.find(row => row.id === selected.value) ?? props.current.units[0])
+const catalog = computed(() => {
+    const t = content.value?.tables
+    return createCatalog(t?.UnitTemplate, t?.SkillTemplate, t?.StarterUnitTemplate)
+})
+const skills = computed(() => catalog.value.units.find(row => row.id === unit.value?.templateId)?.skills)
 const targetLevel = ref(1)
 const convertCount = ref(1)
 watch(
@@ -74,6 +81,12 @@ const picker = ref<HTMLDetailsElement>()
           <b>{{ unit.star }}★</b><b>{{ ['初始','进化','觉醒'][unit.stage] }}</b>
           <b>命座 {{ unit.constellation }}</b><b>重复 {{ unit.duplicates }}</b>
         </div>
+        <details v-if="skills?.length" :key="unit.id">
+          <summary>
+            <span v-for="skill in skills" :key="skill.id" class="ability"><SkillIcon :id="skill.id" :size="32"/>{{ skill.name }}</span>
+          </summary>
+          <p v-for="skill in skills" :key="skill.id"><b>{{ skill.name }}</b> · {{ skill.desc }}</p>
+        </details>
         <div v-if="unit.level < unit.maxLevel" class="line">
           <label>升至 <input v-model.number="targetLevel" aria-label="目标等级" type="number" :min="unit.level + 1" :max="unit.maxLevel"> / {{ unit.maxLevel }}</label>
           <button :disabled="!cost" @click="emit('roster', { action: RosterAction.Level, unitId: unit.id, targetLevel })">升级</button>
@@ -120,4 +133,5 @@ small { max-width:68%; line-height:1.6 }
 p { line-height:1.6; font-size:14px }
 summary { cursor:pointer; text-align:center; color:#683d1b; font-size:14px; border-radius:12px; padding:10px; background:#fff4d6 }
 summary .hero { margin-bottom:6px }
+.ability { display:inline-flex; align-items:center; gap:5px; margin:3px 7px 3px 0; vertical-align:middle; font-size:14px }
 </style>

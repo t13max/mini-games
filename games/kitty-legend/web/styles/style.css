@@ -31,9 +31,6 @@ dd { font:bold 23px Georgia; margin:3px 0 0 }
 h2 { font-size:18px; gap:12px; letter-spacing:3px }
 h2:before,h2:after { content:""; height:1px; background:#c59254; flex:1 }
 .skill { gap:14px; margin-top:16px }
-.skill svg { flex:none; width:50px; fill:#fff3ba; background:linear-gradient(135deg,#78bfce,#244465); border:3px solid #e4b659; outline:2px solid #683b1c; border-radius:12px; box-shadow:0 3px 3px #52260980 }
-.skill:nth-last-child(2) svg { background:linear-gradient(135deg,#ee9849,#8a2e15) }
-.skill:last-child svg { background:linear-gradient(135deg,#b595c9,#513877) }
 .skill p { font-size:14px; line-height:1.55; margin:4px 0 0; color:#67442c }
 @media(max-width:800px){
   header { height:54px; font-size:13px }

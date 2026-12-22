@@ -30,7 +30,7 @@ npm run verify
 npm run tables:check
 ~~~
 
-开发地址见 Vite 输出. 构建结果在 dist, 通过 HTTP 提供静态文件. 本机安装 Chrome 后, 可在构建后执行 npm run check:interop, 在临时存档中对比触控网页和 CLI 的主线结算. 图鉴路径加 ?preview=effects 可检索和播放配置引用的特效, 查看几何体, 纹理和绘制统计. 运行 npm run portraits 可重新生成透明头像.
+开发地址见 Vite 输出. 构建结果在 dist, 通过 HTTP 提供静态文件. 本机安装 Chrome 后, 可在构建后执行 npm run check:interop, 在临时存档中对比触控网页和 CLI 的主线结算. 图鉴路径加 ?preview=effects 可检索和播放配置引用的特效, 查看几何体, 纹理和绘制统计. 运行 npm run portraits 可在系统临时目录 kitty-model-portraits 中生成模型预览. 正式头像和技能图标分别存放于 assets/portraits 和 assets/skills, 使用单位和技能的模板 Id 命名, 每张为独立的透明 PNG.
 
 ## 从仓库根目录运行
 

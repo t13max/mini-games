@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
-const output = join(root, 'assets', 'portraits')
+const output = join(tmpdir(), 'kitty-model-portraits')
 const server = await createServer({root, configFile: false, server: {host: '127.0.0.1', port: 0, open: false}})
 try {
     await server.listen()
@@ -29,7 +29,7 @@ try {
         )
         const preview = join(tmpdir(), 'kitty-portrait-preview.png')
         await page.screenshot({path: preview})
-        console.log(images.length, preview)
+        console.log(images.length, output, preview)
     } finally {
         await browser.close()
     }

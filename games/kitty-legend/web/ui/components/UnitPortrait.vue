@@ -6,7 +6,7 @@ const images = import.meta.glob<string>('../../../assets/portraits/*.png', {
     import: 'default',
     eager: true
 })
-const src = computed(() => images['../../../assets/portraits/' + (props.id === 9001 ? 1011 : props.id) + '.png'])
+const src = computed(() => images['../../../assets/portraits/' + props.id + '.png'])
 </script>
 
 <template>

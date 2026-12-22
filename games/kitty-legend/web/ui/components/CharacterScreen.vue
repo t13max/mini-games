@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SkillIcon from './SkillIcon.vue'
 import UnitPortrait from '../components/UnitPortrait.vue'
 import {preferences} from '../../settings/SettingsState.ts'
 import {onMounted, onUnmounted, ref, watch, computed, defineAsyncComponent} from 'vue'
@@ -34,11 +35,6 @@ const canvas = ref<HTMLCanvasElement>()
 const ready = ref(false)
 const error = ref('')
 const active = ref<Motion>('待机')
-const icons = [
-    'M12 2 3 5v7q1 6 9 10 8-4 9-10V5L12 2Zm0 3v14q6-4 6-8V7Z',
-    'M3 9a2 2 0 1 0 0 4h3v5H4v2h16v-2h-2v-5h3a2 2 0 1 0 0-4h-3V4h-3v5H9V4H6v5Zm6 3h6v6H9Z',
-    'M12 1 8 8l-7 1 5 5-1 8 7-4 7 4-1-8 5-5-7-1Z'
-]
 let view: CharacterView | undefined
 let lastX = 0
 function drag(event: PointerEvent) {
@@ -138,8 +134,8 @@ onUnmounted(() => {
         </div>
       </dl>
       <h2>角色技能</h2>
-      <div v-for="(skill, i) in unitInfo.skills" :key="skill.id" class="skill">
-        <svg viewBox="-5 -5 34 34" aria-hidden="true"><path :d="icons[i]" fill-rule="evenodd"/></svg>
+      <div v-for="skill in unitInfo.skills" :key="skill.id" class="skill">
+        <SkillIcon :id="skill.id"/>
         <div><b>{{ skill.name }}</b><p>{{ skill.desc }}</p></div>
       </div>
     </article>

@@ -143,7 +143,20 @@ try {
         await page.reload()
         await action('继续游戏').click()
         const starter = page.getByLabel('开局角色', {exact: true})
+        async function checkSkillIconsAsync(unitId: number) {
+            const skills = units.find(row => row.Id === unitId)!.Skills
+            const icons = page.locator('.skill-icon')
+            assert.equal(await icons.count(), skills.length)
+            for (const [index, id] of skills.entries()) {
+                const src = await icons.nth(index).evaluate(async (img: HTMLImageElement) => {
+                    await img.decode()
+                    return img.currentSrc
+                })
+                assert(src.includes('/' + id + '-'), src)
+            }
+        }
         await starter.selectOption({index: 1})
+        await checkSkillIconsAsync(1002)
         await starter.selectOption({index: 0})
         await page.waitForSelector('select[aria-label="开局角色"]:enabled')
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -158,6 +171,7 @@ try {
         await action('养成').click()
         assert.match(await panel.innerText(), /战力/)
         assert.equal(await panel.locator('summary .hero img').count(), 1)
+        await checkSkillIconsAsync(1001)
         assert.equal(await panel.getByText('GM 养成测试').count(), 0)
         await action('升级').click()
         await panel.getByText('已升级至 Lv.2').waitFor()
