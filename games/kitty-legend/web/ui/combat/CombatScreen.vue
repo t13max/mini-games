@@ -22,6 +22,7 @@ const {
     speed,
     time,
     outcome,
+    isCheering,
     selected,
     equipment,
     substitutes,
@@ -83,12 +84,6 @@ onMounted(() => {
       <div class="teams" :class="{ royale: teams.length === 3 }">
         <div v-for="team in teams" :key="team.faction">
           <strong>{{ team.label }}</strong>
-          <div class="meter">
-            <div v-for="u in team.members" :key="u.id" :title="u.name + ' #' + u.id">
-              <div :style="{ width: u.hp / u.max * 100 + '%' }"></div>
-              <span v-if="u.hit" :class="{ heal: u.hit.startsWith('+') }" :key="u.sequence" :style="{ animationPlayState: paused ? 'paused' : 'running' }">{{ u.hit }}</span>
-            </div>
-          </div>
           {{ Math.ceil(team.hp) }} / {{ Math.ceil(team.max) }}
         </div>
       </div>
@@ -104,13 +99,22 @@ onMounted(() => {
         </div>
       </div>
       <span class="battle-fps" v-if="preferences.showFps">{{ framesPerSecond }} FPS</span>
-      <canvas ref="canvas" aria-label="战斗画面"></canvas>
+      <div class="field">
+        <canvas ref="canvas" aria-label="战斗画面"></canvas>
+        <div v-for="u in visibleUnits" :key="u.id" v-show="u.hp > 0 && u.y >= 0"
+          class="meter" :class="{enemy:u.faction === CombatFactionIds.Enemy, other:u.faction !== CombatFactionIds.Player && u.faction !== CombatFactionIds.Enemy}"
+          :style="{left:u.x+'%',top:u.y+'%'}" :title="u.name" role="meter" :aria-label="u.name" :aria-valuenow="u.hp" :aria-valuemax="u.max">
+          <i :style="{width:u.hp / u.max * 100 + '%'}"></i>
+          <b :style="{width:u.hp / u.max * 100 + '%'}"></b>
+          <span v-if="u.hit" :class="{heal:u.hit.startsWith('+')}" :key="u.sequence" :style="{animationPlayState: paused ? 'paused' : 'running'}">{{ u.hit }}</span>
+        </div>
+      </div>
       <output v-if="error || !ready || outcome">{{ error || outcome || '正在加载战场…' }}</output>
     </div>
     <div class="bar">
       <small v-if="wave">第 {{ wave }} 波</small>
       <small v-else>{{ stage ? '冒险战斗' : battle ? '已结算，回放不重复发奖' : '独立演练，不计入存档' }}</small>
-      <button v-if="!outcome" :disabled="!ready" @click="skip">跳过</button>
+      <button v-if="!outcome" :disabled="!ready" @click="skip">{{ isCheering ? '跳过欢呼' : '跳过' }}</button>
       <button :disabled="!ready" @click="changeSpeed">{{ speed }}×</button>
       <button :disabled="!ready" @click="toggle">{{ outcome ? '重播' : paused ? '继续' : '暂停' }}</button>
     </div>
@@ -139,30 +143,26 @@ time { font-variant-numeric:tabular-nums }
 .energy { margin:4px auto; width:88%; background:#222232; height:5px; border-radius:4px; overflow:hidden }
 .energy i { display:block; height:100%; background:linear-gradient(90deg,#507cff,#80f8fb) }
 .marks .casting { color:#ffe578; font-weight:bold; text-shadow:0 1px #612912 }
-span.heal { color:#a8ff88; text-shadow:0 2px 3px #0a522b }
 .marks b { color:#97f1ac }
 .marks>.enemy b { color:#ffa98e }
 .marks em { display:block; font-style:normal }
-.marks + canvas { height:clamp(180px,40svh,375px) }
-.meter span { z-index:1 }
-.arena:has(.marks) .meter span { top:130px }
-.arena:has(.marks) .meter>div:nth-child(even) span { top:150px }
+.marks + .field canvas { height:clamp(180px,40svh,375px) }
+.field { position:relative; overflow:hidden }
 .arena { position:relative; background:url('../../cover.svg') center/cover }
 canvas { height:clamp(180px,52svh,420px); cursor:default }
 .teams { padding:14px 4% 0; font-size:14px; text-shadow:0 1px 3px #201815; background:linear-gradient(#142523bf,transparent) }
 .teams>div { width:46%; position:relative }
 .teams>div:last-child { text-align:right }
 select { font:inherit; font-weight:bold; color:#fff2c8; background:#502d22; border:1px solid #d69a56; border-radius:8px; padding:6px }
-.meter { display:flex; gap:2px; background:#351e1a; border:2px solid #ffddb0; border-radius:4px; margin:5px 0 }
-.meter>div { flex:1; position:relative }
-.meter>div>div { height:10px; background:#69d880 }
+.meter { position:absolute; pointer-events:none; width:clamp(31px,8%,68px); height:8px; translate:-50% -100%; background:#321f1b; border:1px solid #251611; border-radius:5px; box-shadow:0 1px 2px #0009 }
+.meter i,.meter b { position:absolute; inset:0 auto 0 0; border-radius:4px; background:#ffdfa0; transition:width .48s ease .18s }
+.meter b { transition:width .14s; background:linear-gradient(#acff91,#25b753) }
+.meter.enemy b { background:linear-gradient(#ff9379,#e12a26) }
+.meter.other b { background:#bd89ff }
 .teams.royale>div { width:31%; font-size:12px; overflow-wrap:anywhere }
-.teams>div:nth-child(2) .meter>div>div { background:#fc7050; margin-left:auto }
-span,output { position:absolute; font-weight:900; font-size:24px }
-span { left:50%; top:58px; translate:-50% 0; color:#fff; text-shadow:0 2px 4px #5c1801; animation:hit .85s both }
-.teams.royale>div:last-child .meter>div>div { background:#bd89ff }
-.meter>div:not(:only-child) span { font-size:clamp(12px,3vw,18px) }
-.meter>div:nth-child(even) span { top:80px }
+.meter span,output { position:absolute; font-weight:900; font-size:24px }
+.meter span { left:50%; bottom:7px; translate:-50% 0; color:white; font-size:clamp(13px,3vw,18px); white-space:nowrap; text-shadow:0 2px 4px #5c1801; animation:hit .85s both }
+.meter span.heal { color:#a8ff88 }
 @keyframes hit { to { transform:translateY(-26px); opacity:0 } }
 output { top:30%; left:50%; transform:translateX(-50%); background:#351e1ad9; color:#ffda75; border-radius:30px; padding:8px 28px }
 @media(max-width:450px) {

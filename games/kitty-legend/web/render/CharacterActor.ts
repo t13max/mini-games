@@ -1,4 +1,6 @@
 import {
+    type Object3D,
+    Quaternion,
     TextureLoader,
     SRGBColorSpace,
     MeshStandardMaterial,
@@ -73,6 +75,12 @@ export class CharacterActor {
      * 角色本体包围盒中心的离地高度.
      */
     bodyHeight = 1.2
+
+    private readonly arms: {bone: Object3D; axis: Vector3; side: number; pose: Quaternion}[] = []
+
+    private headBone!: Object3D
+
+    private headOffset = 0
 
     private mixer = new AnimationMixer(this.actor)
 
@@ -169,6 +177,16 @@ export class CharacterActor {
             if ((style === 10 || id === 1018) && side === 'r') item.rotation.y = Math.PI / 2
             bone.add(item)
         }
+        for (const side of ['l', 'r']) {
+            const bone = model.getObjectByName('upperarm' + side)!
+            const elbow = model.getObjectByName('lowerarm' + side)!
+            this.arms.push({
+                bone,
+                axis: elbow.position.clone().normalize(),
+                side: side === 'l' ? 1 : -1,
+                pose: new Quaternion()
+            })
+        }
         this.actor.scale.setScalar(large ? 0.58 : 0.93)
         this.actor.traverse(node => {
             if (node instanceof Mesh) node.castShadow = true
@@ -204,7 +222,18 @@ export class CharacterActor {
         this.play('待机')
         this.update(0)
         this.actor.updateMatrixWorld(true)
-        this.bodyHeight = new Box3().setFromObject(model, true).getCenter(new Vector3()).y
+        const bounds = new Box3().setFromObject(model, true)
+        this.bodyHeight = bounds.getCenter(new Vector3()).y
+        this.headBone = model.getObjectByName('head')!
+        this.headOffset = bounds.max.y - this.headBone.getWorldPosition(new Vector3()).y
+    }
+
+    /**
+     * 用待机时头骨到模型顶部的距离校准血条, 移动和跳跃时跟随骨骼.
+     */
+    getHeadPosition(target: Vector3) {
+        this.headBone.getWorldPosition(target)
+        target.y += this.headOffset
     }
 
     /**
@@ -212,6 +241,26 @@ export class CharacterActor {
      */
     update(seconds: number) {
         this.mixer.update(seconds)
+    }
+
+    /**
+     * 在待机姿势上向外举臂, 按肘关节方向适配两种骨架.
+     */
+    cheer(weight: number) {
+        for (const {bone, axis, side, pose} of this.arms) {
+            pose.copy(bone.quaternion)
+            const direction = new Vector3(side * 0.72, 1, 0.18).normalize()
+            direction.applyQuaternion(bone.parent!.getWorldQuaternion(new Quaternion()).invert())
+            const rotation = new Quaternion().setFromUnitVectors(axis.clone().applyQuaternion(pose), direction)
+            bone.quaternion.slerp(rotation.multiply(pose), weight)
+        }
+    }
+
+    /**
+     * 绘制后归还骨骼控制权, 避免修改下一帧的混合基准.
+     */
+    restorePose() {
+        for (const {bone, pose} of this.arms) bone.quaternion.copy(pose)
     }
 
     /**

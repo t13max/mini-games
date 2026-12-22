@@ -1,7 +1,9 @@
 import type {Result} from '../../../core/service/Result.ts'
+import {RosterAction} from '../../../core/defines/GameplayActions.ts'
 import type {RosterReq} from '../../../core/contracts/UnitContracts.ts'
 import type {InventoryReq} from '../../../core/contracts/InventoryContracts.ts'
-import {ref} from 'vue'
+import type {DrawResp} from '../../../core/contracts/DrawContracts.ts'
+import {ref, shallowRef} from 'vue'
 import {transactionAsync} from '../../storage/IndexedDbStorage.ts'
 import type {GameOverview, GameSession} from '../../../core/GameSession.ts'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
@@ -21,6 +23,7 @@ export function useSaveSelection() {
     const message = ref('')
     const notice = ref('')
 
+    const draw = shallowRef<DrawResp>()
     const gmOutput = ref('')
 
     const importInput = ref<HTMLInputElement>()
@@ -135,11 +138,16 @@ export function useSaveSelection() {
     }
 
     function changeInventoryAsync(req: InventoryReq) {
-        return updateAsync(name.value, session => session.inventory.changeInventory(req))
+        return updateAsync(name.value, session => session.inventory.changeInventory(req), true)
     }
 
     function changeRosterAsync(req: RosterReq) {
-        return updateAsync(name.value, session => session.roster.changeRoster(req), true)
+        return updateAsync(
+            name.value,
+            session => session.roster.changeRoster(req),
+            true,
+            req.action === RosterAction.Draw
+        )
     }
 
     function changeShopAsync(operation: (session: GameSession) => Result<string>) {
@@ -148,8 +156,9 @@ export function useSaveSelection() {
 
     async function updateAsync(
         slot: string,
-        operation?: (session: GameSession) => Result<string | number>,
-        showNotice = false
+        operation?: (session: GameSession) => Result<string | number> & {response?: DrawResp},
+        showNotice = false,
+        isDraw = false
     ) {
         if (busy.value) return
         busy.value = true
@@ -163,7 +172,8 @@ export function useSaveSelection() {
                 const names = session.saves.list().map(entry => entry.name)
                 return {
                     names,
-                    notice: showNotice && result?.success ? String(result.data) : '',
+                    draw: isDraw && result?.success ? result.response : undefined,
+                    notice: showNotice && result?.success && !isDraw ? String(result.data) : '',
                     summary: session.getOverview(),
                     failure: result && !result.success ? result.message : ''
                 }
@@ -172,6 +182,7 @@ export function useSaveSelection() {
             slots.value = response.names
             message.value = response.failure
             notice.value = response.notice
+            draw.value = response.draw
             if (!response.failure) {
                 current.value = response.summary
                 name.value = response.summary?.name ?? ''
@@ -196,6 +207,7 @@ export function useSaveSelection() {
         busy,
         message,
         notice,
+        draw,
         gmOutput,
         importInput,
         transferAsync,

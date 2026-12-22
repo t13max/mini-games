@@ -29,7 +29,12 @@ export function getGameOverview(save: SaveData, tables: GameTables, player: Play
         tower: gameplay(save, tables, TowerManager).get(),
         dungeons: structuredClone(save.DungeonMap),
         formations: Object.keys(save.FormationMap).length,
-        units: gameplay(save, tables, UnitManager).getAll(),
+        units: gameplay(save, tables, UnitManager)
+            .getAll()
+            .map(unit => ({
+                ...unit,
+                power: player.getUnitPower(save.UnitMap[unit.id]!)
+            })),
         teams: Object.values(save.FormationMap).flatMap(row =>
             row.Teams.map(team => ({
                 type: row.Type,

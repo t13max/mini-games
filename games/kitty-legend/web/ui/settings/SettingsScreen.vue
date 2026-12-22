@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TipsPanel from '../components/TipsPanel.vue'
 import {onMounted, ref} from 'vue'
 import {preferences, settings} from '../../settings/SettingsState.ts'
 
@@ -53,7 +54,7 @@ onMounted(() => panel.value?.showModal())
       </select>
     </label>
     <label>显示帧率<input type="checkbox" :checked="preferences.showFps" @change="update(() => settings.setShowFps(!preferences.showFps))"></label>
-    <p role="alert" v-if="error">{{ error }}</p>
+    <TipsPanel :message="error"/>
     <div class="actions">
       <button @click="update(() => settings.reset())">重置设置</button>
     </div>
@@ -71,5 +72,4 @@ input[type=checkbox]{justify-self:start; width:21px; height:21px}
 output {text-align:right; font-variant-numeric:tabular-nums}
 p {font-size:14px; line-height:1.5}
 button {flex:none; padding:7px 12px; font-size:15px}
-[role=alert]{color:#9b2618}
 </style>

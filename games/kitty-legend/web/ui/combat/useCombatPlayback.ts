@@ -25,6 +25,7 @@ export function useCombatPlayback(
     const paused = ref(false)
     const speed = ref(1)
     const time = ref(0)
+    const isCheering = ref(false)
     const outcome = ref('')
     const selected = ref<keyof typeof battles>('duel')
     const equipment = ref<string[]>([])
@@ -65,6 +66,8 @@ export function useCombatPlayback(
             id: number
             faction: number
             name: string
+            x: number
+            y: number
             hp: number
             initialMax: number
             max: number
@@ -118,6 +121,8 @@ export function useCombatPlayback(
     function skip() {
         if (!view || !ready.value) return
         view.skip()
+        if (isCheering.value) outcome.value = '胜利'
+        isCheering.value = false
         paused.value = false
         for (const unit of units.value) {
             unit.hit = ''
@@ -132,7 +137,7 @@ export function useCombatPlayback(
     async function loadAsync() {
         view?.dispose()
         view = undefined
-        ready.value = paused.value = false
+        ready.value = paused.value = isCheering.value = false
         time.value = 0
         wave.value = 0
         error.value = outcome.value = ''
@@ -169,6 +174,8 @@ export function useCombatPlayback(
                 id: u.UnitId,
                 faction: u.FactionId,
                 name: u.Name,
+                x: 50,
+                y: -100,
                 hp: u.InitialHp,
                 initialMax: u.InitialHpLimit,
                 max: u.InitialHpLimit,
@@ -233,10 +240,20 @@ export function useCombatPlayback(
                         unit.hit = event.Missed ? '闪避' : event.Value ? '−' + event.Value.toFixed(2) : '格挡'
                     }
                     if (event.EventType === CombatReportEventType.CombatFinished)
-                        outcome.value = result.Timeout ? '超时' : result.PlayerWon ? '胜利' : '落败'
+                        if (result.PlayerWon && !result.Timeout) isCheering.value = true
+                        else outcome.value = result.Timeout ? '超时' : '落败'
                 },
                 seconds => {
-                    time.value = seconds
+                    time.value = Math.min(seconds, result.TickCount / result.Report.TickRate)
+                    if (isCheering.value && seconds >= result.TickCount / result.Report.TickRate + 1.45) {
+                        isCheering.value = false
+                        outcome.value = '胜利'
+                    }
+                },
+                (id, x, y) => {
+                    const unit = units.value.find(row => row.id === id)!
+                    unit.x = x
+                    unit.y = y
                 }
             )
             view.speed = speed.value
@@ -260,6 +277,7 @@ export function useCombatPlayback(
         speed,
         time,
         outcome,
+        isCheering,
         selected,
         equipment,
         substitutes,

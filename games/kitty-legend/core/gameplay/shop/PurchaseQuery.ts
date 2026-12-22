@@ -16,12 +16,14 @@ export function getPurchaseCatalog(tables: GameTables = vanillaTables) {
             cost: row.CostCount,
             itemId: row.CostItemId,
             currency: tables.ItemTemplate.find(item => item.Id === row.CostItemId)?.Name ?? '#' + row.CostItemId,
+            rewardId: row.RewardId,
             reward: describeReward(tables, row.RewardId)
         })),
         recharges: tables.RechargeTemplate.map(row => ({
             id: row.Id,
             name: row.Name,
             price: row.Price,
+            rewardId: row.RewardId,
             reward: describeReward(tables, row.RewardId)
         }))
     }

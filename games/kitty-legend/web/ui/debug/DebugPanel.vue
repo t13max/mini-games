@@ -8,7 +8,7 @@ import type {useSaveSelection} from '../menu/useSaveSelection.ts'
 import GmPanel from './GmPanel.vue'
 
 const props = defineProps<{game: ReturnType<typeof useSaveSelection>; current: GameOverview}>()
-const {busy, changeRosterAsync, changeInventoryAsync, notice, gmOutput, executeGmAsync} = props.game
+const {busy, changeRosterAsync, changeInventoryAsync, gmOutput, executeGmAsync} = props.game
 const tables = content.value?.tables ?? vanillaTables
 const selected = ref(props.current.units[0]?.id)
 const unit = computed(() => props.current.units.find(row => row.id === selected.value))
@@ -24,7 +24,6 @@ const preset = computed(() => tables.EquipPresetTemplate.find(row => row.EquipId
 <template>
   <fieldset :disabled="busy">
     <b>以下操作将直接写入存档「{{ current.name }}」</b>
-    <p v-if="notice" role="status">{{ notice }}</p>
     <GmPanel :busy="busy" :output="gmOutput" @execute="executeGmAsync"/>
     <details>
       <summary>GM 养成测试</summary>

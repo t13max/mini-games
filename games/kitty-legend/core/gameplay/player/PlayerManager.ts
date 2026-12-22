@@ -85,18 +85,22 @@ export class PlayerManager extends ServiceBase {
      */
     getOverview(save: SaveData, _req: GetPlayerOverviewReq = {}) {
         const units = Object.values(save.UnitMap)
-        const f = Math.fround
-        let power = 0
-        for (const unit of units) {
-            const template = this.tables.UnitTemplate.find(row => row.Id === unit.TemplateId)!
-            let growth = f(1 + f((unit.Level - 1) * f(0.05)))
-            growth = f(growth + f(unit.Quality * f(0.15)))
-            growth = f(growth + f(unit.Stage * 0.25))
-            growth = f(growth + f(unit.Constellation * f(0.1)))
-            const base = template.Attack * 2 + template.Magic * 2 + template.Armor + template.Resist
-            power += roundPower(f(f(base + f(template.Hp / 10)) * growth))
-        }
+        const power = units.reduce((sum, unit) => sum + this.getUnitPower(unit), 0)
         const avatar = save.UnitMap[save.PlayerProgress.StarterUnitId] ?? units[0]
         return {name: save.Name, avatarUnitTemplateId: avatar?.TemplateId ?? 0, unitCount: units.length, power}
+    }
+
+    /**
+     * 主城与队伍战力共用单角色成长和取整规则.
+     */
+    getUnitPower(unit: SaveData['UnitMap'][number]) {
+        const f = Math.fround
+        const template = this.tables.UnitTemplate.find(row => row.Id === unit.TemplateId)!
+        let growth = f(1 + f((unit.Level - 1) * f(0.05)))
+        growth = f(growth + f(unit.Quality * f(0.15)))
+        growth = f(growth + f(unit.Stage * 0.25))
+        growth = f(growth + f(unit.Constellation * f(0.1)))
+        const base = template.Attack * 2 + template.Magic * 2 + template.Armor + template.Resist
+        return roundPower(f(f(base + f(template.Hp / 10)) * growth))
     }
 }

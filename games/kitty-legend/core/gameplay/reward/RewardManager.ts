@@ -39,15 +39,24 @@ function rewardName(tables: GameTables, type: number, id: number) {
 /**
  * 列出固定奖励的实际名称与数量. 随机部分只做提示, 不改变随机进度.
  */
-export function describeReward(tables: GameTables, rewardId: number) {
+export function getRewardLabels(tables: GameTables, rewardId: number) {
     const reward = tables.RewardTemplate.find(row => row.Id === rewardId)
     if (!reward) return undefined
     const names = reward.Guaranteed.map(spec => {
         const [type, id, count] = spec.split('*').map(Number)
-        return rewardName(tables, type!, id!) + ' × ' + count
+        return {type, id, text: rewardName(tables, type!, id!) + ' × ' + count}
     })
-    if (reward.Random.length) names.push('随机奖励 × 1')
-    return names.join('、')
+    if (reward.Random.length) names.push({type: undefined, id: undefined, text: '随机奖励 × 1'})
+    return names
+}
+
+/**
+ * 输出命令行及存档摘要使用的奖励文本.
+ */
+export function describeReward(tables: GameTables, rewardId: number) {
+    return getRewardLabels(tables, rewardId)
+        ?.map(entry => entry.text)
+        .join('、')
 }
 
 /**

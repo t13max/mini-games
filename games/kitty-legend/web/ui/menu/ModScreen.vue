@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TipsPanel from '../components/TipsPanel.vue'
 import {onMounted, ref} from 'vue'
 import {enabled, content, changeModsAsync, hasInstalled} from '../../mod/ModStorage.ts'
 
@@ -43,7 +44,7 @@ onMounted(() => panel.value?.showModal())
     <hr>
     <p>选择一组 ZIP 数据包，根目录应包含 mod.json，配置表放在 tables 文件夹。支持受限的 logic.js 指令和事件。导入成功后替换当前组合，原版存档单独保留。</p>
     <input type="file" accept=".zip" multiple aria-label="选择 ZIP" :disabled="busy" @change="choose">
-    <p role="alert" v-if="error">{{ error }}</p>
+    <TipsPanel :message="error"/>
     <button :disabled="busy || !files.length" @click="applyAsync('install')">{{ busy ? '处理中…' : '导入并启用' }}</button>
   </dialog>
 </template>
@@ -57,5 +58,4 @@ a { color:#763813; font-weight:700 }
 input { width:100%; margin-bottom:16px }
 hr { margin-top:20px; border:1px solid #bc8b52 }
 p,li { font-size:15px; line-height:1.7 }
-[role=alert] { color:#98270d }
 </style>

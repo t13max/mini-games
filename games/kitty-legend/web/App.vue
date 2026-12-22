@@ -3,6 +3,7 @@ import {computed, defineAsyncComponent, onMounted, ref} from 'vue'
 import {framesPerSecond, preferences} from './settings/SettingsState.ts'
 import {content, restoreModsAsync} from './mod/ModStorage.ts'
 import {useSaveSelection} from './ui/menu/useSaveSelection.ts'
+import TipsPanel from './ui/components/TipsPanel.vue'
 import MainMenuScreen from './ui/menu/MainMenuScreen.vue'
 
 const CharacterScreen = defineAsyncComponent(() => import('./ui/components/CharacterScreen.vue'))
@@ -31,6 +32,7 @@ const isLocked = computed(() => busy.value || restoring.value)
 
 function navigate(target: keyof typeof titles) {
     message.value = notice.value = newName.value = ''
+    game.draw.value = undefined
     page.value = target
     window.scrollTo(0, 0)
 }
@@ -89,7 +91,8 @@ onMounted(async () => {
   <SettingsScreen v-if="showSettings" @close="showSettings=false"/>
   <ModScreen v-if="showMods" @close="showMods=false" @applied="refreshAsync" />
   <output class="fps" v-if="preferences.showFps">{{ framesPerSecond }} FPS</output>
-  <p v-if="restoreError || message" class="failure" role="alert">{{ restoreError || message }}</p>
+  <TipsPanel :message="message" :notice="notice"/>
+  <p v-if="restoreError" class="failure" role="alert">{{ restoreError }}</p>
   <MainMenuScreen v-if="page === 'menu'" :recent="recent" :busy="isLocked || !!restoreError"
     @resume="continueAsync" @create="navigate('create')" @load="navigate('saves')" @preview="navigate('preview')" />
   <div v-else-if="page === 'create'" class="centered">

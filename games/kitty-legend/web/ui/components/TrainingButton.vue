@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TipsPanel from './TipsPanel.vue'
 import {defineAsyncComponent, ref, shallowRef} from 'vue'
 import type {prepareTraining} from '../../../core/combat/CombatScenario.ts'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
@@ -34,7 +35,7 @@ async function trainAsync() {
 
 <template>
   <button :disabled="disabled || loading" @click="trainAsync">{{ 'unitId' in target ? '配装试战' : '队伍试战' }}</button>
-  <p v-if="report && !disabled" role="status">{{ report }}</p>
+  <TipsPanel :message="report"/>
   <CombatScreen v-if="loadout" :loadout="loadout" @close="loadout = undefined" />
 </template>
 

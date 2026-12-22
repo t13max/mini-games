@@ -1,3 +1,4 @@
+import {RosterAction} from '../core/defines/GameplayActions.ts'
 import {combatCommand} from '../cli/CombatCommand.ts'
 import {prepareTraining} from '../core/combat/CombatScenario.ts'
 import {runCombat} from '../core/combat/CombatFactory.ts'
@@ -160,4 +161,23 @@ it('队伍试战保留空位和各自配装, 不改变库存或随机进度', ()
     )
     expect(() => combatCommand(['combat', 'team', '1', '2'], undefined, load())).toThrow('队伍为空')
     expect(slot()).toEqual(before)
+})
+
+it('拒绝队内和跨队重复布阵, 并按主城相同口径显示队员战力', () => {
+    const {load, run} = start()
+    run('u new 1002')
+    const game = load()
+    const before = game.getOverview()!
+    expect(before.units.reduce((sum, unit) => sum + unit.power, 0)).toBe(before.power)
+    const change = (teamIndex: number, positions: Record<number, number>) =>
+        game.roster.changeRoster({action: RosterAction.Formation, type: 1, teamIndex, positions})
+    expect(change(1, {0: 1, 1: 1}).success).toBe(false)
+    expect(change(2, {0: 1}).success).toBe(false)
+    expect(load().getOverview()!.teams).toEqual(before.teams)
+    expect(change(1, {0: 2, 1: 1}).success).toBe(true)
+    expect(
+        load()
+            .getOverview()!
+            .teams.find(row => row.type === 1 && row.index === 1)?.positions
+    ).toEqual({0: 2, 1: 1})
 })

@@ -1,3 +1,4 @@
+import {CombatFactionIds} from '../../core/combat/rule/CombatRuleTypes.ts'
 import type {CombatTables} from '../../core/combat/CombatScenario.ts'
 import {EffectCatalog} from './EffectCatalog.ts'
 import {VfxView} from './VfxView.ts'
@@ -19,6 +20,7 @@ import {
     RingGeometry,
     Scene,
     SphereGeometry,
+    Vector3,
     WebGLRenderer
 } from 'three'
 import type {ProjectileTracks} from '../../core/combat/ProjectileModule.ts'
@@ -75,6 +77,12 @@ export class BattleView {
 
     private tracks: Result['Report']['PositionFrames'][] = []
 
+    private readonly head = new Vector3()
+
+    private readonly winners = new Set<number>()
+
+    private hasCheered = false
+
     private stopped = false
 
     /**
@@ -100,6 +108,8 @@ export class BattleView {
         this.vfx.reset()
         const {Entries, TickRate} = this.result.Report
         while (this.cursor < Entries.length) this.apply(Entries[this.cursor++]!, true)
+        this.hasCheered = true
+        this.winners.clear()
         this.elapsed = this.result.TickCount / TickRate
         this.onTime(this.elapsed)
         this.previous = 0
@@ -118,7 +128,8 @@ export class BattleView {
         tables: CombatTables,
         private ultimates: ReadonlyMap<number, string>,
         private onEvent: (event: Entry) => void,
-        private onTime: (time: number) => void
+        private onTime: (time: number) => void,
+        private onHead: (id: number, x: number, y: number) => void
     ) {
         this.effects = new EffectCatalog(tables)
         this.vfx = new VfxView(this.scene, this.effects)
@@ -231,6 +242,8 @@ export class BattleView {
         this.previous = this.elapsed = this.cursor = 0
         this.paused = false
         this.deaths.clear()
+        this.winners.clear()
+        this.hasCheered = false
         this.shieldBuffs.clear()
         for (const pulse of this.pulses.values()) pulse.start = -Infinity
         for (const actor of this.actors.values()) {
@@ -355,7 +368,20 @@ export class BattleView {
         this.elapsed += dt
         const tick = this.elapsed * TickRate
         while (this.cursor < Entries.length && Entries[this.cursor]!.Tick <= tick) this.apply(Entries[this.cursor++]!)
-        this.onTime(Math.min(this.elapsed, end))
+        this.onTime(this.elapsed)
+        if (this.elapsed >= end && !this.hasCheered && this.result.PlayerWon && !this.result.Timeout) {
+            this.hasCheered = true
+            for (const unit of this.result.Report.Units) {
+                if (
+                    unit.FactionId !== CombatFactionIds.Player ||
+                    this.deaths.has(unit.UnitId) ||
+                    tick < (this.spawnTicks.get(unit.UnitId) ?? 0)
+                )
+                    continue
+                this.winners.add(unit.UnitId)
+                this.actors.get(unit.UnitId)!.play('待机')
+            }
+        }
         let half = 1.9
         const facing = new Map<number, number>()
         for (const track of this.tracks) {
@@ -410,9 +436,25 @@ export class BattleView {
         }
         Object.assign(this.camera, {left: (-half * w) / h, right: (half * w) / h, top: half, bottom: -half})
         this.camera.updateProjectionMatrix()
+        this.camera.updateMatrixWorld()
+        const phase = Math.min(1, Math.max(0, (this.elapsed - end) / 1.45))
+        for (const [id, actor] of this.actors) {
+            if (!actor.actor.visible || this.deaths.has(id)) continue
+            if (this.winners.has(id)) {
+                const jump = (phase * 2) % 1
+                actor.actor.position.y += 0.46 * 4 * jump * (1 - jump)
+                actor.actor.rotation.set(0, 0, 0)
+                actor.cheer(Math.min(1, phase * 7, (1 - phase) * 7) * (0.88 + 0.12 * Math.sin(phase * Math.PI * 6)))
+            }
+            actor.getHeadPosition(this.head)
+            this.head.y += 0.13
+            this.head.project(this.camera)
+            this.onHead(id, (1 + this.head.x) * 50, Math.max(4, (1 - this.head.y) * 50))
+        }
         this.shots.render(tick)
         this.vfx.render(tick, TickRate, this.actors)
         this.renderer.render(this.scene, this.camera)
+        for (const id of this.winners) this.actors.get(id)!.restorePose()
     }
 
     /**

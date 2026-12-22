@@ -1,0 +1,114 @@
+<script setup lang="ts">
+import {computed, ref, watch} from 'vue'
+import {RosterAction} from '../../../core/defines/GameplayActions.ts'
+import type {RosterReq} from '../../../core/contracts/UnitContracts.ts'
+import type {GameOverview} from '../../../core/GameSession.ts'
+import {vanillaTables} from '../../../core/template/GameTables.ts'
+import {content} from '../../mod/ModStorage.ts'
+import HeroCard from '../components/HeroCard.vue'
+import UnitPortrait from '../components/UnitPortrait.vue'
+
+const props = defineProps<{current: GameOverview}>()
+const emit = defineEmits<{roster: [req: RosterReq]}>()
+const tables = content.value?.tables ?? vanillaTables
+const recipeId = ref(tables.ComposeTemplate[0]?.Id)
+const recipe = computed(() => tables.ComposeTemplate.find(row => row.Id === recipeId.value))
+const materials = ref<number[]>([])
+const active = ref(0)
+const target = ref<HTMLDetailsElement>()
+const template = (id: number) => tables.UnitTemplate.find(row => row.Id === id)!
+const owned = (id: number) => props.current.units.filter(unit => unit.templateId === id)
+const selected = computed(() => materials.value.filter(Boolean).length)
+watch([recipe, () => props.current.units], () => {
+    materials.value = []
+    active.value = 0
+})
+function reason(unit: GameOverview['units'][number], index: number) {
+    if (materials.value.some((id, i) => i !== index && id === unit.id)) return '已占用'
+    const needs = []
+    if (unit.level < recipe.value!.RequiredLevel) needs.push('等级不足')
+    if (unit.star < recipe.value!.RequiredQuality) needs.push('星级不足')
+    return needs.join(' / ')
+}
+const slots = computed(
+    () =>
+        recipe.value?.CostUnitIds.map((id, index) => {
+            const choices = owned(id)
+            const hero = choices.find(unit => unit.id === materials.value[index])
+            const status = hero
+                ? '已选中'
+                : !choices.length
+                  ? '未拥有'
+                  : choices.some(unit => !reason(unit, index))
+                    ? '可选择'
+                    : reason(choices[0]!, index)
+            return {id, hero, status, choices}
+        }) ?? []
+)
+function fill() {
+    materials.value = []
+    recipe.value!.CostUnitIds.forEach((id, i) => {
+        const hero = owned(id).find(unit => !reason(unit, i))
+        if (hero) materials.value[i] = hero.id
+    })
+    active.value = Math.max(
+        0,
+        slots.value.findIndex(row => !row.hero)
+    )
+}
+function compose() {
+    const rule = recipe.value!
+    if (
+        !window.confirm(
+            '确定合成' +
+                template(rule.ResultUnitId).Name +
+                '? 所选英雄及其重复数量将被消耗, 装备和饰品保留, 原阵位清空.'
+        )
+    )
+        return
+    emit('roster', {action: RosterAction.Compose, composeTemplateId: rule.Id, materialUnitIds: [...materials.value]})
+}
+</script>
+<template>
+  <div v-if="recipe">
+    <details ref="target">
+      <summary><UnitPortrait :id="recipe.ResultUnitId"/> {{ template(recipe.ResultUnitId).Name }} · 切换目标</summary>
+      <div class="hero-grid">
+        <button class="hero-tile" v-for="row in tables.ComposeTemplate" :key="row.Id" :aria-pressed="recipeId===row.Id" @click="recipeId=row.Id;target!.open=false">
+          <HeroCard :id="row.ResultUnitId" :name="template(row.ResultUnitId).Name" :star="template(row.ResultUnitId).Star"/>
+        </button>
+      </div>
+    </details>
+    <h2>所需材料 {{ selected }}/{{ slots.length }}</h2>
+    <p>每名英雄至少 {{ recipe.RequiredQuality }}★ · Lv.{{ recipe.RequiredLevel }}</p>
+    <div class="materials">
+      <button v-for="(slot,i) in slots" :key="i" class="hero-tile" :aria-pressed="active===i" :aria-label="'材料 '+(i+1)" @click="active=i">
+        <HeroCard :id="slot.id" :name="template(slot.id).Name" :star="slot.hero?.star ?? recipe.RequiredQuality" :level="slot.hero?.level">
+          <span :class="{chosen:slot.hero}">{{ slot.status }}</span>
+        </HeroCard>
+      </button>
+    </div>
+    <h2>持有的{{ template(slots[active]!.id).Name.split('·')[0] }}</h2>
+    <div class="hero-grid" v-if="slots[active]!.choices.length">
+      <button class="hero-tile" v-for="hero in slots[active]!.choices" :key="hero.id" :disabled="!!reason(hero,active)"
+        :aria-pressed="materials[active]===hero.id" @click="materials[active]=materials[active]===hero.id ? 0 : hero.id">
+        <HeroCard :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
+          <span>#{{ hero.id }} · 重复 {{ hero.duplicates }}</span>
+          <span>{{ reason(hero,active) || (hero.id===materials[active] ? '取消选择' : '选择') }}</span>
+        </HeroCard>
+      </button>
+    </div>
+    <p v-else>尚未获得这名英雄</p>
+    <div class="actions"><button @click="fill">一键选择</button><button :disabled="!selected || selected!==slots.length" @click="compose">确认合成</button></div>
+  </div>
+  <p v-else>暂无合成配方</p>
+</template>
+<style scoped>
+summary { cursor:pointer; text-align:center; padding:10px; background:#ffefc2; border-radius:12px; font-weight:bold }
+p { text-align:center; font-size:14px }
+.materials { display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:8px }
+.materials span { color:#93371f }
+.materials .chosen { color:#216137 }
+.actions { display:flex; gap:8px }
+.actions button { font-size:15px }
+</style>

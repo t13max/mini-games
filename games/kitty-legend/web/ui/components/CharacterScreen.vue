@@ -111,6 +111,12 @@ onUnmounted(() => {
       <div class="stars">{{ '★'.repeat(unitInfo.star) }}</div>
       <h1>{{ unitInfo.name }}</h1>
       <div v-if="isStarter" class="choices">
+        <div class="starters">
+          <button v-for="(unit,index) in catalog.starters" :key="unit.id" :aria-label="unit.name" :aria-pressed="selected===index"
+            :disabled="busy || (!ready && !error)" @click="showUnitAsync(index)">
+            <UnitPortrait :id="unit.id" :size="36"/><small>{{ unit.name.split('·')[0] }}</small>
+          </button>
+        </div>
         <select aria-label="开局角色" :value="selected" :disabled="busy || (!ready && !error)" @change="showUnitAsync(Number(($event.target as HTMLSelectElement).value))">
           <option v-for="(unit,index) in catalog.starters" :key="unit.id" :value="index">{{ unit.name }} · {{ unit.star }}★</option>
         </select>
@@ -141,6 +147,8 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.starters { display:grid; grid-template-columns:repeat(auto-fit,minmax(60px,1fr)); max-height:140px; overflow:auto; gap:4px }
+.starters button { display:grid; justify-items:center; gap:4px; font-size:13px; padding:5px 0 }
 .tools { margin-top:14px }
 .choices { display:grid; gap:8px; margin:12px 0; text-align:center }
 select { width:100%; padding:10px; border-radius:8px; background:#fff9e6; color:inherit; font:inherit }

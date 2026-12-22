@@ -40,10 +40,12 @@ export class ShopManager extends GameplayService {
         const currency = (id: number) => tables.ItemTemplate.find(row => row.Id === id)!.Name
         return {
             signed: daily.SignedDays.includes(daily.Day),
+            signRewardId: sign?.RewardId,
             signReward: sign && describeReward(tables, sign.RewardId),
             refreshCount: shop.DailyRefreshCount,
             refreshLimit: rule.DailyRefreshLimit,
             refreshCost: Object.keys(shop.ProductMap).length ? rule.RefreshCosts[shop.DailyRefreshCount] : 0,
+            currencyId: rule.RefreshCostItemId,
             currency: currency(rule.RefreshCostItemId),
             balance: save.ItemMap[rule.RefreshCostItemId] ?? 0,
             products: Object.values(shop.ProductMap).map(row => {
@@ -51,6 +53,8 @@ export class ShopManager extends GameplayService {
                 const bought = shop.DailyBuyCountMap[template.Id] ?? 0
                 return {
                     slot: row.Index,
+                    rewardId: template.RewardId,
+                    currencyId: template.CostItemId,
                     name: template.Name,
                     count: row.Count,
                     priceRate: row.PriceRate,

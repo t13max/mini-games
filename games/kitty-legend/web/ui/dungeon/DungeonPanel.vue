@@ -6,8 +6,9 @@ import type {AdventureReq, AdventureResp} from '../../../core/contracts/DungeonC
 import type {BattleInfo} from '../../../core/contracts/DungeonContracts.ts'
 import type {GameSession, GameOverview} from '../../../core/GameSession.ts'
 import {dungeonTables} from '../../../core/template/BattleTables.ts'
-import {vanillaTables} from '../../../core/template/GameTables.ts'
-import {describeReward} from '../../../core/gameplay/reward/RewardManager.ts'
+import RewardLabel from '../components/RewardLabel.vue'
+import TipsPanel from '../components/TipsPanel.vue'
+import ItemIcon from '../components/ItemIcon.vue'
 import {content} from '../../mod/ModStorage.ts'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
 
@@ -19,7 +20,6 @@ const emit = defineEmits<{
 }>()
 const CombatScreen = defineAsyncComponent(() => import('../combat/CombatScreen.vue'))
 const tables = content.value?.tables ?? dungeonTables
-const game = content.value?.tables ?? vanillaTables
 const flow = new GameFlowManager(tables, content.value?.tables)
 const settlement = shallowRef(flow.getResult())
 onUnmounted(() => flow.clear())
@@ -184,9 +184,9 @@ async function previewAsync() {
         <div class="summary">{{ dungeon.BattleCount }} 场 · 每队最多 {{ dungeon.FormationLimit }} 人 · 挑战消耗 {{ dungeon.StaminaCost }} 体力</div>
         <p v-if="dungeon.RequiredTowerLevel >= current.towerLevel">需先通关主线第 {{ dungeon.RequiredTowerLevel }} 层</p>
         <p v-else-if="!node && dungeon.Level > (progress?.UnlockedLevel ?? 1)">需先通关上一层</p>
-        <p v-if="node?.RewardId || dungeon.RewardId">通关奖励　{{ describeReward(game, node?.RewardId ?? dungeon.RewardId) }}</p>
+        <p v-if="node?.RewardId || dungeon.RewardId">通关奖励　<RewardLabel :id="node?.RewardId ?? dungeon.RewardId"/></p>
         <p v-if="(node?.FirstClearRewardId || dungeon.FirstClearRewardId) && (node ? !tower.FirstClearedNodeIds.includes(node.Id) : best === undefined)">
-          首次通关　{{ describeReward(game, node?.FirstClearRewardId ?? dungeon.FirstClearRewardId) }}
+          首次通关　<RewardLabel :id="node?.FirstClearRewardId ?? dungeon.FirstClearRewardId"/>
         </p>
         <p v-if="best !== undefined">通关 {{ progress?.ClearCountMap[dungeon.Id] }} 次 · 最快 {{ best.toFixed(2) }} 秒</p>
         <div v-for="index in dungeon.BattleCount" :key="index" class="team">
@@ -215,10 +215,11 @@ async function previewAsync() {
           </div>
         </template>
       </template>
-      <p v-if="error" role="alert">{{ error }}</p>
+      <TipsPanel :message="error"/>
     </template>
     <div v-else-if="!replay" class="enemy" role="status">
       <h2 v-if="settlement.Available">{{ settlement.Title }} · {{ settlement.Victory ? '胜利' : '落败' }}</h2>
+      <div v-for="item in settlement.Reward.Items" :key="item.ItemId"><ItemIcon :id="item.ItemId"/>{{ item.Count }}</div>
       <b>{{ result.message }}</b>
       <button v-for="(battle, i) in result.battles" :key="i" @click="replay = flow.enterCombat(i)">
         回放第 {{ i + 1 }} 场 · {{ battle.result.Timeout ? '超时' : battle.result.PlayerWon ? '胜利' : '落败' }} · {{ battle.result.Duration.toFixed(2) }} 秒

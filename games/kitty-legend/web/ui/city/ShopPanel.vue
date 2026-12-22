@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ItemIcon from '../components/ItemIcon.vue'
+import RewardLabel from '../components/RewardLabel.vue'
 import {ref} from 'vue'
 import {getPurchaseCatalog} from '../../../core/gameplay/shop/PurchaseQuery.ts'
 import {content} from '../../mod/ModStorage.ts'
@@ -17,40 +19,29 @@ function orderName(type: 'gift' | 'recharge', id: number) {
     return rows.find(row => row.id === id)?.name ?? '商品 #' + id
 }
 
-function advanceDay() {
-    const {signed, signReward, day} = props.current
-    const warning = !signed && signReward !== undefined ? '今天还没签到，换日后将错过奖励。' : ''
-    if (window.confirm(warning + '进入第 ' + (day + 1) + ' 天后，体力将重置为 120，商店会刷新。确定继续吗？')) {
-        emit('change', session => session.shop.advanceDay())
-    }
-}
+const orders = ref<HTMLDialogElement>()
 </script>
 
 <template>
+  <div class="history"><button @click="orders?.showModal()">购买记录</button></div>
   <div class="pages">
-    <button v-for="label in ['日常', '礼包', '模拟充值', '订单']" :key="label" :aria-pressed="tab === label" @click="tab = label; emit('clear')">{{ label }}</button>
+    <button v-for="label in ['日常', '礼包', '模拟充值']" :key="label" :aria-pressed="tab === label" @click="tab = label; emit('clear')">{{ label }}</button>
   </div>
   <div v-if="tab === '日常'" role="region" aria-label="每日商店">
-    <div class="sign">
-      <b>第 {{ current.day }} 天 · 签到</b>
-      <button :disabled="current.signed || current.signReward === undefined" @click="emit('change', session => session.shop.signIn())">
-        {{ current.signed ? '已签到' : '领取签到' }}
-      </button>
-      <small>{{ current.signReward ?? '今日无签到奖励' }}</small>
-    </div>
     <div class="balance">
-      <b>{{ current.currency }} {{ current.balance }}</b>
+      <b><ItemIcon :id="current.currencyId"/>{{ current.currency }} {{ current.balance }}</b>
       <span>已刷新 {{ current.refreshCount }}/{{ current.refreshLimit }}</span>
     </div>
     <div class="product" v-for="p in current.products" :key="p.slot">
       <div>
         <b>{{ p.name }}</b>
         <em v-if="p.priceRate < 10000">{{ p.priceRate / 1000 }} 折</em>
-        <small>{{ p.desc }}</small>
+        <small><RewardLabel :id="p.rewardId"/></small>
         <small>库存 {{ p.count }} · 今日已购 {{ p.bought }}/{{ p.limit }}</small>
       </div>
       <button :aria-label="'购买槽位 ' + p.slot + ' ' + p.name" :disabled="p.locked || !p.count || p.bought >= p.limit"
         @click="emit('change', session => session.shop.buyProduct({index:p.slot}))">
+        <ItemIcon v-if="!p.locked && p.count && p.bought < p.limit" :id="p.currencyId"/>
         {{ p.locked ? '未解锁' : !p.count ? '已售罄' : p.bought >= p.limit ? '已达限购' : p.cost + ' ' + p.currency }}
       </button>
     </div>
@@ -58,29 +49,30 @@ function advanceDay() {
       <button :disabled="current.refreshCost === undefined" @click="emit('change', session => session.shop.refreshShop())">
         {{ current.refreshCost === undefined ? '今日刷新已用完' : '刷新 · ' + current.refreshCost + ' ' + current.currency }}
       </button>
-      <button @click="advanceDay">下一天</button>
     </footer>
   </div>
   <div v-else-if="tab === '礼包'" role="region" aria-label="钻石礼包">
     <div class="product" v-for="row in catalog.gifts" :key="row.id">
       <div>
         <b>{{ row.name }}</b>
-        <small>{{ row.reward }}</small>
+        <small><RewardLabel :id="row.rewardId"/></small>
         <small>持有 {{ balance(row.itemId) }} {{ row.currency }}</small>
       </div>
       <button :aria-label="'购买' + row.name" @click="emit('change', session => session.shop.purchaseGiftPack({giftPackId:row.id}))">
-        {{ row.cost }} {{ row.currency }}
+        <ItemIcon :id="row.itemId"/>{{ row.cost }} {{ row.currency }}
       </button>
     </div>
   </div>
   <div v-else-if="tab === '模拟充值'" role="region" aria-label="本地模拟充值">
     <div class="balance">只发放游戏道具，不会真实扣款。</div>
     <div class="product" v-for="row in catalog.recharges" :key="row.id">
-      <b>{{ row.reward }}</b>
+      <b><RewardLabel :id="row.rewardId"/></b>
       <button @click="emit('change', session => session.shop.recharge({rechargeId:row.id}))">模拟 {{ row.price }} 元</button>
     </div>
   </div>
-  <div v-else role="region" aria-label="购买记录">
+  <dialog ref="orders" aria-label="购买记录">
+    <div class="history"><button @click="orders?.close()">关闭记录</button></div>
+    <h2>礼包与模拟充值记录</h2>
     <p v-if="!current.orders.length">暂无订单</p>
     <div class="product" v-for="order in current.orders" :key="order.orderId">
       <div>
@@ -89,16 +81,18 @@ function advanceDay() {
       </div>
       <span>{{ orderName(order.type, order.id) }}</span>
     </div>
-  </div>
+  </dialog>
 </template>
 
 <style scoped>
 .pages { display:flex; gap:5px; margin:12px 0 }
 .pages button { flex:auto; padding:7px 2px; font-size:13px }
 .product { overflow-wrap:anywhere }
-.sign,.product,.balance,footer { display:flex; justify-content:space-between; align-items:center; gap:6px }
-.sign { flex-wrap:wrap; padding:10px; background:#fff6dc; border:1px solid #c39357; border-radius:10px }
-.sign small { width:100% }
+.product,.balance,footer { display:flex; justify-content:space-between; align-items:center; gap:6px }
+dialog { background:#fff0c9; color:#502b19; border:4px solid #713f24; border-radius:18px; width:min(450px,94vw) }
+dialog::backdrop { background:#27160ccc }
+.history { text-align:right }
+.history button { font-size:12px; padding:6px 10px }
 .balance { margin-top:12px; padding:10px; background:#613821; color:#ffe1a1; border-radius:9px; font-size:14px }
 .product { padding:10px 2px; border-bottom:1px solid #c99f69; font-size:15px }
 small { display:block; line-height:1.6; color:#744527; overflow-wrap:anywhere }

@@ -3,11 +3,16 @@ import {EquipmentAction} from '../../../core/defines/GameplayActions.ts'
 import {computed, toRef} from 'vue'
 import type {GameOverview} from '../../../core/GameSession.ts'
 import type {InventoryReq} from '../../../core/contracts/InventoryContracts.ts'
+import ItemIcon from '../components/ItemIcon.vue'
+import {vanillaTables} from '../../../core/template/GameTables.ts'
+import {content} from '../../mod/ModStorage.ts'
 import TrainingButton from '../components/TrainingButton.vue'
 
 const props = defineProps<{current: GameOverview; busy: boolean; unitId: number}>()
 const emit = defineEmits<{change: [req: InventoryReq]}>()
 const unitId = toRef(props, 'unitId')
+const tables = content.value?.tables ?? vanillaTables
+const enhanceCost = (level: number) => tables.EquipEnhanceTemplate.find(row => row.Level === level + 1)!
 const equipment = computed(() => props.current.equipment.filter(row => !row.owner || row.owner === unitId.value))
 const accessories = computed(() => props.current.accessories.filter(row => !row.owner || row.owner === unitId.value))
 </script>
@@ -28,7 +33,8 @@ const accessories = computed(() => props.current.accessories.filter(row => !row.
       </div>
       <p>{{ row.attrs.join(' · ') }}</p>
       <div v-if="row.cost" class="row">
-        <small>{{ row.cost }}</small>
+        <small><ItemIcon :id="enhanceCost(row.level).CoinItemId"/>{{ enhanceCost(row.level).CoinCount }}
+          <ItemIcon :id="enhanceCost(row.level).MaterialItemId"/>{{ enhanceCost(row.level).MaterialCount }}</small>
         <button @click="emit('change', { action: EquipmentAction.Enhance, id: row.id })">强化</button>
       </div>
       <small v-else>已满级</small>

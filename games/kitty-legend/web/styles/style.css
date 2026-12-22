@@ -77,3 +77,8 @@ header .back { flex:none; padding:8px 12px; font-size:14px }
 .book h1 { margin-bottom:20px }
 .book select,.book input:not([hidden]) { width:100%; padding:10px; margin-block:8px; background:#fff9e6; color:inherit; border:2px solid #bc8b52; border-radius:9px; font:inherit }
 .failure { position:sticky; top:0; width:min(94%,600px); z-index:2; margin:10px auto; border-radius:10px; background:#ffedd0; color:#952911; text-align:center; padding:12px; overflow-wrap:anywhere }
+.hero-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:7px; margin-block:10px; max-height:320px; overflow:auto; padding:3px }
+button.hero-tile,.hero-tile { border:2px solid #ce9d61; background:linear-gradient(#fff9e6,#f9dfad); text-shadow:none; color:#553020; border-radius:12px; padding:10px 3px; box-shadow:0 2px #946132; font-size:13px; min-width:0 }
+button.hero-tile[aria-pressed=true] { background:#ffe389; border-color:#98511b; outline:2px solid #f6a631; box-shadow:inset 0 0 0 2px #fff7cf }
+.hero-tile:disabled { filter:saturate(.55) }
+.hero-tile:focus-visible { outline:3px solid #326c91 }

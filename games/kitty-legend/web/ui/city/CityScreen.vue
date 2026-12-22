@@ -3,18 +3,29 @@ import {defineAsyncComponent, ref} from 'vue'
 import type {GameOverview} from '../../../core/GameSession.ts'
 import type {useSaveSelection} from '../menu/useSaveSelection.ts'
 import UnitPortrait from '../components/UnitPortrait.vue'
+import RewardLabel from '../components/RewardLabel.vue'
+import ItemIcon from '../components/ItemIcon.vue'
 import InventoryPanel from './InventoryPanel.vue'
 import RosterPanel from './RosterPanel.vue'
 
 const DungeonPanel = defineAsyncComponent(() => import('../dungeon/DungeonPanel.vue'))
 const props = defineProps<{game: ReturnType<typeof useSaveSelection>; current: GameOverview}>()
-const {busy, notice, message, changeInventoryAsync, changeShopAsync, changeRosterAsync} = props.game
+const {busy, draw, notice, message, changeInventoryAsync, changeShopAsync, changeRosterAsync} = props.game
 const tabs = ['养成', '装备', '召唤', '布阵', '合成', '商店', '背包', '副本'] as const
 const tab = ref<(typeof tabs)[number] | '主城'>('主城')
 const formationType = ref<number>()
 
 function clear() {
+    draw.value = undefined
     notice.value = message.value = ''
+}
+
+function advanceDay() {
+    const {signed, signReward, day} = props.current
+    const warning = !signed && signReward !== undefined ? '今天还没签到, 换日后将错过奖励. ' : ''
+    if (window.confirm(warning + '进入第 ' + (day + 1) + ' 天后, 体力将重置为 120, 商店会刷新. 确定继续吗?')) {
+        void changeShopAsync(session => session.shop.advanceDay())
+    }
 }
 
 function open(target: typeof tab.value, type?: number) {
@@ -26,12 +37,13 @@ function open(target: typeof tab.value, type?: number) {
 </script>
 
 <template>
-  <div class="city">
+  <div class="city" :aria-busy="busy">
     <div class="status">
       <strong>{{ current.name }}</strong>
       <span>第 {{ current.day }} 天</span>
       <span>体力 {{ current.stamina }}</span>
       <span>战力 {{ current.power }}</span>
+      <span v-for="id in [10001,10015]" :key="id" :aria-label="id === 10001 ? '金币' : '钻石'"><ItemIcon :id="id"/>{{ current.items.find(row=>row.id===id)?.count ?? 0 }}</span>
       <small>{{ busy ? '保存中...' : '自动保存' }}</small>
     </div>
     <article v-if="tab === '主城'" class="home">
@@ -40,10 +52,15 @@ function open(target: typeof tab.value, type?: number) {
       <div class="portraits">
         <UnitPortrait v-for="hero in current.units.slice(0,5)" :key="hero.id" :id="hero.templateId" :size="48"/>
       </div>
+      <div class="daily">
+        <div><b>第 {{ current.day }} 天</b><br><RewardLabel v-if="current.signRewardId" :id="current.signRewardId"/><small v-else>今日无签到奖励</small></div>
+        <button :disabled="busy || current.signed || !current.signReward" @click="changeShopAsync(session => session.shop.signIn())">{{ current.signed ? '已签到' : '领取签到' }}</button>
+        <button :disabled="busy" @click="advanceDay">下一天</button>
+      </div>
       <p>主线第 {{ current.tower.Level }} 层</p>
-      <button class="gold" @click="open('副本')">出发冒险</button>
+      <button class="gold" :disabled="busy" @click="open('副本')">出发冒险</button>
       <div class="grid">
-        <button v-for="label in tabs" :key="label" @click="open(label)">{{ label }}</button>
+        <button v-for="label in tabs" :key="label" :disabled="busy" @click="open(label)">{{ label }}</button>
       </div>
     </article>
     <article v-else class="workshop">
@@ -58,19 +75,22 @@ function open(target: typeof tab.value, type?: number) {
       <DungeonPanel v-if="tab === '副本' || formationType" v-show="tab === '副本'" :current="current"
         @sync="game.current.value = $event" @loading="busy = $event" @formation="open('布阵', $event)" />
       <InventoryPanel v-if="tab === '背包'" :busy="busy" :current="current" @change="changeInventoryAsync" />
-      <RosterPanel v-else-if="tab !== '副本'" :current="current" :tab="tab" :formation-type="formationType" :busy="busy" :notice="notice"
+      <RosterPanel v-else-if="tab !== '副本'" :current="current" :tab="tab" :formation-type="formationType" :busy="busy" :draw="draw" @dismiss="draw = undefined"
         @clear="clear" @shop="changeShopAsync" @inventory="changeInventoryAsync" @roster="changeRosterAsync" />
     </article>
   </div>
 </template>
 
 <style scoped>
+.daily { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin-top:16px; background:#fff3d5; border:1px solid #d4ad6b; padding:10px; border-radius:14px; font-size:13px }
+.daily div { flex:1 0 110px }
+.daily button { flex:none; padding:8px; font-size:13px }
 .city { width:min(680px,95%); margin:24px auto 40px }
 .status,.heading,.portraits { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px }
 .status { background:#17322ded; color:#ffefc9; border-radius:16px; padding:14px; margin-bottom:20px; border:2px solid #e1b770; font-size:15px; overflow-wrap:anywhere }
 .status strong { color:#ffdc70 }
 .status small { color:#b4eabc }
-.home { margin:clamp(30px,10vh,120px) auto 0; max-width:510px; text-align:center }
+.home { margin:clamp(20px,4vh,60px) auto 0; max-width:510px; text-align:center }
 .home p { font-weight:bold; color:#855024 }
 .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:14px 0 }
 .heading { justify-content:space-between; font-size:20px }
