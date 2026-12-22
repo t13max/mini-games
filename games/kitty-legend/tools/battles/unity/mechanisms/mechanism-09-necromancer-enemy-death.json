@@ -1,0 +1,29 @@
+{
+  "Description": "验证死灵法师只在敌方单位死亡时增加灵魂吞噬, 友方死亡不触发.",
+  "Scenario": {
+    "ModeType": 1,
+    "DungeonId": 0,
+    "Seed": 1035031,
+    "FormationType": 1,
+    "MaxDuration": 8,
+    "SurvivalStageId": 0,
+    "Units": [
+      { "FactionId": 1, "AiProfile": 1, "TemplateId": 1035, "Level": 30, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "-2|0|0" },
+      { "FactionId": 1, "AiProfile": 1, "TemplateId": 1001, "Level": 1, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 1, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "-0.5|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 60, "Quality": 2, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1.5|0|0" }
+    ]
+  },
+  "SetupBuffs": [
+    { "TargetUnitIndex": 0, "GeneratorUnitIndex": 0, "BuffId": 990004 },
+    { "TargetUnitIndex": 1, "GeneratorUnitIndex": 1, "BuffId": 990002 },
+    { "TargetUnitIndex": 2, "GeneratorUnitIndex": 2, "BuffId": 990002 },
+    { "TargetUnitIndex": 3, "GeneratorUnitIndex": 3, "BuffId": 990004 }
+  ],
+  "Expectations": [
+    { "Name": "低生命友方死亡", "EventType": "UnitDied", "TargetUnitIndex": 1, "MinCount": 1, "MaxCount": 1 },
+    { "Name": "低生命敌方死亡", "EventType": "UnitDied", "TargetUnitIndex": 2, "MinCount": 1, "MaxCount": 1 },
+    { "Name": "仅敌方死亡增加一层灵魂吞噬", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 0, "ImpactId": 103532, "MinCount": 1, "MaxCount": 1 },
+    { "Name": "一层灵魂吞噬只增加一次Magic", "EventType": "AttributeChanged", "TargetUnitIndex": 0, "AttributeKey": "Magic", "ValueChange": "Increase", "MinCount": 1, "MaxCount": 1 }
+  ]
+}

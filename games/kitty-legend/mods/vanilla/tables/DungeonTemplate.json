@@ -1,0 +1,7680 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "Type": 1,
+    "Level": 1,
+    "MonsterIds": [
+      10001,
+      10001,
+      10001,
+      10001,
+      10001
+    ],
+    "RewardId": 10001,
+    "FirstClearRewardId": 10002,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "coin 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200001,
+      200002,
+      200003,
+      200004,
+      200005,
+      200006,
+      200007,
+      200008
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 2
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "Type": 1,
+    "Level": 2,
+    "MonsterIds": [
+      10002,
+      10002,
+      10002,
+      10002,
+      10002
+    ],
+    "RewardId": 10003,
+    "FirstClearRewardId": 10004,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "coin 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200009,
+      200010,
+      200011,
+      200012,
+      200013,
+      200014,
+      200015,
+      200016
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "Type": 1,
+    "Level": 3,
+    "MonsterIds": [
+      10003,
+      10003,
+      10003,
+      10003,
+      10003
+    ],
+    "RewardId": 10005,
+    "FirstClearRewardId": 10006,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "coin 副本第 3 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200017,
+      200018,
+      200019,
+      200020,
+      200021,
+      200022,
+      200023,
+      200024
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "Type": 1,
+    "Level": 4,
+    "MonsterIds": [
+      10004,
+      10004,
+      10004,
+      10004,
+      10004
+    ],
+    "RewardId": 10007,
+    "FirstClearRewardId": 10008,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "coin 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200025,
+      200026,
+      200027,
+      200028,
+      200029,
+      200030,
+      200031,
+      200032
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10005,
+    "Key": "",
+    "Type": 1,
+    "Level": 5,
+    "MonsterIds": [
+      10005,
+      10005,
+      10005,
+      10005,
+      10005
+    ],
+    "RewardId": 10009,
+    "FirstClearRewardId": 10010,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "coin 副本第 5 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200033,
+      200034,
+      200035,
+      200036,
+      200037,
+      200038,
+      200039,
+      200040
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10006,
+    "Key": "",
+    "Type": 2,
+    "Level": 1,
+    "MonsterIds": [
+      10006,
+      10006,
+      10006,
+      10006,
+      10006
+    ],
+    "RewardId": 10011,
+    "FirstClearRewardId": 10012,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "exp 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200041,
+      200042,
+      200043,
+      200044,
+      200045,
+      200046,
+      200047,
+      200048
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 2
+  },
+  {
+    "Id": 10007,
+    "Key": "",
+    "Type": 2,
+    "Level": 2,
+    "MonsterIds": [
+      10007,
+      10007,
+      10007,
+      10007,
+      10007
+    ],
+    "RewardId": 10013,
+    "FirstClearRewardId": 10014,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "exp 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200049,
+      200050,
+      200051,
+      200052,
+      200053,
+      200054,
+      200055,
+      200056
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10008,
+    "Key": "",
+    "Type": 2,
+    "Level": 3,
+    "MonsterIds": [
+      10008,
+      10008,
+      10008,
+      10008,
+      10008
+    ],
+    "RewardId": 10015,
+    "FirstClearRewardId": 10016,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "exp 副本第 3 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200057,
+      200058,
+      200059,
+      200060,
+      200061,
+      200062,
+      200063,
+      200064
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10009,
+    "Key": "",
+    "Type": 2,
+    "Level": 4,
+    "MonsterIds": [
+      10009,
+      10009,
+      10009,
+      10009,
+      10009
+    ],
+    "RewardId": 10017,
+    "FirstClearRewardId": 10018,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "exp 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200065,
+      200066,
+      200067,
+      200068,
+      200069,
+      200070,
+      200071,
+      200072
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10010,
+    "Key": "",
+    "Type": 2,
+    "Level": 5,
+    "MonsterIds": [
+      10010,
+      10010,
+      10010,
+      10010,
+      10010
+    ],
+    "RewardId": 10019,
+    "FirstClearRewardId": 10020,
+    "FormationLimit": 5,
+    "StaminaCost": 6,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "exp 副本第 5 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200073,
+      200074,
+      200075,
+      200076,
+      200077,
+      200078,
+      200079,
+      200080
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10011,
+    "Key": "",
+    "Type": 3,
+    "Level": 1,
+    "MonsterIds": [
+      10011,
+      10011,
+      10011,
+      10011,
+      10011
+    ],
+    "RewardId": 10021,
+    "FirstClearRewardId": 10022,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200081,
+      200082,
+      200083,
+      200084,
+      200085,
+      200086,
+      200087,
+      200088
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10012,
+    "Key": "",
+    "Type": 3,
+    "Level": 2,
+    "MonsterIds": [
+      10012,
+      10012,
+      10012,
+      10012,
+      10012
+    ],
+    "RewardId": 10023,
+    "FirstClearRewardId": 10024,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200089,
+      200090,
+      200091,
+      200092,
+      200093,
+      200094,
+      200095,
+      200096
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10013,
+    "Key": "",
+    "Type": 3,
+    "Level": 3,
+    "MonsterIds": [
+      10013,
+      10013,
+      10013,
+      10013,
+      10013
+    ],
+    "RewardId": 10025,
+    "FirstClearRewardId": 10026,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 3 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200097,
+      200098,
+      200099,
+      200100,
+      200101,
+      200102,
+      200103,
+      200104
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10014,
+    "Key": "",
+    "Type": 3,
+    "Level": 4,
+    "MonsterIds": [
+      10014,
+      10014,
+      10014,
+      10014,
+      10014
+    ],
+    "RewardId": 10027,
+    "FirstClearRewardId": 10028,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200105,
+      200106,
+      200107,
+      200108,
+      200109,
+      200110,
+      200111,
+      200112
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10015,
+    "Key": "",
+    "Type": 3,
+    "Level": 5,
+    "MonsterIds": [
+      10015,
+      10015,
+      10015,
+      10015,
+      10015
+    ],
+    "RewardId": 10029,
+    "FirstClearRewardId": 10030,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 5 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200113,
+      200114,
+      200115,
+      200116,
+      200117,
+      200118,
+      200119,
+      200120
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10016,
+    "Key": "",
+    "Type": 3,
+    "Level": 6,
+    "MonsterIds": [
+      10016,
+      10016,
+      10016,
+      10016,
+      10016
+    ],
+    "RewardId": 10031,
+    "FirstClearRewardId": 10032,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 6 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200121,
+      200122,
+      200123,
+      200124,
+      200125,
+      200126,
+      200127,
+      200128
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10017,
+    "Key": "",
+    "Type": 3,
+    "Level": 7,
+    "MonsterIds": [
+      10017,
+      10017,
+      10017,
+      10017,
+      10017
+    ],
+    "RewardId": 10033,
+    "FirstClearRewardId": 10034,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 7 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200129,
+      200130,
+      200131,
+      200132,
+      200133,
+      200134,
+      200135,
+      200136
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10018,
+    "Key": "",
+    "Type": 3,
+    "Level": 8,
+    "MonsterIds": [
+      10018,
+      10018,
+      10018,
+      10018,
+      10018
+    ],
+    "RewardId": 10035,
+    "FirstClearRewardId": 10036,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 8 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200137,
+      200138,
+      200139,
+      200140,
+      200141,
+      200142,
+      200143,
+      200144
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10019,
+    "Key": "",
+    "Type": 3,
+    "Level": 9,
+    "MonsterIds": [
+      10019,
+      10019,
+      10019,
+      10019,
+      10019
+    ],
+    "RewardId": 10037,
+    "FirstClearRewardId": 10038,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 9 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200145,
+      200146,
+      200147,
+      200148,
+      200149,
+      200150,
+      200151,
+      200152
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10020,
+    "Key": "",
+    "Type": 3,
+    "Level": 10,
+    "MonsterIds": [
+      10020,
+      10020,
+      10020,
+      10020,
+      10020
+    ],
+    "RewardId": 10039,
+    "FirstClearRewardId": 10040,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 10 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200153,
+      200154,
+      200155,
+      200156,
+      200157,
+      200158,
+      200159,
+      200160
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10021,
+    "Key": "",
+    "Type": 4,
+    "Level": 1,
+    "MonsterIds": [
+      10021,
+      10021,
+      10021,
+      10021,
+      10021
+    ],
+    "RewardId": 10041,
+    "FirstClearRewardId": 10042,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200161,
+      200162,
+      200163,
+      200164,
+      200165,
+      200166,
+      200167,
+      200168
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10022,
+    "Key": "",
+    "Type": 4,
+    "Level": 2,
+    "MonsterIds": [
+      10022,
+      10022,
+      10022,
+      10022,
+      10022
+    ],
+    "RewardId": 10043,
+    "FirstClearRewardId": 10044,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200169,
+      200170,
+      200171,
+      200172,
+      200173,
+      200174,
+      200175,
+      200176
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10023,
+    "Key": "",
+    "Type": 4,
+    "Level": 3,
+    "MonsterIds": [
+      10023,
+      10023,
+      10023,
+      10023,
+      10023
+    ],
+    "RewardId": 10045,
+    "FirstClearRewardId": 10046,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 3 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200177,
+      200178,
+      200179,
+      200180,
+      200181,
+      200182,
+      200183,
+      200184
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10024,
+    "Key": "",
+    "Type": 4,
+    "Level": 4,
+    "MonsterIds": [
+      10024,
+      10024,
+      10024,
+      10024,
+      10024
+    ],
+    "RewardId": 10047,
+    "FirstClearRewardId": 10048,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200185,
+      200186,
+      200187,
+      200188,
+      200189,
+      200190,
+      200191,
+      200192
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10025,
+    "Key": "",
+    "Type": 4,
+    "Level": 5,
+    "MonsterIds": [
+      10025,
+      10025,
+      10025,
+      10025,
+      10025
+    ],
+    "RewardId": 10049,
+    "FirstClearRewardId": 10050,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 5 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200193,
+      200194,
+      200195,
+      200196,
+      200197,
+      200198,
+      200199,
+      200200
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10026,
+    "Key": "",
+    "Type": 4,
+    "Level": 6,
+    "MonsterIds": [
+      10026,
+      10026,
+      10026,
+      10026,
+      10026
+    ],
+    "RewardId": 10051,
+    "FirstClearRewardId": 10052,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 6 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200201,
+      200202,
+      200203,
+      200204,
+      200205,
+      200206,
+      200207,
+      200208
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10027,
+    "Key": "",
+    "Type": 4,
+    "Level": 7,
+    "MonsterIds": [
+      10027,
+      10027,
+      10027,
+      10027,
+      10027
+    ],
+    "RewardId": 10053,
+    "FirstClearRewardId": 10054,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 7 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200209,
+      200210,
+      200211,
+      200212,
+      200213,
+      200214,
+      200215,
+      200216
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10028,
+    "Key": "",
+    "Type": 4,
+    "Level": 8,
+    "MonsterIds": [
+      10028,
+      10028,
+      10028,
+      10028,
+      10028
+    ],
+    "RewardId": 10055,
+    "FirstClearRewardId": 10056,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 8 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200217,
+      200218,
+      200219,
+      200220,
+      200221,
+      200222,
+      200223,
+      200224
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10029,
+    "Key": "",
+    "Type": 4,
+    "Level": 9,
+    "MonsterIds": [
+      10029,
+      10029,
+      10029,
+      10029,
+      10029
+    ],
+    "RewardId": 10057,
+    "FirstClearRewardId": 10058,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 9 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200225,
+      200226,
+      200227,
+      200228,
+      200229,
+      200230,
+      200231,
+      200232
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10030,
+    "Key": "",
+    "Type": 4,
+    "Level": 10,
+    "MonsterIds": [
+      10030,
+      10030,
+      10030,
+      10030,
+      10030
+    ],
+    "RewardId": 10059,
+    "FirstClearRewardId": 10060,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 10 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200233,
+      200234,
+      200235,
+      200236,
+      200237,
+      200238,
+      200239,
+      200240
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10031,
+    "Key": "",
+    "Type": 5,
+    "Level": 1,
+    "MonsterIds": [
+      10031,
+      10031,
+      10031,
+      10031,
+      10031
+    ],
+    "RewardId": 10061,
+    "FirstClearRewardId": 10062,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200241,
+      200242,
+      200243,
+      200244,
+      200245,
+      200246,
+      200247,
+      200248
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10032,
+    "Key": "",
+    "Type": 5,
+    "Level": 2,
+    "MonsterIds": [
+      10032,
+      10032,
+      10032,
+      10032,
+      10032
+    ],
+    "RewardId": 10063,
+    "FirstClearRewardId": 10064,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200249,
+      200250,
+      200251,
+      200252,
+      200253,
+      200254,
+      200255,
+      200256
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10033,
+    "Key": "",
+    "Type": 5,
+    "Level": 3,
+    "MonsterIds": [
+      10033,
+      10033,
+      10033,
+      10033,
+      10033
+    ],
+    "RewardId": 10065,
+    "FirstClearRewardId": 10066,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 3 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200257,
+      200258,
+      200259,
+      200260,
+      200261,
+      200262,
+      200263,
+      200264
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10034,
+    "Key": "",
+    "Type": 5,
+    "Level": 4,
+    "MonsterIds": [
+      10034,
+      10034,
+      10034,
+      10034,
+      10034
+    ],
+    "RewardId": 10067,
+    "FirstClearRewardId": 10068,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200265,
+      200266,
+      200267,
+      200268,
+      200269,
+      200270,
+      200271,
+      200272
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10035,
+    "Key": "",
+    "Type": 5,
+    "Level": 5,
+    "MonsterIds": [
+      10035,
+      10035,
+      10035,
+      10035,
+      10035
+    ],
+    "RewardId": 10069,
+    "FirstClearRewardId": 10070,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 5 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200273,
+      200274,
+      200275,
+      200276,
+      200277,
+      200278,
+      200279,
+      200280
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10036,
+    "Key": "",
+    "Type": 5,
+    "Level": 6,
+    "MonsterIds": [
+      10036,
+      10036,
+      10036,
+      10036,
+      10036
+    ],
+    "RewardId": 10071,
+    "FirstClearRewardId": 10072,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 6 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200281,
+      200282,
+      200283,
+      200284,
+      200285,
+      200286,
+      200287,
+      200288
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10037,
+    "Key": "",
+    "Type": 5,
+    "Level": 7,
+    "MonsterIds": [
+      10037,
+      10037,
+      10037,
+      10037,
+      10037
+    ],
+    "RewardId": 10073,
+    "FirstClearRewardId": 10074,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 7 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200289,
+      200290,
+      200291,
+      200292,
+      200293,
+      200294,
+      200295,
+      200296
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10038,
+    "Key": "",
+    "Type": 5,
+    "Level": 8,
+    "MonsterIds": [
+      10038,
+      10038,
+      10038,
+      10038,
+      10038
+    ],
+    "RewardId": 10075,
+    "FirstClearRewardId": 10076,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 8 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200297,
+      200298,
+      200299,
+      200300,
+      200301,
+      200302,
+      200303,
+      200304
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10039,
+    "Key": "",
+    "Type": 5,
+    "Level": 9,
+    "MonsterIds": [
+      10039,
+      10039,
+      10039,
+      10039,
+      10039
+    ],
+    "RewardId": 10077,
+    "FirstClearRewardId": 10078,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 9 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200305,
+      200306,
+      200307,
+      200308,
+      200309,
+      200310,
+      200311,
+      200312
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10040,
+    "Key": "",
+    "Type": 5,
+    "Level": 10,
+    "MonsterIds": [
+      10040,
+      10040,
+      10040,
+      10040,
+      10040
+    ],
+    "RewardId": 10079,
+    "FirstClearRewardId": 10080,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 10 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200313,
+      200314,
+      200315,
+      200316,
+      200317,
+      200318,
+      200319,
+      200320
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10041,
+    "Key": "",
+    "Type": 6,
+    "Level": 1,
+    "MonsterIds": [
+      10041,
+      10041,
+      10041,
+      10041,
+      10041
+    ],
+    "RewardId": 10081,
+    "FirstClearRewardId": 10082,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200321,
+      200322,
+      200323,
+      200324,
+      200325,
+      200326,
+      200327,
+      200328
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10042,
+    "Key": "",
+    "Type": 6,
+    "Level": 2,
+    "MonsterIds": [
+      10042,
+      10042,
+      10042,
+      10042,
+      10042
+    ],
+    "RewardId": 10083,
+    "FirstClearRewardId": 10084,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200329,
+      200330,
+      200331,
+      200332,
+      200333,
+      200334,
+      200335,
+      200336
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10043,
+    "Key": "",
+    "Type": 6,
+    "Level": 3,
+    "MonsterIds": [
+      10043,
+      10043,
+      10043,
+      10043,
+      10043
+    ],
+    "RewardId": 10085,
+    "FirstClearRewardId": 10086,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 3 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200337,
+      200338,
+      200339,
+      200340,
+      200341,
+      200342,
+      200343,
+      200344
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10044,
+    "Key": "",
+    "Type": 6,
+    "Level": 4,
+    "MonsterIds": [
+      10044,
+      10044,
+      10044,
+      10044,
+      10044
+    ],
+    "RewardId": 10087,
+    "FirstClearRewardId": 10088,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200345,
+      200346,
+      200347,
+      200348,
+      200349,
+      200350,
+      200351,
+      200352
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10045,
+    "Key": "",
+    "Type": 6,
+    "Level": 5,
+    "MonsterIds": [
+      10045,
+      10045,
+      10045,
+      10045,
+      10045
+    ],
+    "RewardId": 10089,
+    "FirstClearRewardId": 10090,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 5 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200353,
+      200354,
+      200355,
+      200356,
+      200357,
+      200358,
+      200359,
+      200360
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10046,
+    "Key": "",
+    "Type": 6,
+    "Level": 6,
+    "MonsterIds": [
+      10046,
+      10046,
+      10046,
+      10046,
+      10046
+    ],
+    "RewardId": 10091,
+    "FirstClearRewardId": 10092,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 6 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200361,
+      200362,
+      200363,
+      200364,
+      200365,
+      200366,
+      200367,
+      200368
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10047,
+    "Key": "",
+    "Type": 6,
+    "Level": 7,
+    "MonsterIds": [
+      10047,
+      10047,
+      10047,
+      10047,
+      10047
+    ],
+    "RewardId": 10093,
+    "FirstClearRewardId": 10094,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 7 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200369,
+      200370,
+      200371,
+      200372,
+      200373,
+      200374,
+      200375,
+      200376
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10048,
+    "Key": "",
+    "Type": 6,
+    "Level": 8,
+    "MonsterIds": [
+      10048,
+      10048,
+      10048,
+      10048,
+      10048
+    ],
+    "RewardId": 10095,
+    "FirstClearRewardId": 10096,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 8 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200377,
+      200378,
+      200379,
+      200380,
+      200381,
+      200382,
+      200383,
+      200384
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10049,
+    "Key": "",
+    "Type": 6,
+    "Level": 9,
+    "MonsterIds": [
+      10049,
+      10049,
+      10049,
+      10049,
+      10049
+    ],
+    "RewardId": 10097,
+    "FirstClearRewardId": 10098,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 9 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200385,
+      200386,
+      200387,
+      200388,
+      200389,
+      200390,
+      200391,
+      200392
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10050,
+    "Key": "",
+    "Type": 6,
+    "Level": 10,
+    "MonsterIds": [
+      10050,
+      10050,
+      10050,
+      10050,
+      10050
+    ],
+    "RewardId": 10099,
+    "FirstClearRewardId": 10100,
+    "FormationLimit": 5,
+    "StaminaCost": 8,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "material 副本第 10 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200393,
+      200394,
+      200395,
+      200396,
+      200397,
+      200398,
+      200399,
+      200400
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10051,
+    "Key": "",
+    "Type": 7,
+    "Level": 1,
+    "MonsterIds": [
+      10051,
+      10051,
+      10051,
+      10051,
+      10051
+    ],
+    "RewardId": 10101,
+    "FirstClearRewardId": 10102,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200401,
+      200402,
+      200403,
+      200404,
+      200405,
+      200406,
+      200407,
+      200408
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10052,
+    "Key": "",
+    "Type": 7,
+    "Level": 2,
+    "MonsterIds": [
+      10052,
+      10052,
+      10052,
+      10052,
+      10052
+    ],
+    "RewardId": 10103,
+    "FirstClearRewardId": 10104,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200409,
+      200410,
+      200411,
+      200412,
+      200413,
+      200414,
+      200415,
+      200416
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10053,
+    "Key": "",
+    "Type": 7,
+    "Level": 3,
+    "MonsterIds": [
+      10053,
+      10053,
+      10053,
+      10053,
+      10053
+    ],
+    "RewardId": 10105,
+    "FirstClearRewardId": 10106,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 3 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200417,
+      200418,
+      200419,
+      200420,
+      200421,
+      200422,
+      200423,
+      200424
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10054,
+    "Key": "",
+    "Type": 7,
+    "Level": 4,
+    "MonsterIds": [
+      10054,
+      10054,
+      10054,
+      10054,
+      10054
+    ],
+    "RewardId": 10107,
+    "FirstClearRewardId": 10108,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200425,
+      200426,
+      200427,
+      200428,
+      200429,
+      200430,
+      200431,
+      200432
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10055,
+    "Key": "",
+    "Type": 7,
+    "Level": 5,
+    "MonsterIds": [
+      10055,
+      10055,
+      10055,
+      10055,
+      10055
+    ],
+    "RewardId": 10109,
+    "FirstClearRewardId": 10110,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 5 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200433,
+      200434,
+      200435,
+      200436,
+      200437,
+      200438,
+      200439,
+      200440
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10056,
+    "Key": "",
+    "Type": 7,
+    "Level": 6,
+    "MonsterIds": [
+      10056,
+      10056,
+      10056,
+      10056,
+      10056
+    ],
+    "RewardId": 10111,
+    "FirstClearRewardId": 10112,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 6 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200441,
+      200442,
+      200443,
+      200444,
+      200445,
+      200446,
+      200447,
+      200448
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10057,
+    "Key": "",
+    "Type": 7,
+    "Level": 7,
+    "MonsterIds": [
+      10057,
+      10057,
+      10057,
+      10057,
+      10057
+    ],
+    "RewardId": 10113,
+    "FirstClearRewardId": 10114,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 7 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200449,
+      200450,
+      200451,
+      200452,
+      200453,
+      200454,
+      200455,
+      200456
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10058,
+    "Key": "",
+    "Type": 7,
+    "Level": 8,
+    "MonsterIds": [
+      10058,
+      10058,
+      10058,
+      10058,
+      10058
+    ],
+    "RewardId": 10115,
+    "FirstClearRewardId": 10116,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 8 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200457,
+      200458,
+      200459,
+      200460,
+      200461,
+      200462,
+      200463,
+      200464
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10059,
+    "Key": "",
+    "Type": 7,
+    "Level": 9,
+    "MonsterIds": [
+      10059,
+      10059,
+      10059,
+      10059,
+      10059
+    ],
+    "RewardId": 10117,
+    "FirstClearRewardId": 10118,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 9 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200465,
+      200466,
+      200467,
+      200468,
+      200469,
+      200470,
+      200471,
+      200472
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10060,
+    "Key": "",
+    "Type": 7,
+    "Level": 10,
+    "MonsterIds": [
+      10060,
+      10060,
+      10060,
+      10060,
+      10060
+    ],
+    "RewardId": 10119,
+    "FirstClearRewardId": 10120,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 10 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200473,
+      200474,
+      200475,
+      200476,
+      200477,
+      200478,
+      200479,
+      200480
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10061,
+    "Key": "",
+    "Type": 8,
+    "Level": 1,
+    "MonsterIds": [
+      10061,
+      10061,
+      10061,
+      10061,
+      10061
+    ],
+    "RewardId": 10121,
+    "FirstClearRewardId": 10122,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200481,
+      200482,
+      200483,
+      200484,
+      200485,
+      200486,
+      200487,
+      200488
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10062,
+    "Key": "",
+    "Type": 8,
+    "Level": 2,
+    "MonsterIds": [
+      10062,
+      10062,
+      10062,
+      10062,
+      10062
+    ],
+    "RewardId": 10123,
+    "FirstClearRewardId": 10124,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200489,
+      200490,
+      200491,
+      200492,
+      200493,
+      200494,
+      200495,
+      200496
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10063,
+    "Key": "",
+    "Type": 8,
+    "Level": 3,
+    "MonsterIds": [
+      10063,
+      10063,
+      10063,
+      10063,
+      10063
+    ],
+    "RewardId": 10125,
+    "FirstClearRewardId": 10126,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 3 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200497,
+      200498,
+      200499,
+      200500,
+      200501,
+      200502,
+      200503,
+      200504
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 5
+  },
+  {
+    "Id": 10064,
+    "Key": "",
+    "Type": 8,
+    "Level": 4,
+    "MonsterIds": [
+      10064,
+      10064,
+      10064,
+      10064,
+      10064
+    ],
+    "RewardId": 10127,
+    "FirstClearRewardId": 10128,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200505,
+      200506,
+      200507,
+      200508,
+      200509,
+      200510,
+      200511,
+      200512
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10065,
+    "Key": "",
+    "Type": 8,
+    "Level": 5,
+    "MonsterIds": [
+      10065,
+      10065,
+      10065,
+      10065,
+      10065
+    ],
+    "RewardId": 10129,
+    "FirstClearRewardId": 10130,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 5 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200513,
+      200514,
+      200515,
+      200516,
+      200517,
+      200518,
+      200519,
+      200520
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10066,
+    "Key": "",
+    "Type": 8,
+    "Level": 6,
+    "MonsterIds": [
+      10066,
+      10066,
+      10066,
+      10066,
+      10066
+    ],
+    "RewardId": 10131,
+    "FirstClearRewardId": 10132,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 6 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200521,
+      200522,
+      200523,
+      200524,
+      200525,
+      200526,
+      200527,
+      200528
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10067,
+    "Key": "",
+    "Type": 8,
+    "Level": 7,
+    "MonsterIds": [
+      10067,
+      10067,
+      10067,
+      10067,
+      10067
+    ],
+    "RewardId": 10133,
+    "FirstClearRewardId": 10134,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 7 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200529,
+      200530,
+      200531,
+      200532,
+      200533,
+      200534,
+      200535,
+      200536
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10068,
+    "Key": "",
+    "Type": 8,
+    "Level": 8,
+    "MonsterIds": [
+      10068,
+      10068,
+      10068,
+      10068,
+      10068
+    ],
+    "RewardId": 10135,
+    "FirstClearRewardId": 10136,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 8 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200537,
+      200538,
+      200539,
+      200540,
+      200541,
+      200542,
+      200543,
+      200544
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10069,
+    "Key": "",
+    "Type": 8,
+    "Level": 9,
+    "MonsterIds": [
+      10069,
+      10069,
+      10069,
+      10069,
+      10069
+    ],
+    "RewardId": 10137,
+    "FirstClearRewardId": 10138,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 9 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200545,
+      200546,
+      200547,
+      200548,
+      200549,
+      200550,
+      200551,
+      200552
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10070,
+    "Key": "",
+    "Type": 8,
+    "Level": 10,
+    "MonsterIds": [
+      10070,
+      10070,
+      10070,
+      10070,
+      10070
+    ],
+    "RewardId": 10139,
+    "FirstClearRewardId": 10140,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 10 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200553,
+      200554,
+      200555,
+      200556,
+      200557,
+      200558,
+      200559,
+      200560
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10071,
+    "Key": "",
+    "Type": 9,
+    "Level": 1,
+    "MonsterIds": [
+      10071,
+      10071,
+      10071,
+      10071,
+      10071
+    ],
+    "RewardId": 10141,
+    "FirstClearRewardId": 10142,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200561,
+      200562,
+      200563,
+      200564,
+      200565,
+      200566,
+      200567,
+      200568
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10072,
+    "Key": "",
+    "Type": 9,
+    "Level": 2,
+    "MonsterIds": [
+      10072,
+      10072,
+      10072,
+      10072,
+      10072
+    ],
+    "RewardId": 10143,
+    "FirstClearRewardId": 10144,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200569,
+      200570,
+      200571,
+      200572,
+      200573,
+      200574,
+      200575,
+      200576
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10073,
+    "Key": "",
+    "Type": 9,
+    "Level": 3,
+    "MonsterIds": [
+      10073,
+      10073,
+      10073,
+      10073,
+      10073
+    ],
+    "RewardId": 10145,
+    "FirstClearRewardId": 10146,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 3 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200577,
+      200578,
+      200579,
+      200580,
+      200581,
+      200582,
+      200583,
+      200584
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10074,
+    "Key": "",
+    "Type": 9,
+    "Level": 4,
+    "MonsterIds": [
+      10074,
+      10074,
+      10074,
+      10074,
+      10074
+    ],
+    "RewardId": 10147,
+    "FirstClearRewardId": 10148,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200585,
+      200586,
+      200587,
+      200588,
+      200589,
+      200590,
+      200591,
+      200592
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10075,
+    "Key": "",
+    "Type": 9,
+    "Level": 5,
+    "MonsterIds": [
+      10075,
+      10075,
+      10075,
+      10075,
+      10075
+    ],
+    "RewardId": 10149,
+    "FirstClearRewardId": 10150,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 5 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200593,
+      200594,
+      200595,
+      200596,
+      200597,
+      200598,
+      200599,
+      200600
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10076,
+    "Key": "",
+    "Type": 9,
+    "Level": 6,
+    "MonsterIds": [
+      10076,
+      10076,
+      10076,
+      10076,
+      10076
+    ],
+    "RewardId": 10151,
+    "FirstClearRewardId": 10152,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 6 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200601,
+      200602,
+      200603,
+      200604,
+      200605,
+      200606,
+      200607,
+      200608
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10077,
+    "Key": "",
+    "Type": 9,
+    "Level": 7,
+    "MonsterIds": [
+      10077,
+      10077,
+      10077,
+      10077,
+      10077
+    ],
+    "RewardId": 10153,
+    "FirstClearRewardId": 10154,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 7 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200609,
+      200610,
+      200611,
+      200612,
+      200613,
+      200614,
+      200615,
+      200616
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10078,
+    "Key": "",
+    "Type": 9,
+    "Level": 8,
+    "MonsterIds": [
+      10078,
+      10078,
+      10078,
+      10078,
+      10078
+    ],
+    "RewardId": 10155,
+    "FirstClearRewardId": 10156,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 8 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200617,
+      200618,
+      200619,
+      200620,
+      200621,
+      200622,
+      200623,
+      200624
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10079,
+    "Key": "",
+    "Type": 9,
+    "Level": 9,
+    "MonsterIds": [
+      10079,
+      10079,
+      10079,
+      10079,
+      10079
+    ],
+    "RewardId": 10157,
+    "FirstClearRewardId": 10158,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 9 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200625,
+      200626,
+      200627,
+      200628,
+      200629,
+      200630,
+      200631,
+      200632
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10080,
+    "Key": "",
+    "Type": 9,
+    "Level": 10,
+    "MonsterIds": [
+      10080,
+      10080,
+      10080,
+      10080,
+      10080
+    ],
+    "RewardId": 10159,
+    "FirstClearRewardId": 10160,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 10 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200633,
+      200634,
+      200635,
+      200636,
+      200637,
+      200638,
+      200639,
+      200640
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10081,
+    "Key": "",
+    "Type": 10,
+    "Level": 1,
+    "MonsterIds": [
+      10081,
+      10081,
+      10081,
+      10081,
+      10081
+    ],
+    "RewardId": 10161,
+    "FirstClearRewardId": 10162,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200641,
+      200642,
+      200643,
+      200644,
+      200645,
+      200646,
+      200647,
+      200648
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10082,
+    "Key": "",
+    "Type": 10,
+    "Level": 2,
+    "MonsterIds": [
+      10082,
+      10082,
+      10082,
+      10082,
+      10082
+    ],
+    "RewardId": 10163,
+    "FirstClearRewardId": 10164,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200649,
+      200650,
+      200651,
+      200652,
+      200653,
+      200654,
+      200655,
+      200656
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10083,
+    "Key": "",
+    "Type": 10,
+    "Level": 3,
+    "MonsterIds": [
+      10083,
+      10083,
+      10083,
+      10083,
+      10083
+    ],
+    "RewardId": 10165,
+    "FirstClearRewardId": 10166,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 3 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200657,
+      200658,
+      200659,
+      200660,
+      200661,
+      200662,
+      200663,
+      200664
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 10
+  },
+  {
+    "Id": 10084,
+    "Key": "",
+    "Type": 10,
+    "Level": 4,
+    "MonsterIds": [
+      10084,
+      10084,
+      10084,
+      10084,
+      10084
+    ],
+    "RewardId": 10167,
+    "FirstClearRewardId": 10168,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200665,
+      200666,
+      200667,
+      200668,
+      200669,
+      200670,
+      200671,
+      200672
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10085,
+    "Key": "",
+    "Type": 10,
+    "Level": 5,
+    "MonsterIds": [
+      10085,
+      10085,
+      10085,
+      10085,
+      10085
+    ],
+    "RewardId": 10169,
+    "FirstClearRewardId": 10170,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 5 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200673,
+      200674,
+      200675,
+      200676,
+      200677,
+      200678,
+      200679,
+      200680
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10086,
+    "Key": "",
+    "Type": 10,
+    "Level": 6,
+    "MonsterIds": [
+      10086,
+      10086,
+      10086,
+      10086,
+      10086
+    ],
+    "RewardId": 10171,
+    "FirstClearRewardId": 10172,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 6 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200681,
+      200682,
+      200683,
+      200684,
+      200685,
+      200686,
+      200687,
+      200688
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10087,
+    "Key": "",
+    "Type": 10,
+    "Level": 7,
+    "MonsterIds": [
+      10087,
+      10087,
+      10087,
+      10087,
+      10087
+    ],
+    "RewardId": 10173,
+    "FirstClearRewardId": 10174,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 7 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200689,
+      200690,
+      200691,
+      200692,
+      200693,
+      200694,
+      200695,
+      200696
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10088,
+    "Key": "",
+    "Type": 10,
+    "Level": 8,
+    "MonsterIds": [
+      10088,
+      10088,
+      10088,
+      10088,
+      10088
+    ],
+    "RewardId": 10175,
+    "FirstClearRewardId": 10176,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 8 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200697,
+      200698,
+      200699,
+      200700,
+      200701,
+      200702,
+      200703,
+      200704
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10089,
+    "Key": "",
+    "Type": 10,
+    "Level": 9,
+    "MonsterIds": [
+      10089,
+      10089,
+      10089,
+      10089,
+      10089
+    ],
+    "RewardId": 10177,
+    "FirstClearRewardId": 10178,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 9 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200705,
+      200706,
+      200707,
+      200708,
+      200709,
+      200710,
+      200711,
+      200712
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10090,
+    "Key": "",
+    "Type": 10,
+    "Level": 10,
+    "MonsterIds": [
+      10090,
+      10090,
+      10090,
+      10090,
+      10090
+    ],
+    "RewardId": 10179,
+    "FirstClearRewardId": 10180,
+    "FormationLimit": 5,
+    "StaminaCost": 10,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "equip 副本第 10 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200713,
+      200714,
+      200715,
+      200716,
+      200717,
+      200718,
+      200719,
+      200720
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10091,
+    "Key": "",
+    "Type": 11,
+    "Level": 1,
+    "MonsterIds": [
+      10091,
+      10091,
+      10091,
+      10091,
+      10091
+    ],
+    "RewardId": 10181,
+    "FirstClearRewardId": 10182,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 1 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200721,
+      200722,
+      200723,
+      200724,
+      200725,
+      200726,
+      200727,
+      200728
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10092,
+    "Key": "",
+    "Type": 11,
+    "Level": 2,
+    "MonsterIds": [
+      10092,
+      10092,
+      10092,
+      10092,
+      10092
+    ],
+    "RewardId": 10183,
+    "FirstClearRewardId": 10184,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 2 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200729,
+      200730,
+      200731,
+      200732,
+      200733,
+      200734,
+      200735,
+      200736
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10093,
+    "Key": "",
+    "Type": 11,
+    "Level": 3,
+    "MonsterIds": [
+      10093,
+      10093,
+      10093,
+      10093,
+      10093
+    ],
+    "RewardId": 10185,
+    "FirstClearRewardId": 10186,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 3 层.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200737,
+      200738,
+      200739,
+      200740,
+      200741,
+      200742,
+      200743,
+      200744
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 15
+  },
+  {
+    "Id": 10094,
+    "Key": "",
+    "Type": 11,
+    "Level": 4,
+    "MonsterIds": [
+      10094,
+      10094,
+      10094,
+      10094,
+      10094
+    ],
+    "RewardId": 10187,
+    "FirstClearRewardId": 10188,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 4 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200745,
+      200746,
+      200747,
+      200748,
+      200749,
+      200750,
+      200751,
+      200752
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10095,
+    "Key": "",
+    "Type": 11,
+    "Level": 5,
+    "MonsterIds": [
+      10095,
+      10095,
+      10095,
+      10095,
+      10095
+    ],
+    "RewardId": 10189,
+    "FirstClearRewardId": 10190,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 5 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200753,
+      200754,
+      200755,
+      200756,
+      200757,
+      200758,
+      200759,
+      200760
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10096,
+    "Key": "",
+    "Type": 11,
+    "Level": 6,
+    "MonsterIds": [
+      10096,
+      10096,
+      10096,
+      10096,
+      10096
+    ],
+    "RewardId": 10191,
+    "FirstClearRewardId": 10192,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 6 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200761,
+      200762,
+      200763,
+      200764,
+      200765,
+      200766,
+      200767,
+      200768
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10097,
+    "Key": "",
+    "Type": 11,
+    "Level": 7,
+    "MonsterIds": [
+      10097,
+      10097,
+      10097,
+      10097,
+      10097
+    ],
+    "RewardId": 10193,
+    "FirstClearRewardId": 10194,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 7 层.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200769,
+      200770,
+      200771,
+      200772,
+      200773,
+      200774,
+      200775,
+      200776
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 20
+  },
+  {
+    "Id": 10098,
+    "Key": "",
+    "Type": 11,
+    "Level": 8,
+    "MonsterIds": [
+      10098,
+      10098,
+      10098,
+      10098,
+      10098
+    ],
+    "RewardId": 10195,
+    "FirstClearRewardId": 10196,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 8 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200777,
+      200778,
+      200779,
+      200780,
+      200781,
+      200782,
+      200783,
+      200784
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10099,
+    "Key": "",
+    "Type": 11,
+    "Level": 9,
+    "MonsterIds": [
+      10099,
+      10099,
+      10099,
+      10099,
+      10099
+    ],
+    "RewardId": 10197,
+    "FirstClearRewardId": 10198,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 9 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200785,
+      200786,
+      200787,
+      200788,
+      200789,
+      200790,
+      200791,
+      200792
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10100,
+    "Key": "",
+    "Type": 11,
+    "Level": 10,
+    "MonsterIds": [
+      10100,
+      10100,
+      10100,
+      10100,
+      10100
+    ],
+    "RewardId": 10199,
+    "FirstClearRewardId": 10200,
+    "FormationLimit": 5,
+    "StaminaCost": 12,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 999,
+    "SweepFastDuration": 35.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "accessory 副本第 10 层.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      200793,
+      200794,
+      200795,
+      200796,
+      200797,
+      200798,
+      200799,
+      200800
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 25
+  },
+  {
+    "Id": 10101,
+    "Key": "",
+    "Type": 100,
+    "Level": 1,
+    "MonsterIds": [
+      10101,
+      10101,
+      10101,
+      10101,
+      10101
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 1 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200801,
+      200802,
+      200803,
+      200804,
+      200805,
+      200806,
+      200807,
+      200808
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10102,
+    "Key": "",
+    "Type": 100,
+    "Level": 1,
+    "MonsterIds": [
+      10102,
+      10102,
+      10102,
+      10102,
+      10102
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 1 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200809,
+      200810,
+      200811,
+      200812,
+      200813,
+      200814,
+      200815,
+      200816
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10103,
+    "Key": "",
+    "Type": 100,
+    "Level": 2,
+    "MonsterIds": [
+      10103,
+      10103,
+      10103,
+      10103,
+      10103
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 2 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200817,
+      200818,
+      200819,
+      200820,
+      200821,
+      200822,
+      200823,
+      200824
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10104,
+    "Key": "",
+    "Type": 100,
+    "Level": 2,
+    "MonsterIds": [
+      10104,
+      10104,
+      10104,
+      10104,
+      10104
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 2 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200825,
+      200826,
+      200827,
+      200828,
+      200829,
+      200830,
+      200831,
+      200832
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10105,
+    "Key": "",
+    "Type": 100,
+    "Level": 3,
+    "MonsterIds": [
+      10105,
+      10105,
+      10105,
+      10105,
+      10105
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 3 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200833,
+      200834,
+      200835,
+      200836,
+      200837,
+      200838,
+      200839,
+      200840
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10106,
+    "Key": "",
+    "Type": 100,
+    "Level": 3,
+    "MonsterIds": [
+      10106,
+      10106,
+      10106,
+      10106,
+      10106
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 3 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200841,
+      200842,
+      200843,
+      200844,
+      200845,
+      200846,
+      200847,
+      200848
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10107,
+    "Key": "",
+    "Type": 100,
+    "Level": 4,
+    "MonsterIds": [
+      10107,
+      10107,
+      10107,
+      10107,
+      10107
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 4 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200849,
+      200850,
+      200851,
+      200852,
+      200853,
+      200854,
+      200855,
+      200856
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10108,
+    "Key": "",
+    "Type": 100,
+    "Level": 4,
+    "MonsterIds": [
+      10108,
+      10108,
+      10108,
+      10108,
+      10108
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 4 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200857,
+      200858,
+      200859,
+      200860,
+      200861,
+      200862,
+      200863,
+      200864
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10109,
+    "Key": "",
+    "Type": 100,
+    "Level": 5,
+    "MonsterIds": [
+      10109,
+      10109,
+      10109,
+      10109,
+      10109
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 5 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200865,
+      200866,
+      200867,
+      200868,
+      200869,
+      200870,
+      200871,
+      200872
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10110,
+    "Key": "",
+    "Type": 100,
+    "Level": 5,
+    "MonsterIds": [
+      10110,
+      10110,
+      10110,
+      10110,
+      10110
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 5 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200873,
+      200874,
+      200875,
+      200876,
+      200877,
+      200878,
+      200879,
+      200880
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10111,
+    "Key": "",
+    "Type": 100,
+    "Level": 6,
+    "MonsterIds": [
+      10111,
+      10111,
+      10111,
+      10111,
+      10111
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 6 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200881,
+      200882,
+      200883,
+      200884,
+      200885,
+      200886,
+      200887,
+      200888
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10112,
+    "Key": "",
+    "Type": 100,
+    "Level": 6,
+    "MonsterIds": [
+      10112,
+      10112,
+      10112,
+      10112,
+      10112
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 6 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200889,
+      200890,
+      200891,
+      200892,
+      200893,
+      200894,
+      200895,
+      200896
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10113,
+    "Key": "",
+    "Type": 100,
+    "Level": 7,
+    "MonsterIds": [
+      10113,
+      10113,
+      10113,
+      10113,
+      10113
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 7 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200897,
+      200898,
+      200899,
+      200900,
+      200901,
+      200902,
+      200903,
+      200904
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10114,
+    "Key": "",
+    "Type": 100,
+    "Level": 7,
+    "MonsterIds": [
+      10114,
+      10114,
+      10114,
+      10114,
+      10114
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 7 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200905,
+      200906,
+      200907,
+      200908,
+      200909,
+      200910,
+      200911,
+      200912
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10115,
+    "Key": "",
+    "Type": 100,
+    "Level": 8,
+    "MonsterIds": [
+      10115,
+      10115,
+      10115,
+      10115,
+      10115
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 8 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200913,
+      200914,
+      200915,
+      200916,
+      200917,
+      200918,
+      200919,
+      200920
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10116,
+    "Key": "",
+    "Type": 100,
+    "Level": 8,
+    "MonsterIds": [
+      10116,
+      10116,
+      10116,
+      10116,
+      10116
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 8 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200921,
+      200922,
+      200923,
+      200924,
+      200925,
+      200926,
+      200927,
+      200928
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10117,
+    "Key": "",
+    "Type": 100,
+    "Level": 9,
+    "MonsterIds": [
+      10117,
+      10117,
+      10117,
+      10117,
+      10117
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 9 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200929,
+      200930,
+      200931,
+      200932,
+      200933,
+      200934,
+      200935,
+      200936
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10118,
+    "Key": "",
+    "Type": 100,
+    "Level": 9,
+    "MonsterIds": [
+      10118,
+      10118,
+      10118,
+      10118,
+      10118
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 9 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200937,
+      200938,
+      200939,
+      200940,
+      200941,
+      200942,
+      200943,
+      200944
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10119,
+    "Key": "",
+    "Type": 100,
+    "Level": 10,
+    "MonsterIds": [
+      10119,
+      10119,
+      10119,
+      10119,
+      10119
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 10 层路线 1.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200945,
+      200946,
+      200947,
+      200948,
+      200949,
+      200950,
+      200951,
+      200952
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10120,
+    "Key": "",
+    "Type": 100,
+    "Level": 10,
+    "MonsterIds": [
+      10120,
+      10120,
+      10120,
+      10120,
+      10120
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 10 层路线 2.",
+    "BattleCount": 1,
+    "EnemyGroupIds": [
+      200953,
+      200954,
+      200955,
+      200956,
+      200957,
+      200958,
+      200959,
+      200960
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10121,
+    "Key": "",
+    "Type": 100,
+    "Level": 11,
+    "MonsterIds": [
+      10121,
+      10121,
+      10121,
+      10121,
+      10121
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 11 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200961,
+      200962,
+      200963,
+      200964,
+      200965,
+      200966,
+      200967,
+      200968
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10122,
+    "Key": "",
+    "Type": 100,
+    "Level": 11,
+    "MonsterIds": [
+      10122,
+      10122,
+      10122,
+      10122,
+      10122
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 11 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200969,
+      200970,
+      200971,
+      200972,
+      200973,
+      200974,
+      200975,
+      200976
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10123,
+    "Key": "",
+    "Type": 100,
+    "Level": 12,
+    "MonsterIds": [
+      10123,
+      10123,
+      10123,
+      10123,
+      10123
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 12 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200977,
+      200978,
+      200979,
+      200980,
+      200981,
+      200982,
+      200983,
+      200984
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10124,
+    "Key": "",
+    "Type": 100,
+    "Level": 12,
+    "MonsterIds": [
+      10124,
+      10124,
+      10124,
+      10124,
+      10124
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 12 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200985,
+      200986,
+      200987,
+      200988,
+      200989,
+      200990,
+      200991,
+      200992
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10125,
+    "Key": "",
+    "Type": 100,
+    "Level": 13,
+    "MonsterIds": [
+      10125,
+      10125,
+      10125,
+      10125,
+      10125
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 13 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      200993,
+      200994,
+      200995,
+      200996,
+      200997,
+      200998,
+      200999,
+      201000
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10126,
+    "Key": "",
+    "Type": 100,
+    "Level": 13,
+    "MonsterIds": [
+      10126,
+      10126,
+      10126,
+      10126,
+      10126
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 13 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201001,
+      201002,
+      201003,
+      201004,
+      201005,
+      201006,
+      201007,
+      201008
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10127,
+    "Key": "",
+    "Type": 100,
+    "Level": 14,
+    "MonsterIds": [
+      10127,
+      10127,
+      10127,
+      10127,
+      10127
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 14 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201009,
+      201010,
+      201011,
+      201012,
+      201013,
+      201014,
+      201015,
+      201016
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10128,
+    "Key": "",
+    "Type": 100,
+    "Level": 14,
+    "MonsterIds": [
+      10128,
+      10128,
+      10128,
+      10128,
+      10128
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 14 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201017,
+      201018,
+      201019,
+      201020,
+      201021,
+      201022,
+      201023,
+      201024
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10129,
+    "Key": "",
+    "Type": 100,
+    "Level": 15,
+    "MonsterIds": [
+      10129,
+      10129,
+      10129,
+      10129,
+      10129
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 15 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201025,
+      201026,
+      201027,
+      201028,
+      201029,
+      201030,
+      201031,
+      201032
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10130,
+    "Key": "",
+    "Type": 100,
+    "Level": 15,
+    "MonsterIds": [
+      10130,
+      10130,
+      10130,
+      10130,
+      10130
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 15 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201033,
+      201034,
+      201035,
+      201036,
+      201037,
+      201038,
+      201039,
+      201040
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10131,
+    "Key": "",
+    "Type": 100,
+    "Level": 16,
+    "MonsterIds": [
+      10131,
+      10131,
+      10131,
+      10131,
+      10131
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 16 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201041,
+      201042,
+      201043,
+      201044,
+      201045,
+      201046,
+      201047,
+      201048
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10132,
+    "Key": "",
+    "Type": 100,
+    "Level": 16,
+    "MonsterIds": [
+      10132,
+      10132,
+      10132,
+      10132,
+      10132
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 16 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201049,
+      201050,
+      201051,
+      201052,
+      201053,
+      201054,
+      201055,
+      201056
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10133,
+    "Key": "",
+    "Type": 100,
+    "Level": 17,
+    "MonsterIds": [
+      10133,
+      10133,
+      10133,
+      10133,
+      10133
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 17 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201057,
+      201058,
+      201059,
+      201060,
+      201061,
+      201062,
+      201063,
+      201064
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10134,
+    "Key": "",
+    "Type": 100,
+    "Level": 17,
+    "MonsterIds": [
+      10134,
+      10134,
+      10134,
+      10134,
+      10134
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 17 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201065,
+      201066,
+      201067,
+      201068,
+      201069,
+      201070,
+      201071,
+      201072
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10135,
+    "Key": "",
+    "Type": 100,
+    "Level": 18,
+    "MonsterIds": [
+      10135,
+      10135,
+      10135,
+      10135,
+      10135
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 18 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201073,
+      201074,
+      201075,
+      201076,
+      201077,
+      201078,
+      201079,
+      201080
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10136,
+    "Key": "",
+    "Type": 100,
+    "Level": 18,
+    "MonsterIds": [
+      10136,
+      10136,
+      10136,
+      10136,
+      10136
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 18 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201081,
+      201082,
+      201083,
+      201084,
+      201085,
+      201086,
+      201087,
+      201088
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10137,
+    "Key": "",
+    "Type": 100,
+    "Level": 19,
+    "MonsterIds": [
+      10137,
+      10137,
+      10137,
+      10137,
+      10137
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 19 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201089,
+      201090,
+      201091,
+      201092,
+      201093,
+      201094,
+      201095,
+      201096
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10138,
+    "Key": "",
+    "Type": 100,
+    "Level": 19,
+    "MonsterIds": [
+      10138,
+      10138,
+      10138,
+      10138,
+      10138
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 19 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201097,
+      201098,
+      201099,
+      201100,
+      201101,
+      201102,
+      201103,
+      201104
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10139,
+    "Key": "",
+    "Type": 100,
+    "Level": 20,
+    "MonsterIds": [
+      10139,
+      10139,
+      10139,
+      10139,
+      10139
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 20 层路线 1.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201105,
+      201106,
+      201107,
+      201108,
+      201109,
+      201110,
+      201111,
+      201112
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10140,
+    "Key": "",
+    "Type": 100,
+    "Level": 20,
+    "MonsterIds": [
+      10140,
+      10140,
+      10140,
+      10140,
+      10140
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 20 层路线 2.",
+    "BattleCount": 2,
+    "EnemyGroupIds": [
+      201113,
+      201114,
+      201115,
+      201116,
+      201117,
+      201118,
+      201119,
+      201120
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10141,
+    "Key": "",
+    "Type": 100,
+    "Level": 21,
+    "MonsterIds": [
+      10141,
+      10141,
+      10141,
+      10141,
+      10141
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 21 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201121,
+      201122,
+      201123,
+      201124,
+      201125,
+      201126,
+      201127,
+      201128
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10142,
+    "Key": "",
+    "Type": 100,
+    "Level": 21,
+    "MonsterIds": [
+      10142,
+      10142,
+      10142,
+      10142,
+      10142
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 21 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201129,
+      201130,
+      201131,
+      201132,
+      201133,
+      201134,
+      201135,
+      201136
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10143,
+    "Key": "",
+    "Type": 100,
+    "Level": 22,
+    "MonsterIds": [
+      10143,
+      10143,
+      10143,
+      10143,
+      10143
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 22 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201137,
+      201138,
+      201139,
+      201140,
+      201141,
+      201142,
+      201143,
+      201144
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10144,
+    "Key": "",
+    "Type": 100,
+    "Level": 22,
+    "MonsterIds": [
+      10144,
+      10144,
+      10144,
+      10144,
+      10144
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 22 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201145,
+      201146,
+      201147,
+      201148,
+      201149,
+      201150,
+      201151,
+      201152
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10145,
+    "Key": "",
+    "Type": 100,
+    "Level": 23,
+    "MonsterIds": [
+      10145,
+      10145,
+      10145,
+      10145,
+      10145
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 23 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201153,
+      201154,
+      201155,
+      201156,
+      201157,
+      201158,
+      201159,
+      201160
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10146,
+    "Key": "",
+    "Type": 100,
+    "Level": 23,
+    "MonsterIds": [
+      10146,
+      10146,
+      10146,
+      10146,
+      10146
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 23 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201161,
+      201162,
+      201163,
+      201164,
+      201165,
+      201166,
+      201167,
+      201168
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10147,
+    "Key": "",
+    "Type": 100,
+    "Level": 24,
+    "MonsterIds": [
+      10147,
+      10147,
+      10147,
+      10147,
+      10147
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 24 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201169,
+      201170,
+      201171,
+      201172,
+      201173,
+      201174,
+      201175,
+      201176
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10148,
+    "Key": "",
+    "Type": 100,
+    "Level": 24,
+    "MonsterIds": [
+      10148,
+      10148,
+      10148,
+      10148,
+      10148
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 24 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201177,
+      201178,
+      201179,
+      201180,
+      201181,
+      201182,
+      201183,
+      201184
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10149,
+    "Key": "",
+    "Type": 100,
+    "Level": 25,
+    "MonsterIds": [
+      10149,
+      10149,
+      10149,
+      10149,
+      10149
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 25 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201185,
+      201186,
+      201187,
+      201188,
+      201189,
+      201190,
+      201191,
+      201192
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10150,
+    "Key": "",
+    "Type": 100,
+    "Level": 25,
+    "MonsterIds": [
+      10150,
+      10150,
+      10150,
+      10150,
+      10150
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 25 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201193,
+      201194,
+      201195,
+      201196,
+      201197,
+      201198,
+      201199,
+      201200
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10151,
+    "Key": "",
+    "Type": 100,
+    "Level": 26,
+    "MonsterIds": [
+      10151,
+      10151,
+      10151,
+      10151,
+      10151
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 26 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201201,
+      201202,
+      201203,
+      201204,
+      201205,
+      201206,
+      201207,
+      201208
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10152,
+    "Key": "",
+    "Type": 100,
+    "Level": 26,
+    "MonsterIds": [
+      10152,
+      10152,
+      10152,
+      10152,
+      10152
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 26 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201209,
+      201210,
+      201211,
+      201212,
+      201213,
+      201214,
+      201215,
+      201216
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      72
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10153,
+    "Key": "",
+    "Type": 100,
+    "Level": 27,
+    "MonsterIds": [
+      10153,
+      10153,
+      10153,
+      10153,
+      10153
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 27 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201217,
+      201218,
+      201219,
+      201220,
+      201221,
+      201222,
+      201223,
+      201224
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10154,
+    "Key": "",
+    "Type": 100,
+    "Level": 27,
+    "MonsterIds": [
+      10154,
+      10154,
+      10154,
+      10154,
+      10154
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 27 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201225,
+      201226,
+      201227,
+      201228,
+      201229,
+      201230,
+      201231,
+      201232
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10155,
+    "Key": "",
+    "Type": 100,
+    "Level": 28,
+    "MonsterIds": [
+      10155,
+      10155,
+      10155,
+      10155,
+      10155
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 28 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201233,
+      201234,
+      201235,
+      201236,
+      201237,
+      201238,
+      201239,
+      201240
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10156,
+    "Key": "",
+    "Type": 100,
+    "Level": 28,
+    "MonsterIds": [
+      10156,
+      10156,
+      10156,
+      10156,
+      10156
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 28 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201241,
+      201242,
+      201243,
+      201244,
+      201245,
+      201246,
+      201247,
+      201248
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10157,
+    "Key": "",
+    "Type": 100,
+    "Level": 29,
+    "MonsterIds": [
+      10157,
+      10157,
+      10157,
+      10157,
+      10157
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 29 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201249,
+      201250,
+      201251,
+      201252,
+      201253,
+      201254,
+      201255,
+      201256
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10158,
+    "Key": "",
+    "Type": 100,
+    "Level": 29,
+    "MonsterIds": [
+      10158,
+      10158,
+      10158,
+      10158,
+      10158
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 29 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201257,
+      201258,
+      201259,
+      201260,
+      201261,
+      201262,
+      201263,
+      201264
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10159,
+    "Key": "",
+    "Type": 100,
+    "Level": 30,
+    "MonsterIds": [
+      10159,
+      10159,
+      10159,
+      10159,
+      10159
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 30 层路线 1.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201265,
+      201266,
+      201267,
+      201268,
+      201269,
+      201270,
+      201271,
+      201272
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 0
+  },
+  {
+    "Id": 10160,
+    "Key": "",
+    "Type": 100,
+    "Level": 30,
+    "MonsterIds": [
+      10160,
+      10160,
+      10160,
+      10160,
+      10160
+    ],
+    "RewardId": 0,
+    "FirstClearRewardId": 0,
+    "FormationLimit": 5,
+    "StaminaCost": 0,
+    "SweepBaseRewardCount": 1,
+    "SweepLevelStep": 1,
+    "SweepFastDuration": 0.0,
+    "SweepFastBonusCount": 0,
+    "Desc": "主线塔第 30 层路线 2.",
+    "BattleCount": 3,
+    "EnemyGroupIds": [
+      201273,
+      201274,
+      201275,
+      201276,
+      201277,
+      201278,
+      201279,
+      201280
+    ],
+    "EnemyGroupWeights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "EnemyLevelRates": [
+      100,
+      92,
+      82
+    ],
+    "RequiredTowerLevel": 0
+  }
+]

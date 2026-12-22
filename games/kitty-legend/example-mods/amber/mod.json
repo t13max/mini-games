@@ -1,0 +1,10 @@
+{
+  "id": "amber",
+  "name": "琥珀骑士",
+  "version": "1.0.0",
+  "namespace": "amber",
+  "entry": "AmberMod",
+  "dependencies": ["vanilla"],
+  "loadOrder": 10,
+  "description": "给骑士的盾击换名, 增加一件可通过 Key 查询的道具."
+}

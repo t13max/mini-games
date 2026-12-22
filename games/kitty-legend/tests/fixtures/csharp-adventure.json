@@ -1,0 +1,98 @@
+{
+  "NextInstanceId": 124,
+  "Tower": {
+    "Level": 3,
+    "NodeIds": [],
+    "SelectedNodeIds": [
+      10001,
+      10004
+    ],
+    "FirstClearedNodeIds": [
+      10001,
+      10004
+    ]
+  },
+  "ItemMap": {
+    "10001": 16000,
+    "10002": 14,
+    "10003": 98800,
+    "10015": 170
+  },
+  "Daily": {
+    "Day": 1,
+    "Stamina": 96,
+    "SignedDays": []
+  },
+  "DungeonMap": {
+    "1": {
+      "Type": 1,
+      "UnlockedLevel": 2,
+      "ClearedIds": [
+        10001
+      ],
+      "BestDurationMap": {
+        "10001": 10.5333605
+      },
+      "ClearCountMap": {
+        "10001": 4
+      }
+    }
+  },
+  "DungeonBattleMap": {
+    "10001": {
+      "DungeonId": 10001,
+      "Encounters": [
+        {
+          "BattleIndex": 1,
+          "EnemyGroupId": 200007,
+          "Theme": "高闪避",
+          "EnemyLevelRate": 100,
+          "MonsterIds": [
+            300031,
+            300032,
+            300033,
+            300034,
+            300035
+          ]
+        }
+      ]
+    },
+    "10101": {
+      "DungeonId": 10101,
+      "Encounters": [
+        {
+          "BattleIndex": 1,
+          "EnemyGroupId": 200807,
+          "Theme": "高闪避",
+          "EnemyLevelRate": 100,
+          "MonsterIds": [
+            304031,
+            304032,
+            304033,
+            304034,
+            304035
+          ]
+        }
+      ]
+    },
+    "10103": {
+      "DungeonId": 10103,
+      "Encounters": [
+        {
+          "BattleIndex": 1,
+          "EnemyGroupId": 200820,
+          "Theme": "召唤密集",
+          "EnemyLevelRate": 100,
+          "MonsterIds": [
+            304096,
+            304097,
+            304098,
+            304099,
+            304100
+          ]
+        }
+      ]
+    }
+  },
+  "RandomCount": 16
+}

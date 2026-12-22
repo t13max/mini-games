@@ -1,0 +1,482 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10101,
+    "RewardId": 20001,
+    "FirstClearRewardId": 20002
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10102,
+    "RewardId": 20001,
+    "FirstClearRewardId": 20002
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10103,
+    "RewardId": 20004,
+    "FirstClearRewardId": 20005
+  },
+  {
+    "Id": 10005,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10104,
+    "RewardId": 20004,
+    "FirstClearRewardId": 20005
+  },
+  {
+    "Id": 10007,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10105,
+    "RewardId": 20007,
+    "FirstClearRewardId": 20008
+  },
+  {
+    "Id": 10008,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10106,
+    "RewardId": 20007,
+    "FirstClearRewardId": 20008
+  },
+  {
+    "Id": 10010,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10107,
+    "RewardId": 20010,
+    "FirstClearRewardId": 20011
+  },
+  {
+    "Id": 10011,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10108,
+    "RewardId": 20010,
+    "FirstClearRewardId": 20011
+  },
+  {
+    "Id": 10013,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10109,
+    "RewardId": 20013,
+    "FirstClearRewardId": 20014
+  },
+  {
+    "Id": 10014,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10110,
+    "RewardId": 20013,
+    "FirstClearRewardId": 20014
+  },
+  {
+    "Id": 10016,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10111,
+    "RewardId": 20016,
+    "FirstClearRewardId": 20017
+  },
+  {
+    "Id": 10017,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10112,
+    "RewardId": 20016,
+    "FirstClearRewardId": 20017
+  },
+  {
+    "Id": 10019,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10113,
+    "RewardId": 20019,
+    "FirstClearRewardId": 20020
+  },
+  {
+    "Id": 10020,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10114,
+    "RewardId": 20019,
+    "FirstClearRewardId": 20020
+  },
+  {
+    "Id": 10022,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10115,
+    "RewardId": 20022,
+    "FirstClearRewardId": 20023
+  },
+  {
+    "Id": 10023,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10116,
+    "RewardId": 20022,
+    "FirstClearRewardId": 20023
+  },
+  {
+    "Id": 10025,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10117,
+    "RewardId": 20025,
+    "FirstClearRewardId": 20026
+  },
+  {
+    "Id": 10026,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10118,
+    "RewardId": 20025,
+    "FirstClearRewardId": 20026
+  },
+  {
+    "Id": 10028,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10119,
+    "RewardId": 20028,
+    "FirstClearRewardId": 20029
+  },
+  {
+    "Id": 10029,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10120,
+    "RewardId": 20028,
+    "FirstClearRewardId": 20029
+  },
+  {
+    "Id": 10031,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10121,
+    "RewardId": 20031,
+    "FirstClearRewardId": 20032
+  },
+  {
+    "Id": 10032,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10122,
+    "RewardId": 20031,
+    "FirstClearRewardId": 20032
+  },
+  {
+    "Id": 10034,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10123,
+    "RewardId": 20034,
+    "FirstClearRewardId": 20035
+  },
+  {
+    "Id": 10035,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10124,
+    "RewardId": 20034,
+    "FirstClearRewardId": 20035
+  },
+  {
+    "Id": 10037,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10125,
+    "RewardId": 20037,
+    "FirstClearRewardId": 20038
+  },
+  {
+    "Id": 10038,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10126,
+    "RewardId": 20037,
+    "FirstClearRewardId": 20038
+  },
+  {
+    "Id": 10040,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10127,
+    "RewardId": 20040,
+    "FirstClearRewardId": 20041
+  },
+  {
+    "Id": 10041,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10128,
+    "RewardId": 20040,
+    "FirstClearRewardId": 20041
+  },
+  {
+    "Id": 10043,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10129,
+    "RewardId": 20043,
+    "FirstClearRewardId": 20044
+  },
+  {
+    "Id": 10044,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10130,
+    "RewardId": 20043,
+    "FirstClearRewardId": 20044
+  },
+  {
+    "Id": 10046,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10131,
+    "RewardId": 20046,
+    "FirstClearRewardId": 20047
+  },
+  {
+    "Id": 10047,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10132,
+    "RewardId": 20046,
+    "FirstClearRewardId": 20047
+  },
+  {
+    "Id": 10049,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10133,
+    "RewardId": 20049,
+    "FirstClearRewardId": 20050
+  },
+  {
+    "Id": 10050,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10134,
+    "RewardId": 20049,
+    "FirstClearRewardId": 20050
+  },
+  {
+    "Id": 10052,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10135,
+    "RewardId": 20052,
+    "FirstClearRewardId": 20053
+  },
+  {
+    "Id": 10053,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10136,
+    "RewardId": 20052,
+    "FirstClearRewardId": 20053
+  },
+  {
+    "Id": 10055,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10137,
+    "RewardId": 20055,
+    "FirstClearRewardId": 20056
+  },
+  {
+    "Id": 10056,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10138,
+    "RewardId": 20055,
+    "FirstClearRewardId": 20056
+  },
+  {
+    "Id": 10058,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10139,
+    "RewardId": 20058,
+    "FirstClearRewardId": 20059
+  },
+  {
+    "Id": 10059,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10140,
+    "RewardId": 20058,
+    "FirstClearRewardId": 20059
+  },
+  {
+    "Id": 10061,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10141,
+    "RewardId": 20061,
+    "FirstClearRewardId": 20062
+  },
+  {
+    "Id": 10062,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10142,
+    "RewardId": 20061,
+    "FirstClearRewardId": 20062
+  },
+  {
+    "Id": 10064,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10143,
+    "RewardId": 20064,
+    "FirstClearRewardId": 20065
+  },
+  {
+    "Id": 10065,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10144,
+    "RewardId": 20064,
+    "FirstClearRewardId": 20065
+  },
+  {
+    "Id": 10067,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10145,
+    "RewardId": 20067,
+    "FirstClearRewardId": 20068
+  },
+  {
+    "Id": 10068,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10146,
+    "RewardId": 20067,
+    "FirstClearRewardId": 20068
+  },
+  {
+    "Id": 10070,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10147,
+    "RewardId": 20070,
+    "FirstClearRewardId": 20071
+  },
+  {
+    "Id": 10071,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10148,
+    "RewardId": 20070,
+    "FirstClearRewardId": 20071
+  },
+  {
+    "Id": 10073,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10149,
+    "RewardId": 20073,
+    "FirstClearRewardId": 20074
+  },
+  {
+    "Id": 10074,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10150,
+    "RewardId": 20073,
+    "FirstClearRewardId": 20074
+  },
+  {
+    "Id": 10076,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10151,
+    "RewardId": 20076,
+    "FirstClearRewardId": 20077
+  },
+  {
+    "Id": 10077,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10152,
+    "RewardId": 20076,
+    "FirstClearRewardId": 20077
+  },
+  {
+    "Id": 10079,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10153,
+    "RewardId": 20079,
+    "FirstClearRewardId": 20080
+  },
+  {
+    "Id": 10080,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10154,
+    "RewardId": 20079,
+    "FirstClearRewardId": 20080
+  },
+  {
+    "Id": 10082,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10155,
+    "RewardId": 20082,
+    "FirstClearRewardId": 20083
+  },
+  {
+    "Id": 10083,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10156,
+    "RewardId": 20082,
+    "FirstClearRewardId": 20083
+  },
+  {
+    "Id": 10085,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10157,
+    "RewardId": 20085,
+    "FirstClearRewardId": 20086
+  },
+  {
+    "Id": 10086,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10158,
+    "RewardId": 20085,
+    "FirstClearRewardId": 20086
+  },
+  {
+    "Id": 10088,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10159,
+    "RewardId": 20088,
+    "FirstClearRewardId": 20089
+  },
+  {
+    "Id": 10089,
+    "Key": "",
+    "Type": 1,
+    "DungeonId": 10160,
+    "RewardId": 20088,
+    "FirstClearRewardId": 20089
+  }
+]

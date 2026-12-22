@@ -1,0 +1,70 @@
+{
+  "DungeonId": 0,
+  "Seed": 202608053,
+  "FormationType": 1,
+  "MaxDuration": 0,
+  "ModeType": 4,
+  "SurvivalStageId": 10001,
+  "Units": [
+    {
+      "FactionId": 1,
+      "AiProfile": 1,
+      "TemplateId": 1001,
+      "Level": 10,
+      "Quality": 0,
+      "Constellation": 0,
+      "Stage": 0,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": "0|0|0"
+    },
+    {
+      "FactionId": 1,
+      "AiProfile": 2,
+      "TemplateId": 1002,
+      "Level": 10,
+      "Quality": 0,
+      "Constellation": 0,
+      "Stage": 0,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": "-1.5|0|-1"
+    },
+    {
+      "FactionId": 1,
+      "AiProfile": 2,
+      "TemplateId": 1003,
+      "Level": 10,
+      "Quality": 0,
+      "Constellation": 0,
+      "Stage": 0,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": "1.5|0|-1"
+    },
+    {
+      "FactionId": 1,
+      "AiProfile": 2,
+      "TemplateId": 1004,
+      "Level": 10,
+      "Quality": 0,
+      "Constellation": 0,
+      "Stage": 0,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": "-3|0|-2"
+    },
+    {
+      "FactionId": 1,
+      "AiProfile": 2,
+      "TemplateId": 1005,
+      "Level": 10,
+      "Quality": 0,
+      "Constellation": 0,
+      "Stage": 0,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": "3|0|-2"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "Description": "验证鬼刀每3次真实普攻额外结算1次攻击特效, 不重复触发自身.",
+  "Scenario": {
+    "ModeType": 1,
+    "DungeonId": 0,
+    "Seed": 1000509,
+    "FormationType": 1,
+    "MaxDuration": 8,
+    "SurvivalStageId": 0,
+    "Units": [
+      { "FactionId": 1, "AiProfile": 1, "TemplateId": 1027, "Level": 20, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [10005, 10009], "Position": "0|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 30, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1.5|0|0" }
+    ]
+  },
+  "SetupBuffs": [],
+  "Expectations": [
+    { "Name": "鬼刀触发额外攻击特效结算", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 910051, "MinCount": 2, "MaxCount": 2 },
+    { "Name": "鬼刀保留额外物理伤害", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 90005, "MinCount": 2, "MaxCount": 2 },
+    { "Name": "特效刀参与普通与额外结算", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 90009, "MinCount": 8, "MaxCount": 8 }
+  ]
+}

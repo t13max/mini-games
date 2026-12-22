@@ -1,0 +1,162 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "coin",
+    "Type": 1,
+    "Quality": 1,
+    "Name": "金币",
+    "Desc": "通用货币.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10002,
+    "Key": "draw_ticket",
+    "Type": 2,
+    "Quality": 2,
+    "Name": "召唤券",
+    "Desc": "用于普通卡池抽卡.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10003,
+    "Key": "unit_exp",
+    "Type": 3,
+    "Quality": 1,
+    "Name": "经验胶囊",
+    "Desc": "用于提升角色等级.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10004,
+    "Key": "enhance_stone",
+    "Type": 4,
+    "Quality": 2,
+    "Name": "强化石",
+    "Desc": "用于强化基础装备.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10005,
+    "Key": "five_star_ticket",
+    "Type": 2,
+    "Quality": 5,
+    "Name": "五星召唤券",
+    "Desc": "抽卡时保证最低产出五星角色.",
+    "UseType": 2,
+    "UseParams": "10001*5"
+  },
+  {
+    "Id": 10006,
+    "Key": "stamina_potion",
+    "Type": 5,
+    "Quality": 2,
+    "Name": "体力药剂",
+    "Desc": "使用后恢复 60 点体力.",
+    "UseType": 1,
+    "UseParams": "60"
+  },
+  {
+    "Id": 10007,
+    "Key": "evolution_1",
+    "Type": 6,
+    "Quality": 3,
+    "Name": "进化素材1",
+    "Desc": "角色进化材料.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10008,
+    "Key": "awakening_1",
+    "Type": 7,
+    "Quality": 4,
+    "Name": "觉醒素材1",
+    "Desc": "角色觉醒材料.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10009,
+    "Key": "evolution_2",
+    "Type": 6,
+    "Quality": 3,
+    "Name": "进化素材2",
+    "Desc": "角色进化材料.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10010,
+    "Key": "awakening_2",
+    "Type": 7,
+    "Quality": 4,
+    "Name": "觉醒素材2",
+    "Desc": "角色觉醒材料.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10011,
+    "Key": "evolution_3",
+    "Type": 6,
+    "Quality": 3,
+    "Name": "进化素材3",
+    "Desc": "角色进化材料.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10012,
+    "Key": "awakening_3",
+    "Type": 7,
+    "Quality": 4,
+    "Name": "觉醒素材3",
+    "Desc": "角色觉醒材料.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10013,
+    "Key": "evolution_4",
+    "Type": 6,
+    "Quality": 3,
+    "Name": "进化素材4",
+    "Desc": "角色进化材料.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10014,
+    "Key": "awakening_4",
+    "Type": 7,
+    "Quality": 4,
+    "Name": "觉醒素材4",
+    "Desc": "角色觉醒材料.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10015,
+    "Key": "diamond",
+    "Type": 8,
+    "Quality": 5,
+    "Name": "钻石",
+    "Desc": "稀有货币, 可购买礼包并在召唤券不足时用于抽卡.",
+    "UseType": 0,
+    "UseParams": ""
+  },
+  {
+    "Id": 10016,
+    "Key": "starshine",
+    "Type": 9,
+    "Quality": 5,
+    "Name": "星辉",
+    "Desc": "用于角色升星的稀有资源.",
+    "UseType": 0,
+    "UseParams": ""
+  }
+]

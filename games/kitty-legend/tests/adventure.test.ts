@@ -1,0 +1,237 @@
+import {ErrorCode} from '../core/defines/ErrorCode.ts'
+import {AdventureAction} from '../core/defines/GameplayActions.ts'
+import {FormationManager} from '../core/gameplay/formation/FormationManager.ts'
+import {CombatSeriesManager} from '../core/combat/CombatSeriesManager.ts'
+import {vanillaTables} from '../core/config/GameTables.ts'
+import {expect, it} from 'vitest'
+import {GameSession} from '../core/GameSession.ts'
+import type {SaveData} from '../core/data/Datas.ts'
+import {dungeonTables} from '../core/config/BattleTables.ts'
+import {dungeonCommand} from '../cli/DungeonCommand.ts'
+import {rosterCommand} from '../cli/RosterCommand.ts'
+import {equipmentCommand} from '../cli/EquipmentCommand.ts'
+import original from './fixtures/csharp-adventure.json'
+
+function start() {
+    let data: {slots: SaveData[]} | null = null
+    const host = {
+        now: () => 1,
+        load: () => data,
+        save: (value: unknown) => {
+            data = structuredClone(value as typeof data)
+        }
+    }
+    const load = () => new GameSession(host)
+    const slot = () => data!.slots[0]!
+    const game = load()
+    game.saves.create({name: 'Cli', seed: 42})
+    game.selectStarterUnit({templateId: 1001})
+    const reject = (message: string): never => {
+        throw Error(message)
+    }
+    const run = (command: string) => {
+        const manager = load()
+        const result =
+            dungeonCommand(command, manager, reject) ??
+            rosterCommand(command, manager, reject) ??
+            equipmentCommand(command, manager, reject)
+        expect(result, command).toBeTruthy()
+        return result
+    }
+    return {run, load, slot}
+}
+
+const setup = [
+    'inv add 10003 100000',
+    'u new 1002',
+    'u new 1009',
+    'u new 1017',
+    'u new 1028',
+    'pro lvl 1 30',
+    'pro lvl 2 30',
+    'pro lvl 3 30',
+    'pro lvl 4 30',
+    'pro lvl 5 30',
+    'frm set 100 1 0:1,1:2,2:3,3:4,4:5',
+    'frm set 1 1 0:1,1:2,2:3,3:4,4:5'
+]
+
+it('两层主线, 金币首通和三次扫荡与原版 CLI 存档一致', () => {
+    const {run, slot} = start()
+    setup.forEach(run)
+    run('twr gen')
+    expect(run('tower preview 10001')).toContain('第 1 场')
+    run('twr run 10001 123')
+    run('twr run 10004 124')
+    run('dgn run 10001 125')
+    run('dgn swp 10001 3')
+    expect(() => run('dgn run 10002 126')).toThrow('主线通关层数不足')
+    const expected = structuredClone(original)
+    expected.DungeonMap[1].BestDurationMap[10001] = Math.fround(expected.DungeonMap[1].BestDurationMap[10001])
+    expect(slot()).toMatchObject(expected)
+})
+
+it('未解锁, 扫荡未首通, 体力不足均不改档. 战败扣体力, 不发奖', () => {
+    const {run, slot, load} = start()
+    const before = structuredClone(slot())
+    expect(() => run('dgn run 10001')).toThrow('主线通关层数不足')
+    expect(() => run('dgn sweep 10001')).toThrow('副本尚未通关')
+    expect(() => run('tower run 10005')).toThrow('不在当前路线')
+    expect(slot()).toEqual(before)
+    const result = load().adventures.adventure({action: AdventureAction.Tower, id: 10001, seed: 123}, dungeonTables)
+    expect(result).toMatchObject({success: true, data: {won: false}})
+    expect(slot().Tower.Level).toBe(1)
+    expect(slot().Tower.NodeIds).toHaveLength(2)
+    expect(slot().Daily.Stamina).toBe(120)
+    const tables = structuredClone(dungeonTables)
+    tables.DungeonTemplate[0] = {...tables.DungeonTemplate[0]!, RequiredTowerLevel: 0}
+    const fight = load().adventures.adventure({action: AdventureAction.Run, id: 10001}, tables)
+    expect(fight).toMatchObject({success: true, data: {won: false}})
+    expect(slot().ItemMap).toEqual(before.ItemMap)
+    expect(slot().Daily.Stamina).toBe(114)
+    expect(slot().RandomCount).toBe(15)
+    const after = structuredClone(slot())
+    tables.DungeonTemplate[0] = {...tables.DungeonTemplate[0]!, StaminaCost: 115}
+    expect(load().adventures.adventure({action: AdventureAction.Run, id: 10001}, tables)).toMatchObject({
+        success: false,
+        message: '体力不足'
+    })
+    expect(slot()).toEqual(after)
+})
+
+// 与原版临时测试档相同, 在两层主线样本上设置已解锁进度, 复制三支满级觉醒队.
+it('三场连续战斗与原版 CLI 的子种子, 战斗编号, 帧数, 击杀数和总耗时一致', () => {
+    const {run, slot, load} = start()
+    setup.forEach(run)
+    for (const command of ['twr run 10001 123', 'twr run 10004 124', 'dgn run 10001 125', 'dgn swp 10001 3'])
+        run(command)
+    const save = slot()
+    save.Tower.Level = 21
+    save.DungeonMap[1]!.UnlockedLevel = 5
+    const teams = save.FormationMap[1]!.Teams
+    teams.length = 0
+    for (let i = 0; i < 3; i++) {
+        const positions: Record<number, number> = {}
+        for (let k = 1; k <= 5; k++) {
+            const unit = save.UnitMap[k]!
+            const id = i * 5 + k
+            const template = vanillaTables.UnitTemplate.find(row => row.Id === unit.TemplateId)!
+            save.UnitMap[id] = {...structuredClone(unit), Id: id, Level: 60, Stage: 2, Quality: 6 - template.Star}
+            positions[k - 1] = id
+        }
+        teams.push({TeamIndex: i + 1, UnitIdMap: positions})
+    }
+    const result = load().adventures.adventure({action: AdventureAction.Run, id: 10005, seed: 987}, dungeonTables)
+    if (!result.success) throw Error(result.message)
+    expect(result.data.battles.map(({result: r}) => [r.CombatId, r.Seed, r.TickCount, r.KillCount])).toEqual([
+        [124, 1655105663, 680, 5],
+        [301, 532832388, 578, 5],
+        [437, 1953079473, 1286, 6]
+    ])
+    const report = result.data.battles[2]!.result.Report
+    expect(report.Entries).toHaveLength(4178)
+    expect(report.PositionFrames).toHaveLength(3616)
+    expect(report.Entries[493]).toMatchObject({Tick: 170, SourceUnitId: 440, ImpactId: 100212})
+    expect(result.data.duration).toBe(Math.fround(84.799736))
+    expect(slot()).toMatchObject({
+        NextInstanceId: 756,
+        RandomCount: 16,
+        Daily: {Stamina: 90},
+        ItemMap: {10001: 38000, 10015: 180}
+    })
+})
+
+it('跨队限制和连战失败中止, 失败不发首通奖励', () => {
+    const {slot, load, run} = start()
+    const tables = structuredClone(dungeonTables)
+    tables.DungeonTemplate[0] = {
+        ...tables.DungeonTemplate[0]!,
+        BattleCount: 2,
+        EnemyLevelRates: [100, 92],
+        RequiredTowerLevel: 0
+    }
+    const fight = () => load().adventures.adventure({action: AdventureAction.Run, id: 10001, seed: 35}, tables)
+    const before = structuredClone(slot())
+    expect(fight()).toMatchObject({success: false, message: '第 2 队尚未完成布阵'})
+    expect(slot()).toEqual(before)
+    run('u new 1002')
+    run('frm set 1 2 0:2')
+    const result = fight()
+    if (!result.success) throw Error(result.message)
+    expect(result.data.won).toBe(false)
+    expect(result.data.battles).toHaveLength(1)
+    expect(slot().Daily.Stamina).toBe(114)
+    expect(slot().DungeonMap[1]?.ClearedIds).toEqual([])
+})
+
+it('快速扫荡包含临界值, 只重复普通奖励, 不改最快时间', () => {
+    const {slot, load, run} = start()
+    setup.forEach(run)
+    run('twr run 10001 123')
+    run('twr run 10004 124')
+    run('dgn run 10001 125')
+    const tables = structuredClone(dungeonTables)
+    const best = slot().DungeonMap[1]!.BestDurationMap[10001]!
+    tables.DungeonTemplate[0] = {...tables.DungeonTemplate[0]!, SweepFastDuration: best, SweepFastBonusCount: 2}
+    const before = structuredClone(slot())
+    const sweep = (count: number) =>
+        load().adventures.adventure({action: AdventureAction.Sweep, id: 10001, count}, tables)
+    expect(sweep(0).success).toBe(false)
+    expect(sweep(20).success).toBe(false)
+    expect(slot()).toEqual(before)
+    expect(sweep(2).success).toBe(true)
+    expect(slot().ItemMap).toEqual({...before.ItemMap, 10001: before.ItemMap[10001]! + 24000})
+    expect(slot().DungeonMap[1]!.BestDurationMap[10001]).toBe(best)
+    expect(slot().DungeonMap[1]!.ClearCountMap[10001]).toBe(3)
+})
+
+it('三支满级满命队伍从第一层连续挑战至第三十层, 最后一层之后不再生成节点', () => {
+    const {run, slot, load} = start()
+    setup.forEach(run)
+    for (let i = 0; i < 2; i++) {
+        for (const id of [1001, 1002, 1009, 1017, 1028]) run('u new ' + id)
+        run('frm set 100 ' + (i + 2) + ' ' + [0, 1, 2, 3, 4].map(k => k + ':' + (6 + i * 5 + k)).join(','))
+    }
+    for (const unit of Object.values(slot().UnitMap)) {
+        const template = vanillaTables.UnitTemplate.find(row => row.Id === unit.TemplateId)!
+        Object.assign(unit, {Level: 60, Quality: 6 - template.Star, Stage: 2, Constellation: 6})
+    }
+    for (const preset of [10001, 10002, 10003, 10004, 10005, 10006]) {
+        const first = slot().NextInstanceId
+        run('eq pre ' + preset + ' 15')
+        for (let id = 1; id <= 15; id++) run('eq put ' + id + ' ' + (first + id - 1))
+    }
+    for (let level = 1; level <= 30; level++) {
+        run('tower generate')
+        const ids = slot().Tower.NodeIds
+        expect(ids).toHaveLength(2)
+        for (const id of ids) {
+            const battle = load().adventures.adventure({action: AdventureAction.Tower, id, seed: 123}, dungeonTables)
+            if (!battle.success) throw Error(battle.message)
+            if (battle.data.won) {
+                expect(battle.data.battles).toHaveLength(Math.ceil(level / 10))
+                break
+            }
+        }
+        expect(slot().Tower.Level, '主线第 ' + level + ' 层').toBe(level + 1)
+    }
+    expect(slot().Tower.SelectedNodeIds).toHaveLength(30)
+    expect(slot().Daily.Stamina).toBe(120)
+    expect(() => run('tower generate')).toThrow('塔层配置不完整')
+}, 30000)
+
+it('连续战斗拒绝非法队伍数和空敌阵, 不消耗随机序列', () => {
+    const {slot} = start()
+    const save = slot()
+    const before = save.RandomCount
+    const formations = new FormationManager(save)
+    for (const count of [0, 4]) {
+        expect(formations.getTeamUnitData(1, count, 5)).toMatchObject({
+            success: false,
+            errorCode: ErrorCode.InvalidState
+        })
+    }
+    const series = new CombatSeriesManager(save, dungeonTables)
+    expect(series.runData(10001, [], [], 0)).toMatchObject({success: false, errorCode: ErrorCode.InvalidArgument})
+    expect(save.RandomCount).toBe(before)
+})

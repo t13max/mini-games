@@ -1,0 +1,54 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "draw_pool_1",
+    "Name": "常驻召唤",
+    "Desc": "优先使用召唤券. 前 10 抽优先获得未拥有角色, 召唤券不足时可以在确认后每抽消耗 160 钻石.",
+    "CostItemId": 10002,
+    "CostCount": 1,
+    "FourStarGuarantee": 10,
+    "FiveStarGuarantee": 100,
+    "AlternativeCostItemId": 10015,
+    "AlternativeCostCount": 160,
+    "UniqueDrawCount": 10
+  },
+  {
+    "Id": 10002,
+    "Key": "draw_pool_2",
+    "Name": "精英召唤",
+    "Desc": "四星英雄出现率提升, 优先使用召唤券.",
+    "CostItemId": 10002,
+    "CostCount": 1,
+    "FourStarGuarantee": 8,
+    "FiveStarGuarantee": 80,
+    "AlternativeCostItemId": 10015,
+    "AlternativeCostCount": 160,
+    "UniqueDrawCount": 0
+  },
+  {
+    "Id": 10003,
+    "Key": "draw_pool_3",
+    "Name": "守护者精选",
+    "Desc": "防御与辅助方向英雄精选召唤.",
+    "CostItemId": 10002,
+    "CostCount": 1,
+    "FourStarGuarantee": 10,
+    "FiveStarGuarantee": 90,
+    "AlternativeCostItemId": 10015,
+    "AlternativeCostCount": 160,
+    "UniqueDrawCount": 0
+  },
+  {
+    "Id": 10004,
+    "Key": "draw_pool_4",
+    "Name": "强袭者精选",
+    "Desc": "输出方向英雄精选召唤.",
+    "CostItemId": 10002,
+    "CostCount": 1,
+    "FourStarGuarantee": 10,
+    "FiveStarGuarantee": 90,
+    "AlternativeCostItemId": 10015,
+    "AlternativeCostCount": 160,
+    "UniqueDrawCount": 0
+  }
+]

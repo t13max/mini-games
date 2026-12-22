@@ -1,0 +1,41 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "StartTime": 0.0,
+    "EndTime": 4.0,
+    "SpawnInterval": 1.0,
+    "MonsterIds": [
+      10001
+    ],
+    "SpawnCount": 2,
+    "MaxAlive": 6
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "StartTime": 4.0,
+    "EndTime": 8.0,
+    "SpawnInterval": 0.75,
+    "MonsterIds": [
+      10001,
+      10006
+    ],
+    "SpawnCount": 2,
+    "MaxAlive": 8
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "StartTime": 8.0,
+    "EndTime": 12.0,
+    "SpawnInterval": 0.5,
+    "MonsterIds": [
+      10001,
+      10006,
+      10011
+    ],
+    "SpawnCount": 3,
+    "MaxAlive": 12
+  }
+]

@@ -1,0 +1,415 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "Level": 2,
+    "CostItemId": 10003,
+    "CostCount": 4
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "Level": 3,
+    "CostItemId": 10003,
+    "CostCount": 4
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "Level": 4,
+    "CostItemId": 10003,
+    "CostCount": 5
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "Level": 5,
+    "CostItemId": 10003,
+    "CostCount": 5
+  },
+  {
+    "Id": 10005,
+    "Key": "",
+    "Level": 6,
+    "CostItemId": 10003,
+    "CostCount": 5
+  },
+  {
+    "Id": 10006,
+    "Key": "",
+    "Level": 7,
+    "CostItemId": 10003,
+    "CostCount": 6
+  },
+  {
+    "Id": 10007,
+    "Key": "",
+    "Level": 8,
+    "CostItemId": 10003,
+    "CostCount": 6
+  },
+  {
+    "Id": 10008,
+    "Key": "",
+    "Level": 9,
+    "CostItemId": 10003,
+    "CostCount": 6
+  },
+  {
+    "Id": 10009,
+    "Key": "",
+    "Level": 10,
+    "CostItemId": 10003,
+    "CostCount": 7
+  },
+  {
+    "Id": 10010,
+    "Key": "",
+    "Level": 11,
+    "CostItemId": 10003,
+    "CostCount": 7
+  },
+  {
+    "Id": 10011,
+    "Key": "",
+    "Level": 12,
+    "CostItemId": 10003,
+    "CostCount": 8
+  },
+  {
+    "Id": 10012,
+    "Key": "",
+    "Level": 13,
+    "CostItemId": 10003,
+    "CostCount": 8
+  },
+  {
+    "Id": 10013,
+    "Key": "",
+    "Level": 14,
+    "CostItemId": 10003,
+    "CostCount": 8
+  },
+  {
+    "Id": 10014,
+    "Key": "",
+    "Level": 15,
+    "CostItemId": 10003,
+    "CostCount": 9
+  },
+  {
+    "Id": 10015,
+    "Key": "",
+    "Level": 16,
+    "CostItemId": 10003,
+    "CostCount": 9
+  },
+  {
+    "Id": 10016,
+    "Key": "",
+    "Level": 17,
+    "CostItemId": 10003,
+    "CostCount": 9
+  },
+  {
+    "Id": 10017,
+    "Key": "",
+    "Level": 18,
+    "CostItemId": 10003,
+    "CostCount": 10
+  },
+  {
+    "Id": 10018,
+    "Key": "",
+    "Level": 19,
+    "CostItemId": 10003,
+    "CostCount": 10
+  },
+  {
+    "Id": 10019,
+    "Key": "",
+    "Level": 20,
+    "CostItemId": 10003,
+    "CostCount": 10
+  },
+  {
+    "Id": 10020,
+    "Key": "",
+    "Level": 21,
+    "CostItemId": 10003,
+    "CostCount": 11
+  },
+  {
+    "Id": 10021,
+    "Key": "",
+    "Level": 22,
+    "CostItemId": 10003,
+    "CostCount": 11
+  },
+  {
+    "Id": 10022,
+    "Key": "",
+    "Level": 23,
+    "CostItemId": 10003,
+    "CostCount": 11
+  },
+  {
+    "Id": 10023,
+    "Key": "",
+    "Level": 24,
+    "CostItemId": 10003,
+    "CostCount": 12
+  },
+  {
+    "Id": 10024,
+    "Key": "",
+    "Level": 25,
+    "CostItemId": 10003,
+    "CostCount": 12
+  },
+  {
+    "Id": 10025,
+    "Key": "",
+    "Level": 26,
+    "CostItemId": 10003,
+    "CostCount": 12
+  },
+  {
+    "Id": 10026,
+    "Key": "",
+    "Level": 27,
+    "CostItemId": 10003,
+    "CostCount": 13
+  },
+  {
+    "Id": 10027,
+    "Key": "",
+    "Level": 28,
+    "CostItemId": 10003,
+    "CostCount": 13
+  },
+  {
+    "Id": 10028,
+    "Key": "",
+    "Level": 29,
+    "CostItemId": 10003,
+    "CostCount": 14
+  },
+  {
+    "Id": 10029,
+    "Key": "",
+    "Level": 30,
+    "CostItemId": 10003,
+    "CostCount": 15
+  },
+  {
+    "Id": 10030,
+    "Key": "",
+    "Level": 31,
+    "CostItemId": 10003,
+    "CostCount": 20
+  },
+  {
+    "Id": 10031,
+    "Key": "",
+    "Level": 32,
+    "CostItemId": 10003,
+    "CostCount": 21
+  },
+  {
+    "Id": 10032,
+    "Key": "",
+    "Level": 33,
+    "CostItemId": 10003,
+    "CostCount": 22
+  },
+  {
+    "Id": 10033,
+    "Key": "",
+    "Level": 34,
+    "CostItemId": 10003,
+    "CostCount": 23
+  },
+  {
+    "Id": 10034,
+    "Key": "",
+    "Level": 35,
+    "CostItemId": 10003,
+    "CostCount": 24
+  },
+  {
+    "Id": 10035,
+    "Key": "",
+    "Level": 36,
+    "CostItemId": 10003,
+    "CostCount": 24
+  },
+  {
+    "Id": 10036,
+    "Key": "",
+    "Level": 37,
+    "CostItemId": 10003,
+    "CostCount": 25
+  },
+  {
+    "Id": 10037,
+    "Key": "",
+    "Level": 38,
+    "CostItemId": 10003,
+    "CostCount": 26
+  },
+  {
+    "Id": 10038,
+    "Key": "",
+    "Level": 39,
+    "CostItemId": 10003,
+    "CostCount": 27
+  },
+  {
+    "Id": 10039,
+    "Key": "",
+    "Level": 40,
+    "CostItemId": 10003,
+    "CostCount": 28
+  },
+  {
+    "Id": 10040,
+    "Key": "",
+    "Level": 41,
+    "CostItemId": 10003,
+    "CostCount": 28
+  },
+  {
+    "Id": 10041,
+    "Key": "",
+    "Level": 42,
+    "CostItemId": 10003,
+    "CostCount": 28
+  },
+  {
+    "Id": 10042,
+    "Key": "",
+    "Level": 43,
+    "CostItemId": 10003,
+    "CostCount": 29
+  },
+  {
+    "Id": 10043,
+    "Key": "",
+    "Level": 44,
+    "CostItemId": 10003,
+    "CostCount": 29
+  },
+  {
+    "Id": 10044,
+    "Key": "",
+    "Level": 45,
+    "CostItemId": 10003,
+    "CostCount": 30
+  },
+  {
+    "Id": 10045,
+    "Key": "",
+    "Level": 46,
+    "CostItemId": 10003,
+    "CostCount": 30
+  },
+  {
+    "Id": 10046,
+    "Key": "",
+    "Level": 47,
+    "CostItemId": 10003,
+    "CostCount": 31
+  },
+  {
+    "Id": 10047,
+    "Key": "",
+    "Level": 48,
+    "CostItemId": 10003,
+    "CostCount": 31
+  },
+  {
+    "Id": 10048,
+    "Key": "",
+    "Level": 49,
+    "CostItemId": 10003,
+    "CostCount": 32
+  },
+  {
+    "Id": 10049,
+    "Key": "",
+    "Level": 50,
+    "CostItemId": 10003,
+    "CostCount": 32
+  },
+  {
+    "Id": 10050,
+    "Key": "",
+    "Level": 51,
+    "CostItemId": 10003,
+    "CostCount": 36
+  },
+  {
+    "Id": 10051,
+    "Key": "",
+    "Level": 52,
+    "CostItemId": 10003,
+    "CostCount": 37
+  },
+  {
+    "Id": 10052,
+    "Key": "",
+    "Level": 53,
+    "CostItemId": 10003,
+    "CostCount": 38
+  },
+  {
+    "Id": 10053,
+    "Key": "",
+    "Level": 54,
+    "CostItemId": 10003,
+    "CostCount": 39
+  },
+  {
+    "Id": 10054,
+    "Key": "",
+    "Level": 55,
+    "CostItemId": 10003,
+    "CostCount": 40
+  },
+  {
+    "Id": 10055,
+    "Key": "",
+    "Level": 56,
+    "CostItemId": 10003,
+    "CostCount": 40
+  },
+  {
+    "Id": 10056,
+    "Key": "",
+    "Level": 57,
+    "CostItemId": 10003,
+    "CostCount": 41
+  },
+  {
+    "Id": 10057,
+    "Key": "",
+    "Level": 58,
+    "CostItemId": 10003,
+    "CostCount": 42
+  },
+  {
+    "Id": 10058,
+    "Key": "",
+    "Level": 59,
+    "CostItemId": 10003,
+    "CostCount": 43
+  },
+  {
+    "Id": 10059,
+    "Key": "",
+    "Level": 60,
+    "CostItemId": 10003,
+    "CostCount": 44
+  }
+]

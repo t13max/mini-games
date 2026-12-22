@@ -1,0 +1,255 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "AttrKey": 40,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      1
+    ],
+    "SubSlots": [
+      1,
+      2,
+      4,
+      6
+    ]
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "AttrKey": 50,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      1
+    ],
+    "SubSlots": [
+      1,
+      2,
+      4,
+      6
+    ]
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "AttrKey": 32,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      2,
+      4,
+      6
+    ],
+    "SubSlots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "AttrKey": 42,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      2,
+      4,
+      6
+    ],
+    "SubSlots": [
+      2,
+      4,
+      6
+    ]
+  },
+  {
+    "Id": 10005,
+    "Key": "",
+    "AttrKey": 52,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      2,
+      4,
+      6
+    ],
+    "SubSlots": [
+      2,
+      4,
+      6
+    ]
+  },
+  {
+    "Id": 10006,
+    "Key": "",
+    "AttrKey": 62,
+    "MinValue": 6.0,
+    "MaxValue": 10.0,
+    "MainSlots": [
+      2
+    ],
+    "SubSlots": [
+      2
+    ]
+  },
+  {
+    "Id": 10007,
+    "Key": "",
+    "AttrKey": 80,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      3
+    ],
+    "SubSlots": [
+      3
+    ]
+  },
+  {
+    "Id": 10008,
+    "Key": "",
+    "AttrKey": 90,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      3
+    ],
+    "SubSlots": [
+      3
+    ]
+  },
+  {
+    "Id": 10009,
+    "Key": "",
+    "AttrKey": 82,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      4,
+      6
+    ],
+    "SubSlots": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "Id": 10010,
+    "Key": "",
+    "AttrKey": 92,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      4,
+      6
+    ],
+    "SubSlots": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "Id": 10011,
+    "Key": "",
+    "AttrKey": 110,
+    "MinValue": 4.0,
+    "MaxValue": 6.0,
+    "MainSlots": [
+      4
+    ],
+    "SubSlots": [
+      1,
+      4
+    ]
+  },
+  {
+    "Id": 10012,
+    "Key": "",
+    "AttrKey": 100,
+    "MinValue": 8.0,
+    "MaxValue": 12.0,
+    "MainSlots": [
+      4
+    ],
+    "SubSlots": [
+      1,
+      4
+    ]
+  },
+  {
+    "Id": 10013,
+    "Key": "",
+    "AttrKey": 30,
+    "MinValue": 80.0,
+    "MaxValue": 120.0,
+    "MainSlots": [
+      5
+    ],
+    "SubSlots": [
+      5
+    ]
+  },
+  {
+    "Id": 10014,
+    "Key": "",
+    "AttrKey": 140,
+    "MinValue": 4.0,
+    "MaxValue": 6.0,
+    "MainSlots": [
+      6
+    ],
+    "SubSlots": [
+      6
+    ]
+  },
+  {
+    "Id": 10015,
+    "Key": "",
+    "AttrKey": 150,
+    "MinValue": 4.0,
+    "MaxValue": 6.0,
+    "MainSlots": [
+      6
+    ],
+    "SubSlots": [
+      6
+    ]
+  },
+  {
+    "Id": 10016,
+    "Key": "",
+    "AttrKey": 120,
+    "MinValue": 5.0,
+    "MaxValue": 8.0,
+    "MainSlots": [
+      6
+    ],
+    "SubSlots": [
+      6
+    ]
+  },
+  {
+    "Id": 10017,
+    "Key": "",
+    "AttrKey": 130,
+    "MinValue": 4.0,
+    "MaxValue": 6.0,
+    "MainSlots": [
+      6
+    ],
+    "SubSlots": [
+      3,
+      6
+    ]
+  }
+]

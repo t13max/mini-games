@@ -1,0 +1,2020 @@
+﻿[
+  {
+    "Id": 10002,
+    "Key": "",
+    "Effects": [
+      100021
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "兰德里灼烧."
+  },
+  {
+    "Id": 10005,
+    "Key": "",
+    "Effects": [
+      100051
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "斯特拉克护盾."
+  },
+  {
+    "Id": 10007,
+    "Key": "",
+    "Effects": [
+      100071
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "重伤."
+  },
+  {
+    "Id": 10008,
+    "Key": "",
+    "Effects": [
+      100081
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "减速."
+  },
+  {
+    "Id": 100121,
+    "Key": "",
+    "Effects": [
+      1001211,
+      1001212
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "圣盾提供最大HP×18%护盾和12%双防, 持续6s."
+  },
+  {
+    "Id": 100122,
+    "Key": "",
+    "Effects": [
+      1001221,
+      1001222
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "骑士分担20%伤害, 护盾破裂时强化骑士."
+  },
+  {
+    "Id": 100131,
+    "Key": "",
+    "Effects": [
+      1001312,
+      1001313
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "保存并投影最多5层钢铁纪律."
+  },
+  {
+    "Id": 100222,
+    "Key": "",
+    "Effects": [
+      1002221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "进入\"不朽\"状态 5s: +40% HP上限(同时恢复等量HP), +30% Armor, 免疫控制。"
+  },
+  {
+    "Id": 100223,
+    "Key": "",
+    "Effects": [
+      1002231
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "进入\"不朽\"状态 5s: +40% HP上限(同时恢复等量HP), +30% Armor, 免疫控制。"
+  },
+  {
+    "Id": 100231,
+    "Key": "",
+    "Effects": [
+      1002311,
+      1002312,
+      1002313,
+      1002314
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "持续恢复生命并降低控制时间, 战斗开始时准备两层一次性石甲."
+  },
+  {
+    "Id": 100321,
+    "Key": "",
+    "Effects": [
+      1003211,
+      1003212
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "残血强化护盾, 破裂时回复5%最大HP."
+  },
+  {
+    "Id": 100322,
+    "Key": "",
+    "Effects": [
+      1003221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "受到伤害降低10%, 持续6s."
+  },
+  {
+    "Id": 100331,
+    "Key": "",
+    "Effects": [
+      1003311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "低于50%生命时双防和伤害提升."
+  },
+  {
+    "Id": 100423,
+    "Key": "",
+    "Effects": [
+      1004231
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "获得25%伤害减免, 持续6秒."
+  },
+  {
+    "Id": 100431,
+    "Key": "",
+    "Effects": [
+      1004311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "监听圣骑士造成的治疗并施加信仰守护."
+  },
+  {
+    "Id": 100521,
+    "Key": "",
+    "Effects": [
+      1005211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "在自身周围 4m 展开黑暗领域 6s。领域内敌人 -20% MoveSpeed, 自身获得 25% 吸血。"
+  },
+  {
+    "Id": 100522,
+    "Key": "",
+    "Effects": [
+      1005221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "在自身周围 4m 展开黑暗领域 6s。领域内敌人 -20% MoveSpeed, 自身获得 25% 吸血。"
+  },
+  {
+    "Id": 100531,
+    "Key": "",
+    "Effects": [
+      1005311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "每 14s 将最近的敌方英雄拉到面前, 造成 Attack×150% 物理伤害并嘲讽 1.5s。"
+  },
+  {
+    "Id": 100613,
+    "Key": "",
+    "Effects": [
+      1006131
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "冻结1.5秒."
+  },
+  {
+    "Id": 100622,
+    "Key": "",
+    "Effects": [
+      1006221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "Armor和Resist提高35%, 持续6秒."
+  },
+  {
+    "Id": 100631,
+    "Key": "",
+    "Effects": [
+      1006312
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "自身任意护盾破裂时冻结周围3m敌人1秒."
+  },
+  {
+    "Id": 100731,
+    "Key": "",
+    "Effects": [
+      1007311,
+      1007312
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "处决后吞噬生命成长."
+  },
+  {
+    "Id": 100831,
+    "Key": "",
+    "Effects": [
+      1008311,
+      1008312,
+      1008313,
+      1008314
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "保存核心并在消耗时释放."
+  },
+  {
+    "Id": 100921,
+    "Key": "",
+    "Effects": [
+      1009211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "变身为巨人 8s: +30% HP +25% Attack +20% 攻速, 普攻范围 +1m。变身瞬间解除所有控制, 对周围 2m 敌人击退。"
+  },
+  {
+    "Id": 100931,
+    "Key": "",
+    "Effects": [
+      1009311,
+      1009312
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "每损失 10% HP, +4% Attack +2% 攻速 (HP 20%时最多 +32% Attack +16% 攻速)。HP 低于 40% 时额外获得 15% 吸血。"
+  },
+  {
+    "Id": 101131,
+    "Key": "",
+    "Effects": [
+      1011311,
+      1011312
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "击杀成长与死亡诅咒."
+  },
+  {
+    "Id": 101221,
+    "Key": "",
+    "Effects": [
+      1012211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "变身狼人 10s: +20% Attack +30% 攻速 +20% 吸血 +20% MoveSpeed, 普攻附带 2% 目标最大HP 的额外物理伤害(对 Boss 上限 100)。击杀敌方英雄刷新狼形持续时间。"
+  },
+  {
+    "Id": 101222,
+    "Key": "",
+    "Effects": [
+      1012221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "变身狼人 10s: +20% Attack +30% 攻速 +20% 吸血 +20% MoveSpeed, 普攻附带 2% 目标最大HP 的额外物理伤害(对 Boss 上限 100)。击杀敌方英雄刷新狼形持续时间。"
+  },
+  {
+    "Id": 101231,
+    "Key": "",
+    "Effects": [
+      1012311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "吸血,狼形态翻倍"
+  },
+  {
+    "Id": 101331,
+    "Key": "",
+    "Effects": [
+      1013311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "攻击造成流血(持续受到物理伤害)"
+  },
+  {
+    "Id": 101421,
+    "Key": "",
+    "Effects": [
+      1014211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "发出战吼: 全队 +30% Attack +20% MoveSpeed, 持续 6s。自己额外获得\"嗜血\": +30% 吸血 +20% 攻速。战吼期间击杀敌方英雄, 所有增益延长 3s。"
+  },
+  {
+    "Id": 101422,
+    "Key": "",
+    "Effects": [
+      1014221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "发出战吼: 全队 +30% Attack +20% MoveSpeed, 持续 6s。自己额外获得\"嗜血\": +30% 吸血 +20% 攻速。战吼期间击杀敌方英雄, 所有增益延长 3s。"
+  },
+  {
+    "Id": 101431,
+    "Key": "",
+    "Effects": [
+      1014311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "监听生命阈值并触发蛮兵血统."
+  },
+  {
+    "Id": 101531,
+    "Key": "",
+    "Effects": [
+      1015311,
+      1015312,
+      1015313
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "所有吸血效果 +30% 效率。过量治疗(满血后额外的吸血)转化为护盾, 最多 25% 最大HP。护盾存在时 +10% Attack +10% 攻速。"
+  },
+  {
+    "Id": 101631,
+    "Key": "",
+    "Effects": [
+      1016311,
+      1016312,
+      1016313,
+      1016314
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "毁灭炉心保存热量并提供属性投影."
+  },
+  {
+    "Id": 101731,
+    "Key": "",
+    "Effects": [
+      1017311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "攻击敌人叠加穿甲"
+  },
+  {
+    "Id": 101831,
+    "Key": "",
+    "Effects": [
+      1018311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "对中毒的目标伤害+25%"
+  },
+  {
+    "Id": 101931,
+    "Key": "",
+    "Effects": [
+      1019311,
+      1019312,
+      1019313
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 0,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "空蝉被动."
+  },
+  {
+    "Id": 102021,
+    "Key": "",
+    "Effects": [
+      1020211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "获得25%全能吸血 攻击被点燃的目标额外造成15%魔法伤害"
+  },
+  {
+    "Id": 102031,
+    "Key": "",
+    "Effects": [
+      1020311,
+      1020312
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "平A附加魔法伤害并点燃目标."
+  },
+  {
+    "Id": 102122,
+    "Key": "",
+    "Effects": [
+      1021221
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "跳向 6m 内的敌方英雄, 造成 Attack×320% 物理伤害并眩晕 1.5s。"
+  },
+  {
+    "Id": 102131,
+    "Key": "",
+    "Effects": [
+      1021311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "参与击杀后 +25% 攻速, 持续 5s。"
+  },
+  {
+    "Id": 102231,
+    "Key": "",
+    "Effects": [
+      1022311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "穿甲和命中提高."
+  },
+  {
+    "Id": 102331,
+    "Key": "",
+    "Effects": [
+      1023311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "死亡时原地留下 3 个气球。"
+  },
+  {
+    "Id": 102531,
+    "Key": "",
+    "Effects": [
+      1025311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 0,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "专注被动."
+  },
+  {
+    "Id": 102621,
+    "Key": "",
+    "Effects": [
+      1026211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "切换为全自动模式 6s: 攻速翻倍(+100%), 普攻变为 5 连发各 Attack×22% = 110%,"
+  },
+  {
+    "Id": 102631,
+    "Key": "",
+    "Effects": [
+      1026311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "三连发"
+  },
+  {
+    "Id": 102721,
+    "Key": "",
+    "Effects": [
+      1027211,
+      1027212
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "获得30%暴击率, 持续6s."
+  },
+  {
+    "Id": 102831,
+    "Key": "",
+    "Effects": [
+      1028311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "无法吃到攻速加成 附带穿甲"
+  },
+  {
+    "Id": 102921,
+    "Key": "",
+    "Effects": [
+      1029211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "召唤 4 个强化玩具小兵, 同时全队 +20% Attack, 持续 6s。"
+  },
+  {
+    "Id": 102931,
+    "Key": "",
+    "Effects": [
+      1029311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "玩具小兵死亡时, 为周围 3m 友方回复 8% 最大HP。"
+  },
+  {
+    "Id": 103031,
+    "Key": "",
+    "Effects": [
+      1030311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "每 3s 恢复 2% 最大HP。"
+  },
+  {
+    "Id": 103131,
+    "Key": "",
+    "Effects": [
+      1031311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "闪避 闪避充能 成功闪避为下次攻击附带伤害 可叠层"
+  },
+  {
+    "Id": 103231,
+    "Key": "",
+    "Effects": [
+      1032311,
+      1032312,
+      1032313,
+      1032314
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "战利品达到 10 层时, 普攻获得 30% 溅射伤害。"
+  },
+  {
+    "Id": 103331,
+    "Key": "",
+    "Effects": [
+      1033311,
+      1033312
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 0,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "奥术充能被动."
+  },
+  {
+    "Id": 103431,
+    "Key": "",
+    "Effects": [
+      1034311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "Magic+12%, EffectHit+10."
+  },
+  {
+    "Id": 103531,
+    "Key": "",
+    "Effects": [
+      1035311,
+      1035312,
+      1035313
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "敌方单位死亡时获得灵魂吞噬, 最多5层."
+  },
+  {
+    "Id": 103631,
+    "Key": "",
+    "Effects": [
+      1036311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 0,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "魔药大师被动."
+  },
+  {
+    "Id": 103721,
+    "Key": "",
+    "Effects": [
+      1037211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "展开全知之书 6s: 全队 +20% Magic +20% Attack,"
+  },
+  {
+    "Id": 103731,
+    "Key": "",
+    "Effects": [
+      1037311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "免疫负面buff"
+  },
+  {
+    "Id": 103831,
+    "Key": "",
+    "Effects": [
+      1038311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "Magic+12%, EffectHit+15."
+  },
+  {
+    "Id": 103922,
+    "Key": "",
+    "Effects": [
+      1039221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "弹奏激昂乐章 4s: 全队 +25% 攻速 +20% MoveSpeed, 每秒回复 Magic×40% HP。"
+  },
+  {
+    "Id": 103931,
+    "Key": "",
+    "Effects": [
+      1039311,
+      1039312,
+      1039313,
+      1039314
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "保存音符并在终曲时兑现."
+  },
+  {
+    "Id": 104031,
+    "Key": "",
+    "Effects": [
+      1040311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "怒姿态下 +20% Magic, 愈姿态下 +30% 治疗效果。"
+  },
+  {
+    "Id": 104231,
+    "Key": "",
+    "Effects": [
+      1042311,
+      1042312,
+      1042313,
+      1042314,
+      1042315,
+      1042316
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "保存补给并在消耗时兑现. 击杀或助攻时增加1层."
+  },
+  {
+    "Id": 104331,
+    "Key": "",
+    "Effects": [
+      1043311,
+      1043312
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "开战时赋予改命, 并为全队挂载首次50%生命阈值救援."
+  },
+  {
+    "Id": 104422,
+    "Key": "",
+    "Effects": [
+      1044221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "在 6m 内召唤圣水池(4m 范围, 持续 8s): 池内友方每秒回复 Magic×60% HP + 免疫控制。"
+  },
+  {
+    "Id": 104431,
+    "Key": "",
+    "Effects": [
+      1044311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "治疗效果增加"
+  },
+  {
+    "Id": 104521,
+    "Key": "",
+    "Effects": [
+      1045211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "全队获得25%最大HP护盾, 持续5s."
+  },
+  {
+    "Id": 104522,
+    "Key": "",
+    "Effects": [
+      1045221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "护盾期间免疫负面Buff, 持续5s."
+  },
+  {
+    "Id": 104531,
+    "Key": "",
+    "Effects": [
+      1045311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "战斗开始后为全队施加英雄守望."
+  },
+  {
+    "Id": 104631,
+    "Key": "",
+    "Effects": [
+      1046311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "为确定性随机选择的2个队友分摊30%伤害."
+  },
+  {
+    "Id": 104731,
+    "Key": "",
+    "Effects": [
+      1047311,
+      1047312,
+      1047313,
+      1047314
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "生命种子容器, 最多5层."
+  },
+  {
+    "Id": 101332,
+    "Key": "",
+    "Effects": [
+      1013321
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 5,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 4,
+    "Mutes": [],
+    "Desc": "流血, 每秒受到 Attack×20% 物理伤害, 持续5s, 最多5层."
+  },
+  {
+    "Id": 101432,
+    "Key": "",
+    "Effects": [
+      1014321
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "Armor+25%与15%穿甲, 持续6s."
+  },
+  {
+    "Id": 101812,
+    "Key": "",
+    "Effects": [
+      1018121
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 5,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 4,
+    "Mutes": [],
+    "Desc": "中毒, 每秒造成目标最大HP×1%的真实伤害, 持续2s, 最多5层."
+  },
+  {
+    "Id": 104121,
+    "Key": "",
+    "Effects": [
+      1041211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "最大HP护盾, 持续5秒."
+  },
+  {
+    "Id": 104122,
+    "Key": "",
+    "Effects": [
+      1041221,
+      1041222,
+      1041223,
+      1041224,
+      1041225
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "礼物容器, 最多5层. 护盾破裂时增加1层."
+  },
+  {
+    "Id": 104321,
+    "Key": "",
+    "Effects": [
+      1043211
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "受到伤害降低15%, 持续6s."
+  },
+  {
+    "Id": 104621,
+    "Key": "",
+    "Effects": [
+      1046211,
+      1046212
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "最大HP×30%的护盾和20%减伤, 持续6s."
+  },
+  {
+    "Id": 101032,
+    "Key": "",
+    "Effects": [
+      1010321
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "首次攻击每个目标造成当前HP×10%额外伤害, 6s后重置."
+  },
+  {
+    "Id": 104632,
+    "Key": "",
+    "Effects": [
+      1046321
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "由克兰克分摊30%伤害."
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "Effects": [
+      100031
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "15%最大HP护盾."
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "Effects": [
+      100041
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "冻结1s."
+  },
+  {
+    "Id": 910211,
+    "Key": "",
+    "Effects": [
+      9102111
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "由来源单位在生命高于50%时分摊25%伤害."
+  },
+  {
+    "Id": 101912,
+    "Key": "",
+    "Effects": [
+      1019121
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "影印, 持续8秒."
+  },
+  {
+    "Id": 101933,
+    "Key": "",
+    "Effects": [
+      1019331
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "强化下一次平A."
+  },
+  {
+    "Id": 102512,
+    "Key": "",
+    "Effects": [
+      1025121,
+      1025122
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "专注标记, 最多5层."
+  },
+  {
+    "Id": 103612,
+    "Key": "",
+    "Effects": [
+      1036121,
+      1036122
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "魔药诅咒不叠层, 再次施加刷新6秒持续时间."
+  },
+  {
+    "Id": 100112,
+    "Key": "",
+    "Effects": [
+      1001121
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "最大HP×4%的护盾, 持续3s."
+  },
+  {
+    "Id": 102412,
+    "Key": "",
+    "Effects": [
+      1024121,
+      1024122,
+      1024123
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "星印最多5层, 每层提高承伤4%, 满层额外10%."
+  },
+  {
+    "Id": 102423,
+    "Key": "",
+    "Effects": [
+      1024231
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "光剑模式6s, 普攻替换为近战横扫."
+  },
+  {
+    "Id": 104312,
+    "Key": "",
+    "Effects": [
+      1043121,
+      1043122
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "命运印记提高受治疗效果并立即治疗."
+  },
+  {
+    "Id": 104332,
+    "Key": "",
+    "Effects": [
+      1043321,
+      1043322,
+      1043323
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "一次性濒死保护, 触发后恢复生命并获得印记."
+  },
+  {
+    "Id": 104532,
+    "Key": "",
+    "Effects": [
+      1045321,
+      1045322
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "单次伤害上限为最大HP的30%, 触发时获得救援护盾."
+  },
+  {
+    "Id": 102431,
+    "Key": "",
+    "Effects": [
+      1024311
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "星际战士提高命中和攻速."
+  },
+  {
+    "Id": 101112,
+    "Key": "",
+    "Effects": [
+      1011121
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "试炼印记使目标受到伤害提高12%."
+  },
+  {
+    "Id": 101133,
+    "Key": "",
+    "Effects": [
+      1011331
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "Attack降低20%, 持续6秒."
+  },
+  {
+    "Id": 102212,
+    "Key": "",
+    "Effects": [
+      1022121
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "猎物印记降低Armor和Resist 15%."
+  },
+  {
+    "Id": 103822,
+    "Key": "",
+    "Effects": [
+      1038221
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "眩晕2秒."
+  },
+  {
+    "Id": 103824,
+    "Key": "",
+    "Effects": [
+      1038241
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "眩晕1秒."
+  },
+  {
+    "Id": 104222,
+    "Key": "",
+    "Effects": [
+      1042221
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "MoveSpeed+20%, 能量获取+20%, 持续6秒."
+  },
+  {
+    "Id": 100832,
+    "Key": "",
+    "Effects": [
+      1008321
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "友方能量下降时由机器人获得核心充能."
+  },
+  {
+    "Id": 103412,
+    "Key": "",
+    "Effects": [
+      1034121,
+      1034122,
+      1034123
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "腐蚀最多5层, 被祭坛消耗."
+  },
+  {
+    "Id": 103932,
+    "Key": "",
+    "Effects": [
+      1039321
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "每3次普攻为旋律之熊增加音符."
+  },
+  {
+    "Id": 103314,
+    "Key": "",
+    "Effects": [
+      1033141
+    ],
+    "Purpose": 0,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 0,
+    "CanBreak": 0,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "奥术观察, 目标能量降至0时为来源法师充能, 持续8秒."
+  },
+  {
+    "Id": 104132,
+    "Key": "",
+    "Effects": [
+      1041321,
+      1041322
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 0,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "开战后为全队准备礼物容器和初始礼物."
+  },
+  {
+    "Id": 104335,
+    "Key": "",
+    "Effects": [
+      1043351,
+      1043352
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 0,
+    "CanBreak": 1,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "生命首次跌至50%时获得命运印记与治疗."
+  },
+  {
+    "Id": 104512,
+    "Key": "",
+    "Effects": [
+      1045121
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "单次大伤保护触发后获得12%最大HP救援护盾, 持续5秒."
+  },
+  {
+    "Id": 100214,
+    "Key": "",
+    "Effects": [
+      1002141
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "石甲震击造成眩晕0.75秒."
+  },
+  {
+    "Id": 100232,
+    "Key": "",
+    "Effects": [
+      1002321,
+      1002322,
+      1002323,
+      1002324
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "生命首次跌至70%时崩裂的石甲."
+  },
+  {
+    "Id": 100233,
+    "Key": "",
+    "Effects": [
+      1002331,
+      1002332,
+      1002333,
+      1002334
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "生命首次跌至40%时崩裂的石甲."
+  },
+  {
+    "Id": 100432,
+    "Key": "",
+    "Effects": [
+      1004321
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "信仰守护使Armor和Resist提高12%, 持续4秒."
+  },
+  {
+    "Id": 100612,
+    "Key": "",
+    "Effects": [
+      1006121
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "霜痕使攻速降低15%, 移速降低20%, 持续5秒."
+  },
+  {
+    "Id": 102032,
+    "Key": "",
+    "Effects": [
+      1020321
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "燃烧不叠层, 重复施加刷新2s持续时间."
+  }
+]

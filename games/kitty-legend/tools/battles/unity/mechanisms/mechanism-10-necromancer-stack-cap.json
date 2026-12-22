@@ -1,0 +1,34 @@
+{
+  "Description": "验证死灵法师灵魂吞噬最多投影5层Magic加成.",
+  "Scenario": {
+    "ModeType": 1,
+    "DungeonId": 0,
+    "Seed": 1035051,
+    "FormationType": 1,
+    "MaxDuration": 12,
+    "SurvivalStageId": 0,
+    "Units": [
+      { "FactionId": 1, "AiProfile": 1, "TemplateId": 1035, "Level": 40, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "0|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 1, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 1, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1.2|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 1, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1.4|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 1, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1.6|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 1, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1.8|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 1, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "2|0|0" }
+    ]
+  },
+  "SetupBuffs": [
+    { "TargetUnitIndex": 0, "GeneratorUnitIndex": 0, "BuffId": 990004 },
+    { "TargetUnitIndex": 1, "GeneratorUnitIndex": 1, "BuffId": 990002 },
+    { "TargetUnitIndex": 2, "GeneratorUnitIndex": 2, "BuffId": 990002 },
+    { "TargetUnitIndex": 3, "GeneratorUnitIndex": 3, "BuffId": 990002 },
+    { "TargetUnitIndex": 4, "GeneratorUnitIndex": 4, "BuffId": 990002 },
+    { "TargetUnitIndex": 5, "GeneratorUnitIndex": 5, "BuffId": 990002 },
+    { "TargetUnitIndex": 6, "GeneratorUnitIndex": 6, "BuffId": 990002 }
+  ],
+  "Expectations": [
+    { "Name": "六名敌方单位全部死亡", "EventType": "UnitDied", "MinCount": 6 },
+    { "Name": "六次敌方死亡均执行层数操作", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 0, "ImpactId": 103532, "MinCount": 6, "MaxCount": 6 },
+    { "Name": "Magic加成最多投影5次", "EventType": "AttributeChanged", "TargetUnitIndex": 0, "AttributeKey": "Magic", "ValueChange": "Increase", "MinCount": 5, "MaxCount": 5 }
+  ]
+}

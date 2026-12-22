@@ -1,0 +1,629 @@
+[
+  {
+    "id": 1001,
+    "model": "knight/Knight.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "knight/shield_badge.gltf"
+      },
+      {
+        "side": "r",
+        "file": "knight/sword_1handed.gltf"
+      }
+    ],
+    "large": false,
+    "style": 1
+  },
+  {
+    "id": 1002,
+    "model": "golem/Skeleton_Golem.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "golem/Skeleton_Mace_Large.gltf"
+      },
+      {
+        "side": "r",
+        "file": "golem/Skeleton_Golem_Axe_Large.gltf"
+      }
+    ],
+    "large": true,
+    "style": 4
+  },
+  {
+    "id": 1003,
+    "model": "survivalist/Survivalist.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "survivalist/ballistic_shield_A.gltf"
+      },
+      {
+        "side": "r",
+        "file": "survivalist/shotgun.gltf"
+      }
+    ],
+    "large": false,
+    "style": 10
+  },
+  {
+    "id": 1004,
+    "model": "paladin-with-helmet/Paladin_with_Helmet.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "paladin-with-helmet/paladin_shield.gltf"
+      },
+      {
+        "side": "r",
+        "file": "paladin-with-helmet/paladin_hammer.gltf"
+      }
+    ],
+    "large": false,
+    "style": 1
+  },
+  {
+    "id": 1005,
+    "model": "blackknight/BlackKnight.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "blackknight/BlackKnight_Shield_Large.gltf"
+      },
+      {
+        "side": "r",
+        "file": "blackknight/BlackKnight_Sword_Large.gltf"
+      }
+    ],
+    "large": true,
+    "style": 1
+  },
+  {
+    "id": 1006,
+    "model": "frostgolem/FrostGolem.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "frostgolem/FrostGolem_Axe_Large.gltf"
+      }
+    ],
+    "large": true,
+    "style": 3
+  },
+  {
+    "id": 1007,
+    "model": "monstrosity/Monstrosity.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "monstrosity/Monstrosity_BarndoorShield_Large.gltf"
+      },
+      {
+        "side": "r",
+        "file": "monstrosity/Monstrosity_Pitchfork_Large.gltf"
+      }
+    ],
+    "large": true,
+    "style": 1
+  },
+  {
+    "id": 1008,
+    "model": "robot-one/Robot_One.glb",
+    "hands": [],
+    "large": false,
+    "style": 11
+  },
+  {
+    "id": 1009,
+    "model": "barbarian/Barbarian.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "barbarian/shield_round_barbarian.gltf"
+      },
+      {
+        "side": "r",
+        "file": "barbarian/axe_1handed.gltf"
+      }
+    ],
+    "large": false,
+    "style": 1
+  },
+  {
+    "id": 1010,
+    "model": "warrior/Skeleton_Warrior.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "warrior/Skeleton_Shield_Large_A.gltf"
+      },
+      {
+        "side": "r",
+        "file": "warrior/Skeleton_Axe.gltf"
+      }
+    ],
+    "large": false,
+    "style": 1
+  },
+  {
+    "id": 1011,
+    "model": "minion/Skeleton_Minion.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "minion/Skeleton_Blade.gltf"
+      }
+    ],
+    "large": false,
+    "style": 2
+  },
+  {
+    "id": 1012,
+    "model": "werewolf-man/Werewolf_Man.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "werewolf-man/axe.gltf"
+      }
+    ],
+    "large": false,
+    "style": 2
+  },
+  {
+    "id": 1013,
+    "model": "combatmech/CombatMech.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "combatmech/CombatMech_Axe.gltf"
+      },
+      {
+        "side": "r",
+        "file": "combatmech/CombatMech_Minigun.gltf"
+      }
+    ],
+    "large": false,
+    "style": 11
+  },
+  {
+    "id": 1014,
+    "model": "orcbrute/OrcBrute.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "orcbrute/Orc_Banner_Large.gltf"
+      },
+      {
+        "side": "r",
+        "file": "orcbrute/Orc_Axe_Large.gltf"
+      }
+    ],
+    "large": true,
+    "style": 3
+  },
+  {
+    "id": 1015,
+    "model": "vampire/Vampire.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "vampire/Vampire_Goblet.gltf"
+      },
+      {
+        "side": "r",
+        "file": "vampire/Vampire_Sword.gltf"
+      }
+    ],
+    "large": false,
+    "style": 2
+  },
+  {
+    "id": 1016,
+    "model": "4gtn/4GTN.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "4gtn/4GTN_Katana.gltf"
+      }
+    ],
+    "large": true,
+    "style": 3
+  },
+  {
+    "id": 1017,
+    "model": "rogue/Rogue.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "rogue/dagger.gltf"
+      },
+      {
+        "side": "r",
+        "file": "rogue/dagger.gltf"
+      }
+    ],
+    "large": false,
+    "style": 4
+  },
+  {
+    "id": 1018,
+    "model": "skeleton-rogue/Skeleton_Rogue.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "skeleton-rogue/Skeleton_Crossbow.gltf"
+      }
+    ],
+    "large": false,
+    "style": 7
+  },
+  {
+    "id": 1019,
+    "model": "ninja/Ninja.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "ninja/Ninja_Shuriken.gltf"
+      },
+      {
+        "side": "r",
+        "file": "ninja/Ninja_Katana.gltf"
+      }
+    ],
+    "large": false,
+    "style": 2
+  },
+  {
+    "id": 1020,
+    "model": "tiefling/Tiefling.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "tiefling/Tiefling_Sword.gltf"
+      },
+      {
+        "side": "r",
+        "file": "tiefling/Tiefling_Sword.gltf"
+      }
+    ],
+    "large": false,
+    "style": 4
+  },
+  {
+    "id": 1021,
+    "model": "orcraider/OrcRaider.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "orcraider/Orc_Club.gltf.glb"
+      },
+      {
+        "side": "r",
+        "file": "orcraider/Orc_Axe.gltf.glb"
+      }
+    ],
+    "large": false,
+    "style": 4
+  },
+  {
+    "id": 1022,
+    "model": "caveman/Caveman.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "caveman/Caveman_Spear.gltf"
+      }
+    ],
+    "large": false,
+    "style": 3
+  },
+  {
+    "id": 1023,
+    "model": "clown/Clown.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "clown/clown_ball.gltf"
+      },
+      {
+        "side": "r",
+        "file": "clown/clown_hammer.gltf"
+      }
+    ],
+    "large": false,
+    "style": 2
+  },
+  {
+    "id": 1024,
+    "model": "spaceranger/SpaceRanger.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "spaceranger/SpaceRanger_Blade.gltf"
+      },
+      {
+        "side": "r",
+        "file": "spaceranger/SpaceRanger_Rifle.gltf"
+      }
+    ],
+    "large": false,
+    "style": 10
+  },
+  {
+    "id": 1025,
+    "model": "ranger/Ranger.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "ranger/bow_withString.gltf"
+      }
+    ],
+    "large": false,
+    "style": 5
+  },
+  {
+    "id": 1026,
+    "model": "actionfigure/ActionFigure.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "actionfigure/Grenade.gltf"
+      },
+      {
+        "side": "r",
+        "file": "actionfigure/Gun.gltf"
+      }
+    ],
+    "large": false,
+    "style": 10
+  },
+  {
+    "id": 1027,
+    "model": "driver/Driver.glb",
+    "hands": [],
+    "large": false,
+    "style": 11
+  },
+  {
+    "id": 1028,
+    "model": "marksman/Marksman.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "marksman/Marksman_Rifle.gltf"
+      }
+    ],
+    "large": false,
+    "style": 10
+  },
+  {
+    "id": 1029,
+    "model": "toysoldier/ToySoldier.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "toysoldier/ToySoldier_Trumpet.gltf"
+      },
+      {
+        "side": "r",
+        "file": "toysoldier/ToySoldier_Rifle.gltf"
+      }
+    ],
+    "large": false,
+    "style": 10
+  },
+  {
+    "id": 1030,
+    "model": "plantwarrior/PlantWarrior.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "plantwarrior/PlantWarrior_Bow_withString.gltf"
+      }
+    ],
+    "large": false,
+    "style": 5
+  },
+  {
+    "id": 1031,
+    "model": "avianswordsman/AvianSwordsman.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "avianswordsman/AvianSwordsman_Sword.gltf"
+      }
+    ],
+    "large": false,
+    "style": 2
+  },
+  {
+    "id": 1032,
+    "model": "hoarder/Hoarder.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "hoarder/Hoarder_Sword.gltf"
+      }
+    ],
+    "large": false,
+    "style": 2
+  },
+  {
+    "id": 1033,
+    "model": "wizard/Mage.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "wizard/spellbook_closed.gltf"
+      },
+      {
+        "side": "r",
+        "file": "wizard/staff.gltf"
+      }
+    ],
+    "large": false,
+    "style": 8
+  },
+  {
+    "id": 1034,
+    "model": "mage/Skeleton_Mage.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "mage/Skeleton_Staff.gltf"
+      }
+    ],
+    "large": false,
+    "style": 8
+  },
+  {
+    "id": 1035,
+    "model": "necromancer/Necromancer.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "necromancer/Skeleton_Scythe.gltf"
+      }
+    ],
+    "large": false,
+    "style": 8
+  },
+  {
+    "id": 1036,
+    "model": "witch/Witch.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "witch/Broom.gltf"
+      }
+    ],
+    "large": false,
+    "style": 8
+  },
+  {
+    "id": 1037,
+    "model": "lorekeeper/Lorekeeper.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "lorekeeper/Lorekeeper_Tome.gltf"
+      },
+      {
+        "side": "r",
+        "file": "lorekeeper/Lorekeeper_Staff.gltf"
+      }
+    ],
+    "large": false,
+    "style": 8
+  },
+  {
+    "id": 1038,
+    "model": "magicalgirl/MagicalGirl.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "magicalgirl/MagicalGirl_Wand.gltf"
+      }
+    ],
+    "large": false,
+    "style": 9
+  },
+  {
+    "id": 1039,
+    "model": "animatronic-normal/Animatronic_Normal.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "animatronic-normal/Guitar.gltf"
+      }
+    ],
+    "large": false,
+    "style": 11
+  },
+  {
+    "id": 1040,
+    "model": "druid/Druid.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "druid/druid_staff.gltf"
+      }
+    ],
+    "large": false,
+    "style": 8
+  },
+  {
+    "id": 1041,
+    "model": "helper-a/Helper_A.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "helper-a/Hammer.gltf"
+      }
+    ],
+    "large": false,
+    "style": 11
+  },
+  {
+    "id": 1042,
+    "model": "hiker/Hiker.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "hiker/Waterbottle.gltf"
+      }
+    ],
+    "large": false,
+    "style": 11
+  },
+  {
+    "id": 1043,
+    "model": "protagonist-a/Protagonist_A.glb",
+    "hands": [],
+    "large": false,
+    "style": 0
+  },
+  {
+    "id": 1044,
+    "model": "cleric/Cleric.glb",
+    "hands": [
+      {
+        "side": "l",
+        "file": "cleric/Cleric_Shield.gltf"
+      },
+      {
+        "side": "r",
+        "file": "cleric/Cleric_Mace.gltf"
+      }
+    ],
+    "large": false,
+    "style": 1
+  },
+  {
+    "id": 1045,
+    "model": "superhero/Superhero.glb",
+    "hands": [],
+    "large": false,
+    "style": 0
+  },
+  {
+    "id": 1046,
+    "model": "clanker/Clanker.glb",
+    "hands": [],
+    "large": true,
+    "style": 11
+  },
+  {
+    "id": 1047,
+    "model": "farmer-a/Farmer_A.glb",
+    "hands": [
+      {
+        "side": "r",
+        "file": "farmer-a/pitchfork.gltf"
+      }
+    ],
+    "large": false,
+    "style": 3
+  }
+]

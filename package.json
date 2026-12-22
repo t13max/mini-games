@@ -14,6 +14,12 @@
     "dev": "vite",
     "cli": "node platform/cli/index.js",
     "test": "vitest run",
+    "kitty:format": "npm run format --workspace games/kitty-legend --",
+    "kitty:format:check": "npm run format:check --workspace games/kitty-legend --",
+    "kitty:check": "npm run kitty:format:check && npm run lint --workspace games/kitty-legend && vue-tsc -p games/kitty-legend && vitest run games/kitty-legend",
+    "kitty:tables:check": "node --import tsx games/kitty-legend/tools/tables/main.ts check",
+    "kitty:tables:export": "node --import tsx games/kitty-legend/tools/tables/main.ts export",
+    "kitty:preview-check": "node --import tsx games/kitty-legend/tools/verification/check-preview.ts",
     "build": "vite build",
     "build:web": "vite build",
     "preview": "vite preview",
@@ -23,8 +29,11 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "vite": "^7.0.0",
+    "@types/node": "^22.20.8",
     "@vitejs/plugin-vue": "^6.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0",
     "vitest": "^4.0.0"
   }
 }

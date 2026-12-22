@@ -1,0 +1,13 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "shop_rule",
+    "RefreshCostItemId": 10001,
+    "DailyRefreshLimit": 3,
+    "RefreshCosts": [
+      1000,
+      2000,
+      4000
+    ]
+  }
+]

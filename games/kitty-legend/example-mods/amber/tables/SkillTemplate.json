@@ -1,0 +1,24 @@
+[
+  {
+    "Id": 10011,
+    "Key": "game:hero_1_common",
+    "Name": "琥珀盾击",
+    "Type": 1,
+    "Impacts": [
+      100111,
+      100112
+    ],
+    "TriggerEvery": 0,
+    "TriggerImpacts": [],
+    "CastTime": 0.57414,
+    "Cooldown": 0,
+    "UnlockStage": 0,
+    "ProjectileId": 0,
+    "Desc": "造成Attack×100%物理伤害, 并获得自身最大HP×4%的护盾, 持续3s.",
+    "AnimationType": 1,
+    "AnimationVariant": 1,
+    "RecoveryTime": 1.092527,
+    "CastEffect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
+    "CastEffectScale": 0.65
+  }
+]

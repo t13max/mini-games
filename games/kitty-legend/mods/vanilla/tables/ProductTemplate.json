@@ -1,0 +1,1129 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "RewardId": 40001,
+    "Slot": 1,
+    "Weight": 100,
+    "CostItemId": 10001,
+    "CostCount": 1500,
+    "BuyCount": 3,
+    "DailyBuyLimit": 3,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "体力药剂",
+    "Desc": "购买 体力药剂."
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "RewardId": 40002,
+    "Slot": 2,
+    "Weight": 100,
+    "CostItemId": 10001,
+    "CostCount": 5000,
+    "BuyCount": 3,
+    "DailyBuyLimit": 3,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "强化石包",
+    "Desc": "购买 强化石包."
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "RewardId": 40003,
+    "Slot": 3,
+    "Weight": 15,
+    "CostItemId": 10001,
+    "CostCount": 4000,
+    "BuyCount": 2,
+    "DailyBuyLimit": 2,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "进化素材1",
+    "Desc": "购买 进化素材1."
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "RewardId": 40004,
+    "Slot": 3,
+    "Weight": 8,
+    "CostItemId": 10001,
+    "CostCount": 8000,
+    "BuyCount": 2,
+    "DailyBuyLimit": 2,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "觉醒素材1",
+    "Desc": "购买 觉醒素材1."
+  },
+  {
+    "Id": 10005,
+    "Key": "",
+    "RewardId": 40005,
+    "Slot": 3,
+    "Weight": 15,
+    "CostItemId": 10001,
+    "CostCount": 4000,
+    "BuyCount": 2,
+    "DailyBuyLimit": 2,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "进化素材2",
+    "Desc": "购买 进化素材2."
+  },
+  {
+    "Id": 10006,
+    "Key": "",
+    "RewardId": 40006,
+    "Slot": 3,
+    "Weight": 8,
+    "CostItemId": 10001,
+    "CostCount": 8000,
+    "BuyCount": 2,
+    "DailyBuyLimit": 2,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "觉醒素材2",
+    "Desc": "购买 觉醒素材2."
+  },
+  {
+    "Id": 10007,
+    "Key": "",
+    "RewardId": 40007,
+    "Slot": 3,
+    "Weight": 15,
+    "CostItemId": 10001,
+    "CostCount": 4000,
+    "BuyCount": 2,
+    "DailyBuyLimit": 2,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "进化素材3",
+    "Desc": "购买 进化素材3."
+  },
+  {
+    "Id": 10008,
+    "Key": "",
+    "RewardId": 40008,
+    "Slot": 3,
+    "Weight": 8,
+    "CostItemId": 10001,
+    "CostCount": 8000,
+    "BuyCount": 2,
+    "DailyBuyLimit": 2,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "觉醒素材3",
+    "Desc": "购买 觉醒素材3."
+  },
+  {
+    "Id": 10009,
+    "Key": "",
+    "RewardId": 40009,
+    "Slot": 3,
+    "Weight": 15,
+    "CostItemId": 10001,
+    "CostCount": 4000,
+    "BuyCount": 2,
+    "DailyBuyLimit": 2,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "进化素材4",
+    "Desc": "购买 进化素材4."
+  },
+  {
+    "Id": 10010,
+    "Key": "",
+    "RewardId": 40010,
+    "Slot": 3,
+    "Weight": 8,
+    "CostItemId": 10001,
+    "CostCount": 8000,
+    "BuyCount": 2,
+    "DailyBuyLimit": 2,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "觉醒素材4",
+    "Desc": "购买 觉醒素材4."
+  },
+  {
+    "Id": 10011,
+    "Key": "",
+    "RewardId": 40011,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "嗜血装备",
+    "Desc": "购买 嗜血装备."
+  },
+  {
+    "Id": 10012,
+    "Key": "",
+    "RewardId": 40012,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "暴风装备",
+    "Desc": "购买 暴风装备."
+  },
+  {
+    "Id": 10013,
+    "Key": "",
+    "RewardId": 40013,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "狂战装备",
+    "Desc": "购买 狂战装备."
+  },
+  {
+    "Id": 10014,
+    "Key": "",
+    "RewardId": 40014,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "奥术装备",
+    "Desc": "购买 奥术装备."
+  },
+  {
+    "Id": 10015,
+    "Key": "",
+    "RewardId": 40015,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "坚壁装备",
+    "Desc": "购买 坚壁装备."
+  },
+  {
+    "Id": 10016,
+    "Key": "",
+    "RewardId": 40016,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "庇护装备",
+    "Desc": "购买 庇护装备."
+  },
+  {
+    "Id": 10017,
+    "Key": "",
+    "RewardId": 40017,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "疾风装备",
+    "Desc": "购买 疾风装备."
+  },
+  {
+    "Id": 10018,
+    "Key": "",
+    "RewardId": 40018,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "鹰眼装备",
+    "Desc": "购买 鹰眼装备."
+  },
+  {
+    "Id": 10019,
+    "Key": "",
+    "RewardId": 40019,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "幻影装备",
+    "Desc": "购买 幻影装备."
+  },
+  {
+    "Id": 10020,
+    "Key": "",
+    "RewardId": 40020,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "咒术装备",
+    "Desc": "购买 咒术装备."
+  },
+  {
+    "Id": 10021,
+    "Key": "",
+    "RewardId": 40021,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "净化装备",
+    "Desc": "购买 净化装备."
+  },
+  {
+    "Id": 10022,
+    "Key": "",
+    "RewardId": 40022,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "破甲装备",
+    "Desc": "购买 破甲装备."
+  },
+  {
+    "Id": 10023,
+    "Key": "",
+    "RewardId": 40023,
+    "Slot": 5,
+    "Weight": 10,
+    "CostItemId": 10001,
+    "CostCount": 12000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "穿透装备",
+    "Desc": "购买 穿透装备."
+  },
+  {
+    "Id": 10024,
+    "Key": "",
+    "RewardId": 40024,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "血核铠",
+    "Desc": "购买 血核铠."
+  },
+  {
+    "Id": 10025,
+    "Key": "",
+    "RewardId": 40025,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "叠层剑",
+    "Desc": "购买 叠层剑."
+  },
+  {
+    "Id": 10026,
+    "Key": "",
+    "RewardId": 40026,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "叠层书",
+    "Desc": "购买 叠层书."
+  },
+  {
+    "Id": 10027,
+    "Key": "",
+    "RewardId": 40027,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "追残弩",
+    "Desc": "购买 追残弩."
+  },
+  {
+    "Id": 10028,
+    "Key": "",
+    "RewardId": 40028,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "鬼刀",
+    "Desc": "购买 鬼刀."
+  },
+  {
+    "Id": 10029,
+    "Key": "",
+    "RewardId": 40029,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "电刀",
+    "Desc": "购买 电刀."
+  },
+  {
+    "Id": 10030,
+    "Key": "",
+    "RewardId": 40030,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "溅射斧",
+    "Desc": "购买 溅射斧."
+  },
+  {
+    "Id": 10031,
+    "Key": "",
+    "RewardId": 40031,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "分裂弓",
+    "Desc": "购买 分裂弓."
+  },
+  {
+    "Id": 10032,
+    "Key": "",
+    "RewardId": 40032,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "特效刀",
+    "Desc": "购买 特效刀."
+  },
+  {
+    "Id": 10033,
+    "Key": "",
+    "RewardId": 40033,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "K头者",
+    "Desc": "购买 K头者."
+  },
+  {
+    "Id": 10034,
+    "Key": "",
+    "RewardId": 40034,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "残焰",
+    "Desc": "购买 残焰."
+  },
+  {
+    "Id": 10035,
+    "Key": "",
+    "RewardId": 40035,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "灼烧面具",
+    "Desc": "购买 灼烧面具."
+  },
+  {
+    "Id": 10036,
+    "Key": "",
+    "RewardId": 40036,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "复活甲",
+    "Desc": "购买 复活甲."
+  },
+  {
+    "Id": 10037,
+    "Key": "",
+    "RewardId": 40037,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "血手",
+    "Desc": "购买 血手."
+  },
+  {
+    "Id": 10038,
+    "Key": "",
+    "RewardId": 40038,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "绿甲",
+    "Desc": "购买 绿甲."
+  },
+  {
+    "Id": 10039,
+    "Key": "",
+    "RewardId": 40039,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "反甲",
+    "Desc": "购买 反甲."
+  },
+  {
+    "Id": 10040,
+    "Key": "",
+    "RewardId": 40040,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "防暴甲",
+    "Desc": "购买 防暴甲."
+  },
+  {
+    "Id": 10041,
+    "Key": "",
+    "RewardId": 40041,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "回血甲",
+    "Desc": "购买 回血甲."
+  },
+  {
+    "Id": 10042,
+    "Key": "",
+    "RewardId": 40042,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "法盾",
+    "Desc": "购买 法盾."
+  },
+  {
+    "Id": 10043,
+    "Key": "",
+    "RewardId": 40043,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "双抗甲",
+    "Desc": "购买 双抗甲."
+  },
+  {
+    "Id": 10044,
+    "Key": "",
+    "RewardId": 40044,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "分伤契",
+    "Desc": "购买 分伤契."
+  },
+  {
+    "Id": 10045,
+    "Key": "",
+    "RewardId": 40045,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "挨打回能",
+    "Desc": "购买 挨打回能."
+  },
+  {
+    "Id": 10046,
+    "Key": "",
+    "RewardId": 40046,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "击杀回能",
+    "Desc": "购买 击杀回能."
+  },
+  {
+    "Id": 10047,
+    "Key": "",
+    "RewardId": 40047,
+    "Slot": 5,
+    "Weight": 5,
+    "CostItemId": 10001,
+    "CostCount": 20000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "开场削血",
+    "Desc": "购买 开场削血."
+  },
+  {
+    "Id": 10048,
+    "Key": "",
+    "RewardId": 40048,
+    "Slot": 6,
+    "Weight": 100,
+    "CostItemId": 10001,
+    "CostCount": 6000,
+    "BuyCount": 2,
+    "DailyBuyLimit": 2,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "召唤券",
+    "Desc": "购买 召唤券."
+  },
+  {
+    "Id": 10049,
+    "Key": "",
+    "RewardId": 40049,
+    "Slot": 4,
+    "Weight": 100,
+    "CostItemId": 10001,
+    "CostCount": 3000,
+    "BuyCount": 1,
+    "DailyBuyLimit": 1,
+    "PriceRates": [
+      5000,
+      8000,
+      10000
+    ],
+    "PriceRateWeights": [
+      10,
+      30,
+      60
+    ],
+    "Name": "经验胶囊包",
+    "Desc": "购买经验胶囊x60."
+  }
+]

@@ -1,0 +1,42 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "Quality": 3,
+    "MaxLevel": 30,
+    "AttrRate": 0,
+    "UpgradeCostItemId": 10016,
+    "UpgradeCostCount": 0,
+    "DuplicateStarshineCount": 1
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "Quality": 4,
+    "MaxLevel": 40,
+    "AttrRate": 15,
+    "UpgradeCostItemId": 10016,
+    "UpgradeCostCount": 3,
+    "DuplicateStarshineCount": 2
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "Quality": 5,
+    "MaxLevel": 50,
+    "AttrRate": 30,
+    "UpgradeCostItemId": 10016,
+    "UpgradeCostCount": 9,
+    "DuplicateStarshineCount": 4
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "Quality": 6,
+    "MaxLevel": 60,
+    "AttrRate": 45,
+    "UpgradeCostItemId": 10016,
+    "UpgradeCostCount": 27,
+    "DuplicateStarshineCount": 0
+  }
+]

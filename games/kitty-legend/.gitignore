@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.idea/
+*.log
+.env*
+/outputs/
+/mods/vanilla/.tables-stage-*/
+/tools/battles/reports/
+/tools/cli/Mods/
+/tools/cli/Saves/
+/tools/cli/content_registry.json

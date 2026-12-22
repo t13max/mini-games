@@ -1,0 +1,50 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "Level": 1,
+    "CoinItemId": 10001,
+    "CoinCount": 2000,
+    "MaterialItemId": 10004,
+    "MaterialCount": 2,
+    "MainRate": 15,
+    "EnhanceSubAttr": 0,
+    "SubRate": 0
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "Level": 2,
+    "CoinItemId": 10001,
+    "CoinCount": 6000,
+    "MaterialItemId": 10004,
+    "MaterialCount": 4,
+    "MainRate": 30,
+    "EnhanceSubAttr": 1,
+    "SubRate": 15
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "Level": 3,
+    "CoinItemId": 10001,
+    "CoinCount": 15000,
+    "MaterialItemId": 10004,
+    "MaterialCount": 8,
+    "MainRate": 45,
+    "EnhanceSubAttr": 0,
+    "SubRate": 15
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "Level": 4,
+    "CoinItemId": 10001,
+    "CoinCount": 40000,
+    "MaterialItemId": 10004,
+    "MaterialCount": 16,
+    "MainRate": 60,
+    "EnhanceSubAttr": 1,
+    "SubRate": 15
+  }
+]

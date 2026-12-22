@@ -43,5 +43,5 @@ export default defineConfig({
   appType: 'mpa',
   plugins: [vue(), gamePages],
   build: { rollupOptions: { input: [...entries.values()] } },
-  test: { include: ['games/**/*.test.js'] },
+  test: { include: ['games/**/*.test.{js,ts}'] },
 })

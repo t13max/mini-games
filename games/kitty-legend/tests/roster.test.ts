@@ -1,0 +1,163 @@
+import {combatCommand} from '../cli/CombatCommand.ts'
+import {prepareTraining} from '../core/combat/CombatScenario.ts'
+import {runCombat} from '../core/combat/CombatFactory.ts'
+import {expect, it} from 'vitest'
+import {GameSession} from '../core/GameSession.ts'
+import type {SaveData} from '../core/data/Datas.ts'
+import {rosterCommand} from '../cli/RosterCommand.ts'
+import {equipmentCommand} from '../cli/EquipmentCommand.ts'
+import original from './fixtures/csharp-roster.json'
+
+function start() {
+    let slots: {slots: SaveData[]} | null = null
+    const host = {
+        now: () => 1,
+        load: () => slots,
+        save: (data: unknown) => {
+            slots = structuredClone(data as typeof slots)
+        }
+    }
+    const load = () => new GameSession(host)
+    const game = load()
+    game.saves.create({name: 'Cli', seed: 42})
+    game.selectStarterUnit({templateId: 1001})
+    const reject = (message: string): never => {
+        throw Error(message)
+    }
+    const run = (command: string) => {
+        const manager = load()
+        const result = rosterCommand(command, manager, reject) ?? equipmentCommand(command, manager, reject)
+        expect(result, command).toBeTruthy()
+    }
+    return {load, run, slot: () => slots!.slots[0]!}
+}
+
+// 各组均在原版 Cli.dll shell 建档, 选骑士后执行对应命令. 每条 TS 命令都重新读档.
+const groups = [
+    [
+        'draw ten',
+        'inventory add 10002 100',
+        'draw ten',
+        'draw ten',
+        'draw ten',
+        'draw ten',
+        'draw ten',
+        'draw ten',
+        'draw ten',
+        'draw ten',
+        'draw ten',
+        'draw ten',
+        'inventory add 10005 1',
+        'draw one 10001 10005',
+        'inventory add 10015 1600',
+        'draw ten 10002 --allow-diamond'
+    ],
+    [
+        'gm execute duplicate 1 9',
+        'promote constellation 1',
+        'promote convert 1 5',
+        'promote quality 1',
+        'inventory add 10007 25',
+        'inventory add 10009 25',
+        'inventory add 10008 15',
+        'inventory add 10012 15',
+        'promote stage 1',
+        'promote stage 1',
+        'promote level 1 10'
+    ],
+    [
+        'unit create 1002',
+        'unit create 1009',
+        'unit create 1010',
+        'formation set 1 1 0:1,2:2',
+        'formation set 1 2 1:3,4:4',
+        'equip preset 10001',
+        'equip wear 1 5',
+        'accessory create 10001',
+        'accessory wear 2 6',
+        'inventory add 10003 5000',
+        'inventory add 10016 36',
+        'promote quality 1',
+        'promote level 1 45',
+        'promote quality 2',
+        'promote level 2 45',
+        'promote quality 3',
+        'promote level 3 45',
+        'promote quality 4',
+        'promote level 4 45',
+        'promote compose 10001 4,2,1,3'
+    ]
+]
+
+it.each(['121 抽与卡池切换', '升星进化觉醒与命座', '消耗开局角色合成和多队清理'].map((name, i) => ({name, i})))(
+    '$name 与原版存档一致',
+    ({i}) => {
+        const {run, slot, load} = start()
+        groups[i]!.forEach(run)
+        for (const [key, expected] of Object.entries(original[i]!))
+            expect(slot()[key as keyof SaveData], key).toEqual(expected)
+        expect(load().selectStarterUnit({templateId: 1002}).success).toBe(false)
+    }
+)
+
+it('多材料不足, 重复布阵, 非法合成和抽卡失败保持原快照', () => {
+    const {run, slot} = start()
+    run('inv add 10007 25')
+    run('inv add 10015 1600')
+    run('drw one')
+    const before = structuredClone(slot())
+    for (const command of [
+        'pro stg 1',
+        'pro con 1',
+        'pro lvl 1 41',
+        'pro cmp 10001 1,1',
+        'frm set 1 2 0:1',
+        'frm set 1 1 0:1,1:1',
+        'frm set 1 1 5:2',
+        'frm set 1 1 0:1,0:2',
+        'drw ten',
+        'drw one 10002 10005'
+    ]) {
+        expect(() => run(command), command).toThrow()
+        expect(slot()).toEqual(before)
+    }
+    run('drw ten --allow-diamond')
+    expect(slot().ItemMap[10002]).toBe(9)
+    expect(slot().ItemMap[10015]).toBeUndefined()
+})
+
+it('重复角色按初始星级转换, 六命后拒绝升命座, 移除最后一个角色后仍能读档', () => {
+    const {run, load, slot} = start()
+    run('gm exe dup 1 13')
+    run('pro cvt 1 5')
+    run('pro qua 1')
+    run('pro cvt 1 1')
+    expect(slot().ItemMap[10016]).toBe(3)
+    for (let i = 0; i < 6; i++) run('pro con 1')
+    expect(() => run('pro con 1')).toThrow('上限')
+    run('u rm 1')
+    expect(load().getOverview()?.units).toEqual([])
+    run('u new 1002 2')
+    run('frm set 1 1 0:2,4:3')
+    expect(load().getOverview()?.units).toHaveLength(2)
+})
+
+it('队伍试战保留空位和各自配装, 不改变库存或随机进度', () => {
+    const {run, load, slot} = start()
+    run('u new 1002')
+    run('eq pre 10001 2')
+    run('eq put 1 3')
+    run('eq put 2 4')
+    run('frm set 1 1 0:2,3:1')
+    const before = structuredClone(slot())
+    const team = load().roster.getTeamLoadout({type: 1, teamIndex: 1})!
+    const {request, tables} = prepareTraining(team)
+    expect(request.Units).toHaveLength(4)
+    expect(request.Units[0]).toMatchObject({TemplateId: 1002, Position: '1|0|-4.5', EquipPresetIds: [-4]})
+    expect(request.Units[1]).toMatchObject({TemplateId: 1001, Position: '2|0|-6.5', EquipPresetIds: [-3]})
+    expect(JSON.parse(combatCommand(['combat', 'team', '1', '1', '--json'], undefined, load()))).toEqual(
+        runCombat(request, tables)
+    )
+    expect(() => combatCommand(['combat', 'team', '1', '2'], undefined, load())).toThrow('队伍为空')
+    expect(slot()).toEqual(before)
+})

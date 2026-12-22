@@ -1,0 +1,11 @@
+{
+  "id": "vanilla",
+  "name": "Kitty Legend Vanilla",
+  "version": "1.0.0",
+  "author": "Kitty Legend",
+  "assembly": "",
+  "namespace": "game",
+  "dependencies": [],
+  "loadOrder": -100000,
+  "description": "内置基础游戏内容"
+}

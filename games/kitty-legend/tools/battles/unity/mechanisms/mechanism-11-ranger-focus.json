@@ -1,0 +1,26 @@
+{
+  "Description": "验证游侠平A施加并叠加专注, 大招命中后清除专注.",
+  "Scenario": {
+    "ModeType": 1,
+    "DungeonId": 0,
+    "Seed": 1025051,
+    "FormationType": 1,
+    "MaxDuration": 10,
+    "SurvivalStageId": 0,
+    "Units": [
+      { "FactionId": 1, "AiProfile": 1, "TemplateId": 1025, "Level": 20, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "0|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 60, "Quality": 2, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "4|0|0" }
+    ]
+  },
+  "SetupBuffs": [
+    { "TargetUnitIndex": 0, "GeneratorUnitIndex": 0, "BuffId": 990001 },
+    { "TargetUnitIndex": 0, "GeneratorUnitIndex": 0, "BuffId": 990004 },
+    { "TargetUnitIndex": 1, "GeneratorUnitIndex": 1, "BuffId": 990004 }
+  ],
+  "Expectations": [
+    { "Name": "平A施加专注标记", "EventType": "BuffAdded", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "BuffId": 102512, "MinCount": 1 },
+    { "Name": "平A增加专注层数", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 102513, "MinCount": 2 },
+    { "Name": "专注提高目标受到伤害", "EventType": "AttributeChanged", "TargetUnitIndex": 1, "AttributeKey": "DamageTaken", "ValueChange": "Increase", "MinCount": 2 },
+    { "Name": "大招清除专注", "EventType": "Impact", "SourceUnitIndex": 0, "ImpactId": 102523, "MinCount": 1 }
+  ]
+}

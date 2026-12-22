@@ -1,0 +1,21 @@
+{
+  "Description": "验证骷髅战士按目标当前生命造成伤害的 Impact 可以在同一目标冷却结束后再次触发.",
+  "Scenario": {
+    "ModeType": 1,
+    "DungeonId": 0,
+    "Seed": 10101,
+    "FormationType": 1,
+    "MaxDuration": 15,
+    "SurvivalStageId": 0,
+    "Units": [
+      { "FactionId": 1, "AiProfile": 1, "TemplateId": 1010, "Level": 20, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "0|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 20, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1.5|0|0" }
+    ]
+  },
+  "SetupBuffs": [
+    { "TargetUnitIndex": 1, "GeneratorUnitIndex": 1, "BuffId": 990004 }
+  ],
+  "Expectations": [
+    { "Name": "当前生命伤害 Impact 至少触发2次", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 101033, "MinCount": 2 }
+  ]
+}

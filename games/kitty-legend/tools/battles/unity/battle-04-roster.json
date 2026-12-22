@@ -1,0 +1,146 @@
+﻿{
+  "DungeonId": 10001,
+  "Seed": 41004,
+  "FormationType": 1,
+  "MaxDuration": 180,
+  "ModeType": 1,
+  "Units": [
+    {
+      "FactionId": 1,
+      "TemplateId": 1006,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [
+        10031,
+        10032,
+        10033,
+        10034,
+        10035,
+        10036
+      ],
+      "AccessoryTemplateIds": [
+        10011,
+        10012
+      ],
+      "Position": ""
+    },
+    {
+      "FactionId": 1,
+      "TemplateId": 1014,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [
+        10079,
+        10080,
+        10081,
+        10082,
+        10083,
+        10084
+      ],
+      "AccessoryTemplateIds": [],
+      "Position": ""
+    },
+    {
+      "FactionId": 1,
+      "TemplateId": 1022,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": ""
+    },
+    {
+      "FactionId": 1,
+      "TemplateId": 1030,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": ""
+    },
+    {
+      "FactionId": 1,
+      "TemplateId": 1038,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": ""
+    },
+    {
+      "FactionId": 2,
+      "TemplateId": 1046,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": ""
+    },
+    {
+      "FactionId": 2,
+      "TemplateId": 1007,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [
+        10037,
+        10038,
+        10039,
+        10040,
+        10041,
+        10042
+      ],
+      "AccessoryTemplateIds": [
+        10013,
+        10014
+      ],
+      "Position": ""
+    },
+    {
+      "FactionId": 2,
+      "TemplateId": 1015,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": ""
+    },
+    {
+      "FactionId": 2,
+      "TemplateId": 1023,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": ""
+    },
+    {
+      "FactionId": 2,
+      "TemplateId": 1031,
+      "Level": 60,
+      "Quality": 0,
+      "Constellation": 6,
+      "Stage": 2,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": ""
+    }
+  ]
+}

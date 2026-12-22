@@ -1,0 +1,50 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "recharge_1",
+    "Name": "60钻石",
+    "Desc": "氪金 6 元, 获得 60 钻石.",
+    "Price": 6,
+    "RewardId": 60001
+  },
+  {
+    "Id": 10002,
+    "Key": "recharge_2",
+    "Name": "330钻石",
+    "Desc": "氪金 30 元, 获得 330 钻石.",
+    "Price": 30,
+    "RewardId": 60002
+  },
+  {
+    "Id": 10003,
+    "Key": "recharge_3",
+    "Name": "1180钻石",
+    "Desc": "氪金 98 元, 获得 1180 钻石.",
+    "Price": 98,
+    "RewardId": 60003
+  },
+  {
+    "Id": 10004,
+    "Key": "recharge_4",
+    "Name": "2580钻石",
+    "Desc": "氪金 198 元, 获得 2580 钻石.",
+    "Price": 198,
+    "RewardId": 60004
+  },
+  {
+    "Id": 10005,
+    "Key": "recharge_5",
+    "Name": "4480钻石",
+    "Desc": "氪金 328 元, 获得 4480 钻石.",
+    "Price": 328,
+    "RewardId": 60005
+  },
+  {
+    "Id": 10006,
+    "Key": "recharge_6",
+    "Name": "8880钻石",
+    "Desc": "氪金 648 元, 获得 8880 钻石.",
+    "Price": 648,
+    "RewardId": 60006
+  }
+]

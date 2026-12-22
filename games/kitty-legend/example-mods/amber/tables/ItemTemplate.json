@@ -1,0 +1,12 @@
+[
+  {
+    "Id": 0,
+    "Key": "medal",
+    "Type": 1,
+    "Quality": 1,
+    "Name": "琥珀勋章",
+    "Desc": "琥珀骑士的纪念章.",
+    "UseType": 0,
+    "UseParams": ""
+  }
+]

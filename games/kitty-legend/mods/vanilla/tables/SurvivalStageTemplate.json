@@ -1,0 +1,14 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "Duration": 12.0,
+    "WaveIds": [
+      10001,
+      10002,
+      10003
+    ],
+    "SpawnCenter": "0|0|0",
+    "SpawnRadius": 5.0
+  }
+]

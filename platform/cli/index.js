@@ -34,8 +34,13 @@ async function ask(prompt) {
 async function start(g, args) {
   const dir = process.env.MINI_GAMES_HOME || join(homedir(), '.mini-games')
   const path = join(dir, g.id + '.json')
-  const load = () =>
-    existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null
+  const load = () => {
+    if (!existsSync(path)) return null
+    const value = JSON.parse(readFileSync(path, 'utf8'))
+    // null 专用于尚未创建的存档, 防止误把已有的损坏文件当作空槽覆盖.
+    if (value === null) throw Error('存档内容为 null, 已保留原文件')
+    return value
+  }
   function save(data) {
     mkdirSync(dir, { recursive: true })
     writeFileSync(path + '.tmp', JSON.stringify(data, null, 2))

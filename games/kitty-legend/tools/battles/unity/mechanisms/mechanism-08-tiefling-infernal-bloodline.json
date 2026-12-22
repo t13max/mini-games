@@ -1,0 +1,24 @@
+{
+  "Description": "验证提夫林觉醒后每次平A附加魔法伤害, 施加刷新型燃烧并产生灼烧持续伤害.",
+  "Scenario": {
+    "ModeType": 1,
+    "DungeonId": 0,
+    "Seed": 1020031,
+    "FormationType": 1,
+    "MaxDuration": 6,
+    "SurvivalStageId": 0,
+    "Units": [
+      { "FactionId": 1, "AiProfile": 1, "TemplateId": 1020, "Level": 20, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "0|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 60, "Quality": 2, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "1.5|0|0" }
+    ]
+  },
+  "SetupBuffs": [
+    { "TargetUnitIndex": 0, "GeneratorUnitIndex": 0, "BuffId": 990004 },
+    { "TargetUnitIndex": 1, "GeneratorUnitIndex": 1, "BuffId": 990004 }
+  ],
+  "Expectations": [
+    { "Name": "平A附加15% Magic魔法伤害", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 102032, "MinCount": 2 },
+    { "Name": "平A为目标施加燃烧", "EventType": "BuffAdded", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "BuffId": 102032, "MinCount": 2 },
+    { "Name": "燃烧产生魔法灼烧伤害", "EventType": "Damage", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "DamageType": "Magic", "DamageSource": "Dot", "MinCount": 1 }
+  ]
+}

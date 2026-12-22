@@ -1,0 +1,23 @@
+{
+  "Description": "验证复活甲将死亡保护拆分为设置生命与恢复能量两个后续 Impact.",
+  "Scenario": {
+    "ModeType": 1,
+    "DungeonId": 0,
+    "Seed": 91013,
+    "FormationType": 1,
+    "MaxDuration": 20,
+    "SurvivalStageId": 0,
+    "Units": [
+      { "FactionId": 1, "AiProfile": 1, "TemplateId": 1010, "Level": 20, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "0|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 1, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [10013], "Position": "1.5|0|0" }
+    ]
+  },
+  "SetupBuffs": [
+    { "TargetUnitIndex": 1, "GeneratorUnitIndex": 1, "BuffId": 990002 }
+  ],
+  "Expectations": [
+    { "Name": "死亡保护设置40%生命", "EventType": "Impact", "SourceUnitIndex": 1, "TargetUnitIndex": 1, "ImpactId": 910131, "MinCount": 1, "MaxCount": 1 },
+    { "Name": "死亡保护恢复能量", "EventType": "Impact", "SourceUnitIndex": 1, "TargetUnitIndex": 1, "ImpactId": 910132, "MinCount": 1, "MaxCount": 1 },
+    { "Name": "保护仅阻止首次死亡", "EventType": "UnitDied", "TargetUnitIndex": 1, "MinCount": 1 }
+  ]
+}

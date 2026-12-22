@@ -1,0 +1,842 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10001,
+    "Name": "嗜血之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "嗜血套装的握部位."
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10001,
+    "Name": "嗜血之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "嗜血套装的冠部位."
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10001,
+    "Name": "嗜血之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "嗜血套装的带部位."
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10001,
+    "Name": "嗜血之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "嗜血套装的甲部位."
+  },
+  {
+    "Id": 10005,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10001,
+    "Name": "嗜血之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "嗜血套装的靴部位."
+  },
+  {
+    "Id": 10006,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10001,
+    "Name": "嗜血之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "嗜血套装的裤部位."
+  },
+  {
+    "Id": 10007,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10002,
+    "Name": "暴风之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "暴风套装的握部位."
+  },
+  {
+    "Id": 10008,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10002,
+    "Name": "暴风之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "暴风套装的冠部位."
+  },
+  {
+    "Id": 10009,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10002,
+    "Name": "暴风之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "暴风套装的带部位."
+  },
+  {
+    "Id": 10010,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10002,
+    "Name": "暴风之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "暴风套装的甲部位."
+  },
+  {
+    "Id": 10011,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10002,
+    "Name": "暴风之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "暴风套装的靴部位."
+  },
+  {
+    "Id": 10012,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10002,
+    "Name": "暴风之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "暴风套装的裤部位."
+  },
+  {
+    "Id": 10013,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10003,
+    "Name": "狂战之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "狂战套装的握部位."
+  },
+  {
+    "Id": 10014,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10003,
+    "Name": "狂战之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "狂战套装的冠部位."
+  },
+  {
+    "Id": 10015,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10003,
+    "Name": "狂战之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "狂战套装的带部位."
+  },
+  {
+    "Id": 10016,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10003,
+    "Name": "狂战之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "狂战套装的甲部位."
+  },
+  {
+    "Id": 10017,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10003,
+    "Name": "狂战之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "狂战套装的靴部位."
+  },
+  {
+    "Id": 10018,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10003,
+    "Name": "狂战之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "狂战套装的裤部位."
+  },
+  {
+    "Id": 10019,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10004,
+    "Name": "奥术之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "奥术套装的握部位."
+  },
+  {
+    "Id": 10020,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10004,
+    "Name": "奥术之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "奥术套装的冠部位."
+  },
+  {
+    "Id": 10021,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10004,
+    "Name": "奥术之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "奥术套装的带部位."
+  },
+  {
+    "Id": 10022,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10004,
+    "Name": "奥术之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "奥术套装的甲部位."
+  },
+  {
+    "Id": 10023,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10004,
+    "Name": "奥术之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "奥术套装的靴部位."
+  },
+  {
+    "Id": 10024,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10004,
+    "Name": "奥术之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "奥术套装的裤部位."
+  },
+  {
+    "Id": 10025,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10005,
+    "Name": "坚壁之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "坚壁套装的握部位."
+  },
+  {
+    "Id": 10026,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10005,
+    "Name": "坚壁之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "坚壁套装的冠部位."
+  },
+  {
+    "Id": 10027,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10005,
+    "Name": "坚壁之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "坚壁套装的带部位."
+  },
+  {
+    "Id": 10028,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10005,
+    "Name": "坚壁之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "坚壁套装的甲部位."
+  },
+  {
+    "Id": 10029,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10005,
+    "Name": "坚壁之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "坚壁套装的靴部位."
+  },
+  {
+    "Id": 10030,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10005,
+    "Name": "坚壁之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "坚壁套装的裤部位."
+  },
+  {
+    "Id": 10031,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10006,
+    "Name": "庇护之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "庇护套装的握部位."
+  },
+  {
+    "Id": 10032,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10006,
+    "Name": "庇护之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "庇护套装的冠部位."
+  },
+  {
+    "Id": 10033,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10006,
+    "Name": "庇护之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "庇护套装的带部位."
+  },
+  {
+    "Id": 10034,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10006,
+    "Name": "庇护之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "庇护套装的甲部位."
+  },
+  {
+    "Id": 10035,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10006,
+    "Name": "庇护之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "庇护套装的靴部位."
+  },
+  {
+    "Id": 10036,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10006,
+    "Name": "庇护之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "庇护套装的裤部位."
+  },
+  {
+    "Id": 10037,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10007,
+    "Name": "疾风之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "疾风套装的握部位."
+  },
+  {
+    "Id": 10038,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10007,
+    "Name": "疾风之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "疾风套装的冠部位."
+  },
+  {
+    "Id": 10039,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10007,
+    "Name": "疾风之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "疾风套装的带部位."
+  },
+  {
+    "Id": 10040,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10007,
+    "Name": "疾风之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "疾风套装的甲部位."
+  },
+  {
+    "Id": 10041,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10007,
+    "Name": "疾风之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "疾风套装的靴部位."
+  },
+  {
+    "Id": 10042,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10007,
+    "Name": "疾风之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "疾风套装的裤部位."
+  },
+  {
+    "Id": 10043,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10008,
+    "Name": "鹰眼之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "鹰眼套装的握部位."
+  },
+  {
+    "Id": 10044,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10008,
+    "Name": "鹰眼之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "鹰眼套装的冠部位."
+  },
+  {
+    "Id": 10045,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10008,
+    "Name": "鹰眼之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "鹰眼套装的带部位."
+  },
+  {
+    "Id": 10046,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10008,
+    "Name": "鹰眼之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "鹰眼套装的甲部位."
+  },
+  {
+    "Id": 10047,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10008,
+    "Name": "鹰眼之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "鹰眼套装的靴部位."
+  },
+  {
+    "Id": 10048,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10008,
+    "Name": "鹰眼之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "鹰眼套装的裤部位."
+  },
+  {
+    "Id": 10049,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10009,
+    "Name": "幻影之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "幻影套装的握部位."
+  },
+  {
+    "Id": 10050,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10009,
+    "Name": "幻影之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "幻影套装的冠部位."
+  },
+  {
+    "Id": 10051,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10009,
+    "Name": "幻影之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "幻影套装的带部位."
+  },
+  {
+    "Id": 10052,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10009,
+    "Name": "幻影之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "幻影套装的甲部位."
+  },
+  {
+    "Id": 10053,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10009,
+    "Name": "幻影之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "幻影套装的靴部位."
+  },
+  {
+    "Id": 10054,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10009,
+    "Name": "幻影之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "幻影套装的裤部位."
+  },
+  {
+    "Id": 10055,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10010,
+    "Name": "咒术之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "咒术套装的握部位."
+  },
+  {
+    "Id": 10056,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10010,
+    "Name": "咒术之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "咒术套装的冠部位."
+  },
+  {
+    "Id": 10057,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10010,
+    "Name": "咒术之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "咒术套装的带部位."
+  },
+  {
+    "Id": 10058,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10010,
+    "Name": "咒术之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "咒术套装的甲部位."
+  },
+  {
+    "Id": 10059,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10010,
+    "Name": "咒术之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "咒术套装的靴部位."
+  },
+  {
+    "Id": 10060,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10010,
+    "Name": "咒术之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "咒术套装的裤部位."
+  },
+  {
+    "Id": 10061,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10011,
+    "Name": "净化之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "净化套装的握部位."
+  },
+  {
+    "Id": 10062,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10011,
+    "Name": "净化之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "净化套装的冠部位."
+  },
+  {
+    "Id": 10063,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10011,
+    "Name": "净化之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "净化套装的带部位."
+  },
+  {
+    "Id": 10064,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10011,
+    "Name": "净化之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "净化套装的甲部位."
+  },
+  {
+    "Id": 10065,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10011,
+    "Name": "净化之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "净化套装的靴部位."
+  },
+  {
+    "Id": 10066,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10011,
+    "Name": "净化之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "净化套装的裤部位."
+  },
+  {
+    "Id": 10067,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10012,
+    "Name": "破甲之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "破甲套装的握部位."
+  },
+  {
+    "Id": 10068,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10012,
+    "Name": "破甲之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "破甲套装的冠部位."
+  },
+  {
+    "Id": 10069,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10012,
+    "Name": "破甲之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "破甲套装的带部位."
+  },
+  {
+    "Id": 10070,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10012,
+    "Name": "破甲之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "破甲套装的甲部位."
+  },
+  {
+    "Id": 10071,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10012,
+    "Name": "破甲之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "破甲套装的靴部位."
+  },
+  {
+    "Id": 10072,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10012,
+    "Name": "破甲之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "破甲套装的裤部位."
+  },
+  {
+    "Id": 10073,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 10013,
+    "Name": "穿透之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "穿透套装的握部位."
+  },
+  {
+    "Id": 10074,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 10013,
+    "Name": "穿透之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "穿透套装的冠部位."
+  },
+  {
+    "Id": 10075,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 10013,
+    "Name": "穿透之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "穿透套装的带部位."
+  },
+  {
+    "Id": 10076,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 10013,
+    "Name": "穿透之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "穿透套装的甲部位."
+  },
+  {
+    "Id": 10077,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 10013,
+    "Name": "穿透之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "穿透套装的靴部位."
+  },
+  {
+    "Id": 10078,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 10013,
+    "Name": "穿透之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "穿透套装的裤部位."
+  },
+  {
+    "Id": 10079,
+    "Key": "",
+    "Slot": 1,
+    "SuitId": 0,
+    "Name": "旅人之握",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "无套装效果, 主属性额外提高 20%."
+  },
+  {
+    "Id": 10080,
+    "Key": "",
+    "Slot": 2,
+    "SuitId": 0,
+    "Name": "旅人之冠",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "无套装效果, 主属性额外提高 20%."
+  },
+  {
+    "Id": 10081,
+    "Key": "",
+    "Slot": 3,
+    "SuitId": 0,
+    "Name": "旅人之带",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "无套装效果, 主属性额外提高 20%."
+  },
+  {
+    "Id": 10082,
+    "Key": "",
+    "Slot": 4,
+    "SuitId": 0,
+    "Name": "旅人之甲",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "无套装效果, 主属性额外提高 20%."
+  },
+  {
+    "Id": 10083,
+    "Key": "",
+    "Slot": 5,
+    "SuitId": 0,
+    "Name": "旅人之靴",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "无套装效果, 主属性额外提高 20%."
+  },
+  {
+    "Id": 10084,
+    "Key": "",
+    "Slot": 6,
+    "SuitId": 0,
+    "Name": "旅人之裤",
+    "Quality": 4,
+    "EffectIds": [],
+    "Desc": "无套装效果, 主属性额外提高 20%."
+  }
+]

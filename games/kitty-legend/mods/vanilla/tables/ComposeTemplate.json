@@ -1,0 +1,457 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "ResultUnitId": 1003,
+    "CostUnitIds": [
+      1001,
+      1002,
+      1009,
+      1010
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "ResultUnitId": 1004,
+    "CostUnitIds": [
+      1002,
+      1009,
+      1010,
+      1017
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "ResultUnitId": 1005,
+    "CostUnitIds": [
+      1009,
+      1010,
+      1017,
+      1018
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "ResultUnitId": 1006,
+    "CostUnitIds": [
+      1010,
+      1017,
+      1018,
+      1025
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10005,
+    "Key": "",
+    "ResultUnitId": 1007,
+    "CostUnitIds": [
+      1017,
+      1018,
+      1025,
+      1033
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10006,
+    "Key": "",
+    "ResultUnitId": 1008,
+    "CostUnitIds": [
+      1018,
+      1025,
+      1033,
+      1034
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10007,
+    "Key": "",
+    "ResultUnitId": 1012,
+    "CostUnitIds": [
+      1025,
+      1033,
+      1034,
+      1035
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10008,
+    "Key": "",
+    "ResultUnitId": 1013,
+    "CostUnitIds": [
+      1033,
+      1034,
+      1035,
+      1040
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10009,
+    "Key": "",
+    "ResultUnitId": 1014,
+    "CostUnitIds": [
+      1034,
+      1035,
+      1040,
+      1001
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10010,
+    "Key": "",
+    "ResultUnitId": 1015,
+    "CostUnitIds": [
+      1035,
+      1040,
+      1001,
+      1002
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10011,
+    "Key": "",
+    "ResultUnitId": 1016,
+    "CostUnitIds": [
+      1040,
+      1001,
+      1002,
+      1009
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10012,
+    "Key": "",
+    "ResultUnitId": 1019,
+    "CostUnitIds": [
+      1001,
+      1002,
+      1009,
+      1010
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10013,
+    "Key": "",
+    "ResultUnitId": 1020,
+    "CostUnitIds": [
+      1002,
+      1009,
+      1010,
+      1017
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10014,
+    "Key": "",
+    "ResultUnitId": 1021,
+    "CostUnitIds": [
+      1009,
+      1010,
+      1017,
+      1018
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10015,
+    "Key": "",
+    "ResultUnitId": 1022,
+    "CostUnitIds": [
+      1010,
+      1017,
+      1018,
+      1025
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10016,
+    "Key": "",
+    "ResultUnitId": 1023,
+    "CostUnitIds": [
+      1017,
+      1018,
+      1025,
+      1033
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10017,
+    "Key": "",
+    "ResultUnitId": 1024,
+    "CostUnitIds": [
+      1018,
+      1025,
+      1033,
+      1034
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10018,
+    "Key": "",
+    "ResultUnitId": 1026,
+    "CostUnitIds": [
+      1025,
+      1033,
+      1034,
+      1035
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10019,
+    "Key": "",
+    "ResultUnitId": 1027,
+    "CostUnitIds": [
+      1033,
+      1034,
+      1035,
+      1040
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10020,
+    "Key": "",
+    "ResultUnitId": 1028,
+    "CostUnitIds": [
+      1034,
+      1035,
+      1040,
+      1001
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10021,
+    "Key": "",
+    "ResultUnitId": 1029,
+    "CostUnitIds": [
+      1035,
+      1040,
+      1001,
+      1002
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10022,
+    "Key": "",
+    "ResultUnitId": 1030,
+    "CostUnitIds": [
+      1040,
+      1001,
+      1002,
+      1009
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10023,
+    "Key": "",
+    "ResultUnitId": 1031,
+    "CostUnitIds": [
+      1001,
+      1002,
+      1009,
+      1010
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10024,
+    "Key": "",
+    "ResultUnitId": 1032,
+    "CostUnitIds": [
+      1002,
+      1009,
+      1010,
+      1017
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10025,
+    "Key": "",
+    "ResultUnitId": 1036,
+    "CostUnitIds": [
+      1009,
+      1010,
+      1017,
+      1018
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10026,
+    "Key": "",
+    "ResultUnitId": 1037,
+    "CostUnitIds": [
+      1010,
+      1017,
+      1018,
+      1025
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10027,
+    "Key": "",
+    "ResultUnitId": 1038,
+    "CostUnitIds": [
+      1017,
+      1018,
+      1025,
+      1033
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10028,
+    "Key": "",
+    "ResultUnitId": 1039,
+    "CostUnitIds": [
+      1018,
+      1025,
+      1033,
+      1034
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10029,
+    "Key": "",
+    "ResultUnitId": 1041,
+    "CostUnitIds": [
+      1025,
+      1033,
+      1034,
+      1035
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10030,
+    "Key": "",
+    "ResultUnitId": 1042,
+    "CostUnitIds": [
+      1033,
+      1034,
+      1035,
+      1040
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10031,
+    "Key": "",
+    "ResultUnitId": 1043,
+    "CostUnitIds": [
+      1034,
+      1035,
+      1040,
+      1001
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10032,
+    "Key": "",
+    "ResultUnitId": 1044,
+    "CostUnitIds": [
+      1035,
+      1040,
+      1001,
+      1002
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10033,
+    "Key": "",
+    "ResultUnitId": 1045,
+    "CostUnitIds": [
+      1040,
+      1001,
+      1002,
+      1009
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10034,
+    "Key": "",
+    "ResultUnitId": 1046,
+    "CostUnitIds": [
+      1001,
+      1002,
+      1009,
+      1010
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  },
+  {
+    "Id": 10035,
+    "Key": "",
+    "ResultUnitId": 1047,
+    "CostUnitIds": [
+      1002,
+      1009,
+      1010,
+      1017
+    ],
+    "RequiredLevel": 45,
+    "RequiredQuality": 4
+  }
+]

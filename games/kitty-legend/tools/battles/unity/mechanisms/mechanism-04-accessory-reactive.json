@@ -1,0 +1,24 @@
+{
+  "Description": "验证反甲反伤与重伤, 以及挨打回能受伤回能联动.",
+  "Scenario": {
+    "ModeType": 1,
+    "DungeonId": 0,
+    "Seed": 1001622,
+    "FormationType": 1,
+    "MaxDuration": 8,
+    "SurvivalStageId": 0,
+    "Units": [
+      { "FactionId": 1, "AiProfile": 1, "TemplateId": 1010, "Level": 20, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [], "Position": "0|0|0" },
+      { "FactionId": 2, "AiProfile": 1, "TemplateId": 1001, "Level": 20, "Quality": 0, "Constellation": 0, "Stage": 2, "EquipPresetIds": [], "AccessoryTemplateIds": [10016, 10022], "Position": "1.5|0|0" }
+    ]
+  },
+  "SetupBuffs": [
+    { "TargetUnitIndex": 0, "GeneratorUnitIndex": 0, "BuffId": 990004 },
+    { "TargetUnitIndex": 1, "GeneratorUnitIndex": 1, "BuffId": 990004 }
+  ],
+  "Expectations": [
+    { "Name": "物理普攻触发反伤", "EventType": "Damage", "SourceUnitIndex": 1, "TargetUnitIndex": 0, "DamageSource": "CounterWound", "MinCount": 1 },
+    { "Name": "反伤施加重伤", "EventType": "Impact", "SourceUnitIndex": 1, "TargetUnitIndex": 0, "ImpactId": 910162, "MinCount": 1 },
+    { "Name": "受伤额外回能", "EventType": "Impact", "SourceUnitIndex": 1, "TargetUnitIndex": 1, "ImpactId": 910221, "MinCount": 1 }
+  ]
+}

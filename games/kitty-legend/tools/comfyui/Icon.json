@@ -1,0 +1,107 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "AnythingXL_xl.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "加载模型"
+    }
+  },
+  "2": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "创建图标潜空间"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": "masterpiece, high quality, single fantasy iron sword, centered game inventory icon, three-quarter view, complete object visible, bold readable silhouette, stylized hand-painted rendering, controlled highlights, consistent outline, simple neutral background, no text, no frame",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "图标正向提示词"
+    }
+  },
+  "4": {
+    "inputs": {
+      "text": "worst quality, low quality, multiple objects, duplicated object, cropped, cut off, hands, character, person, environment, scenery, complex background, text, letters, numbers, logo, watermark, signature, border, frame, blurry, photorealistic, distorted, deformed, asymmetrical",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "图标负向提示词"
+    }
+  },
+  "5": {
+    "inputs": {
+      "seed": 62461931004460,
+      "steps": 30,
+      "cfg": 6,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "图标采样"
+    }
+  },
+  "6": {
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "解码图标"
+    }
+  },
+  "7": {
+    "inputs": {
+      "filename_prefix": "KittyLegend/Icon",
+      "images": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图标"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "DungeonId": 0,
+  "Seed": 202608051,
+  "FormationType": 1,
+  "MaxDuration": 20,
+  "ModeType": 2,
+  "Units": [
+    {
+      "FactionId": 1,
+      "TemplateId": 1001,
+      "Level": 1,
+      "Quality": 0,
+      "Constellation": 0,
+      "Stage": 0,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": "0|0|-3"
+    },
+    {
+      "FactionId": 2,
+      "TemplateId": 1004,
+      "Level": 1,
+      "Quality": 0,
+      "Constellation": 0,
+      "Stage": 0,
+      "EquipPresetIds": [],
+      "AccessoryTemplateIds": [],
+      "Position": "0|0|3"
+    }
+  ]
+}

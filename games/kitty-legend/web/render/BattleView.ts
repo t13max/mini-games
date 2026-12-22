@@ -1,0 +1,430 @@
+import type {CombatTables} from '../../core/combat/CombatScenario.ts'
+import {EffectCatalog} from './EffectCatalog.ts'
+import {VfxView} from './VfxView.ts'
+import {BattleAudio} from './BattleAudio.ts'
+import {RenderClock} from '../settings/SettingsState.ts'
+import {CombatReportEventType} from '../../core/combat/report/CombatReportEventType.ts'
+import {TipsType} from '../../core/combat/tips/TipsType.ts'
+import {UnitState} from '../../core/combat/unit/ai/UnitState.ts'
+import {BattleEnvironment} from './BattleEnvironment.ts'
+import {
+    CylinderGeometry,
+    DirectionalLight,
+    HemisphereLight,
+    Mesh,
+    MeshStandardMaterial,
+    MeshBasicMaterial,
+    ShaderMaterial,
+    OrthographicCamera,
+    RingGeometry,
+    Scene,
+    SphereGeometry,
+    WebGLRenderer
+} from 'three'
+import type {ProjectileTracks} from '../../core/combat/ProjectileModule.ts'
+import {ProjectileView} from './ProjectileView.ts'
+import type {runCombat} from '../../core/combat/CombatFactory.ts'
+import {CharacterActor, hasModel, releaseMeshes, type UnitId} from './CharacterActor.ts'
+
+type Result = ReturnType<typeof runCombat>
+type Entry = Result['Report']['Entries'][number]
+
+/**
+ * 回放独立战报. 位置按相邻采样帧插值, 事件按原始序号消费.
+ */
+export class BattleView {
+    private readonly audio = new BattleAudio()
+
+    private readonly effects: EffectCatalog
+
+    private readonly vfx: VfxView
+
+    private shots: ProjectileView
+
+    private environment = new BattleEnvironment()
+
+    private scene = new Scene()
+
+    private camera = new OrthographicCamera(-6, 6, 3, -3, 0.1, 50)
+
+    private readonly clock = new RenderClock()
+
+    private renderer: WebGLRenderer
+
+    private disposed = false
+
+    private elapsed = 0
+
+    private cursor = 0
+
+    private previous = 0
+
+    private actors = new Map<number, CharacterActor>()
+
+    private shieldBuffs = new Map<number, Set<number>>()
+
+    private shields = new Map<number, Mesh>()
+
+    private markers = new Map<number, Mesh>()
+
+    private pulses = new Map<number, {mesh: Mesh<RingGeometry, MeshBasicMaterial>; start: number}>()
+
+    private spawnTicks = new Map<number, number>()
+
+    private deaths = new Map<number, number>()
+
+    private tracks: Result['Report']['PositionFrames'][] = []
+
+    private stopped = false
+
+    /**
+     * 读取暂停状态.
+     */
+    get paused() {
+        return this.stopped
+    }
+
+    /**
+     * 切换暂停状态.
+     */
+    set paused(value: boolean) {
+        this.stopped = value
+        if (value) this.audio.stop()
+    }
+
+    /**
+     * 顺序消费剩余战报, 不重新运行战斗或重复结算.
+     */
+    skip() {
+        this.audio.stop()
+        this.vfx.reset()
+        const {Entries, TickRate} = this.result.Report
+        while (this.cursor < Entries.length) this.apply(Entries[this.cursor++]!, true)
+        this.elapsed = this.result.TickCount / TickRate
+        this.onTime(this.elapsed)
+        this.previous = 0
+        this.paused = false
+    }
+
+    /**
+     * 回放速度.
+     */
+    speed = 1
+
+    constructor(
+        private canvas: HTMLCanvasElement,
+        private result: Result,
+        tracks: ProjectileTracks,
+        tables: CombatTables,
+        private ultimates: ReadonlyMap<number, string>,
+        private onEvent: (event: Entry) => void,
+        private onTime: (time: number) => void
+    ) {
+        this.effects = new EffectCatalog(tables)
+        this.vfx = new VfxView(this.scene, this.effects)
+        this.shots = new ProjectileView(this.scene, result.Report, tracks, this.effects)
+        this.renderer = new WebGLRenderer({canvas, alpha: true, antialias: true})
+        this.renderer.shadowMap.enabled = true
+        this.renderer.setPixelRatio(this.clock.pixelRatio)
+        const team = result.Report.Units.length > 2
+        this.camera.position.set(0, team ? 10 : 5, 11)
+        this.camera.lookAt(0, 0.92, 0)
+        const sun = new DirectionalLight(0xffefd2, 3)
+        sun.position.set(-3, 7, 4)
+        sun.castShadow = true
+        sun.shadow.mapSize.set(1024, 1024)
+        sun.shadow.normalBias = 0.015
+        this.scene.add(sun, new HemisphereLight(0xfffaff, 0xaca6c3, 2.3))
+        for (const [radius, y, color] of [
+            [5.8, -0.44, 0x674437],
+            [5.82, -0.34, 0xcd9148],
+            [5.85, -0.23, 0x754a33],
+            [5.8, -0.12, 0xd7b581]
+        ] as const) {
+            const tier = new Mesh(
+                new CylinderGeometry(radius * (team ? 1.55 : 1), radius * (team ? 1.55 : 1), 0.24, 32),
+                new MeshStandardMaterial({color})
+            )
+            tier.position.y = y
+            tier.receiveShadow = true
+            this.scene.add(tier)
+        }
+        for (const radius of [1.6, 1.75, 4.96, 5.4]) {
+            const ring = new Mesh(
+                new RingGeometry(radius, radius + 0.06, 32),
+                new MeshStandardMaterial({color: 0xb67c45})
+            )
+            ring.rotation.x = -Math.PI / 2
+            ring.position.y = 0.006
+            ring.receiveShadow = true
+            this.scene.add(ring)
+        }
+    }
+
+    /**
+     * 加载战斗模型和回放资源.
+     */
+    async loadAsync(roles: ReadonlyMap<number, string>) {
+        const models: Record<string, UnitId> = {
+            Tank: 1001,
+            Warrior: 1009,
+            Assassin: 1017,
+            Marksman: 1025,
+            Mage: 1033,
+            Support: 1040
+        }
+        const {Units, PositionFrames} = this.result.Report
+        this.scene.add(this.environment)
+        const actors = Units.map(unit => {
+            const id = unit.UnitTemplateId
+            // 暂未接入专属模型时只替换表现层, 战报中的实体和模板编号保持不变.
+            const model = hasModel(id) ? id : (models[roles.get(id) ?? ''] ?? 1001)
+            const actor = new CharacterActor()
+            const shield = new Mesh(
+                new SphereGeometry(1.21, 16, 12),
+                new ShaderMaterial({
+                    transparent: true,
+                    depthWrite: false,
+                    vertexShader: `
+            varying float rim;
+            void main() {
+              rim = 1.0 - abs(normalize(normalMatrix * normal).z);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }`,
+                    fragmentShader: `
+            varying float rim;
+            void main() {
+              gl_FragColor = vec4(0.42, 0.92, 1.0, 0.07 + 0.85 * rim * rim);
+            }`
+                })
+            )
+            shield.visible = false
+            this.actors.set(unit.UnitId, actor)
+            this.shields.set(unit.UnitId, shield)
+            const track = PositionFrames.filter(frame => frame.UnitId === unit.UnitId)
+            if (track.length) this.tracks.push(track)
+            if (unit.IsSummon || track[0]?.Tick) this.spawnTicks.set(unit.UnitId, track[0]?.Tick ?? Infinity)
+            if (Units.length > 2) {
+                const marker = new Mesh(
+                    new RingGeometry(0.47, 0.55, 24),
+                    new MeshBasicMaterial({
+                        color: unit.FactionId === 1 ? 0x15985a : unit.FactionId === 2 ? 0xd53225 : 0x9451e8
+                    })
+                )
+                marker.rotation.x = -Math.PI / 2
+                this.markers.set(unit.UnitId, marker)
+                this.scene.add(marker)
+            }
+            this.scene.add(actor.actor, shield)
+            return actor.load(model)
+        })
+        await Promise.all([...actors, this.environment.loadAsync(this.result.DungeonId, Units.length > 2)])
+        if (!this.disposed) this.renderer.setAnimationLoop(time => this.render(time))
+    }
+
+    /**
+     * 从首帧重新播放.
+     */
+    restart() {
+        this.audio.stop()
+        this.vfx.reset()
+        this.previous = this.elapsed = this.cursor = 0
+        this.paused = false
+        this.deaths.clear()
+        this.shieldBuffs.clear()
+        for (const pulse of this.pulses.values()) pulse.start = -Infinity
+        for (const actor of this.actors.values()) {
+            actor.actor.visible = true
+            actor.play('待机')
+        }
+        for (const shield of this.shields.values()) shield.visible = false
+    }
+
+    /**
+     * 起手, 受击和治疗共用脚下光环. 复用每个单位的网格, 以战报帧控制进度.
+     */
+    private pulse(id: number, start: number, color: number) {
+        let effect = this.pulses.get(id)
+        if (!effect) {
+            const mesh = new Mesh(
+                new RingGeometry(0.83, 1, 32),
+                new MeshBasicMaterial({transparent: true, depthWrite: false})
+            )
+            mesh.rotation.x = -Math.PI / 2
+            this.scene.add(mesh)
+            effect = {mesh, start}
+            this.pulses.set(id, effect)
+        }
+        effect.start = start
+        effect.mesh.material.color.setHex(color)
+    }
+
+    private apply(event: Entry, silent = false) {
+        if (!silent) this.vfx.apply(event)
+        if (!silent && event.Tick > 0)
+            this.audio.play(event.EventType, this.ultimates.has(event.SkillId), event.Missed, event.Value)
+        const actor = this.actors.get(event.SourceUnitId)
+        switch (event.EventType) {
+            case CombatReportEventType.StateChanged:
+                if (event.State === UnitState.Chase) actor?.play('移动')
+                break
+            case CombatReportEventType.SkillCast:
+                if (!event.Tick) break // 开场加载被动, 保持待机动作.
+                actor?.play('攻击')
+                if (this.ultimates.has(event.SkillId)) this.pulse(event.SourceUnitId, event.Tick, 0xffc132)
+                break
+            case CombatReportEventType.Damage:
+                if (event.Missed) break
+                if (this.ultimates.has(event.SkillId)) this.pulse(event.TargetUnitId, event.Tick, 0xf45c32)
+                break
+            case CombatReportEventType.Heal:
+                if (event.Value > 0) this.pulse(event.TargetUnitId, event.Tick, 0x50f892)
+                break
+            case CombatReportEventType.Tips:
+                if (event.TipsType === TipsType.UnitForceDead) this.pulse(event.TargetUnitId, event.Tick, 0xc83bff)
+                break
+            case CombatReportEventType.BuffAdded:
+            case CombatReportEventType.BuffRemoved:
+                // 普攻盾和全队圣盾可以同时存在, 其中一层消失时仍保留另一层.
+                if (this.effects.shields.has(event.BuffId)) {
+                    const ids = this.shieldBuffs.get(event.TargetUnitId) ?? new Set<number>()
+                    if (event.EventType === CombatReportEventType.BuffAdded) ids.add(event.BuffId)
+                    else ids.delete(event.BuffId)
+                    this.shieldBuffs.set(event.TargetUnitId, ids)
+                    this.shields.get(event.TargetUnitId)!.visible = ids.size > 0
+                }
+                break
+            case CombatReportEventType.UnitRespawned:
+                this.deaths.delete(event.TargetUnitId)
+                this.shields.get(event.TargetUnitId)!.visible = !!this.shieldBuffs.get(event.TargetUnitId)?.size
+                this.actors.get(event.TargetUnitId)!.play('待机')
+                this.pulse(event.TargetUnitId, event.Tick, 0x42ffcb)
+                break
+            case CombatReportEventType.UnitDied:
+                this.deaths.set(event.TargetUnitId, event.Tick)
+                this.shields.get(event.TargetUnitId)!.visible = false
+                this.actors.get(event.TargetUnitId)!.play('死亡')
+                break
+        }
+        this.onEvent(event)
+    }
+
+    /**
+     * 原版直线追击可能让同队模型重叠. 只调整模型显示位置, 不写回战报.
+     */
+    private separateAllies(tick: number) {
+        const units = this.result.Report.Units.filter(
+            u => !this.deaths.has(u.UnitId) && tick >= (this.spawnTicks.get(u.UnitId) ?? 0)
+        )
+        for (let pass = 0; pass < 4; pass++) {
+            for (const u of units) {
+                for (const v of units) {
+                    if (u.UnitId >= v.UnitId || u.FactionId !== v.FactionId) continue
+                    const a = this.actors.get(u.UnitId)!.actor.position
+                    const b = this.actors.get(v.UnitId)!.actor.position
+                    const dx = b.x - a.x,
+                        dz = b.z - a.z
+                    const distance = Math.hypot(dx, dz)
+                    if (distance >= 1.38) continue
+                    const shift = (1.38 - distance) / 2
+                    const x = distance ? (shift * dx) / distance : 0
+                    const z = distance ? (shift * dz) / distance : shift
+                    a.x -= x
+                    b.x += x
+                    a.z -= z
+                    b.z += z
+                }
+            }
+        }
+    }
+
+    private render(time: number) {
+        if (!this.clock.shouldRender(time)) return
+        if (this.renderer.getPixelRatio() !== this.clock.pixelRatio) this.renderer.setPixelRatio(this.clock.pixelRatio)
+        const {clientWidth: w, clientHeight: h} = this.canvas
+        if (!w || !h) return
+        const ratio = this.renderer.getPixelRatio()
+        const resized = this.canvas.width !== Math.floor(w * ratio) || this.canvas.height !== Math.floor(h * ratio)
+        if (resized) this.renderer.setSize(w, h, false)
+        const {Entries, TickRate} = this.result.Report
+        const end = this.result.TickCount / TickRate
+        const dt = this.paused || !this.previous ? 0 : Math.min(0.15, (time - this.previous) / 1000) * this.speed
+        this.previous = time
+        // 结算后留出倒地动作的时间.
+        if (!resized && (this.paused || this.elapsed >= end + 1.6)) return
+        this.elapsed += dt
+        const tick = this.elapsed * TickRate
+        while (this.cursor < Entries.length && Entries[this.cursor]!.Tick <= tick) this.apply(Entries[this.cursor++]!)
+        this.onTime(Math.min(this.elapsed, end))
+        let half = 1.9
+        const facing = new Map<number, number>()
+        for (const track of this.tracks) {
+            const i = track.findIndex(frame => frame.Tick >= tick)
+            const b = track[i < 0 ? track.length - 1 : i]!
+            const a = i > 0 ? track[i - 1]! : b
+            const t = a === b ? 0 : (tick - a.Tick) / (b.Tick - a.Tick)
+            const actor = this.actors.get(a.UnitId)!
+            actor.update(dt)
+            const pos = actor.actor.position
+            pos.set(a.Position.Z, a.Position.Y, -a.Position.X).lerp(
+                {x: b.Position.Z, y: b.Position.Y, z: -b.Position.X},
+                t
+            )
+            if (!this.deaths.has(a.UnitId)) facing.set(a.UnitId, a.TargetUnitId || b.TargetUnitId)
+        }
+        if (this.markers.size) this.separateAllies(tick)
+        for (const [id, actor] of this.actors) {
+            const pos = actor.actor.position
+            this.shields.get(id)!.position.copy(pos).y += actor.bodyHeight
+            const pulse = this.pulses.get(id)
+            if (pulse) {
+                const progress = (tick - pulse.start) / (TickRate * 0.6)
+                pulse.mesh.visible = progress >= 0 && progress < 1
+                if (pulse.mesh.visible) {
+                    pulse.mesh.position.copy(pos).y += 0.02
+                    pulse.mesh.scale.setScalar(0.45 + 1.15 * progress)
+                    pulse.mesh.material.opacity = 1 - progress
+                }
+            }
+            const death = this.deaths.get(id)
+            const spawned = tick >= (this.spawnTicks.get(id) ?? 0)
+            actor.actor.visible =
+                spawned && (death === undefined || tick - death < TickRate * 1.5 || this.actors.size === 2)
+            const marker = this.markers.get(id)
+            if (marker) {
+                marker.visible = spawned && death === undefined
+                marker.position.copy(pos).y += 0.012
+            }
+            if (actor.actor.visible) {
+                half = Math.max(
+                    half,
+                    ((Math.abs(pos.x) + 1.55) * h) / w,
+                    Math.abs(pos.z) * (marker ? 0.68 : 0.42) + 1.3
+                )
+            }
+        }
+        // 同一帧内先同步所有坐标, 再按各自的战报目标调整朝向.
+        for (const [id, target] of facing) {
+            const enemy = this.actors.get(target)
+            if (enemy) this.actors.get(id)!.actor.lookAt(enemy.actor.position)
+        }
+        Object.assign(this.camera, {left: (-half * w) / h, right: (half * w) / h, top: half, bottom: -half})
+        this.camera.updateProjectionMatrix()
+        this.shots.render(tick)
+        this.vfx.render(tick, TickRate, this.actors)
+        this.renderer.render(this.scene, this.camera)
+    }
+
+    /**
+     * 释放场景和渲染器.
+     */
+    dispose() {
+        this.disposed = true
+        this.audio.dispose()
+        this.environment.dispose()
+        this.renderer.setAnimationLoop(null)
+        for (const actor of this.actors.values()) actor.dispose()
+        releaseMeshes(this.scene)
+        this.renderer.dispose()
+    }
+}

@@ -1,0 +1,1506 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "draw_entry_1",
+    "PoolId": 10001,
+    "UnitId": 1011,
+    "Quality": 3,
+    "Weight": 2500
+  },
+  {
+    "Id": 10002,
+    "Key": "draw_entry_2",
+    "PoolId": 10001,
+    "UnitId": 1001,
+    "Quality": 4,
+    "Weight": 637
+  },
+  {
+    "Id": 10003,
+    "Key": "draw_entry_3",
+    "PoolId": 10001,
+    "UnitId": 1002,
+    "Quality": 4,
+    "Weight": 637
+  },
+  {
+    "Id": 10004,
+    "Key": "draw_entry_4",
+    "PoolId": 10001,
+    "UnitId": 1009,
+    "Quality": 4,
+    "Weight": 637
+  },
+  {
+    "Id": 10005,
+    "Key": "draw_entry_5",
+    "PoolId": 10001,
+    "UnitId": 1010,
+    "Quality": 4,
+    "Weight": 637
+  },
+  {
+    "Id": 10006,
+    "Key": "draw_entry_6",
+    "PoolId": 10001,
+    "UnitId": 1017,
+    "Quality": 4,
+    "Weight": 636
+  },
+  {
+    "Id": 10007,
+    "Key": "draw_entry_7",
+    "PoolId": 10001,
+    "UnitId": 1018,
+    "Quality": 4,
+    "Weight": 636
+  },
+  {
+    "Id": 10008,
+    "Key": "draw_entry_8",
+    "PoolId": 10001,
+    "UnitId": 1025,
+    "Quality": 4,
+    "Weight": 636
+  },
+  {
+    "Id": 10009,
+    "Key": "draw_entry_9",
+    "PoolId": 10001,
+    "UnitId": 1033,
+    "Quality": 4,
+    "Weight": 636
+  },
+  {
+    "Id": 10010,
+    "Key": "draw_entry_10",
+    "PoolId": 10001,
+    "UnitId": 1034,
+    "Quality": 4,
+    "Weight": 636
+  },
+  {
+    "Id": 10011,
+    "Key": "draw_entry_11",
+    "PoolId": 10001,
+    "UnitId": 1035,
+    "Quality": 4,
+    "Weight": 636
+  },
+  {
+    "Id": 10012,
+    "Key": "draw_entry_12",
+    "PoolId": 10001,
+    "UnitId": 1040,
+    "Quality": 4,
+    "Weight": 636
+  },
+  {
+    "Id": 10013,
+    "Key": "draw_entry_13",
+    "PoolId": 10001,
+    "UnitId": 1003,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10014,
+    "Key": "draw_entry_14",
+    "PoolId": 10001,
+    "UnitId": 1004,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10015,
+    "Key": "draw_entry_15",
+    "PoolId": 10001,
+    "UnitId": 1005,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10016,
+    "Key": "draw_entry_16",
+    "PoolId": 10001,
+    "UnitId": 1006,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10017,
+    "Key": "draw_entry_17",
+    "PoolId": 10001,
+    "UnitId": 1007,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10018,
+    "Key": "draw_entry_18",
+    "PoolId": 10001,
+    "UnitId": 1008,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10019,
+    "Key": "draw_entry_19",
+    "PoolId": 10001,
+    "UnitId": 1012,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10020,
+    "Key": "draw_entry_20",
+    "PoolId": 10001,
+    "UnitId": 1013,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10021,
+    "Key": "draw_entry_21",
+    "PoolId": 10001,
+    "UnitId": 1014,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10022,
+    "Key": "draw_entry_22",
+    "PoolId": 10001,
+    "UnitId": 1015,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10023,
+    "Key": "draw_entry_23",
+    "PoolId": 10001,
+    "UnitId": 1016,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10024,
+    "Key": "draw_entry_24",
+    "PoolId": 10001,
+    "UnitId": 1019,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10025,
+    "Key": "draw_entry_25",
+    "PoolId": 10001,
+    "UnitId": 1020,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10026,
+    "Key": "draw_entry_26",
+    "PoolId": 10001,
+    "UnitId": 1021,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10027,
+    "Key": "draw_entry_27",
+    "PoolId": 10001,
+    "UnitId": 1022,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10028,
+    "Key": "draw_entry_28",
+    "PoolId": 10001,
+    "UnitId": 1023,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10029,
+    "Key": "draw_entry_29",
+    "PoolId": 10001,
+    "UnitId": 1024,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10030,
+    "Key": "draw_entry_30",
+    "PoolId": 10001,
+    "UnitId": 1026,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10031,
+    "Key": "draw_entry_31",
+    "PoolId": 10001,
+    "UnitId": 1027,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10032,
+    "Key": "draw_entry_32",
+    "PoolId": 10001,
+    "UnitId": 1028,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10033,
+    "Key": "draw_entry_33",
+    "PoolId": 10001,
+    "UnitId": 1029,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10034,
+    "Key": "draw_entry_34",
+    "PoolId": 10001,
+    "UnitId": 1030,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10035,
+    "Key": "draw_entry_35",
+    "PoolId": 10001,
+    "UnitId": 1031,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10036,
+    "Key": "draw_entry_36",
+    "PoolId": 10001,
+    "UnitId": 1032,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10037,
+    "Key": "draw_entry_37",
+    "PoolId": 10001,
+    "UnitId": 1036,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10038,
+    "Key": "draw_entry_38",
+    "PoolId": 10001,
+    "UnitId": 1037,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10039,
+    "Key": "draw_entry_39",
+    "PoolId": 10001,
+    "UnitId": 1038,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10040,
+    "Key": "draw_entry_40",
+    "PoolId": 10001,
+    "UnitId": 1039,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10041,
+    "Key": "draw_entry_41",
+    "PoolId": 10001,
+    "UnitId": 1041,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10042,
+    "Key": "draw_entry_42",
+    "PoolId": 10001,
+    "UnitId": 1042,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10043,
+    "Key": "draw_entry_43",
+    "PoolId": 10001,
+    "UnitId": 1043,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10044,
+    "Key": "draw_entry_44",
+    "PoolId": 10001,
+    "UnitId": 1044,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10045,
+    "Key": "draw_entry_45",
+    "PoolId": 10001,
+    "UnitId": 1045,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10046,
+    "Key": "draw_entry_46",
+    "PoolId": 10001,
+    "UnitId": 1046,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10047,
+    "Key": "draw_entry_47",
+    "PoolId": 10001,
+    "UnitId": 1047,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10048,
+    "Key": "draw_entry_48",
+    "PoolId": 10002,
+    "UnitId": 1011,
+    "Quality": 3,
+    "Weight": 4500
+  },
+  {
+    "Id": 10049,
+    "Key": "draw_entry_49",
+    "PoolId": 10002,
+    "UnitId": 1001,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10050,
+    "Key": "draw_entry_50",
+    "PoolId": 10002,
+    "UnitId": 1002,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10051,
+    "Key": "draw_entry_51",
+    "PoolId": 10002,
+    "UnitId": 1009,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10052,
+    "Key": "draw_entry_52",
+    "PoolId": 10002,
+    "UnitId": 1010,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10053,
+    "Key": "draw_entry_53",
+    "PoolId": 10002,
+    "UnitId": 1017,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10054,
+    "Key": "draw_entry_54",
+    "PoolId": 10002,
+    "UnitId": 1018,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10055,
+    "Key": "draw_entry_55",
+    "PoolId": 10002,
+    "UnitId": 1025,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10056,
+    "Key": "draw_entry_56",
+    "PoolId": 10002,
+    "UnitId": 1033,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10057,
+    "Key": "draw_entry_57",
+    "PoolId": 10002,
+    "UnitId": 1034,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10058,
+    "Key": "draw_entry_58",
+    "PoolId": 10002,
+    "UnitId": 1035,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10059,
+    "Key": "draw_entry_59",
+    "PoolId": 10002,
+    "UnitId": 1040,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10060,
+    "Key": "draw_entry_60",
+    "PoolId": 10002,
+    "UnitId": 1003,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10061,
+    "Key": "draw_entry_61",
+    "PoolId": 10002,
+    "UnitId": 1004,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10062,
+    "Key": "draw_entry_62",
+    "PoolId": 10002,
+    "UnitId": 1005,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10063,
+    "Key": "draw_entry_63",
+    "PoolId": 10002,
+    "UnitId": 1006,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10064,
+    "Key": "draw_entry_64",
+    "PoolId": 10002,
+    "UnitId": 1007,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10065,
+    "Key": "draw_entry_65",
+    "PoolId": 10002,
+    "UnitId": 1008,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10066,
+    "Key": "draw_entry_66",
+    "PoolId": 10002,
+    "UnitId": 1012,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10067,
+    "Key": "draw_entry_67",
+    "PoolId": 10002,
+    "UnitId": 1013,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10068,
+    "Key": "draw_entry_68",
+    "PoolId": 10002,
+    "UnitId": 1014,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10069,
+    "Key": "draw_entry_69",
+    "PoolId": 10002,
+    "UnitId": 1015,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10070,
+    "Key": "draw_entry_70",
+    "PoolId": 10002,
+    "UnitId": 1016,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10071,
+    "Key": "draw_entry_71",
+    "PoolId": 10002,
+    "UnitId": 1019,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10072,
+    "Key": "draw_entry_72",
+    "PoolId": 10002,
+    "UnitId": 1020,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10073,
+    "Key": "draw_entry_73",
+    "PoolId": 10002,
+    "UnitId": 1021,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10074,
+    "Key": "draw_entry_74",
+    "PoolId": 10002,
+    "UnitId": 1022,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10075,
+    "Key": "draw_entry_75",
+    "PoolId": 10002,
+    "UnitId": 1023,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10076,
+    "Key": "draw_entry_76",
+    "PoolId": 10002,
+    "UnitId": 1024,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10077,
+    "Key": "draw_entry_77",
+    "PoolId": 10002,
+    "UnitId": 1026,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10078,
+    "Key": "draw_entry_78",
+    "PoolId": 10002,
+    "UnitId": 1027,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10079,
+    "Key": "draw_entry_79",
+    "PoolId": 10002,
+    "UnitId": 1028,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10080,
+    "Key": "draw_entry_80",
+    "PoolId": 10002,
+    "UnitId": 1029,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10081,
+    "Key": "draw_entry_81",
+    "PoolId": 10002,
+    "UnitId": 1030,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10082,
+    "Key": "draw_entry_82",
+    "PoolId": 10002,
+    "UnitId": 1031,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10083,
+    "Key": "draw_entry_83",
+    "PoolId": 10002,
+    "UnitId": 1032,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10084,
+    "Key": "draw_entry_84",
+    "PoolId": 10002,
+    "UnitId": 1036,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10085,
+    "Key": "draw_entry_85",
+    "PoolId": 10002,
+    "UnitId": 1037,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10086,
+    "Key": "draw_entry_86",
+    "PoolId": 10002,
+    "UnitId": 1038,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10087,
+    "Key": "draw_entry_87",
+    "PoolId": 10002,
+    "UnitId": 1039,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10088,
+    "Key": "draw_entry_88",
+    "PoolId": 10002,
+    "UnitId": 1041,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10089,
+    "Key": "draw_entry_89",
+    "PoolId": 10002,
+    "UnitId": 1042,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10090,
+    "Key": "draw_entry_90",
+    "PoolId": 10002,
+    "UnitId": 1043,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10091,
+    "Key": "draw_entry_91",
+    "PoolId": 10002,
+    "UnitId": 1044,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10092,
+    "Key": "draw_entry_92",
+    "PoolId": 10002,
+    "UnitId": 1045,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10093,
+    "Key": "draw_entry_93",
+    "PoolId": 10002,
+    "UnitId": 1046,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10094,
+    "Key": "draw_entry_94",
+    "PoolId": 10002,
+    "UnitId": 1047,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10095,
+    "Key": "draw_entry_95",
+    "PoolId": 10003,
+    "UnitId": 1011,
+    "Quality": 3,
+    "Weight": 4500
+  },
+  {
+    "Id": 10096,
+    "Key": "draw_entry_96",
+    "PoolId": 10003,
+    "UnitId": 1001,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10097,
+    "Key": "draw_entry_97",
+    "PoolId": 10003,
+    "UnitId": 1002,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10098,
+    "Key": "draw_entry_98",
+    "PoolId": 10003,
+    "UnitId": 1009,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10099,
+    "Key": "draw_entry_99",
+    "PoolId": 10003,
+    "UnitId": 1010,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10100,
+    "Key": "draw_entry_100",
+    "PoolId": 10003,
+    "UnitId": 1017,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10101,
+    "Key": "draw_entry_101",
+    "PoolId": 10003,
+    "UnitId": 1018,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10102,
+    "Key": "draw_entry_102",
+    "PoolId": 10003,
+    "UnitId": 1025,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10103,
+    "Key": "draw_entry_103",
+    "PoolId": 10003,
+    "UnitId": 1033,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10104,
+    "Key": "draw_entry_104",
+    "PoolId": 10003,
+    "UnitId": 1034,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10105,
+    "Key": "draw_entry_105",
+    "PoolId": 10003,
+    "UnitId": 1035,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10106,
+    "Key": "draw_entry_106",
+    "PoolId": 10003,
+    "UnitId": 1040,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10107,
+    "Key": "draw_entry_107",
+    "PoolId": 10003,
+    "UnitId": 1003,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10108,
+    "Key": "draw_entry_108",
+    "PoolId": 10003,
+    "UnitId": 1004,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10109,
+    "Key": "draw_entry_109",
+    "PoolId": 10003,
+    "UnitId": 1005,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10110,
+    "Key": "draw_entry_110",
+    "PoolId": 10003,
+    "UnitId": 1006,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10111,
+    "Key": "draw_entry_111",
+    "PoolId": 10003,
+    "UnitId": 1007,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10112,
+    "Key": "draw_entry_112",
+    "PoolId": 10003,
+    "UnitId": 1008,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10113,
+    "Key": "draw_entry_113",
+    "PoolId": 10003,
+    "UnitId": 1012,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10114,
+    "Key": "draw_entry_114",
+    "PoolId": 10003,
+    "UnitId": 1013,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10115,
+    "Key": "draw_entry_115",
+    "PoolId": 10003,
+    "UnitId": 1014,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10116,
+    "Key": "draw_entry_116",
+    "PoolId": 10003,
+    "UnitId": 1015,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10117,
+    "Key": "draw_entry_117",
+    "PoolId": 10003,
+    "UnitId": 1016,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10118,
+    "Key": "draw_entry_118",
+    "PoolId": 10003,
+    "UnitId": 1019,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10119,
+    "Key": "draw_entry_119",
+    "PoolId": 10003,
+    "UnitId": 1020,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10120,
+    "Key": "draw_entry_120",
+    "PoolId": 10003,
+    "UnitId": 1021,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10121,
+    "Key": "draw_entry_121",
+    "PoolId": 10003,
+    "UnitId": 1022,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10122,
+    "Key": "draw_entry_122",
+    "PoolId": 10003,
+    "UnitId": 1023,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10123,
+    "Key": "draw_entry_123",
+    "PoolId": 10003,
+    "UnitId": 1024,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10124,
+    "Key": "draw_entry_124",
+    "PoolId": 10003,
+    "UnitId": 1026,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10125,
+    "Key": "draw_entry_125",
+    "PoolId": 10003,
+    "UnitId": 1027,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10126,
+    "Key": "draw_entry_126",
+    "PoolId": 10003,
+    "UnitId": 1028,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10127,
+    "Key": "draw_entry_127",
+    "PoolId": 10003,
+    "UnitId": 1029,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10128,
+    "Key": "draw_entry_128",
+    "PoolId": 10003,
+    "UnitId": 1030,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10129,
+    "Key": "draw_entry_129",
+    "PoolId": 10003,
+    "UnitId": 1031,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10130,
+    "Key": "draw_entry_130",
+    "PoolId": 10003,
+    "UnitId": 1032,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10131,
+    "Key": "draw_entry_131",
+    "PoolId": 10003,
+    "UnitId": 1036,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10132,
+    "Key": "draw_entry_132",
+    "PoolId": 10003,
+    "UnitId": 1037,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10133,
+    "Key": "draw_entry_133",
+    "PoolId": 10003,
+    "UnitId": 1038,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10134,
+    "Key": "draw_entry_134",
+    "PoolId": 10003,
+    "UnitId": 1039,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10135,
+    "Key": "draw_entry_135",
+    "PoolId": 10003,
+    "UnitId": 1041,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10136,
+    "Key": "draw_entry_136",
+    "PoolId": 10003,
+    "UnitId": 1042,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10137,
+    "Key": "draw_entry_137",
+    "PoolId": 10003,
+    "UnitId": 1043,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10138,
+    "Key": "draw_entry_138",
+    "PoolId": 10003,
+    "UnitId": 1044,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10139,
+    "Key": "draw_entry_139",
+    "PoolId": 10003,
+    "UnitId": 1045,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10140,
+    "Key": "draw_entry_140",
+    "PoolId": 10003,
+    "UnitId": 1046,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10141,
+    "Key": "draw_entry_141",
+    "PoolId": 10003,
+    "UnitId": 1047,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10142,
+    "Key": "draw_entry_142",
+    "PoolId": 10004,
+    "UnitId": 1011,
+    "Quality": 3,
+    "Weight": 4500
+  },
+  {
+    "Id": 10143,
+    "Key": "draw_entry_143",
+    "PoolId": 10004,
+    "UnitId": 1001,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10144,
+    "Key": "draw_entry_144",
+    "PoolId": 10004,
+    "UnitId": 1002,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10145,
+    "Key": "draw_entry_145",
+    "PoolId": 10004,
+    "UnitId": 1009,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10146,
+    "Key": "draw_entry_146",
+    "PoolId": 10004,
+    "UnitId": 1010,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10147,
+    "Key": "draw_entry_147",
+    "PoolId": 10004,
+    "UnitId": 1017,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10148,
+    "Key": "draw_entry_148",
+    "PoolId": 10004,
+    "UnitId": 1018,
+    "Quality": 4,
+    "Weight": 455
+  },
+  {
+    "Id": 10149,
+    "Key": "draw_entry_149",
+    "PoolId": 10004,
+    "UnitId": 1025,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10150,
+    "Key": "draw_entry_150",
+    "PoolId": 10004,
+    "UnitId": 1033,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10151,
+    "Key": "draw_entry_151",
+    "PoolId": 10004,
+    "UnitId": 1034,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10152,
+    "Key": "draw_entry_152",
+    "PoolId": 10004,
+    "UnitId": 1035,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10153,
+    "Key": "draw_entry_153",
+    "PoolId": 10004,
+    "UnitId": 1040,
+    "Quality": 4,
+    "Weight": 454
+  },
+  {
+    "Id": 10154,
+    "Key": "draw_entry_154",
+    "PoolId": 10004,
+    "UnitId": 1003,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10155,
+    "Key": "draw_entry_155",
+    "PoolId": 10004,
+    "UnitId": 1004,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10156,
+    "Key": "draw_entry_156",
+    "PoolId": 10004,
+    "UnitId": 1005,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10157,
+    "Key": "draw_entry_157",
+    "PoolId": 10004,
+    "UnitId": 1006,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10158,
+    "Key": "draw_entry_158",
+    "PoolId": 10004,
+    "UnitId": 1007,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10159,
+    "Key": "draw_entry_159",
+    "PoolId": 10004,
+    "UnitId": 1008,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10160,
+    "Key": "draw_entry_160",
+    "PoolId": 10004,
+    "UnitId": 1012,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10161,
+    "Key": "draw_entry_161",
+    "PoolId": 10004,
+    "UnitId": 1013,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10162,
+    "Key": "draw_entry_162",
+    "PoolId": 10004,
+    "UnitId": 1014,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10163,
+    "Key": "draw_entry_163",
+    "PoolId": 10004,
+    "UnitId": 1015,
+    "Quality": 5,
+    "Weight": 15
+  },
+  {
+    "Id": 10164,
+    "Key": "draw_entry_164",
+    "PoolId": 10004,
+    "UnitId": 1016,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10165,
+    "Key": "draw_entry_165",
+    "PoolId": 10004,
+    "UnitId": 1019,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10166,
+    "Key": "draw_entry_166",
+    "PoolId": 10004,
+    "UnitId": 1020,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10167,
+    "Key": "draw_entry_167",
+    "PoolId": 10004,
+    "UnitId": 1021,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10168,
+    "Key": "draw_entry_168",
+    "PoolId": 10004,
+    "UnitId": 1022,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10169,
+    "Key": "draw_entry_169",
+    "PoolId": 10004,
+    "UnitId": 1023,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10170,
+    "Key": "draw_entry_170",
+    "PoolId": 10004,
+    "UnitId": 1024,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10171,
+    "Key": "draw_entry_171",
+    "PoolId": 10004,
+    "UnitId": 1026,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10172,
+    "Key": "draw_entry_172",
+    "PoolId": 10004,
+    "UnitId": 1027,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10173,
+    "Key": "draw_entry_173",
+    "PoolId": 10004,
+    "UnitId": 1028,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10174,
+    "Key": "draw_entry_174",
+    "PoolId": 10004,
+    "UnitId": 1029,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10175,
+    "Key": "draw_entry_175",
+    "PoolId": 10004,
+    "UnitId": 1030,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10176,
+    "Key": "draw_entry_176",
+    "PoolId": 10004,
+    "UnitId": 1031,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10177,
+    "Key": "draw_entry_177",
+    "PoolId": 10004,
+    "UnitId": 1032,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10178,
+    "Key": "draw_entry_178",
+    "PoolId": 10004,
+    "UnitId": 1036,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10179,
+    "Key": "draw_entry_179",
+    "PoolId": 10004,
+    "UnitId": 1037,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10180,
+    "Key": "draw_entry_180",
+    "PoolId": 10004,
+    "UnitId": 1038,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10181,
+    "Key": "draw_entry_181",
+    "PoolId": 10004,
+    "UnitId": 1039,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10182,
+    "Key": "draw_entry_182",
+    "PoolId": 10004,
+    "UnitId": 1041,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10183,
+    "Key": "draw_entry_183",
+    "PoolId": 10004,
+    "UnitId": 1042,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10184,
+    "Key": "draw_entry_184",
+    "PoolId": 10004,
+    "UnitId": 1043,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10185,
+    "Key": "draw_entry_185",
+    "PoolId": 10004,
+    "UnitId": 1044,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10186,
+    "Key": "draw_entry_186",
+    "PoolId": 10004,
+    "UnitId": 1045,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10187,
+    "Key": "draw_entry_187",
+    "PoolId": 10004,
+    "UnitId": 1046,
+    "Quality": 5,
+    "Weight": 14
+  },
+  {
+    "Id": 10188,
+    "Key": "draw_entry_188",
+    "PoolId": 10004,
+    "UnitId": 1047,
+    "Quality": 5,
+    "Weight": 14
+  }
+]

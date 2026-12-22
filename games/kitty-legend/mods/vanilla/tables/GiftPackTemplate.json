@@ -1,0 +1,29 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "gift_pack_1",
+    "Name": "新手礼包",
+    "Desc": "使用钻石购买, 获得金币、召唤券和体力药剂.",
+    "CostItemId": 10015,
+    "RewardId": 50001,
+    "CostCount": 300
+  },
+  {
+    "Id": 10002,
+    "Key": "gift_pack_2",
+    "Name": "成长礼包",
+    "Desc": "使用钻石购买, 获得大量金币、召唤券、体力药剂和进化材料.",
+    "CostItemId": 10015,
+    "RewardId": 50002,
+    "CostCount": 980
+  },
+  {
+    "Id": 10003,
+    "Key": "gift_pack_3",
+    "Name": "豪华礼包",
+    "Desc": "使用钻石购买, 获得海量金币、召唤券、五星召唤券、体力药剂和觉醒材料.",
+    "CostItemId": 10015,
+    "RewardId": 50003,
+    "CostCount": 1980
+  }
+]

@@ -1,0 +1,422 @@
+﻿[
+  {
+    "Id": 10001,
+    "Key": "",
+    "Level": 1,
+    "NodeCount": 2,
+    "NodeIds": [
+      10001,
+      10002
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10002,
+    "Key": "",
+    "Level": 2,
+    "NodeCount": 2,
+    "NodeIds": [
+      10004,
+      10005
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10003,
+    "Key": "",
+    "Level": 3,
+    "NodeCount": 2,
+    "NodeIds": [
+      10007,
+      10008
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10004,
+    "Key": "",
+    "Level": 4,
+    "NodeCount": 2,
+    "NodeIds": [
+      10010,
+      10011
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10005,
+    "Key": "",
+    "Level": 5,
+    "NodeCount": 2,
+    "NodeIds": [
+      10013,
+      10014
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10006,
+    "Key": "",
+    "Level": 6,
+    "NodeCount": 2,
+    "NodeIds": [
+      10016,
+      10017
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10007,
+    "Key": "",
+    "Level": 7,
+    "NodeCount": 2,
+    "NodeIds": [
+      10019,
+      10020
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10008,
+    "Key": "",
+    "Level": 8,
+    "NodeCount": 2,
+    "NodeIds": [
+      10022,
+      10023
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10009,
+    "Key": "",
+    "Level": 9,
+    "NodeCount": 2,
+    "NodeIds": [
+      10025,
+      10026
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10010,
+    "Key": "",
+    "Level": 10,
+    "NodeCount": 2,
+    "NodeIds": [
+      10028,
+      10029
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10011,
+    "Key": "",
+    "Level": 11,
+    "NodeCount": 2,
+    "NodeIds": [
+      10031,
+      10032
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10012,
+    "Key": "",
+    "Level": 12,
+    "NodeCount": 2,
+    "NodeIds": [
+      10034,
+      10035
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10013,
+    "Key": "",
+    "Level": 13,
+    "NodeCount": 2,
+    "NodeIds": [
+      10037,
+      10038
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10014,
+    "Key": "",
+    "Level": 14,
+    "NodeCount": 2,
+    "NodeIds": [
+      10040,
+      10041
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10015,
+    "Key": "",
+    "Level": 15,
+    "NodeCount": 2,
+    "NodeIds": [
+      10043,
+      10044
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10016,
+    "Key": "",
+    "Level": 16,
+    "NodeCount": 2,
+    "NodeIds": [
+      10046,
+      10047
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10017,
+    "Key": "",
+    "Level": 17,
+    "NodeCount": 2,
+    "NodeIds": [
+      10049,
+      10050
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10018,
+    "Key": "",
+    "Level": 18,
+    "NodeCount": 2,
+    "NodeIds": [
+      10052,
+      10053
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10019,
+    "Key": "",
+    "Level": 19,
+    "NodeCount": 2,
+    "NodeIds": [
+      10055,
+      10056
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10020,
+    "Key": "",
+    "Level": 20,
+    "NodeCount": 2,
+    "NodeIds": [
+      10058,
+      10059
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10021,
+    "Key": "",
+    "Level": 21,
+    "NodeCount": 2,
+    "NodeIds": [
+      10061,
+      10062
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10022,
+    "Key": "",
+    "Level": 22,
+    "NodeCount": 2,
+    "NodeIds": [
+      10064,
+      10065
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10023,
+    "Key": "",
+    "Level": 23,
+    "NodeCount": 2,
+    "NodeIds": [
+      10067,
+      10068
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10024,
+    "Key": "",
+    "Level": 24,
+    "NodeCount": 2,
+    "NodeIds": [
+      10070,
+      10071
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10025,
+    "Key": "",
+    "Level": 25,
+    "NodeCount": 2,
+    "NodeIds": [
+      10073,
+      10074
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10026,
+    "Key": "",
+    "Level": 26,
+    "NodeCount": 2,
+    "NodeIds": [
+      10076,
+      10077
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10027,
+    "Key": "",
+    "Level": 27,
+    "NodeCount": 2,
+    "NodeIds": [
+      10079,
+      10080
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10028,
+    "Key": "",
+    "Level": 28,
+    "NodeCount": 2,
+    "NodeIds": [
+      10082,
+      10083
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10029,
+    "Key": "",
+    "Level": 29,
+    "NodeCount": 2,
+    "NodeIds": [
+      10085,
+      10086
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  },
+  {
+    "Id": 10030,
+    "Key": "",
+    "Level": 30,
+    "NodeCount": 2,
+    "NodeIds": [
+      10088,
+      10089
+    ],
+    "Weights": [
+      50,
+      50
+    ]
+  }
+]
