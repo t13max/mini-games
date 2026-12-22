@@ -14,11 +14,4 @@ export abstract class TemplateBase {
      * Mod 自己的 JSON 表可以省略命名空间前缀, 由 TemplateManager 补齐.
      */
     Key = ''
-
-    /**
-     * 热重载原子替换前执行自检. null 表示通过, 错误信息将阻断此次重载.
-     */
-    check(): string | null {
-        return null
-    }
 }

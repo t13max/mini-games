@@ -22,12 +22,12 @@ npm run cli -- kitty-legend -m games/kitty-legend/example-mods/amber catalog sho
 
 ## 数据包
 
-根目录放置 mod.json. 表文件保存在 tables 文件夹. 压缩时直接选择 mod.json 和 tables, 根目录不能再套一层外壳. 受限脚本与 mod.json 同级. 材质包在设置中单独导入. 声明 assembly, script 或未注册的 entry 会拒绝加载.
+根目录放置 mod.json. 表文件保存在 tables 文件夹. 压缩时直接选择 mod.json 和 tables, 根目录不能再套一层外壳. 受限脚本与 mod.json 同级. 声明 assembly, script 或未注册的 entry 会拒绝加载.
 
 - id 必须唯一, 推荐小写短横线. namespace 缺省使用 id. dependencies 是依赖包 ID 数组, 原版为 vanilla. 缺少依赖, 循环依赖和重复 ID 都会停止加载.
 - 原版优先. 外部包默认按 loadOrder 升序, 相同优先级按路径或 ZIP 文件名排列. CLI 目录的 order.json 可用 `{"Ids":["amber"]}` 提前指定部分包. 依赖始终先于使用者.
 - 网页支持一次选择多个 ZIP. 每次成功导入会替换已安装组合. 切回原版会保留最后一次导入的组合. 单个 ZIP 的配置解压上限为 16 MiB.
-- JSON 文件名对应 [配置表结构](../core/config/TableSchema.ts), 内容是完整行数组. 同表同 Id 后加载的行覆盖整行. 不支持只写需要修改的几个字段.
+- JSON 文件名对应 [配置表结构](../core/template/TemplateRegistry.ts), 内容是完整行数组. 同表同 Id 后加载的行覆盖整行. 不支持只写需要修改的几个字段.
 - 新行使用 Id 0 和非空 Key. 不带冒号的 Key 自动添加命名空间. 表名与完整 Key 一起用于持久化分配, 查询时忽略大小写. 不假设 ID 连续或跨设备一致.
 - 图鉴, 开局, 养成, 商店, 副本和战斗读取当前组合. 改动涉及数值或引用时先在新档验证.
 
@@ -58,9 +58,6 @@ mod.on('trySelectStarter', event => event.templateId !== 1001)
 | onSaveDataChanged | name |
 | onRewardReceived | rewardId |
 
-## 界面与道具贴图
-
-网页设置中选择材质包 ZIP. 根目录包含 pack.json, 例如 {"name":"森林","textureSize":64}. 界面图片可使用 textures/ui/background.png, panel_main.png 与 button_normal.png. 道具按编号命名, 例如 textures/item/10002.png. 元数据和 PNG 同目录, 后缀为 .png.mcmeta. 一次导入一组 ZIP, 前面的包优先. 扩展脚本和材质包独立管理.
 
 ## 存档
 

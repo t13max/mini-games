@@ -1,3 +1,5 @@
+import type {EquipPresetTemplate} from '../../template/EquipPresetTemplate.ts'
+import type {EquipTemplate} from '../../template/EquipTemplate.ts'
 import {EquipmentAction} from '../../defines/GameplayActions.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import type {SaveData} from '../../data/Datas.ts'
@@ -5,7 +7,7 @@ import {UuidUtils} from '../../utils/UuidUtils.ts'
 import {AttrKey} from '../../combat/unit/attr/AttrKey.ts'
 import {GameplayService} from '../../service/GameplayService.ts'
 import {InventoryManager} from '../inventory/InventoryManager.ts'
-import type {GameTables} from '../../config/GameTables.ts'
+import type {GameTables} from '../../template/GameTables.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
 import type {
     EquipmentReq,
@@ -196,7 +198,7 @@ export class EquipmentManager extends GameplayService {
         return result
     }
 
-    private createData(template: GameTables['EquipTemplate'][number], random: RandomUtils) {
+    private createData(template: EquipTemplate, random: RandomUtils) {
         const id = UuidUtils.nextId(this.save)
         this.save.EquipMap[id] = rollAttrs(template, id, random, this.tables)
     }
@@ -212,7 +214,7 @@ export class EquipmentManager extends GameplayService {
         return this.createInstances(count, () => this.createPresetData(preset))
     }
 
-    private createPresetData(preset: GameTables['EquipPresetTemplate'][number]) {
+    private createPresetData(preset: EquipPresetTemplate) {
         const id = UuidUtils.nextId(this.save)
         this.save.EquipMap[id] = buildPresetData(preset, id)
     }

@@ -74,7 +74,7 @@
 
 ### JSON 与资源定义命名
 
-- JSON 清单结构使用 `Manifest` 后缀, 如 `ModManifest`, `TexturePackManifest`
+- JSON 清单结构使用 `Manifest` 后缀, 如 `ModManifest`
 - `Manifest` 只描述外部清单数据, 禁止写业务逻辑
 - 资源定义类型必须使用能够表达资产职责的 `Catalog`, `Settings`, `Definition` 等后缀
 - 资源定义禁止使用含义不明确的 `Data`, `Info`, `Config` 作为类型后缀
@@ -168,6 +168,8 @@
 
 ### 配置表
 
+- 每张表在 core/template 下定义独立模板类. 原版和 Mod 共用 TemplateLoader, 业务层使用类型化配置快照或按模板类查询.
+
 - Sheet 名与 TS 配置结构名相同, 如 UnitTemplate.
 - 首个有效表头行对应外部配置属性名, 跳过首列为空或以 # 开头的说明行. 在加载边界映射为 camelCase. 可选类型行必须与字段类型兼容.
 - `Id` 列为空 -> 注释行, 跳过
@@ -225,11 +227,11 @@
 ### 模块边界与命名
 
 - GameSession 装配本次会话的服务. SaveManager 负责存档槽位和事务, 不在其中增加具体玩法命令. 跨玩法操作由所属领域的 Service 协调, 业务规则由 Manager 执行.
-- web 根目录保留入口和 App.vue. 页面和组件放 web/ui/<功能>, 组合式函数命名为 useXxx.ts. 渲染, 存储, Mod, 纹理和设置分别放在 web/render, storage, mod, texture 和 settings, 避免反向引用页面组件.
+- web 根目录保留入口和 App.vue. 页面和组件放 web/ui/<功能>, 组合式函数命名为 useXxx.ts. 渲染, 存储, Mod 和设置分别放在 web/render, storage, mod 和 settings, 避免反向引用页面组件.
 
-- core 根目录放启动, 生命周期和流程编排. 玩法放 core/gameplay/<领域>, 每个 Manager 独立成同名文件. 无状态计算使用具名函数, 不为凑类名增加静态包装.
+- core 根目录放启动, 生命周期和流程编排. 玩法放 core/gameplay/<领域>, 每个 Manager 独立成同名文件. 无状态计算使用具名函数, 按职责命名文件, 通用工具才使用 Utils 后缀.
 - core 文件使用 PascalCase, 子目录使用小写. Web, CLI 和 tools 的入口与脚本按用途命名. 工具按任务归入子目录, core 不依赖工具, 展示层或示例 Mod.
-- 所有 XxxReq 和 XxxResp 统一定义在 core/contracts, 以业务名加 Contracts 命名. 响应转换放 core/mapper, 文件以 Mapper 结尾. CLI 命令模块使用 PascalCase 和 Command 后缀, index.js, main.ts, standalone.ts 保留入口名. Manager 使用具名请求, 内部字段用 camelCase. CLI JSON, 战报和存档按外部协议序列化, 在输入输出边界转换. 禁止为同一请求再定义 Input 别名.
+- 所有 XxxReq 和 XxxResp 统一定义在 core/contracts, 以业务名加 Contracts 命名. 玩法直接返回所需结果, 仅在输出边界整理协议字段. CLI 命令模块使用 PascalCase 和 Command 后缀, index.js, main.ts, standalone.ts 保留入口名. Manager 使用具名请求, 内部字段用 camelCase. CLI JSON, 战报和存档按外部协议序列化, 在输入输出边界转换. 禁止为同一请求再定义 Input 别名.
 - 对象结构和行为契约使用 interface, 联合类型, 元组, 函数签名和派生类型使用 type. 状态和业务变更归属 Manager. 纯计算使用具名函数, 不再添加只转发参数的包装.
 - 优先直接调用业务方法. 多端共用的操作联合类型使用 core/defines/GameplayActions.ts 中对应的枚举, 业务失败使用 ErrorCode. CLI 输出枚举名, 不改变协议值. 日志, 文案和命令解析保留原文. 核心事件以事件类订阅, 传递实例派发, 禁止手写事件名字符串. 外部脚本事件名与可读字段统一登记在 core/mod/ScriptHooks.ts.
 - 在游戏目录使用 npm run lint 检查 TS 和 Vue 脚本. npm run check 串行执行 ESLint, 类型检查和 Vitest.

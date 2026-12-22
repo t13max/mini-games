@@ -1,7 +1,7 @@
 import {DailyManager} from '../daily/DailyManager.ts'
 import type {SaveData, GiftPackOrderData, RechargeOrderData} from '../../data/Datas.ts'
 import {EquipmentManager} from '../equipment/EquipmentManager.ts'
-import {vanillaTables, type GameTables} from '../../config/GameTables.ts'
+import {vanillaTables, type GameTables} from '../../template/GameTables.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
 import {buildProducts} from '../shop/ProductGenerator.ts'
 

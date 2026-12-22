@@ -1,13 +1,13 @@
-import {combatTables as defaults} from '../config/BattleTables.ts'
+import {combatTables as defaults} from '../template/BattleTables.ts'
 export {defaults}
 import {UnitFactory} from './unit/UnitFactory.ts'
-import {object, integer} from './ScenarioValidation.ts'
+import {isObject, isInt32} from './ValidationUtils.ts'
 import type {CombatExtensions} from '../registry/RegistryAttributes.ts'
 import {Constants} from './Constants.ts'
 import {CombatModeType} from './rule/CombatRuleTypes.ts'
 import type {GameSession} from '../GameSession.ts'
-import training from '../config/training.json'
-import type {Tables} from '../config/TableSchema.ts'
+import training from './training.json'
+import type {Tables} from '../template/TemplateRegistry.ts'
 
 /**
  * 独立战斗所需的配置快照, 可由 Mod 提供.
@@ -20,11 +20,11 @@ const f = Math.fround
  */
 export function prepareScenario(request: unknown, tables: CombatTables = defaults) {
     if (
-        !object(request) ||
-        !integer(request.ModeType) ||
+        !isObject(request) ||
+        !isInt32(request.ModeType) ||
         !CombatModeType[request.ModeType] ||
-        !integer(request.Seed) ||
-        !integer(request.DungeonId) ||
+        !isInt32(request.Seed) ||
+        !isInt32(request.DungeonId) ||
         typeof request.MaxDuration !== 'number' ||
         !(request.MaxDuration >= 0 && request.MaxDuration <= 1800) ||
         !Array.isArray(request.Units) ||
@@ -35,7 +35,7 @@ export function prepareScenario(request: unknown, tables: CombatTables = default
     const modeType = request.ModeType
     const survivalStageId = request.SurvivalStageId ?? 0
     const survival = modeType === CombatModeType.Survival
-    if (!integer(survivalStageId) || (survival ? survivalStageId <= 0 : survivalStageId !== 0))
+    if (!isInt32(survivalStageId) || (survival ? survivalStageId <= 0 : survivalStageId !== 0))
         throw Error('生存玩法关卡编号无效')
     const stage = survival ? tables.SurvivalStageTemplate.find(row => row.Id === survivalStageId) : undefined
     if (survival && !stage) throw Error('生存玩法关卡配置不存在')
@@ -44,7 +44,7 @@ export function prepareScenario(request: unknown, tables: CombatTables = default
     const counts = new Map<number, number>()
     const slots = [0, 0]
     const units = request.Units.map((row, index) => {
-        if (!object(row) || !integer(row.FactionId) || row.FactionId < 0) throw Error('阵营编号无效')
+        if (!isObject(row) || !isInt32(row.FactionId) || row.FactionId < 0) throw Error('阵营编号无效')
         const count = (counts.get(row.FactionId) ?? 0) + 1
         counts.set(row.FactionId, count)
         let spawn: string | undefined

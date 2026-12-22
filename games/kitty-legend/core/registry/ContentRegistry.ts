@@ -1,6 +1,6 @@
 import {ServiceBase} from '../service/ServiceBase.ts'
-import type {Tables} from '../config/TableSchema.ts'
-import {isTableValue} from '../config/TableValidator.ts'
+import type {Tables} from '../template/TemplateRegistry.ts'
+import {isTableValue} from '../template/TableValidator.ts'
 
 /**
  * 内容注册表. 表名和完整 Key 共同决定稳定 ID, 卸载内容后不回收编号.

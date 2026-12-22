@@ -4,7 +4,7 @@ import {GameSession} from '../../core/GameSession.ts'
 import {settings} from '../settings/SettingsState.ts'
 import {parseZip} from '../../core/mod/ContentMod.ts'
 import {TemplateManager} from '../../core/template/TemplateManager.ts'
-import type {Tables} from '../../core/config/TableSchema.ts'
+import type {Tables} from '../../core/template/TemplateRegistry.ts'
 
 const files = import.meta.glob<string>('../../mods/vanilla/tables/*.json', {
     query: '?url&no-inline',

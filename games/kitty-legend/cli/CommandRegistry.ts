@@ -1,7 +1,8 @@
 import {join} from 'node:path'
 import {readFileSync} from 'node:fs'
 import {PathUtils} from './PathUtils.ts'
-import type {Tables} from '../core/config/TableSchema.ts'
+import {loadTemplate} from '../core/template/TemplateLoader.ts'
+import {templateTypes, templateName, type TemplateType, type Tables} from '../core/template/TemplateRegistry.ts'
 
 const aliases: Record<string, string> = {
     h: 'help',
@@ -202,44 +203,44 @@ const help: Record<string, string[]> = {
     script: ['run            run    执行脚本: run <文件路径>'],
     shell: ['shell          cli    进入交互模式, 输入 q 退出']
 }
-const catalog: Record<string, keyof Tables> = {
-    unit: 'UnitTemplate',
-    monster: 'MonsterTemplate',
-    item: 'ItemTemplate',
-    reward: 'RewardTemplate',
-    equip: 'EquipTemplate',
-    preset: 'EquipPresetTemplate',
-    accessory: 'AccessoryTemplate',
-    suit: 'SuitTemplate',
-    dungeon: 'DungeonTemplate',
-    'enemy-group': 'EnemyGroupTemplate',
-    formation: 'FormationTemplate',
-    shop: 'ProductTemplate',
-    draw: 'DrawPoolTemplate',
-    'draw-entry': 'DrawEntryTemplate',
-    gift: 'GiftPackTemplate',
-    recharge: 'RechargeTemplate',
-    compose: 'ComposeTemplate',
-    tower: 'TowerTemplate',
-    skill: 'SkillTemplate',
-    buff: 'BuffTemplate'
+const catalog: Record<string, TemplateType> = {
+    unit: templateTypes.UnitTemplate,
+    monster: templateTypes.MonsterTemplate,
+    item: templateTypes.ItemTemplate,
+    reward: templateTypes.RewardTemplate,
+    equip: templateTypes.EquipTemplate,
+    preset: templateTypes.EquipPresetTemplate,
+    accessory: templateTypes.AccessoryTemplate,
+    suit: templateTypes.SuitTemplate,
+    dungeon: templateTypes.DungeonTemplate,
+    'enemy-group': templateTypes.EnemyGroupTemplate,
+    formation: templateTypes.FormationTemplate,
+    shop: templateTypes.ProductTemplate,
+    draw: templateTypes.DrawPoolTemplate,
+    'draw-entry': templateTypes.DrawEntryTemplate,
+    gift: templateTypes.GiftPackTemplate,
+    recharge: templateTypes.RechargeTemplate,
+    compose: templateTypes.ComposeTemplate,
+    tower: templateTypes.TowerTemplate,
+    skill: templateTypes.SkillTemplate,
+    buff: templateTypes.BuffTemplate
 }
-const summary: Record<string, keyof Tables> = {
-    Units: 'UnitTemplate',
-    Monsters: 'MonsterTemplate',
-    Items: 'ItemTemplate',
-    Rewards: 'RewardTemplate',
-    Equips: 'EquipTemplate',
-    EquipPresets: 'EquipPresetTemplate',
-    Accessories: 'AccessoryTemplate',
-    Suits: 'SuitTemplate',
-    Dungeons: 'DungeonTemplate',
-    ShopProducts: 'ProductTemplate',
-    DrawPools: 'DrawPoolTemplate',
-    GiftPacks: 'GiftPackTemplate',
-    Recharges: 'RechargeTemplate',
-    ComposeRules: 'ComposeTemplate',
-    TowerLevels: 'TowerTemplate'
+const summary: Record<string, TemplateType> = {
+    Units: templateTypes.UnitTemplate,
+    Monsters: templateTypes.MonsterTemplate,
+    Items: templateTypes.ItemTemplate,
+    Rewards: templateTypes.RewardTemplate,
+    Equips: templateTypes.EquipTemplate,
+    EquipPresets: templateTypes.EquipPresetTemplate,
+    Accessories: templateTypes.AccessoryTemplate,
+    Suits: templateTypes.SuitTemplate,
+    Dungeons: templateTypes.DungeonTemplate,
+    ShopProducts: templateTypes.ProductTemplate,
+    DrawPools: templateTypes.DrawPoolTemplate,
+    GiftPacks: templateTypes.GiftPackTemplate,
+    Recharges: templateTypes.RechargeTemplate,
+    ComposeRules: templateTypes.ComposeTemplate,
+    TowerLevels: templateTypes.TowerTemplate
 }
 
 function lookup<T>(map: Record<string, T>, key: string) {
@@ -283,24 +284,22 @@ export function commandHelp(group: string) {
  * 只读取所选配置. Mod 模式使用已校验并完成 ID 分配的同一份快照.
  */
 export function catalogCommand(action: string, tables?: Tables) {
-    function rows(name: keyof Tables): Tables[keyof Tables] {
-        return (
-            tables?.[name] ??
-            JSON.parse(
-                readFileSync(join(PathUtils.vanillaModPath, 'tables', name + '.json'), 'utf8').replace(/^\uFEFF/, '')
-            )
-        )
+    function rows(type: TemplateType) {
+        const name = templateName(type)
+        if (tables) return tables[name]
+        const file = join(PathUtils.vanillaModPath, 'tables', name + '.json')
+        return loadTemplate(type, JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')))
     }
     if (action === 'all')
         return JSON.stringify(
-            Object.fromEntries(Object.entries(summary).map(([key, name]) => [key, rows(name).length])),
+            Object.fromEntries(Object.entries(summary).map(([key, type]) => [key, rows(type).length])),
             null,
             2
         )
-    const name = lookup(catalog, action)
-    if (name)
+    const type = lookup(catalog, action)
+    if (type)
         return JSON.stringify(
-            [...rows(name)].sort((a, b) => a.Id - b.Id),
+            [...rows(type)].sort((a, b) => a.Id - b.Id),
             null,
             2
         )

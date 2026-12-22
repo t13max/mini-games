@@ -58,7 +58,7 @@ export class SettingsManager extends ServiceBase {
      * 返回独立副本, 避免绕过校验修改设置.
      */
     settingsData() {
-        return {...this.data, texturePacks: this.texturePacks, modOrder: this.modOrder}
+        return {...this.data, modOrder: this.modOrder}
     }
 
     /**
@@ -222,20 +222,6 @@ export class SettingsManager extends ServiceBase {
      */
     setDebugGraphy(value: boolean) {
         this.update('debugGraphy', value)
-    }
-
-    /**
-     * 材质包列表.
-     */
-    get texturePacks() {
-        return [...this.data.texturePacks]
-    }
-
-    /**
-     * 更新材质包列表.
-     */
-    setTexturePacks(value: readonly string[]) {
-        this.update('texturePacks', [...value])
     }
 
     /**

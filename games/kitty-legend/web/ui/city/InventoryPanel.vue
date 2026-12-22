@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import {itemImage} from '../../texture/TextureStorage.ts'
 import type {GameOverview} from '../../../core/GameSession.ts'
 import {InventoryAction} from '../../../core/defines/GameplayActions.ts'
 import type {InventoryReq} from '../../../core/contracts/InventoryContracts.ts'
@@ -9,7 +8,6 @@ const emit = defineEmits<{change: [req: InventoryReq]}>()
 <template>
         <h3>背包</h3>
         <p v-for="item in current.items" :key="item.id">
-          <img v-if="itemImage(item.id)" :src="itemImage(item.id)" alt="" width="28" height="28">
           {{ item.name }} × {{ item.count }}
           <button v-if="item.usable" :disabled="busy" @click="emit('change', { action: InventoryAction.UseItem, id: item.id, count: 1 })">使用</button>
         </p>

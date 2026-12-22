@@ -1,9 +1,10 @@
-import units from '../../mods/vanilla/tables/UnitTemplate.json'
+import {catalogTables} from '../../core/template/CatalogTables.ts'
 import {createTestArchive} from '../../tests/modFixture.ts'
 import {chromium} from 'playwright-core'
 import {preview} from 'vite'
 import assert from 'node:assert/strict'
 
+const units = catalogTables.UnitTemplate
 const browser = await chromium.launch({
     channel: process.env.CHROME_CHANNEL ?? 'chrome',
     args: ['--enable-unsafe-swiftshader']

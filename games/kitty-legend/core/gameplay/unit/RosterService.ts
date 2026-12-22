@@ -10,7 +10,7 @@ import {DrawManager} from '../draw/DrawManager.ts'
 import type {Result} from '../../service/Result.ts'
 import {buildLoadout} from '../../combat/CombatLoadout.ts'
 import {UnitManager} from './UnitManager.ts'
-import type {GameTables} from '../../config/GameTables.ts'
+import type {GameTables} from '../../template/GameTables.ts'
 import type {SaveManager} from '../save/SaveManager.ts'
 
 /**

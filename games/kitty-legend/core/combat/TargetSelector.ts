@@ -1,11 +1,11 @@
+import type {ImpactTemplate} from '../template/ImpactTemplate.ts'
 import type {CombatContext} from './CombatContext.ts'
 import {CombatRelationType} from './rule/CombatRuleTypes.ts'
 import {TargetSelectorType} from './unit/skill/TargetSelectorType.ts'
-import type {CombatTables, Fighter} from './CombatScenario.ts'
+import type {Fighter} from './CombatScenario.ts'
 
 const f = Math.fround
 type Position = Fighter['pos']
-type Impact = CombatTables['ImpactTemplate'][number]
 
 function offset(origin: Position, target: Position) {
     const x = f(target.X - origin.X),
@@ -33,7 +33,7 @@ export class TargetSelector {
         context: CombatContext,
         owner: Fighter,
         original: Fighter,
-        impact: Impact,
+        impact: ImpactTemplate,
         hasBuff: (target: Fighter, id: number) => boolean
     ) {
         const units = [...context.roster.byId.values()]

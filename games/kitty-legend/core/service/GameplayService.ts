@@ -1,6 +1,6 @@
 import {ServiceBase} from './ServiceBase.ts'
 import type {SaveData} from '../data/Datas.ts'
-import type {GameTables} from '../config/GameTables.ts'
+import type {GameTables} from '../template/GameTables.ts'
 
 type ServiceType<T extends GameplayService> = new (save: SaveData, tables: GameTables) => T
 

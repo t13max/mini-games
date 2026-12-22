@@ -1,3 +1,4 @@
+import {catalogTables} from '../../../core/template/CatalogTables.ts'
 import {CombatFactionIds} from '../../../core/combat/rule/CombatRuleTypes.ts'
 import {CombatReportEventType} from '../../../core/combat/report/CombatReportEventType.ts'
 import {AttrKey} from '../../../core/combat/unit/attr/AttrKey.ts'
@@ -5,11 +6,9 @@ import {SkillType} from '../../../core/combat/unit/skill/SkillType.ts'
 import {type Ref, computed, onUnmounted, ref} from 'vue'
 import type {BattleInfo} from '../../../core/contracts/DungeonContracts.ts'
 import {hasModel} from '../../render/CharacterActor.ts'
-import templates from '../../../mods/vanilla/tables/UnitTemplate.json'
 import type {ProjectileTracks} from '../../../core/combat/ProjectileModule.ts'
 import {defaults, describeEquipment, prepareTraining} from '../../../core/combat/CombatScenario.ts'
 import {CombatManager} from '../../../core/combat/CombatManager.ts'
-import skills from '../../../mods/vanilla/tables/SkillTemplate.json'
 import {battles} from '../../../tools/battles/index.ts'
 import {content} from '../../mod/ModStorage.ts'
 import {BattleView} from '../../render/BattleView.ts'
@@ -143,7 +142,7 @@ export function useCombatPlayback(
             const tracks: ProjectileTracks = props.battle?.tracks ?? new Map()
             const stacks = props.battle?.stacks ?? new Map<number, {buffId: number; count: number}>()
             const ultimates = new Map(
-                (content.value?.tables.SkillTemplate ?? skills)
+                (content.value?.tables.SkillTemplate ?? catalogTables.SkillTemplate)
                     .filter(s => s.Type === SkillType.Ultimate)
                     .map(s => [s.Id, s.Name])
             )
@@ -242,7 +241,9 @@ export function useCombatPlayback(
             )
             view.speed = speed.value
             await view.loadAsync(
-                new Map((content.value?.tables.UnitTemplate ?? templates).map(row => [row.Id, row.Role]))
+                new Map(
+                    (content.value?.tables.UnitTemplate ?? catalogTables.UnitTemplate).map(row => [row.Id, row.Role])
+                )
             )
             ready.value = true
         } catch (cause) {

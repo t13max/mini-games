@@ -1,5 +1,6 @@
 import {OnStackChangedEvent} from '../../../event/Events.ts'
-import {BuffEffectBase, type BuffEffectHost, type BuffEffectTemplate} from './BuffEffectBase.ts'
+import type {BuffEffectTemplate} from '../../../../template/BuffEffectTemplate.ts'
+import {BuffEffectBase, type BuffEffectHost} from './BuffEffectBase.ts'
 import {AttrUtils} from '../../attr/AttrUtils.ts'
 
 /**

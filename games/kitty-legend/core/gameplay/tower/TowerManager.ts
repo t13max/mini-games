@@ -8,7 +8,7 @@ import type {DungeonTables} from '../dungeon/DungeonChallenge.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
 import type {AdventureResp} from '../../contracts/DungeonContracts.ts'
 import type {GetTowerNodeChallengeReq, RunTowerNodeReq} from '../../contracts/TowerContracts.ts'
-import {validateRewardData, complete} from '../dungeon/AdventureSettlementService.ts'
+import {validateRewardData, complete} from '../dungeon/AdventureSettlement.ts'
 import {DungeonManager} from '../dungeon/DungeonManager.ts'
 
 /**

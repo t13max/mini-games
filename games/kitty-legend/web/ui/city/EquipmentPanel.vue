@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {InventoryAction, EquipmentAction} from '../../../core/defines/GameplayActions.ts'
 import {computed, ref, toRef} from 'vue'
-import {vanillaTables} from '../../../core/config/GameTables.ts'
+import {vanillaTables} from '../../../core/template/GameTables.ts'
 import type {GameOverview} from '../../../core/GameSession.ts'
 import type {InventoryReq} from '../../../core/contracts/InventoryContracts.ts'
 import TrainingButton from '../components/TrainingButton.vue'

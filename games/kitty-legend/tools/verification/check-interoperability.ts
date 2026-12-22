@@ -77,6 +77,13 @@ async function verifyAsync() {
                             [...document.querySelectorAll('dialog[open]')].every(d => d.scrollWidth <= d.clientWidth)
                     )
                 )
+            await tap('设置')
+            const settings = page.getByRole('dialog', {name: '游戏设置'})
+            await settings.waitFor()
+            assert.equal(await settings.locator('input[type=file]').count(), 0)
+            assert.equal(await settings.getByLabel('目标帧率').count(), 1)
+            await fit()
+            await tap('关闭设置')
             await tap('存档')
             // 首次打开会异步读取存档. 等列表加载完成再触发文件选择, 避免忙碌期间丢失导入事件.
             await page.locator('dialog input[type=file]:enabled').setInputFiles({

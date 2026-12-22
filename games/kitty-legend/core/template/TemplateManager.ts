@@ -1,33 +1,16 @@
 import {ContentRegistry} from '../registry/ContentRegistry.ts'
-import {templateTypes, type TemplateInstance} from './Templates.ts'
+import {loadTemplate} from './TemplateLoader.ts'
+import type {TemplateBase} from './TemplateBase.ts'
 import {resolveEntry} from '../mod/ModRegistry.ts'
 import {combatRegistrations, type CombatExtensions} from '../registry/RegistryAttributes.ts'
 import {ServiceBase} from '../service/ServiceBase.ts'
 import {readContent} from '../mod/ContentMod.ts'
 import type {IFileProvider} from '../io/IFileProvider.ts'
 import {ModManager} from '../mod/ModManager.ts'
-import {tableSchema} from '../config/TableSchema.ts'
-import {validateCrossTableRules, isTableValue} from '../config/TableValidator.ts'
-import type {Tables} from '../config/TableSchema.ts'
+import {tableSchema, templateName, templateTypes, type TemplateType} from './TemplateRegistry.ts'
+import {validateCrossTableRules} from './TableValidator.ts'
+import type {Tables} from './TemplateRegistry.ts'
 import type {ContentMod} from '../mod/ContentMod.ts'
-
-type Row = Record<string, unknown> & {Id: number; Key: string}
-
-function checkRows(name: string, input: unknown): Row[] {
-    if (!Array.isArray(input)) throw Error(name + ' 必须是数组')
-    const schema = tableSchema[name as keyof Tables]
-    if (!Object.hasOwn(tableSchema, name)) throw Error('未知配置表 ' + name)
-    return input.map((entry, index) => {
-        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) throw Error(name + ' 行格式无效')
-        const row = {Id: 0, Key: '', ...entry}
-        for (const [field, type] of Object.entries(schema)) {
-            if (!isTableValue(row[field], type)) throw Error(name + '[' + index + '].' + field + ' 缺失或类型错误')
-        }
-        for (const key of Object.keys(row)) if (!Object.hasOwn(schema, key)) throw Error(name + ' 未知字段 ' + key)
-        if (row.Id < 0 || (!row.Id && !row.Key.trim())) throw Error(name + ' 需要正整数 Id 或稳定 Key')
-        return row
-    })
-}
 
 /**
  * 按依赖顺序叠加完整配置行. 只修改本次加载的临时索引,
@@ -39,14 +22,15 @@ function buildContent(base: Tables, packs: ContentMod[], previous: unknown, orde
     const sources = packs.map(pack => ({
         manifest: pack.manifest,
         tables: Array.from(pack.tables, ([name, input]) => {
-            const rows = checkRows(name, input)
+            if (!Object.hasOwn(templateTypes, name)) throw Error('未知配置表 ' + name)
+            const rows = loadTemplate(templateTypes[name as keyof Tables], input, true)
             for (const row of rows) registry.reserve(row.Id)
             return {name, rows}
         })
     }))
-    const tables = new Map<string, Map<number, Row>>()
-    function apply(name: string, rows: Row[], namespace: string) {
-        const target = tables.get(name) ?? new Map<number, Row>()
+    const tables = new Map<string, Map<number, TemplateBase>>()
+    function apply(name: string, rows: TemplateBase[], namespace: string) {
+        const target = tables.get(name) ?? new Map<number, TemplateBase>()
         tables.set(name, target)
         const seen = new Set<number>()
         for (const source of rows) {
@@ -58,14 +42,13 @@ function buildContent(base: Tables, packs: ContentMod[], previous: unknown, orde
             if (source.Id) registry.registerBuiltin(key ? full : '', id)
             if (seen.has(id)) throw Error(name + ' 重复 Id ' + id)
             seen.add(id)
-            const type = templateTypes[name as keyof Tables]
-            const template = Object.assign(new type(), source, {Id: id, Key: key})
-            const error = template.check()
-            if (error) throw Error(error + ': ' + id)
-            target.set(id, template)
+            source.Id = id
+            source.Key = key
+            target.set(id, source)
         }
     }
-    for (const name of Object.keys(tableSchema) as (keyof Tables)[]) apply(name, base[name], 'game')
+    for (const name of Object.keys(tableSchema) as (keyof Tables)[])
+        apply(name, loadTemplate(templateTypes[name], base[name]), 'game')
     const manager = new ModManager(sources, order)
     const manifests = manager.resolveOrder().map(mod => mod.manifest)
     for (const manifest of manifests) {
@@ -168,36 +151,37 @@ export class TemplateManager extends ServiceBase {
     /**
      * 按主键查询, 保留具体表的字段类型.
      */
-    get<K extends keyof Tables>(name: K, id: number): TemplateInstance<K> | undefined {
+    get<T extends TemplateType>(type: T, id: number): InstanceType<T> | undefined {
+        const name = templateName(type)
         let rows = this.index.get(name)
         if (!rows) {
             rows = new Map()
             for (const row of this.content.tables[name]) rows.set(row.Id, row)
             this.index.set(name, rows)
         }
-        return rows.get(id) as TemplateInstance<K> | undefined
+        return rows.get(id) as InstanceType<T> | undefined
     }
 
     /**
      * 按原版加载顺序返回表内全部配置.
      */
-    getAll<K extends keyof Tables>(name: K): ReadonlyArray<TemplateInstance<K>> {
-        return this.content.tables[name] as unknown as ReadonlyArray<TemplateInstance<K>>
+    getAll<T extends TemplateType>(type: T): ReadonlyArray<InstanceType<T>> {
+        return this.content.tables[templateName(type)] as unknown as ReadonlyArray<InstanceType<T>>
     }
 
     /**
      * 判断给定模板主键是否存在.
      */
-    has<K extends keyof Tables>(name: K, id: number) {
-        return this.get(name, id) !== undefined
+    has<T extends TemplateType>(type: T, id: number) {
+        return this.get(type, id) !== undefined
     }
 
     /**
      * 通过完整的命名空间和 Key 查询配置.
      */
-    getByKey<K extends keyof Tables>(name: K, key: string) {
-        const id = this.content.keys.get((name + ':' + key).toLowerCase())
-        return id === undefined ? undefined : this.get(name, id)
+    getByKey<T extends TemplateType>(type: T, key: string) {
+        const id = this.content.keys.get((templateName(type) + ':' + key).toLowerCase())
+        return id === undefined ? undefined : this.get(type, id)
     }
 
     /**

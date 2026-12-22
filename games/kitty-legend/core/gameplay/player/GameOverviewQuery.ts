@@ -8,7 +8,7 @@ import {UnitManager} from '../unit/UnitManager.ts'
 import {InventoryManager} from '../inventory/InventoryManager.ts'
 import {EquipmentManager} from '../equipment/EquipmentManager.ts'
 import type {PlayerManager} from './PlayerManager.ts'
-import type {GameTables} from '../../config/GameTables.ts'
+import type {GameTables} from '../../template/GameTables.ts'
 import type {SaveData} from '../../data/Datas.ts'
 
 /**

@@ -10,9 +10,9 @@
 | --- | --- |
 | 角色, 背包, 商店, 副本与爬塔 | [GameSession](core/GameSession.ts) 组装[玩法服务](core/gameplay). [SaveManager](core/gameplay/save/SaveManager.ts) 管理存档事务与提交后的通知. |
 | 战斗与结算 | [战斗逻辑](core/combat). [事件定义](core/combat/event/Events.ts) 与 [游戏事件](core/event/Events.ts) 分开. |
-| 业务参数与对外格式 | [各业务协议](core/contracts) 使用小驼峰字段. [响应映射](core/mapper/FeatureRespMapper.ts) 保留 CLI JSON 的原版字段. |
-| 扩展与贴图 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](cli/ModLoader.ts), [Mod 加载](core/mod), [贴图与缓存](core/texture). 示例见 [Amber](example-mods/amber). |
-| 配置与资源 | [运行时配置](core/config), [导表工具](tools/tables), [模型工具](tools/models). |
+| 业务参数与对外格式 | [各业务协议](core/contracts) 使用小驼峰字段. [命令输出](cli/CommandOutput.ts) 保留 CLI JSON 的原版字段. |
+| 扩展 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](cli/ModLoader.ts), [Mod 加载](core/mod). 示例见 [Amber](example-mods/amber). |
+| 配置与资源 | [运行时配置](core/template), [导表工具](tools/tables), [模型工具](tools/models). |
 | 测试与迁移对照 | [验证方法](docs/testing.md), [原工程对应位置](docs/source-map.md). |
 
 ## 单独打开游戏目录
@@ -210,7 +210,7 @@ npm run cli -- kitty-legend -s Gear combat saved 1
 
 在仓库根目录运行 `npm run kitty:tables:check` 只读检查原版配置. 它校验 tables/GameTemplate.xlsx 的表头, 类型, 行和跨表规则, 再逐表比较 mods/vanilla/tables 下的 JSON. 数据不一致时返回非零退出码.
 
-调整数值先改 Excel, 不直接改 JSON. 修改列结构时同步维护 core/config/TableSchema.ts. 使用 `npm run kitty:tables:export` 校验并导出, 再运行检查和 `npm run kitty:check`. 导出时保留未变化文件的格式, 发现额外文件会停止. 工具读取公式缓存值, 不计算公式. 若进程在目录替换时被强制中断, 先核对 mods/vanilla 下的 .tables-stage-*-backup 和 tables 再继续.
+调整数值先改 Excel, 不直接改 JSON. 修改列结构时同步维护 core/template 下的模板类. 浮点数和字符串数组在 TemplateRegistry.ts 中额外声明. 使用 `npm run kitty:tables:export` 校验并导出, 再运行检查和 `npm run kitty:check`. 导出时保留未变化文件的格式, 发现额外文件会停止. 工具读取公式缓存值, 不计算公式. 若进程在目录替换时被强制中断, 先核对 mods/vanilla 下的 .tables-stage-*-backup 和 tables 再继续.
 
 ## 角色预览
 

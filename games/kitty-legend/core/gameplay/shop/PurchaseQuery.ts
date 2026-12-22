@@ -1,7 +1,7 @@
 import {gameplay} from '../../service/GameplayService.ts'
 import {GiftPackManager} from './GiftPackManager.ts'
 import {RechargeManager} from './RechargeManager.ts'
-import {vanillaTables, type GameTables} from '../../config/GameTables.ts'
+import {vanillaTables, type GameTables} from '../../template/GameTables.ts'
 import type {SaveData} from '../../data/Datas.ts'
 import {describeReward} from '../reward/RewardManager.ts'
 

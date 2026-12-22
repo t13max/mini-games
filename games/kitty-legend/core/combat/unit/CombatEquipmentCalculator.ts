@@ -1,3 +1,4 @@
+import type {BuffEffectTemplate} from '../../template/BuffEffectTemplate.ts'
 import {Constants} from '../Constants.ts'
 import type {BuffEffectBase} from './buff/effect/BuffEffectBase.ts'
 import {BuffEffectType} from './buff/effect/BuffEffectType.ts'
@@ -14,7 +15,7 @@ interface EquipmentEffect {
     /**
      * 效果模板.
      */
-    readonly effect: CombatTables['BuffEffectTemplate'][number]
+    readonly effect: BuffEffectTemplate
 
     /**
      * 延迟激活的时间, 激活后清零.

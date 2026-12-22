@@ -1,4 +1,4 @@
-import {FeatureRespMapper} from '../../mapper/FeatureRespMapper.ts'
+import {getIssuedReward} from '../reward/RewardResult.ts'
 import type {RechargeResp} from '../../contracts/PurchaseContracts.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {GameplayService} from '../../service/GameplayService.ts'
@@ -42,7 +42,7 @@ export class RechargeManager extends GameplayService {
             OrderId: orderId,
             RechargeId: rechargeId,
             Price: template.Price,
-            Reward: FeatureRespMapper.reward(this.save, first, reward.entries)
+            Reward: getIssuedReward(this.save, first, reward.entries)
         }
         return {...reward, response, data: '模拟充值成功，订单 #' + orderId + '，获得 ' + reward.data}
     }

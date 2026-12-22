@@ -1,7 +1,7 @@
 import {expect, it} from 'vitest'
 import {GameSession} from '../core/GameSession.ts'
 import type {SaveData} from '../core/data/Datas.ts'
-import {vanillaTables, type GameTables} from '../core/config/GameTables.ts'
+import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
 import {shopCommand} from '../cli/ShopCommand.ts'
 import original from './fixtures/csharp-purchases.json'
 

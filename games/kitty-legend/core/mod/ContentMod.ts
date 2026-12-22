@@ -2,7 +2,7 @@ import {compileScript} from './ScriptCompiler.ts'
 import {bindScript} from './ScriptMod.ts'
 import {resolveEntry} from './ModRegistry.ts'
 import {MOD_SOURCES, type ModManifest} from './ModManager.ts'
-import {tableSchema} from '../config/TableSchema.ts'
+import {tableSchema} from '../template/TemplateRegistry.ts'
 import {ZipFileProvider} from '../io/ZipFileProvider.ts'
 import type {IFileProvider} from '../io/IFileProvider.ts'
 

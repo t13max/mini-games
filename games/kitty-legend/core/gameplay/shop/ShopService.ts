@@ -1,4 +1,5 @@
-import {FeatureRespMapper} from '../../mapper/FeatureRespMapper.ts'
+import {previewReward} from '../reward/RewardResult.ts'
+import {getIssuedReward} from '../reward/RewardResult.ts'
 import type {SignInResp} from '../../contracts/DailyContracts.ts'
 import type {
     PurchaseGiftPackReq,
@@ -15,7 +16,7 @@ import type {Result} from '../../service/Result.ts'
 import type {BuyProductReq} from '../../contracts/ShopContracts.ts'
 import {ShopManager} from './ShopManager.ts'
 import {RewardManager} from '../reward/RewardManager.ts'
-import type {GameTables} from '../../config/GameTables.ts'
+import type {GameTables} from '../../template/GameTables.ts'
 import type {SaveManager} from '../save/SaveManager.ts'
 
 /**
@@ -48,7 +49,7 @@ export class ShopService {
             const firstId = next.NextInstanceId
             const result = gameplay(next, this.tables, ShopManager).buy(req)
             if (!result.success) return result
-            return {...result, response: FeatureRespMapper.reward(next, firstId, result.entries)}
+            return {...result, response: getIssuedReward(next, firstId, result.entries)}
         })
     }
 
@@ -84,8 +85,8 @@ export class ShopService {
             const result = gameplay(next, this.tables, RewardManager).resolveReward(req)
             if (!result.success) return result
             const response = req.receive
-                ? FeatureRespMapper.reward(next, firstId, result.entries)
-                : FeatureRespMapper.preview(result.entries, this.tables)
+                ? getIssuedReward(next, firstId, result.entries)
+                : previewReward(result.entries, this.tables)
             return {...result, response}
         })
     }

@@ -1,3 +1,4 @@
+import type {SaveData} from '../../data/Datas.ts'
 import {InventoryAction} from '../../defines/GameplayActions.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {GameplayService} from '../../service/GameplayService.ts'
@@ -5,6 +6,7 @@ import {StaminaManager} from '../daily/StaminaManager.ts'
 import {ItemUseType} from '../../defines/GameplayEnums.ts'
 import type {Result} from '../../service/Result.ts'
 import type {
+    InventoryResp,
     ItemReq,
     GetItemReq,
     AddItemReq,
@@ -29,7 +31,7 @@ export class InventoryManager extends GameplayService {
      * 获取只读道具集合.
      */
     getAll() {
-        return Object.keys(this.save.ItemMap).map(id => this.get({itemId: Number(id)}))
+        return getInventory(this.save).Items
     }
 
     /**
@@ -116,4 +118,11 @@ export class InventoryManager extends GameplayService {
         const summary = item.Name + ' × ' + this.getCount(id)
         return {success: true, data: 'Stamina' in result.data ? summary + '  体力 ' + result.data.Stamina : summary}
     }
+}
+
+/**
+ * 将背包字典转换为道具列表.
+ */
+export function getInventory(data: SaveData): InventoryResp {
+    return {Items: Object.entries(data.ItemMap).map(([id, Count]) => ({ItemId: Number(id), Count}))}
 }

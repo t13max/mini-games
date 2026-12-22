@@ -38,7 +38,8 @@ import {BuffEffect_28_HpModifyAttr} from './effect/BuffEffect_28_HpModifyAttr.ts
 import {BuffEffect_11_Shield} from './effect/BuffEffect_11_Shield.ts'
 import {BuffEffect_62_OverhealShield} from './effect/BuffEffect_62_OverhealShield.ts'
 import {BuffEffect_67_ConditionAttribute} from './effect/BuffEffect_67_ConditionAttribute.ts'
-import type {BuffEffectBase, BuffEffectHost, BuffEffectTemplate} from './effect/BuffEffectBase.ts'
+import type {BuffEffectTemplate} from '../../../template/BuffEffectTemplate.ts'
+import type {BuffEffectBase, BuffEffectHost} from './effect/BuffEffectBase.ts'
 import {BuffEffectType} from './effect/BuffEffectType.ts'
 
 type Constructor = new (template: BuffEffectTemplate, host: BuffEffectHost) => BuffEffectBase

@@ -1,3 +1,4 @@
+import type {MonsterTemplate} from '../../template/MonsterTemplate.ts'
 import type {BuffEffect_32_Impact} from './buff/effect/BuffEffect_32_Impact.ts'
 import {Constants} from '../Constants.ts'
 import {AttrKey} from './attr/AttrKey.ts'
@@ -6,7 +7,7 @@ import {SkillType} from './skill/SkillType.ts'
 import {CombatAiProfileType} from '../rule/CombatRuleTypes.ts'
 import {applyEquipmentAttributes} from './CombatEquipmentCalculator.ts'
 import type {CombatTables, Fighter} from '../CombatScenario.ts'
-import {object, integer} from '../ScenarioValidation.ts'
+import {isObject, isInt32} from '../ValidationUtils.ts'
 import {AttrModule} from './attr/AttrModule.ts'
 const f = Math.fround
 function position(text: string) {
@@ -33,19 +34,19 @@ export class UnitFactory {
         summon = false
     ) {
         if (
-            !object(row) ||
-            !integer(row.FactionId) ||
+            !isObject(row) ||
+            !isInt32(row.FactionId) ||
             row.FactionId < 0 ||
-            !integer(row.Level) ||
+            !isInt32(row.Level) ||
             row.Level < 1 ||
-            !integer(row.Quality) ||
+            !isInt32(row.Quality) ||
             row.Quality < 0 ||
             typeof row.Position !== 'string'
         )
             throw Error('单位参数无效')
         if (
             (row.Stage !== 0 && row.Stage !== 1 && row.Stage !== 2) ||
-            !integer(row.Constellation) ||
+            !isInt32(row.Constellation) ||
             row.Constellation < 0 ||
             row.Constellation > 6 ||
             !Array.isArray(row.EquipPresetIds) ||
@@ -55,7 +56,7 @@ export class UnitFactory {
             throw Error('进阶, 星座, 装备或饰品参数无效')
         }
         const aiProfile = row.AiProfile ?? CombatAiProfileType.AutoCombat
-        if (!integer(aiProfile) || !CombatAiProfileType[aiProfile]) throw Error('单位 AI 职责无效')
+        if (!isInt32(aiProfile) || !CombatAiProfileType[aiProfile]) throw Error('单位 AI 职责无效')
         const template = tables.UnitTemplate.find(unit => unit.Id === row.TemplateId)
         if (!template) throw Error('暂未迁移该单位的战斗机制: ' + row.TemplateId)
         const quality = summon
@@ -258,7 +259,7 @@ export class UnitFactory {
      * 生存波次怪物沿用怪物模板的装备预设, 饰品和养成数据.
      */
     static createMonster(
-        monster: CombatTables['MonsterTemplate'][number],
+        monster: MonsterTemplate,
         pos: Fighter['pos'],
         instanceId: number,
         campIndex: number,

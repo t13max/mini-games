@@ -1,7 +1,7 @@
 import {ServiceBase} from '../service/ServiceBase.ts'
 import {createNew} from '../gameplay/save/SaveCodec.ts'
 import {type SaveData} from './Datas.ts'
-import type {GameTables} from '../config/GameTables.ts'
+import type {GameTables} from '../template/GameTables.ts'
 
 /**
  * 当前运行中的存档数据管理器. 随存档切换随机序列和实例编号.

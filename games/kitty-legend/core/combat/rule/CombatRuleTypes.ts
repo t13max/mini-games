@@ -1,3 +1,4 @@
+import type {MonsterTemplate} from '../../template/MonsterTemplate.ts'
 import type {CombatRuleModule} from './CombatRuleModule.ts'
 import type {Fighter, CombatTables} from '../CombatScenario.ts'
 import type {RandomUtils} from '../../random/RandomUtils.ts'
@@ -179,7 +180,7 @@ export interface CombatRuleContext {
     /**
      * 按规则生成怪物.
      */
-    spawnMonster(monster: CombatTables['MonsterTemplate'][number], position: Fighter['pos'], instanceId: number): void
+    spawnMonster(monster: MonsterTemplate, position: Fighter['pos'], instanceId: number): void
 }
 
 /**

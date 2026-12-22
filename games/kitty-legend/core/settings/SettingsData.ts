@@ -28,11 +28,6 @@ export class SettingsData {
     debugGraphy = false
 
     /**
-     * 材质包列表.
-     */
-    texturePacks: string[] = []
-
-    /**
      * 主音量.
      */
     masterVolume = 1

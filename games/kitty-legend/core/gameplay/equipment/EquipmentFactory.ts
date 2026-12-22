@@ -1,13 +1,14 @@
-import type {GameTables} from '../../config/GameTables.ts'
+import type {EquipPresetTemplate} from '../../template/EquipPresetTemplate.ts'
+import type {EquipTemplate} from '../../template/EquipTemplate.ts'
+import type {EquipAffixTemplate} from '../../template/EquipAffixTemplate.ts'
+import type {GameTables} from '../../template/GameTables.ts'
 import type {EquipData} from '../../data/Datas.ts'
 import type {RandomUtils} from '../../random/RandomUtils.ts'
 import {parseAttrs} from './EquipmentAttributeCalculator.ts'
 
 const f = Math.fround
 
-type Affix = GameTables['EquipAffixTemplate'][number]
-
-function rollValue(affix: Affix, random: RandomUtils) {
+function rollValue(affix: EquipAffixTemplate, random: RandomUtils) {
     const min = f(affix.MinValue),
         max = f(affix.MaxValue)
     if (max <= min) return min
@@ -20,12 +21,7 @@ function rollValue(affix: Affix, random: RandomUtils) {
 /**
  * 按槽位从词条池生成一件装备.
  */
-export function rollAttrs(
-    template: GameTables['EquipTemplate'][number],
-    id: number,
-    random: RandomUtils,
-    tables: GameTables
-): EquipData {
+export function rollAttrs(template: EquipTemplate, id: number, random: RandomUtils, tables: GameTables): EquipData {
     function pool(field: 'MainSlots' | 'SubSlots') {
         const rows = tables.EquipAffixTemplate.filter(row => row[field].includes(template.Slot))
         return rows.filter((row, index) => rows.findIndex(other => other.AttrKey === row.AttrKey) === index)
@@ -50,7 +46,7 @@ export function rollAttrs(
 /**
  * 按预设还原主属性和强化词条.
  */
-export function buildPresetData(preset: GameTables['EquipPresetTemplate'][number], id: number): EquipData {
+export function buildPresetData(preset: EquipPresetTemplate, id: number): EquipData {
     const attrs = parseAttrs(preset.SubAttrs)
     attrs.set(preset.MainAttrKey, f(preset.MainAttrValue))
     return {

@@ -57,9 +57,8 @@ h2:before,h2:after { content:""; height:1px; background:#c59254; flex:1 }
 .tools .enabled { color:#ffe580; box-shadow:inset 0 0 0 2px #edc369 }
 @media(max-width:450px) { .tools button { font-size:13px; padding:7px 5px } header strong { font-size:16px } }
 
-body { background-image:var(--kitty-background,url('../cover.svg')) }
-:root[data-custom-buttons] button:not([aria-pressed=true]) { background-image:var(--kitty-button_normal); background-size:100% 100% }
-article { background-image:var(--kitty-panel_main,radial-gradient(#fff5d3,#f8e0ac 76%,#daaa66)); background-size:100% 100% }
+body { background-image:url('../cover.svg') }
+article { background-image:radial-gradient(#fff5d3,#f8e0ac 76%,#daaa66); background-size:100% 100% }
 .fps { position:fixed; bottom:8px; left:8px; z-index:10; background:#172b29db; color:#fff0c9; padding:4px 8px; border-radius:6px; pointer-events:none }
 @media(max-width:410px){header {padding:0 2%} header a {width:auto} header strong {letter-spacing:0;font-size:14px} .tools {gap:3px} .tools button {padding:7px 4px}}
 @media(max-width:345px){header strong {display:none}}

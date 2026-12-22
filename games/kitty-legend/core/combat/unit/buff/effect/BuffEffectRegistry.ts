@@ -1,5 +1,6 @@
 import {ServiceBase} from '../../../../service/ServiceBase.ts'
-import type {BuffEffectBase, BuffEffectTemplate, BuffEffectHost} from './BuffEffectBase.ts'
+import type {BuffEffectTemplate} from '../../../../template/BuffEffectTemplate.ts'
+import type {BuffEffectBase, BuffEffectHost} from './BuffEffectBase.ts'
 
 /**
  * 创建增益效果实例的工厂.

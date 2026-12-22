@@ -1,5 +1,7 @@
+import type {SurvivalStageTemplate} from '../../template/SurvivalStageTemplate.ts'
+import type {SurvivalWaveTemplate} from '../../template/SurvivalWaveTemplate.ts'
 import type {CombatRuleModule} from './CombatRuleModule.ts'
-import type {CombatTables, Fighter} from '../CombatScenario.ts'
+import type {Fighter} from '../CombatScenario.ts'
 import {
     CombatFactionIds,
     CombatFinishReason,
@@ -109,9 +111,9 @@ export class WaveSpawnRule extends CombatRuleBase implements ICombatSpawnRule {
      */
     readonly order = 100
 
-    private readonly waves: CombatTables['SurvivalWaveTemplate'] = []
+    private readonly waves: SurvivalWaveTemplate[] = []
 
-    private stage?: CombatTables['SurvivalStageTemplate'][number]
+    private stage?: SurvivalStageTemplate
 
     private spawnCenter = {X: 0, Y: 0, Z: 0}
 
@@ -196,7 +198,7 @@ export class WaveSpawnRule extends CombatRuleBase implements ICombatSpawnRule {
         }
     }
 
-    private spawnBatch(wave: CombatTables['SurvivalWaveTemplate'][number]) {
+    private spawnBatch(wave: SurvivalWaveTemplate) {
         const {units, tables, random, spawnMonster} = this.module.context
         const alive = units.filter(
             unit =>

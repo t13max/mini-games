@@ -1,12 +1,12 @@
+import {getChallengePreview} from '../core/gameplay/dungeon/DungeonChallenge.ts'
 import {AdventureAction} from '../core/defines/GameplayActions.ts'
 import type {FailureCode} from '../core/defines/ErrorCode.ts'
-import {FeatureRespMapper} from '../core/mapper/FeatureRespMapper.ts'
 import {compactReport} from './CombatCommand.ts'
 import type {CombatTables} from '../core/combat/CombatScenario.ts'
 import type {AdventureReq} from '../core/contracts/DungeonContracts.ts'
 import type {GameSession} from '../core/GameSession.ts'
 import type {DungeonTables} from '../core/gameplay/dungeon/DungeonChallenge.ts'
-import {dungeonTables} from '../core/config/BattleTables.ts'
+import {dungeonTables} from '../core/template/BattleTables.ts'
 
 /**
  * 副本进度和固定敌阵预览. 预览可以查看尚未解锁的关卡.
@@ -90,7 +90,7 @@ export function dungeonCommand(
     if (!result.success) return reject(result.message, result.errorCode)
     if (format !== 'text') {
         const dungeonId = preview ? tables.TowerNodeTemplate.find(row => row.Id === id)!.DungeonId : id
-        return JSON.stringify(FeatureRespMapper.challenge(session.saves.getSnapshot()!.DungeonBattleMap[dungeonId]!))
+        return JSON.stringify(getChallengePreview(session.saves.getSnapshot()!.DungeonBattleMap[dungeonId]!))
     }
     return result.data
         .map(

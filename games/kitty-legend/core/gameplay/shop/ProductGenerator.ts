@@ -1,5 +1,5 @@
+import type {ProductTemplate} from '../../template/ProductTemplate.ts'
 import type {ProductData} from '../../data/Datas.ts'
-import type {GameTables} from '../../config/GameTables.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
 
 function pick<T>(rows: T[], weight: (row: T, index: number) => number, random: RandomUtils) {
@@ -13,7 +13,7 @@ function pick<T>(rows: T[], weight: (row: T, index: number) => number, random: R
 /**
  * 按槽位和权重生成商品, 建档, 换日和主动刷新共用.
  */
-export function buildProducts(random: RandomUtils, products: GameTables['ProductTemplate']) {
+export function buildProducts(random: RandomUtils, products: ProductTemplate[]) {
     const available = products.filter(row => row.Weight > 0)
     const slots = new Set(available.map(row => row.Slot))
     if (!slots.size) throw Error('没有可刷新的商品配置')

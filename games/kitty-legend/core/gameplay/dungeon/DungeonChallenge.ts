@@ -1,18 +1,15 @@
+import type {DungeonTemplate} from '../../template/DungeonTemplate.ts'
+import type {DungeonChallengeResp} from '../../contracts/DungeonContracts.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {fail} from '../../service/Result.ts'
 import type {DungeonBattleData, SaveData} from '../../data/Datas.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
-import type {Tables} from '../../config/TableSchema.ts'
+import type {dungeonTables} from '../../template/BattleTables.ts'
 
 /**
  * 挑战生成和校验所需的副本配置.
  */
-export type DungeonTables = Pick<
-    Tables,
-    'DungeonTemplate' | 'EnemyGroupTemplate' | 'MonsterTemplate' | 'TowerTemplate' | 'TowerNodeTemplate'
->
-
-type DungeonTemplate = DungeonTables['DungeonTemplate'][number]
+export type DungeonTables = typeof dungeonTables
 
 function combineSeed(saveSeed: number, dungeonId: number) {
     const value = saveSeed ^ Math.imul(dungeonId, 0x9e3779b9)
@@ -119,4 +116,11 @@ export function getChallengeData(save: SaveData, dungeonId: number, tables: Dung
  */
 export function getMonsterLevel(level: number, rate: number) {
     return Math.max(1, Math.floor((level * rate + 50) / 100))
+}
+
+/**
+ * 将已固定的敌阵转换为挑战预览.
+ */
+export function getChallengePreview({DungeonId, Encounters}: DungeonBattleData): DungeonChallengeResp {
+    return {DungeonId, BattleCount: Encounters.length, Encounters: structuredClone(Encounters)}
 }

@@ -1,7 +1,7 @@
 import {mkdtemp, readFile, readdir, rename, rm, writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
-import type {Tables} from '../../core/config/TableSchema.ts'
+import type {Tables} from '../../core/template/TemplateRegistry.ts'
 
 /**
  * 比较解析后的完整数据. 保留未变更表的格式, 仅在所有文件写好后切换目录.
@@ -17,7 +17,13 @@ export async function replaceOutputAsync(parent: string, tables: Tables, shouldW
     for (const [name, rows] of Object.entries(tables)) {
         const file = name + '.json'
         const source = existing.includes(file) ? await readFile(join(target, file), 'utf8') : undefined
-        if (source && isDeepStrictEqual(rows, JSON.parse(source.replace(/^\uFEFF/, '')))) {
+        if (
+            source &&
+            isDeepStrictEqual(
+                rows.map(row => ({...row})),
+                JSON.parse(source.replace(/^\uFEFF/, ''))
+            )
+        ) {
             files.set(file, source)
         } else {
             changed.push(file)

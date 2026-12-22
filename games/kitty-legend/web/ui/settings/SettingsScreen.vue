@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import {onMounted, ref} from 'vue'
 import {preferences, settings} from '../../settings/SettingsState.ts'
-import {installTexturesAsync, texturePacks} from '../../texture/TextureStorage.ts'
 
 defineEmits<{close: []}>()
 const panel = ref<HTMLDialogElement>()
 const error = ref('')
-const busy = ref(false)
-const available = ref(texturePacks.availablePacks.map(pack => pack.name))
 const controls = [
     {
         key: 'renderScale',
@@ -38,32 +35,12 @@ function update(apply: () => void) {
     }
 }
 
-async function installAsync(files: File[]) {
-    busy.value = true
-    error.value = ''
-    try {
-        await installTexturesAsync(files)
-        available.value = texturePacks.availablePacks.map(pack => pack.name)
-    } catch (cause) {
-        error.value = cause instanceof Error ? cause.message : '无法导入材质包'
-    } finally {
-        busy.value = false
-    }
-}
-
-function choose(event: Event) {
-    const input = event.target as HTMLInputElement
-    const files = Array.from(input.files ?? [])
-    input.value = ''
-    if (files.length) void installAsync(files)
-}
-
 onMounted(() => panel.value?.showModal())
 </script>
 
 <template>
-  <dialog ref="panel" aria-label="游戏设置" @close="$emit('close')" @cancel="busy && $event.preventDefault()">
-    <div class="title"><strong>游戏设置</strong><button :disabled="busy" aria-label="关闭设置" @click="panel?.close()">×</button></div>
+  <dialog ref="panel" aria-label="游戏设置" @close="$emit('close')">
+    <div class="title"><strong>游戏设置</strong><button aria-label="关闭设置" @click="panel?.close()">×</button></div>
     <label v-for="c in controls" :key="c.key">
       {{ c.name }}
       <input type="range" :min="c.min" :max="c.max" :step="c.step" :value="preferences[c.key]" :aria-label="c.name"
@@ -76,15 +53,9 @@ onMounted(() => panel.value?.showModal())
       </select>
     </label>
     <label>显示帧率<input type="checkbox" :checked="preferences.showFps" @change="update(() => settings.setShowFps(!preferences.showFps))"></label>
-    <hr>
-    <strong>材质包</strong>
-    <p>{{ available.length ? available.join(' · ') : '使用内置材质' }}</p>
-    <p>ZIP 根目录放 pack.json，界面和道具 PNG 放在 textures/ui 和 textures/item。重新导入会替换当前组合。</p>
-    <input type="file" accept=".zip" multiple aria-label="导入材质包" :disabled="busy" @change="choose">
     <p role="alert" v-if="error">{{ error }}</p>
     <div class="actions">
-      <button v-if="available.length" :disabled="busy" @click="installAsync([])">移除材质包</button>
-      <button :disabled="busy" @click="update(() => settings.reset())">重置设置</button>
+      <button @click="update(() => settings.reset())">重置设置</button>
     </div>
   </dialog>
 </template>

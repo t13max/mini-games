@@ -11,16 +11,6 @@ export class TrySelectStarterEvent extends TryEventBase {
 }
 
 /**
- * 材质包切换后, 缓存已经清空.
- */
-export class OnTexturePackChangedEvent implements IOnEvent {
-    /**
-     * 资源切换完成后发出通知.
-     */
-    readonly phase = 'on'
-}
-
-/**
  * 存档数据发生变化事件.
  */
 export class OnSaveDataChangedEvent implements IOnEvent {

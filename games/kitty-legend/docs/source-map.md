@@ -3,7 +3,7 @@
 ## 从入口跟到结算
 
 - **建档与养成**. [网页存档选择](../web/ui/menu/useSaveSelection.ts) 和 [CLI](../cli/main.ts) 都取得 [GameSession](../core/GameSession.ts). 以角色升级为例, 请求交给 RosterService.changeRoster, 由 PromotionManager.levelUp 校验消耗和修改角色. SaveManager.mutate 在副本中执行变更, 写入成功后发布奖励通知. 界面从 GameOverviewQuery 重新获取摘要.
-- **副本与塔**. AdventureService 执行挑战或扫荡, DungeonManager 和 TowerManager 决定关卡规则. AdventureRespMapper 生成结算. 网页读取已完成的战报回放, 不再次发奖.
+- **副本与塔**. AdventureService 执行挑战或扫荡, DungeonManager 和 TowerManager 决定关卡规则. AdventureService 返回结算结果. 网页读取已完成的战报回放, 不再次发奖.
 - **战斗帧**. [CombatFactory](../core/combat/CombatFactory.ts) 装配单场战斗, CombatContext 管理准备, 开始, 帧推进和停止. UnitsModule 在帧开始固定行动顺序. [CombatUnit](../core/combat/unit/CombatUnit.ts) 按移动, 增益, 行为树, 生命恢复, 技能及状态机的顺序处理本单位. BtModule 持有每个单位自己的 CombatBtContext.
 - **伤害与复活**. DamageSettlement 处理分摊, 吸收和扣血. UnitsModule 收到 OnUnitDeadEvent 后保留阵亡单位. Impact_9_Respawn 恢复原有模块和生命, CombatReport.registerUnit 按实例编号去重. 战报的首次入场快照与后续复活事件分别记录.
 - **增益**. BuffService 协调跨单位效果, BuffModule 管理一个单位的增益容器. BuffFactory 创建独立实例, BuffBox 按配置挂载条件. 同类效果通过 BuffEffectBase.onAddon 叠加, 状态迁移通过 migrateTo 和 onMigrate 处理.
@@ -19,7 +19,6 @@ Unity 的 MonoSingleton 和静态全局引用改为会话持有. C# 的作用域
 | --- | --- | --- |
 | Core/Bt | BtAction, BtCondition, BtNode, BtStatus, CooldownTick, IBtContext | core/bt, 两种叶节点和静态工厂在 BtNode.ts |
 | Core/Bt | Inverter, Parallel, Repeater, Selector, Sequence | core/bt, 两种叶节点和静态工厂在 BtNode.ts |
-| Core/Cache | CacheRegistry | core/cache/CacheRegistry, 材质包切换统一清理 |
 | Core/Content | ContentRegistry | core/registry/ContentRegistry.ts, 稳定 ID 与命名空间 |
 | Core/Converter | IntListConverter, IntMapConverter, Vector3IntConverter | core/converter, 表工具复用整数列表解析 |
 | Core/Data | DataManager | DataManager 和 SaveManager, 隔离执行与写入 |
@@ -29,10 +28,10 @@ Unity 的 MonoSingleton 和静态全局引用改为会话持有. C# 的作用域
 | Core/Mod | IMod, ModInfo, ModManager, ModManifest | 协议见 core/contracts/ModContracts.ts. core/mod/ModManager, core/mod 下的 IMod, ModBase, ScriptMod 和 ScriptCompiler |
 | Core | MonoSingleton, ServiceBase | ServiceBase 按会话持有, GameBootstrap 和 Vue 挂载与卸载钩子接管 MonoSingleton 生命周期 |
 | Core/Random | RandomUtils | core/random/RandomUtils.ts, 每个存档快照共用随机源, 按种子与随机计数恢复 |
-| Core/Template | TemplateBase, TemplateManager | template/TemplateBase, Templates 的 39 个子类, 35 张表参与加载. BuffEffectTemplate 覆写 check |
+| Core/Template | TemplateBase, TemplateManager | template/TemplateBase, 35 张表各自对应模板类, TemplateLoader 统一加载, TableValidator 校验配置 |
 | Core/Tick | Interfaces, TickManager | core/service/TickManager.ts, 含 ITick 和 ITickRegistry |
 | Core/Utils | MathUtils, Param, PathUtils, UuidUtils | core/utils 和 cli/PathUtils, 装备, 单位与正式战斗共用存档实例序列 |
-| Defines | Constants, Datas, Events, Templates | core/defines/Constants, data/Datas, event/GameEventBus 和 template/Templates |
+| Defines | Constants, Datas, Events, Templates | core/defines/Constants, data/Datas, event/GameEventBus 和 template/TemplateRegistry |
 | Gameplay/Combat | CombatActionContext, CombatContext, CombatManager, CombatModuleBase, CombatSeriesManager, CombatTriggerContext | CombatContext 管理战斗状态与帧循环. CombatFactory 装配战斗, DamageSettlement 处理伤害, CombatEventBindings 和 CombatTriggerDispatcher 处理事件和条件. 支持存档单位启动, 连战和嵌套触发 |
 | Gameplay/Combat | Constants, Interfaces | Constants, CombatModuleBase 和 unit/UnitModuleBase. 通用帧率见 TickManager |
 | Gameplay/Combat/Damage | DamageModule, DamageResult, Enums | damage/DamageModule, DamageResult, Enums. 闪避, 暴击, 防御, 分摊和护盾已接入 |
@@ -72,12 +71,12 @@ Unity 的 MonoSingleton 和静态全局引用改为会话持有. C# 的作用域
 | Gameplay/Combat/Unit/Skill | SkillModule, TargetSelector | unit/skill 下的 IUnitSkill, SkillBase, ActiveSkill, PassiveSkill, SkillFactory, SkillModule 已接入. TargetSelector 覆盖 23 种规则, 效果执行由 CombatFactory 装配 |
 | Gameplay/Combat/Units | UnitsModule | units/UnitsModule 管理入场, 阵亡, 复活, 永久离场, 帧更新和范围查询 |
 | Gameplay/Combat/Zone | ZoneInfo, ZoneModule | zone/ZoneInfo 与 ZoneModule 已接入, 领域周期效果见 csharp-modules |
-| Gameplay/Contracts | AssetContracts, CombatContracts, DailyContracts, FeatureContracts, GameFlowContracts, PlayerContracts | core/contracts 按玩法拆分请求和响应. AssetRespMapper 和 FeatureRespMapper 负责字段映射. CLI 输出保留原字段大小写 |
+| Gameplay/Contracts | AssetContracts, CombatContracts, DailyContracts, FeatureContracts, GameFlowContracts, PlayerContracts | core/contracts 按玩法拆分请求和响应. CLI 输出保留原字段大小写 |
 | Gameplay/Daily | DailyManager | core/gameplay/daily/DailyManager.ts, 体力操作继承自 StaminaManager.ts |
 | Gameplay/Draw | DrawManager, Enums | core/gameplay/draw/DrawManager.ts, 配合 core/defines/GameplayEnums.ts |
 | Gameplay/Dungeon | DungeonManager | core/gameplay/dungeon/DungeonManager.ts, 挑战生成见 DungeonChallenge.ts, 结算见 AdventureSettlement.ts |
 | Gameplay/Equip | EquipmentManager | core/gameplay/equipment/EquipmentManager.ts, 战斗属性见 core/combat/unit/CombatEquipmentCalculator.ts |
-| Gameplay/Event | GameEventBus | core/event/GameEventBus.ts, 事件定义见 core/event/Events.ts. 材质包切换由 TexturePackManager 广播 |
+| Gameplay/Event | GameEventBus | core/event/GameEventBus.ts, 事件定义见 core/event/Events.ts. |
 | Gameplay/Formation | FormationManager | core/gameplay/formation/FormationManager.ts, FormationManager 负责布阵读写, 跨队校验与队员查询 |
 | Gameplay | GameBootstrap, GameLifecycleManager, Result | core/GameSession 装配各领域服务, GameBootstrap 和 GameLifecycleManager 管理启动与关闭, 结果使用 core/service/Result |
 | Gameplay/Gift | GiftPackManager | core/gameplay/shop/GiftPackManager.ts |
@@ -91,7 +90,6 @@ Unity 的 MonoSingleton 和静态全局引用改为会话持有. C# 的作用域
 | Gameplay/Save | SaveManager | core/gameplay/save 下的 SaveManager 负责槽位和事务, SaveCodec 负责建档和解析. 玩家摘要在 gameplay/player/GameOverviewQuery 中构建 |
 | Gameplay/Settings | SettingsManager | core/settings, web/settings/SettingsState 和 SettingsScreen |
 | Gameplay/Shop | ShopManager | core/gameplay/shop/ShopManager.ts |
-| Gameplay/Texture | ItemSpriteCache, TexturePackInfo, TexturePackManager, TexturePackManifest, UISpriteCache | core/texture, web/texture/TextureStorage 支持 ZIP, IndexedDB, UI 与道具图片 |
 | Gameplay/Tower | Enums, TowerManager | core/gameplay/tower/TowerManager.ts, 与副本共用结算逻辑 |
 | Gameplay/Unit | UnitManager | core/gameplay/unit/UnitManager.ts |
 | Mono/Combat | AnimationCatalog, CombatDebugMono, CombatDebugView, CombatFloatingTextMono, CombatFloatingTextView, CombatHudMono | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 tools/battles/debug.json |
@@ -108,7 +106,6 @@ Unity 的 MonoSingleton 和静态全局引用改为会话持有. C# 的作用域
 | Preview/Kaykit/Skill | SkillView | CharacterActor, CharacterView 和 tools/models/prepare.ts, tools/portraits 离线捕获头像 |
 | Preview/Polygon | PolygonArsenalCameraController, PolygonArsenalCatalog, PolygonArsenalController, PolygonArsenalEntry | web/ui/debug/EffectPreviewPanel 和 render/EffectCatalog, 按已引用效果检索, 分类, 播放和轮播 |
 | Test | CombatTest, TestManager, TestScene, UnitTest | tests, tools/check-preview 和 tools/check-interoperability, 用 Vitest 及浏览器验证代替 Unity 测试场景 |
-| UI/Components | UISpriteImage | web/texture/TextureStorage, UnitPortrait 与 core/texture |
 | UI/Debug | AnimatorDebugPanel | 图鉴动作, ?preview=effects 渲染统计和设置中的帧率显示 |
 | UI/Menu | MainMenu, MainMenuScreen, ModListItem, ModMenu, ModScreen, SaveListItem | web/App, web/ui/menu 下的 SaveSelectScreen, ModScreen 和 web/ui/settings/SettingsScreen |
 | UI/Menu | SaveSelectMenu, SaveSelectScreen | web/App, web/ui/menu 下的 SaveSelectScreen, ModScreen 和 web/ui/settings/SettingsScreen |

@@ -1,10 +1,10 @@
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {GameplayService} from '../../service/GameplayService.ts'
-import {vanillaTables, type GameTables} from '../../config/GameTables.ts'
+import {vanillaTables, type GameTables} from '../../template/GameTables.ts'
 import {describeUnit} from '../promotion/PromotionRules.ts'
-import type {SaveData, UnitData} from '../../data/Datas.ts'
+import type {SaveData, UnitData, FormationData} from '../../data/Datas.ts'
 import {fail, type Result} from '../../service/Result.ts'
-import type {SetFormationReq, GetFormationReq} from '../../contracts/FormationContracts.ts'
+import type {SetFormationReq, GetFormationReq, FormationResp} from '../../contracts/FormationContracts.ts'
 
 /**
  * 布阵管理器. 读取本次操作使用的存档快照.
@@ -110,5 +110,17 @@ export class FormationManager extends GameplayService {
             teams.push(result.data)
         }
         return {success: true, data: teams}
+    }
+}
+
+/**
+ * 映射多队站位并保留当前队伍的位置表.
+ */
+export function getFormation(data: FormationData, teamIndex = 1): FormationResp {
+    const Teams = data.Teams.map(({TeamIndex, UnitIdMap}) => ({TeamIndex, PositionUnitMap: UnitIdMap}))
+    return {
+        Type: data.Type,
+        PositionUnitMap: Teams.find(team => team.TeamIndex === teamIndex)?.PositionUnitMap ?? {},
+        Teams
     }
 }

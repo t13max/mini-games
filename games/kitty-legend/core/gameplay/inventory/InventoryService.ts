@@ -4,7 +4,7 @@ import {gameplay} from '../../service/GameplayService.ts'
 import type {Result} from '../../service/Result.ts'
 import {InventoryManager} from './InventoryManager.ts'
 import {EquipmentManager} from '../equipment/EquipmentManager.ts'
-import type {GameTables} from '../../config/GameTables.ts'
+import type {GameTables} from '../../template/GameTables.ts'
 import type {SaveManager} from '../save/SaveManager.ts'
 
 /**

@@ -1,7 +1,14 @@
-import {FeatureRespMapper} from '../../mapper/FeatureRespMapper.ts'
-import type {WriteSaveReq} from '../../contracts/SaveContracts.ts'
+import {getInventory} from '../inventory/InventoryManager.ts'
+import {getFormation} from '../formation/FormationManager.ts'
 import {OnSaveDataChangedEvent, OnRewardReceivedEvent} from '../../event/Events.ts'
-import type {ImportSaveReq, DeleteSaveReq, LoadSaveReq, CreateSaveReq} from '../../contracts/SaveContracts.ts'
+import type {
+    SaveResp,
+    WriteSaveReq,
+    ImportSaveReq,
+    DeleteSaveReq,
+    LoadSaveReq,
+    CreateSaveReq
+} from '../../contracts/SaveContracts.ts'
 import type {RewardInfo} from '../../contracts/RewardContracts.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {ServiceBase} from '../../service/ServiceBase.ts'
@@ -9,11 +16,11 @@ import {gameplay, releaseGameplay} from '../../service/GameplayService.ts'
 import {DataManager} from '../../data/DataManager.ts'
 import type {Result} from '../../service/Result.ts'
 import type {SaveData} from '../../data/Datas.ts'
-import {ShopManager} from '../shop/ShopManager.ts'
+import {ShopManager, getShop} from '../shop/ShopManager.ts'
 import {EquipmentManager} from '../equipment/EquipmentManager.ts'
 import {GameEventBus} from '../../event/GameEventBus.ts'
 import {readSlots} from './SaveCodec.ts'
-import {vanillaTables, type GameTables} from '../../config/GameTables.ts'
+import {vanillaTables, type GameTables} from '../../template/GameTables.ts'
 
 /**
  * CLI 与网页分别提供存档读写和秒级时间源.
@@ -124,7 +131,30 @@ export class SaveManager extends ServiceBase {
      */
     getCurrent() {
         const snapshot = this.getSnapshot()
-        return snapshot && FeatureRespMapper.save(snapshot, this.tables)
+        if (!snapshot) return undefined
+        const {Name, Seed, Unlimited, Tower, Daily, PlayerProgress} = snapshot
+        const {StarterSelected, StarterUnitId, GiftPackOrders, RechargeOrders} = PlayerProgress
+        return {
+            Name,
+            Seed,
+            Unlimited,
+            Units: Object.values(snapshot.UnitMap),
+            Equips: Object.values(snapshot.EquipMap),
+            Accessories: Object.values(snapshot.AccessoryMap),
+            Inventory: getInventory(snapshot),
+            Shop: getShop(snapshot.Shop, this.tables),
+            Formations: Object.values(snapshot.FormationMap).map(row => getFormation(row)),
+            Dungeons: Object.values(snapshot.DungeonMap),
+            DrawPools: Object.entries(snapshot.Draw.PoolMap).map(([id, progress]) => ({
+                PoolId: Number(id),
+                ...progress
+            })),
+            Tower,
+            Daily,
+            PlayerProgress: {StarterSelected, StarterUnitId},
+            GiftPacks: {Orders: GiftPackOrders},
+            Recharges: {Orders: RechargeOrders}
+        } satisfies SaveResp
     }
 
     /**

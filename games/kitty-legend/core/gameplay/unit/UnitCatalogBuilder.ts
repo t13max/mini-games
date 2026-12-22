@@ -1,11 +1,14 @@
-import units from '../../../mods/vanilla/tables/UnitTemplate.json'
-import skills from '../../../mods/vanilla/tables/SkillTemplate.json'
-import starters from '../../../mods/vanilla/tables/StarterUnitTemplate.json'
+import {templateName, type TemplateType} from '../../template/TemplateRegistry.ts'
+import {StarterUnitTemplate} from '../../template/StarterUnitTemplate.ts'
+import {UnitTemplate} from '../../template/UnitTemplate.ts'
+import {SkillTemplate} from '../../template/SkillTemplate.ts'
+import {catalogTables} from '../../template/CatalogTables.ts'
 
-function indexById<T extends {Id: number}>(rows: readonly T[], table: string) {
-    const index = new Map<number, T>()
+function indexById<T extends TemplateType>(rows: readonly InstanceType<T>[], type: T) {
+    const index = new Map<number, InstanceType<T>>()
     for (const row of rows) {
-        if (!Number.isSafeInteger(row.Id) || index.has(row.Id)) throw Error(`${table} 的 Id 无效或重复: ${row.Id}`)
+        if (!Number.isSafeInteger(row.Id) || index.has(row.Id))
+            throw Error(`${templateName(type)} 的 Id 无效或重复: ${row.Id}`)
         index.set(row.Id, row)
     }
     return index
@@ -14,10 +17,14 @@ function indexById<T extends {Id: number}>(rows: readonly T[], table: string) {
 /**
  * 解析单位图鉴和开局候选, 校验引用后才向调用方发布.
  */
-export function createCatalog(unitRows = units, skillRows = skills, starterRows = starters) {
-    const skillIndex = indexById(skillRows, 'SkillTemplate')
-    const unitIndex = indexById(unitRows, 'UnitTemplate')
-    indexById(starterRows, 'StarterUnitTemplate')
+export function createCatalog(
+    unitRows = catalogTables.UnitTemplate,
+    skillRows = catalogTables.SkillTemplate,
+    starterRows = catalogTables.StarterUnitTemplate
+) {
+    const skillIndex = indexById(skillRows, SkillTemplate)
+    const unitIndex = indexById(unitRows, UnitTemplate)
+    indexById(starterRows, StarterUnitTemplate)
     const entries = Array.from(unitIndex.values(), unit => {
         const abilities = unit.Skills.map(id => {
             const skill = skillIndex.get(id)

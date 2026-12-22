@@ -1,3 +1,4 @@
+import type {DungeonTemplate} from '../../template/DungeonTemplate.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {fail} from '../../service/Result.ts'
 import {GameplayService, gameplay} from '../../service/GameplayService.ts'
@@ -14,9 +15,7 @@ import type {
     SweepDungeonReq,
     GetDungeonProgressReq
 } from '../../contracts/DungeonContracts.ts'
-import {validateRewardData, complete} from './AdventureSettlementService.ts'
-
-type Dungeon = DungeonTables['DungeonTemplate'][number]
+import {validateRewardData, complete} from './AdventureSettlement.ts'
 
 /**
  * 副本管理器. 每次请求传入当前生效的副本表, 允许按需加载敌阵和战斗配置.
@@ -96,7 +95,7 @@ export class DungeonManager extends GameplayService {
      * 依次执行各场战斗.
      */
     runBattleData(
-        dungeon: Dungeon,
+        dungeon: DungeonTemplate,
         seed: number,
         validateUnlock: boolean,
         tables: DungeonTables,
@@ -142,7 +141,7 @@ export class DungeonManager extends GameplayService {
     /**
      * 更新通关记录与首通奖励.
      */
-    completeData(dungeon: Dungeon, series: Omit<AdventureResp, 'message'>) {
+    completeData(dungeon: DungeonTemplate, series: Omit<AdventureResp, 'message'>) {
         const save = this.save,
             game = this.tables
 

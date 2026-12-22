@@ -1,4 +1,5 @@
-import {BuffEffectBase, type BuffEffectHost, type BuffEffectTemplate} from './BuffEffectBase.ts'
+import type {BuffEffectTemplate} from '../../../../template/BuffEffectTemplate.ts'
+import {BuffEffectBase, type BuffEffectHost} from './BuffEffectBase.ts'
 import {SkillType} from '../../skill/SkillType.ts'
 
 /**

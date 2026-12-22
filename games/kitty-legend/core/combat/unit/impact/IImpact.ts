@@ -1,11 +1,6 @@
+import type {ImpactTemplate} from '../../../template/ImpactTemplate.ts'
 import type {CombatContext} from '../../CombatContext.ts'
-import type {CombatTables} from '../../CombatScenario.ts'
 import type {ImpactType} from './ImpactType.ts'
-
-/**
- * 技能效果模板.
- */
-export type ImpactTemplate = CombatTables['ImpactTemplate'][number]
 
 /**
  * 技能效果接口.

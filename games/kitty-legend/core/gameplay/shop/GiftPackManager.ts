@@ -1,4 +1,4 @@
-import {FeatureRespMapper} from '../../mapper/FeatureRespMapper.ts'
+import {getIssuedReward} from '../reward/RewardResult.ts'
 import type {PurchaseGiftPackResp} from '../../contracts/PurchaseContracts.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {GameplayService} from '../../service/GameplayService.ts'
@@ -48,7 +48,7 @@ export class GiftPackManager extends GameplayService {
             GiftPackId: giftPackId,
             CostItemId: template.CostItemId,
             CostCount: template.CostCount,
-            Reward: FeatureRespMapper.reward(this.save, first, reward.entries)
+            Reward: getIssuedReward(this.save, first, reward.entries)
         }
         return {...reward, response, data: template.Name + '成功，订单 #' + orderId + '，获得 ' + reward.data}
     }

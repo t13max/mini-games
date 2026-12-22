@@ -1,4 +1,4 @@
-import type {GameTables} from '../../config/GameTables.ts'
+import type {GameTables} from '../../template/GameTables.ts'
 import type {UnitData} from '../../data/Datas.ts'
 
 /**

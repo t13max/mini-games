@@ -68,7 +68,7 @@ export function useSaveSelection() {
         busy.value = true
         message.value = notice.value = gmOutput.value = ''
         try {
-            const dungeons = tables ?? (await import('../../../core/config/BattleTables.ts')).dungeonTables
+            const dungeons = tables ?? (await import('../../../core/template/BattleTables.ts')).dungeonTables
             const response = await withSaveAsync(name.value, session => {
                 const result = session.gm.execute({commandLine: command}, dungeons)
                 if (!result.success) throw Error(result.message)

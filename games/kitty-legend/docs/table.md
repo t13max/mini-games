@@ -2,13 +2,15 @@
 
 ## 数据流
 
-在游戏目录运行以下命令. 配置源是 `tables/GameTemplate.xlsx`. [表编译器](../tools/tables/TableCompiler.ts) 读取工作簿并按 [表结构](../core/config/TableSchema.ts) 校验, 输出到 `mods/vanilla/tables/{SheetName}.json`.
+在游戏目录运行以下命令. 配置源是 `tables/GameTemplate.xlsx`. [表编译器](../tools/tables/TableCompiler.ts) 读取工作簿并按 [表结构](../core/template/TemplateRegistry.ts) 校验, 输出到 `mods/vanilla/tables/{SheetName}.json`.
 
 禁止直接修改生成后的 JSON. 任何配置变化都必须先修改 Excel, 再重新导出.
 
 ## 表结构
 
-- Sheet 名必须等于对应 `TableSchema.ts` 中的表名.
+- 每张表在 core/template 下有独立模板类. 模板字段自动生成校验规则, 数值默认按整数解析, 数组默认按整数列表解析. 浮点数和字符串数组需在 TemplateRegistry.ts 的 overrides 中声明.
+- 原版和 Mod 共用 TemplateLoader. 按类查询使用 templates.get(UnitTemplate, id), 外部名称只在注册表和输入输出边界解析.
+- Sheet 名必须等于对应 `TemplateRegistry.ts` 中的表名.
 - Sheet 名以 `_` 开头时视为草稿并跳过.
 - 有效表头列名对应 表结构中的字段名.
 - 列名以 `#` 开头时视为注释列并跳过.

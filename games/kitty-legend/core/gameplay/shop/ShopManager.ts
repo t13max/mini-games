@@ -1,3 +1,6 @@
+import type {ShopResp} from '../../contracts/ShopContracts.ts'
+import type {GameTables} from '../../template/GameTables.ts'
+import type {ShopData} from '../../data/Datas.ts'
 import type {RefreshShopReq} from '../../contracts/ShopContracts.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {GameplayService} from '../../service/GameplayService.ts'
@@ -132,5 +135,37 @@ export class ShopManager extends GameplayService {
         const shop = this.getData()
         shop.DailyBuyCountMap = {}
         shop.DailyRefreshCount = 0
+    }
+}
+
+/**
+ * 根据货架和商品配置补齐名称, 折扣和限购信息.
+ */
+export function getShop(data: ShopData, tables: GameTables): ShopResp {
+    const rule = tables.ShopRuleTemplate[0]!
+    const {RefreshCount, DailyRefreshCount} = data
+    const Products = Object.values(data.ProductMap)
+        .sort((a, b) => a.Index - b.Index)
+        .map(product => {
+            const {Name, Desc, RewardId, CostItemId, CostCount, DailyBuyLimit} = tables.ProductTemplate.find(
+                row => row.Id === product.TemplateId
+            )!
+            return {
+                ...product,
+                Name,
+                Desc,
+                RewardId,
+                CostItemId,
+                CostCount: actualCost(CostCount, product.PriceRate),
+                DailyBoughtCount: data.DailyBuyCountMap[product.TemplateId] ?? 0,
+                DailyBuyLimit
+            }
+        })
+    return {
+        RefreshCount,
+        DailyRefreshCount,
+        DailyRefreshLimit: rule.DailyRefreshLimit,
+        NextRefreshCost: rule.RefreshCosts[DailyRefreshCount] ?? 0,
+        Products
     }
 }

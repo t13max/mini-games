@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import UnitPortrait from './ui/components/UnitPortrait.vue'
 import {framesPerSecond, preferences} from './settings/SettingsState.ts'
-import {restoreTexturesAsync} from './texture/TextureStorage.ts'
 import {onMounted, onUnmounted, ref, watch, computed, defineAsyncComponent} from 'vue'
 import {content, restoreModsAsync} from './mod/ModStorage.ts'
 import {createCatalog} from '../core/gameplay/unit/UnitCatalogBuilder.ts'
@@ -86,11 +85,6 @@ async function showUnit(index: number) {
 onMounted(async () => {
     void showUnit(0)
     try {
-        try {
-            await restoreTexturesAsync()
-        } catch (cause) {
-            restoreError.value = cause instanceof Error ? cause.message : '材质包恢复失败'
-        }
         await restoreModsAsync()
         restored.value = true
     } catch (cause) {

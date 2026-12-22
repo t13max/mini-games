@@ -1,10 +1,10 @@
+import {catalogTables} from '../../template/CatalogTables.ts'
 import {CombatReportEventType} from './CombatReportEventType.ts'
 import {TipsType} from '../tips/TipsType.ts'
 import {SkillState} from '../unit/skill/SkillState.ts'
 import {SkillType} from '../unit/skill/SkillType.ts'
 import type {runCombat} from '../CombatFactory.ts'
 import type {CombatTables} from '../CombatScenario.ts'
-import skills from '../../../mods/vanilla/tables/SkillTemplate.json'
 
 /**
  * 单场战斗结果.
@@ -45,10 +45,14 @@ export class CombatReportTextWriter {
         equipment: readonly string[] = []
     ) {
         const passives = new Map(
-            (tables?.SkillTemplate ?? skills).filter(s => s.Type === SkillType.Passive).map(s => [s.Id, s.Name])
+            (tables?.SkillTemplate ?? catalogTables.SkillTemplate)
+                .filter(s => s.Type === SkillType.Passive)
+                .map(s => [s.Id, s.Name])
         )
         const ultimates = new Map(
-            (tables?.SkillTemplate ?? skills).filter(s => s.Type === SkillType.Ultimate).map(s => [s.Id, s.Name])
+            (tables?.SkillTemplate ?? catalogTables.SkillTemplate)
+                .filter(s => s.Type === SkillType.Ultimate)
+                .map(s => [s.Id, s.Name])
         )
         const labels = new Map(
             report.Units.map(u => [u.UnitId, report.Units.length > 2 ? u.Name + '#' + u.UnitId : u.Name])

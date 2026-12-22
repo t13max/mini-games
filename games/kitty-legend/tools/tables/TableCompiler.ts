@@ -1,7 +1,8 @@
 import {IntListConverter} from '../../core/converter/IntListConverter.ts'
-import {tableSchema, type Tables} from '../../core/config/TableSchema.ts'
+import {loadTemplate} from '../../core/template/TemplateLoader.ts'
+import {tableSchema, templateTypes, type Tables} from '../../core/template/TemplateRegistry.ts'
 import {readWorkbookAsync} from './Workbook.ts'
-import {validateCrossTableRules} from '../../core/config/TableValidator.ts'
+import {validateCrossTableRules} from '../../core/template/TableValidator.ts'
 
 const intList = new IntListConverter()
 type Schema = typeof tableSchema
@@ -97,7 +98,7 @@ export async function compileWorkbookAsync(file: URL) {
         names.map(name => {
             const rows = sheets.get(name)
             if (!rows) throw Error('缺少工作表 ' + name)
-            return [name, compileSheet(name, rows)]
+            return [name, loadTemplate(templateTypes[name], compileSheet(name, rows))]
         })
     ) as Tables
     validateCrossTableRules(tables)

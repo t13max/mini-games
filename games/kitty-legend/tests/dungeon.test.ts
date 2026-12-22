@@ -5,7 +5,7 @@ import {dungeonCommand} from '../cli/DungeonCommand.ts'
 import {GameSession} from '../core/GameSession.ts'
 import {getChallengeData, getMonsterLevel, type DungeonTables} from '../core/gameplay/dungeon/DungeonChallenge.ts'
 import type {DungeonBattleData, SaveData} from '../core/data/Datas.ts'
-import {dungeonTables} from '../core/config/BattleTables.ts'
+import {dungeonTables} from '../core/template/BattleTables.ts'
 import {createNew} from '../core/gameplay/save/SaveCodec.ts'
 
 // 原版 CLI 种子 42, 选骑士后按副本编号逐一预览, 保存 DungeonBattleMap.

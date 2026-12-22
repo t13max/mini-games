@@ -1,4 +1,4 @@
-import type {GameTables} from '../../config/GameTables.ts'
+import type {EquipEnhanceTemplate} from '../../template/EquipEnhanceTemplate.ts'
 import type {EquipData} from '../../data/Datas.ts'
 const f = Math.fround
 
@@ -30,7 +30,7 @@ export function parseAttrs(text: string) {
 /**
  * 取得装备强化后的最终属性. 主属性和已强化的副属性分别读取强化倍率.
  */
-export function getFinalAttrs(equip: EquipData, rules: GameTables['EquipEnhanceTemplate']) {
+export function getFinalAttrs(equip: EquipData, rules: EquipEnhanceTemplate[]) {
     const rule = rules.filter(item => item.Level <= equip.Level).sort((a, b) => b.Level - a.Level)[0]
     const attrs = new Map<number, number>()
     for (const [id, value] of Object.entries(equip.Attrs)) {

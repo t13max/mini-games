@@ -1,3 +1,6 @@
+import type {ImpactTemplate} from '../../../template/ImpactTemplate.ts'
+import type {BuffTemplate} from '../../../template/BuffTemplate.ts'
+import type {BuffEffectTemplate} from '../../../template/BuffEffectTemplate.ts'
 import type {CombatAction} from '../../event/Events.ts'
 import type {DestroyReason} from './DestroyReason.ts'
 import {OnBuffHookEvent, OnBubbleTipsEvent, OnStackChangedEvent} from '../../event/Events.ts'
@@ -36,8 +39,6 @@ export function readBuff(id: number, tables: CombatTables): Buff {
     return {id, buff, templates}
 }
 
-type Impact = CombatTables['ImpactTemplate'][number]
-type Effect = CombatTables['BuffEffectTemplate'][number]
 /**
  * 已验证的 Buff 配置与全部效果模板.
  */
@@ -50,12 +51,12 @@ export interface Buff {
     /**
      * 原始增益配置.
      */
-    buff: CombatTables['BuffTemplate'][number]
+    buff: BuffTemplate
 
     /**
      * 按原始配置顺序排列的效果模板.
      */
-    templates: Effect[]
+    templates: BuffEffectTemplate[]
 }
 
 /**
@@ -189,7 +190,7 @@ export class BuffService {
     /**
      * 在装备持有者上创建独立的常驻效果.
      */
-    createEquipmentEffect(unit: Fighter, template: Effect, action: CombatAction) {
+    createEquipmentEffect(unit: Fighter, template: BuffEffectTemplate, action: CombatAction) {
         const runtime = BuffFactory.createBuffEffect(
             template,
             this.createHost(unit, unit, () => action, -template.Id)
@@ -309,7 +310,13 @@ export class BuffService {
     /**
      * 复制或转移指定增益, 保留其来源与时间进度.
      */
-    transfer(source: Fighter, targets: Fighter[], action: CombatAction, template: Impact, shouldRemove: boolean) {
+    transfer(
+        source: Fighter,
+        targets: Fighter[],
+        action: CombatAction,
+        template: ImpactTemplate,
+        shouldRemove: boolean
+    ) {
         const effects = this.moduleFor(source).getBuffMap()
         for (const target of targets) {
             if (target === source) continue

@@ -1,10 +1,11 @@
+import {templateTypes} from '../core/template/TemplateRegistry.ts'
 import {ErrorCode, type FailureCode} from '../core/defines/ErrorCode.ts'
-import {commandResponse} from './CommandResponseMapper.ts'
+import {commandResponse} from './CommandOutput.ts'
 import {commandHelp, normalizeArgs, catalogCommand} from './CommandRegistry.ts'
 import {MechanismTestCommand} from './MechanismTestCommand.ts'
 import {Log} from '../core/logging/Log.ts'
 import {readFileSync, writeFileSync} from 'node:fs'
-import {dungeonTables} from '../core/config/BattleTables.ts'
+import {dungeonTables} from '../core/template/BattleTables.ts'
 import {GameBootstrap} from '../core/GameBootstrap.ts'
 import {dungeonCommand} from './DungeonCommand.ts'
 import {shopCommand} from './ShopCommand.ts'
@@ -251,7 +252,7 @@ async function runCommandsAsync(
                 (Object.keys(content.tables) as (keyof typeof content.tables)[]).find(
                     name => name.toLowerCase() === lookup[1]!.toLowerCase()
                 )
-            const id = table && content?.templates.getByKey(table, lookup[2]!)?.Id
+            const id = table && content?.templates.getByKey(templateTypes[table], lookup[2]!)?.Id
             if (!id) return reject('未找到内容, 请检查 -m 路径及带命名空间的 Key')
             return key + '  ' + id
         }

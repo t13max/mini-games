@@ -1,17 +1,13 @@
+import type {BuffEffectTemplate} from '../../../../template/BuffEffectTemplate.ts'
 import type {Ongoing_1_Time} from '../condition/Ongoing_1_Time.ts'
 import type {ConditionRegistry} from '../condition/ConditionFactory.ts'
 import type {TriggerContext} from '../../../CombatTriggerContext.ts'
 import type {BuffEffectRegistry} from './BuffEffectRegistry.ts'
 import type {CombatEventBus} from '../../../event/CombatEventBus.ts'
-import type {CombatTables, Fighter} from '../../../CombatScenario.ts'
+import type {Fighter} from '../../../CombatScenario.ts'
 import {BuffStatus} from '../BuffStatus.ts'
 import type {BuffAffectType} from '../BuffAffectType.ts'
 import {AttrKey} from '../../attr/AttrKey.ts'
-
-/**
- * 效果模板.
- */
-export type BuffEffectTemplate = CombatTables['BuffEffectTemplate'][number]
 
 /**
  * 持有者, 施加者和效果运行时使用的属性操作.

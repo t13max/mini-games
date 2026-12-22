@@ -7,8 +7,8 @@ import {join} from 'node:path'
 import {PathUtils} from './PathUtils.ts'
 import {readContent, parseZip, type ContentMod} from '../core/mod/ContentMod.ts'
 import {TemplateManager} from '../core/template/TemplateManager.ts'
-import {tableSchema} from '../core/config/TableSchema.ts'
-import type {Tables} from '../core/config/TableSchema.ts'
+import {tableSchema} from '../core/template/TemplateRegistry.ts'
+import type {Tables} from '../core/template/TemplateRegistry.ts'
 
 // 仅从项目源码中的可信目录发现入口. -m 提供的目录和 ZIP 只供数据与受限脚本解析.
 async function discoverEntriesAsync() {

@@ -3,7 +3,7 @@ import type {PurchaseGiftPackResp, RechargeResp} from '../core/contracts/Purchas
 import type {RewardResp} from '../core/contracts/RewardContracts.ts'
 import type {FailureCode} from '../core/defines/ErrorCode.ts'
 import type {Result} from '../core/service/Result.ts'
-import {vanillaTables, type GameTables} from '../core/config/GameTables.ts'
+import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
 import {getPurchaseCatalog} from '../core/gameplay/shop/PurchaseQuery.ts'
 import type {GameSession} from '../core/GameSession.ts'
 

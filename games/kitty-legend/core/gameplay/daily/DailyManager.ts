@@ -1,4 +1,4 @@
-import {FeatureRespMapper} from '../../mapper/FeatureRespMapper.ts'
+import {getIssuedReward} from '../reward/RewardResult.ts'
 import type {SignInResp} from '../../contracts/DailyContracts.ts'
 import type {GetDailyReq, SignInReq, AdvanceDayReq} from '../../contracts/DailyContracts.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
@@ -55,7 +55,7 @@ export class DailyManager extends StaminaManager {
         daily.SignedDays.push(daily.Day)
         const response: SignInResp = {
             Daily: structuredClone(daily),
-            Reward: FeatureRespMapper.reward(this.save, first, reward.entries)
+            Reward: getIssuedReward(this.save, first, reward.entries)
         }
         return {...reward, response, data: '签到成功，获得 ' + reward.data}
     }

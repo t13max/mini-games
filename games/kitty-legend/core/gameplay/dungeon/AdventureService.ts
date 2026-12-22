@@ -1,12 +1,16 @@
-import {adventureResponse} from '../../mapper/AdventureRespMapper.ts'
+import {getIssuedReward} from '../reward/RewardResult.ts'
+import {getChallengePreview} from './DungeonChallenge.ts'
 import {AdventureAction} from '../../defines/GameplayActions.ts'
 import type {
     GetDungeonProgressReq,
     GetDungeonChallengeReq,
     AdventureReq,
-    AdventureResp
+    AdventureResp,
+    CombatSeriesResp,
+    RunDungeonResp,
+    SweepDungeonResp
 } from '../../contracts/DungeonContracts.ts'
-import type {GetTowerNodeChallengeReq} from '../../contracts/TowerContracts.ts'
+import type {GetTowerNodeChallengeReq, RunTowerNodeResp, TowerResp} from '../../contracts/TowerContracts.ts'
 import type {RewardInfo} from '../../contracts/RewardContracts.ts'
 import {gameplay} from '../../service/GameplayService.ts'
 import type {Result} from '../../service/Result.ts'
@@ -15,7 +19,7 @@ import {TowerManager} from '../tower/TowerManager.ts'
 import type {CombatTables} from '../../combat/CombatScenario.ts'
 import type {DungeonTables} from './DungeonChallenge.ts'
 import type {DungeonData, SaveData} from '../../data/Datas.ts'
-import type {GameTables} from '../../config/GameTables.ts'
+import type {GameTables} from '../../template/GameTables.ts'
 import type {SaveManager} from '../save/SaveManager.ts'
 
 /**
@@ -88,5 +92,54 @@ export class AdventureService {
             const response = adventureResponse(next, req, tables, result.data, firstId, result.rewards ?? [])
             return {...result, data: {...result.data, response}}
         })
+    }
+}
+
+/**
+ * 从本次事务生成结算快照, 保留连续战斗的完整战报.
+ */
+function adventureResponse(
+    save: SaveData,
+    req: AdventureReq,
+    tables: DungeonTables,
+    data: AdventureResp,
+    firstId: number,
+    rewards: RewardInfo[]
+): RunDungeonResp | SweepDungeonResp | RunTowerNodeResp | TowerResp {
+    if (req.action === AdventureAction.Generate) return structuredClone(save.Tower)
+    const Reward = getIssuedReward(
+        save,
+        firstId,
+        rewards.flatMap(row => row.entries),
+        true
+    )
+    const Series: CombatSeriesResp = {
+        CompletedCount: data.battles.filter(row => row.result.PlayerWon).length,
+        PlayerWon: data.won,
+        TotalDuration: data.duration,
+        Combats: data.battles.map(row => row.result)
+    }
+    const Combat = Series.Combats.at(-1)
+    if (req.action === AdventureAction.Tower) {
+        const NodeType = tables.TowerNodeTemplate.find(row => row.Id === req.id)!.Type
+        return {Combat: Combat ?? null, NodeType, Series, Reward, Tower: structuredClone(save.Tower)}
+    }
+    const type = tables.DungeonTemplate.find(row => row.Id === req.id)!.Type
+    const progress = save.DungeonMap[type]!
+    if (req.action === AdventureAction.Sweep) {
+        return {
+            Count: req.count,
+            RewardMultiplier: data.rewardMultiplier!,
+            BestDuration: progress.BestDurationMap[req.id]!,
+            Reward,
+            Daily: structuredClone(save.Daily)
+        }
+    }
+    return {
+        Combat: Combat!,
+        Series,
+        Reward,
+        Progress: structuredClone(progress),
+        Challenge: getChallengePreview(save.DungeonBattleMap[req.id]!)
     }
 }

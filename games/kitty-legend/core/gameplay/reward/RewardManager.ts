@@ -2,7 +2,7 @@ import {InventoryAction, EquipmentAction} from '../../defines/GameplayActions.ts
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {GameplayService} from '../../service/GameplayService.ts'
 import {RewardType} from '../../defines/GameplayEnums.ts'
-import type {GameTables} from '../../config/GameTables.ts'
+import type {GameTables} from '../../template/GameTables.ts'
 import type {SaveData} from '../../data/Datas.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
 import {EquipmentManager} from '../equipment/EquipmentManager.ts'

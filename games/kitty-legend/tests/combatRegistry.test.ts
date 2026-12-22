@@ -1,3 +1,4 @@
+import {ImpactTemplate} from '../core/template/ImpactTemplate.ts'
 import {BtModule} from '../core/combat/unit/ai/BtModule.ts'
 import {ContentRegistry} from '../core/registry/ContentRegistry.ts'
 import {UnitsModule} from '../core/combat/units/UnitsModule.ts'
@@ -12,7 +13,7 @@ import {ModBase} from '../core/mod/ModBase.ts'
 import {registerModEntry} from '../core/mod/ModRegistry.ts'
 import {parseContent} from '../core/mod/ContentMod.ts'
 import {TemplateManager} from '../core/template/TemplateManager.ts'
-import {tableSchema, type Tables} from '../core/config/TableSchema.ts'
+import {tableSchema, type Tables} from '../core/template/TemplateRegistry.ts'
 import type {CombatAssembly} from '../core/registry/RegistryAttributes.ts'
 import ranged from '../tools/battles/ranged.json'
 
@@ -68,6 +69,11 @@ it('代码入口按命名空间注册效果, 后加载覆盖同名键且不会�
     )
     const templates = new TemplateManager(base, [patch, kit])
     templates.initialize()
+    const loaded = templates.get(ImpactTemplate, attack.Id)
+    expect(loaded).toBeInstanceOf(ImpactTemplate)
+    expect(templates.getByKey(ImpactTemplate, 'kit:strike')).toBe(loaded)
+    expect(templates.has(ImpactTemplate, attack.Id)).toBe(true)
+    expect(templates.getAll(ImpactTemplate)).toContain(loaded)
     const request = {...ranged, MaxDuration: 5}
     const actual = runCombat(request, {...templates.content.tables})
     expect(counters.attack).toBeGreaterThan(0)
