@@ -18,7 +18,7 @@ npm run build
 npm run check:interop
 ~~~
 
-最后一条使用本机 Chrome, 通过临时目录验证 CLI 与网页之间的存档互通. 大厅预览检查在仓库根目录运行 npm run build:web 和 npm run kitty:preview-check. 只验证建档, 养成, 装备, 商店, 副本回放和 Mod 切换时, 运行 npm run kitty:preview-check -- --ui-only.
+最后一条使用本机 Chrome, 通过临时目录验证 CLI 与网页之间的存档互通. 大厅预览检查在仓库根目录运行 npm run build:web 和 npm run kitty:preview-check. 只验证主菜单, 建档, 刷新续选, 多存档续玩, 主城, 开发工具, 养成, 装备, 商店, 副本回放和 Mod 切换时, 运行 npm run kitty:preview-check -- --ui-only.
 
 ## 业务验证
 

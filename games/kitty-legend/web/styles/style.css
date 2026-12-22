@@ -68,3 +68,12 @@ article { background-image:radial-gradient(#fff5d3,#f8e0ac 76%,#daaa66); backgro
 .gallery div { display:grid; grid-template-columns:repeat(auto-fit,minmax(48px,1fr)); max-height:164px; overflow:auto; margin-top:6px; gap:4px }
 .gallery button { padding:3px; background:none; border:0; box-shadow:none }
 .gallery button[aria-pressed=true] { background:#e3983c }
+
+button:disabled:not([aria-pressed=true]) { opacity:.6; cursor:default }
+button.gold { width:100%; background:linear-gradient(#ffe88e,#f2a42d); box-shadow:inset 0 2px #fff9ba,0 2px #5d2f19; color:#502813; text-shadow:0 1px #ffe4a0 }
+header .back { flex:none; padding:8px 12px; font-size:14px }
+.centered { min-height:calc(100svh - 68px); display:grid; grid-template-columns:minmax(0,1fr); place-items:center; padding:40px 14px }
+.book { width:min(100%,510px); padding:28px clamp(18px,5vw,38px); overflow-wrap:anywhere }
+.book h1 { margin-bottom:20px }
+.book select,.book input:not([hidden]) { width:100%; padding:10px; margin-block:8px; background:#fff9e6; color:inherit; border:2px solid #bc8b52; border-radius:9px; font:inherit }
+.failure { position:sticky; top:0; width:min(94%,600px); z-index:2; margin:10px auto; border-radius:10px; background:#ffedd0; color:#952911; text-align:center; padding:12px; overflow-wrap:anywhere }

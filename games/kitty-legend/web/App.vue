@@ -1,159 +1,109 @@
 <script setup lang="ts">
-import UnitPortrait from './ui/components/UnitPortrait.vue'
+import {computed, defineAsyncComponent, onMounted, ref} from 'vue'
 import {framesPerSecond, preferences} from './settings/SettingsState.ts'
-import {onMounted, onUnmounted, ref, watch, computed, defineAsyncComponent} from 'vue'
 import {content, restoreModsAsync} from './mod/ModStorage.ts'
-import {createCatalog} from '../core/gameplay/unit/UnitCatalogBuilder.ts'
-import {actions, ids, CharacterView, type Motion} from './render/CharacterView.ts'
+import {useSaveSelection} from './ui/menu/useSaveSelection.ts'
+import MainMenuScreen from './ui/menu/MainMenuScreen.vue'
 
-const effectsPreview = new URLSearchParams(location.search).get('preview') === 'effects'
-const EffectPreviewPanel = defineAsyncComponent(() => import('./ui/debug/EffectPreviewPanel.vue'))
-const CombatScreen = defineAsyncComponent(() => import('./ui/combat/CombatScreen.vue'))
-const showBattle = ref(false)
-const SettingsScreen = defineAsyncComponent(() => import('./ui/settings/SettingsScreen.vue'))
-const showSettings = ref(false)
-
+const CharacterScreen = defineAsyncComponent(() => import('./ui/components/CharacterScreen.vue'))
+const CityScreen = defineAsyncComponent(() => import('./ui/city/CityScreen.vue'))
 const SaveSelectScreen = defineAsyncComponent(() => import('./ui/menu/SaveSelectScreen.vue'))
-const showSaves = ref(false)
+const SettingsScreen = defineAsyncComponent(() => import('./ui/settings/SettingsScreen.vue'))
 const ModScreen = defineAsyncComponent(() => import('./ui/menu/ModScreen.vue'))
-const showMods = ref(false)
-watch([showBattle, showSaves, showMods, showSettings], open => {
-    if (view) view.paused = open.some(Boolean)
-})
 const standalone = Boolean(import.meta.env.KITTY_STANDALONE)
-const restored = ref(false)
+const titles = {
+    menu: '小猫猫传奇',
+    create: '新的冒险',
+    saves: '读取存档',
+    starter: '选择初始角色',
+    city: '主城',
+    preview: '开发工具',
+    debug: 'GM 工具'
+}
+const page = ref<keyof typeof titles>('menu')
+const showSettings = ref(false)
+const showMods = ref(false)
 const restoring = ref(true)
 const restoreError = ref('')
-const catalog = computed(() => {
-    const t = content.value?.tables
-    return createCatalog(t?.UnitTemplate, t?.SkillTemplate, t?.StarterUnitTemplate)
-})
-const roles: Record<string, string> = {
-    Tank: '前排守护',
-    Warrior: '近战战士',
-    Assassin: '突袭刺客',
-    Marksman: '远程射手',
-    Mage: '魔法输出',
-    Support: '辅助'
+const game = useSaveSelection()
+const {current, busy, message, notice, recent, newName} = game
+const isLocked = computed(() => busy.value || restoring.value)
+
+function navigate(target: keyof typeof titles) {
+    message.value = notice.value = newName.value = ''
+    page.value = target
+    window.scrollTo(0, 0)
 }
-const selected = ref(0)
-const unitInfo = computed(() => catalog.value.units.find(unit => unit.id === ids[selected.value]))
-const canvas = ref<HTMLCanvasElement>()
-const ready = ref(false)
-const error = ref('')
-const active = ref<Motion>('待机')
-const icons = [
-    'M12 2 3 5v7q1 6 9 10 8-4 9-10V5L12 2Zm0 3v14q6-4 6-8V7Z',
-    'M3 9a2 2 0 1 0 0 4h3v5H4v2h16v-2h-2v-5h3a2 2 0 1 0 0-4h-3V4h-3v5H9V4H6v5Zm6 3h6v6H9Z',
-    'M12 1 8 8l-7 1 5 5-1 8 7-4 7 4-1-8 5-5-7-1Z'
-]
-let view: CharacterView | undefined
-let lastX = 0
-function drag(event: PointerEvent) {
-    if (!canvas.value?.hasPointerCapture(event.pointerId)) return
-    view?.rotate((event.clientX - lastX) * 0.0065 * preferences.value.mouseSensitivity)
-    lastX = event.clientX
+
+async function enterAsync() {
+    if (await game.rememberAsync()) navigate(current.value!.selected ? 'city' : 'starter')
 }
-function begin(event: PointerEvent) {
-    canvas.value?.setPointerCapture(event.pointerId)
-    lastX = event.clientX
+
+async function continueAsync() {
+    await game.loadAsync(recent.value)
+    if (!message.value) await enterAsync()
 }
-function play(motion: Motion) {
-    view?.play(motion)
-    active.value = motion
+
+async function createAsync() {
+    await game.createAsync()
+    if (!message.value) await enterAsync()
 }
-async function showUnit(index: number) {
-    const id = ids[index]
-    if (!id) throw Error('缺少预览配置')
-    ready.value = false
-    error.value = ''
-    active.value = '待机'
-    selected.value = index
-    try {
-        view ??= new CharacterView(canvas.value!, () => {
-            active.value = '待机'
-        })
-        await view.load(id)
-        if (view) ready.value = true
-    } catch (cause) {
-        view?.dispose()
-        view = undefined
-        console.error(cause)
-        error.value = '模型加载失败，请检查网络和 WebGL 2 支持后刷新。'
-    }
+
+async function selectAsync(id: number) {
+    await game.selectAsync(id)
+    if (current.value?.selected) navigate('city')
 }
+
+async function refreshAsync() {
+    restoreError.value = ''
+    await game.refreshAsync()
+}
+
 onMounted(async () => {
-    void showUnit(0)
     try {
         await restoreModsAsync()
-        restored.value = true
+        await refreshAsync()
+        if (new URLSearchParams(location.search).get('preview') === 'effects') navigate('preview')
     } catch (cause) {
         restoreError.value = cause instanceof Error ? cause.message : '读取扩展失败'
     } finally {
         restoring.value = false
     }
 })
-onUnmounted(() => {
-    view?.dispose()
-    view = undefined
-})
 </script>
 
 <template>
   <header>
-    <a v-if="!standalone" href="../" aria-label="返回游戏大厅">❮　大厅</a>
-    <strong>小猫猫传奇</strong>
+    <template v-if="page === 'menu'">
+      <a v-if="!standalone" href="../" aria-label="返回游戏大厅">❮ 大厅</a>
+      <strong v-else>{{ titles.menu }}</strong>
+    </template>
+    <button v-else class="back" :disabled="isLocked" @click="navigate(page === 'debug' ? 'preview' : 'menu')">{{ page === 'debug' ? '返回预览' : '主菜单' }}</button>
+    <strong v-if="page !== 'menu'">{{ titles[page] }}</strong>
     <div class="tools">
-      <button :disabled="restoring" aria-label="设置" @click="showSettings=true">⚙</button>
-      <button :disabled="!restored" @click="showBattle = true">试战</button>
-      <button :disabled="restoring" @click="showMods = true" :class="{ enabled: content }">Mod</button>
-      <button :disabled="!restored" @click="showSaves = true">存档</button>
+      <button v-if="page === 'preview'" :disabled="isLocked" @click="navigate('debug')">GM 工具</button>
+      <button v-if="page === 'menu'" :disabled="isLocked" @click="showMods = true" :class="{ enabled: content }">Mod</button>
+      <button :disabled="isLocked" @click="showSettings = true">设置</button>
     </div>
   </header>
   <SettingsScreen v-if="showSettings" @close="showSettings=false"/>
+  <ModScreen v-if="showMods" @close="showMods=false" @applied="refreshAsync" />
   <output class="fps" v-if="preferences.showFps">{{ framesPerSecond }} FPS</output>
-  <CombatScreen v-if="showBattle" @close="showBattle = false" />
-  <ModScreen v-if="showMods" @close="showMods = false" @applied="restored = true; restoreError = ''" />
-  <SaveSelectScreen v-if="showSaves" @close="showSaves = false" />
-  <main>
-    <section aria-label="角色动作预览">
-      <canvas ref="canvas" @pointerdown="begin" @pointermove="drag" tabindex="0"
-        @keydown.left.prevent="view?.rotate(-0.24)" @keydown.right.prevent="view?.rotate(0.24)"
-        aria-label="角色模型，可左右拖动或使用方向键旋转"></canvas>
-      <p class="hint">{{ restoreError || error || (ready ? '↔　拖动旋转' : '正在加载角色…') }}</p>
-      <nav aria-label="角色动作">
-        <button v-for="(_, motion) in actions" :key="motion" :disabled="!ready"
-          :aria-pressed="active === motion" @click="play(motion)">{{ motion }}</button>
-      </nav>
-    </section>
-    <article v-if="unitInfo">
-      <div class="switch">
-        <button aria-label="上一个角色" :disabled="!ready && !error" @click="showUnit((selected + ids.length - 1) % ids.length)">❮</button>
-        <small>{{ selected + 1 }} / {{ ids.length }}</small>
-        <button aria-label="下一个角色" :disabled="!ready && !error" @click="showUnit((selected + 1) % ids.length)">❯</button>
-      </div>
-      <EffectPreviewPanel v-if="effectsPreview && restored" :get-view="()=>view" :motion="active" :ready="ready"/>
-      <div class="stars">{{ '★'.repeat(unitInfo.star) }}</div>
-      <h1>{{ unitInfo.name }}</h1>
-      <details class="gallery">
-        <summary>角色图鉴 · {{ ids.length }}</summary>
-        <div>
-          <button v-for="(id,index) in ids" :key="id" :disabled="!ready && !error" :aria-label="catalog.units.find(u=>u.id===id)?.name" :aria-pressed="selected===index" @click="showUnit(index)">
-            <UnitPortrait :id="id" :size="42"/>
-          </button>
-        </div>
-      </details>
-      <div class="role">◆　{{ roles[unitInfo.role] ?? unitInfo.role }}　◆</div>
-      <dl>
-        <div v-for="(value, label) in { 生命: unitInfo.hp, 攻击: unitInfo.attack, 魔法: unitInfo.magic }" :key="label">
-          <dt>{{ label }}</dt><dd>{{ value }}</dd>
-        </div>
-      </dl>
-      <h2>角色技能</h2>
-      <div v-for="(skill, i) in unitInfo.skills" :key="skill.id" class="skill">
-        <svg viewBox="-5 -5 34 34" aria-hidden="true"><path :d="icons[i]" fill-rule="evenodd"/></svg>
-        <div><b>{{ skill.name }}</b><p>{{ skill.desc }}</p></div>
-      </div>
+  <p v-if="restoreError || message" class="failure" role="alert">{{ restoreError || message }}</p>
+  <MainMenuScreen v-if="page === 'menu'" :recent="recent" :busy="isLocked || !!restoreError"
+    @resume="continueAsync" @create="navigate('create')" @load="navigate('saves')" @preview="navigate('preview')" />
+  <div v-else-if="page === 'create'" class="centered">
+    <article class="book">
+      <h1>新的冒险</h1>
+      <form @submit.prevent="createAsync">
+        <label for="save-name">新存档名</label>
+        <input id="save-name" v-model="newName" maxlength="32" required :disabled="busy" placeholder="输入冒险队的名字">
+        <p>建档后选择初始角色. 进度自动保存在当前浏览器.</p>
+        <button class="gold" :disabled="busy || !newName.trim()">新建存档</button>
+      </form>
     </article>
-  </main>
+  </div>
+  <SaveSelectScreen v-else-if="page === 'saves' || page === 'debug'" :game="game" :is-debug="page === 'debug'" @enter="enterAsync" />
+  <CharacterScreen v-else-if="page === 'preview' || page === 'starter'" :is-starter="page === 'starter'" :busy="busy" :is-paused="showSettings" @choose="selectAsync"/>
+  <CityScreen v-else-if="page === 'city' && current" :game="game" :current="current" />
 </template>

@@ -2,7 +2,7 @@ import type {Result} from '../../../core/service/Result.ts'
 import type {RosterReq} from '../../../core/contracts/UnitContracts.ts'
 import type {InventoryReq} from '../../../core/contracts/InventoryContracts.ts'
 import {ref} from 'vue'
-import {createCatalog} from '../../../core/gameplay/unit/UnitCatalogBuilder.ts'
+import {transactionAsync} from '../../storage/IndexedDbStorage.ts'
 import type {GameOverview, GameSession} from '../../../core/GameSession.ts'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
 import {content} from '../../mod/ModStorage.ts'
@@ -14,9 +14,8 @@ export function useSaveSelection() {
     const slots = ref<string[]>([])
     const name = ref('')
     const newName = ref('')
-    const candidate = ref<number>()
-    const tables = content.value?.tables
-    const starters = createCatalog(tables?.UnitTemplate, tables?.SkillTemplate, tables?.StarterUnitTemplate).starters
+    const recent = ref('')
+    const recentKey = () => 'recent:' + (content.value?.profile ?? '')
     const current = ref<GameOverview>()
     const busy = ref(false)
     const message = ref('')
@@ -60,7 +59,10 @@ export function useSaveSelection() {
             if (importInput.value) importInput.value.value = ''
             busy.value = false
         }
-        if (refresh !== undefined) await loadAsync(refresh)
+        if (refresh === undefined) return
+        if (!refresh) await refreshAsync()
+        const target = refresh || recent.value
+        if (target) await loadAsync(target)
     }
 
     async function executeGmAsync(command: string) {
@@ -68,7 +70,8 @@ export function useSaveSelection() {
         busy.value = true
         message.value = notice.value = gmOutput.value = ''
         try {
-            const dungeons = tables ?? (await import('../../../core/template/BattleTables.ts')).dungeonTables
+            const dungeons =
+                content.value?.tables ?? (await import('../../../core/template/BattleTables.ts')).dungeonTables
             const response = await withSaveAsync(name.value, session => {
                 const result = session.gm.execute({commandLine: command}, dungeons)
                 if (!result.success) throw Error(result.message)
@@ -91,8 +94,32 @@ export function useSaveSelection() {
         }
     }
 
+    async function refreshAsync() {
+        current.value = undefined
+        name.value = recent.value = ''
+        slots.value = []
+        // 主菜单和预览只读取槽位列表. 正式读档可能初始化商店, 留到玩家选档后执行.
+        await updateAsync('')
+    }
+
+    async function rememberAsync() {
+        if (!current.value || busy.value) return false
+        busy.value = true
+        try {
+            const slot = current.value.name
+            await transactionAsync(recentKey(), (_, put) => put(slot))
+            recent.value = slot
+            return true
+        } catch (cause) {
+            message.value = cause instanceof Error ? cause.message : '无法记录最近存档'
+            return false
+        } finally {
+            busy.value = false
+        }
+    }
+
     function loadAsync(slot: string) {
-        return updateAsync(slot)
+        return updateAsync(slot, session => session.saves.load({name: slot}))
     }
 
     async function createAsync() {
@@ -103,8 +130,7 @@ export function useSaveSelection() {
         if (!message.value) newName.value = ''
     }
 
-    function selectAsync() {
-        const templateId = candidate.value!
+    function selectAsync(templateId: number) {
         return updateAsync(name.value, session => session.selectStarterUnit({templateId}))
     }
 
@@ -129,10 +155,12 @@ export function useSaveSelection() {
         busy.value = true
         message.value = notice.value = ''
         try {
+            const last = !slot
+                ? await transactionAsync(recentKey(), value => (typeof value === 'string' ? value : ''))
+                : ''
             const response = await withSaveAsync(slot, session => {
                 const result = operation?.(session)
                 const names = session.saves.list().map(entry => entry.name)
-                if (!slot && names.length) session.saves.load({name: names[names.length - 1]!})
                 return {
                     names,
                     notice: showNotice && result?.success ? String(result.data) : '',
@@ -147,7 +175,8 @@ export function useSaveSelection() {
             if (!response.failure) {
                 current.value = response.summary
                 name.value = response.summary?.name ?? ''
-                candidate.value = undefined
+                if (!slot) recent.value = response.names.includes(last) ? last : (response.names.at(-1) ?? '')
+                else if (!recent.value) recent.value = name.value
             }
         } catch (cause) {
             message.value = cause instanceof Error ? cause.message : '无法读取或保存进度'
@@ -160,8 +189,9 @@ export function useSaveSelection() {
         slots,
         name,
         newName,
-        candidate,
-        starters,
+        recent,
+        rememberAsync,
+        refreshAsync,
         current,
         busy,
         message,

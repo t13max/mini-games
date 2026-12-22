@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {RosterAction, InventoryAction} from '../../../core/defines/GameplayActions.ts'
+import {RosterAction} from '../../../core/defines/GameplayActions.ts'
 import UnitPortrait from '../components/UnitPortrait.vue'
 import {ItemUseType} from '../../../core/defines/GameplayEnums.ts'
 import ShopPanel from './ShopPanel.vue'
@@ -7,25 +7,21 @@ import type {ShopOperation} from './ShopOperation.ts'
 import type {RosterReq} from '../../../core/contracts/UnitContracts.ts'
 import type {InventoryReq} from '../../../core/contracts/InventoryContracts.ts'
 import TrainingButton from '../components/TrainingButton.vue'
-import {computed, defineAsyncComponent, ref, watch} from 'vue'
+import {computed, ref, watch} from 'vue'
 import {vanillaTables} from '../../../core/template/GameTables.ts'
 import {getLevelCosts} from '../../../core/gameplay/promotion/PromotionRules.ts'
 import type {GameOverview} from '../../../core/GameSession.ts'
 import {content} from '../../mod/ModStorage.ts'
 import EquipmentPanel from './EquipmentPanel.vue'
 
-const DungeonPanel = defineAsyncComponent(() => import('../dungeon/DungeonPanel.vue'))
-const props = defineProps<{current: GameOverview; busy: boolean; notice: string}>()
+const props = defineProps<{current: GameOverview; busy: boolean; notice: string; tab: string; formationType?: number}>()
 const emit = defineEmits<{
-    sync: [summary: typeof props.current]
     clear: []
     shop: [req: ShopOperation]
     roster: [req: RosterReq]
     inventory: [req: InventoryReq]
 }>()
 const tables = content.value?.tables ?? vanillaTables
-const tab = ref('养成')
-watch(tab, () => emit('clear'))
 const selected = ref(props.current.units[0]?.id)
 const unit = computed(() => props.current.units.find(row => row.id === selected.value) ?? props.current.units[0])
 const targetLevel = ref(1)
@@ -51,11 +47,7 @@ const poolId = ref(props.current.poolId)
 const pool = computed(() => tables.DrawPoolTemplate.find(row => row.Id === poolId.value)!)
 const progress = computed(() => props.current.pools.find(row => row.id === poolId.value)!)
 const special = ref(0)
-const itemId = ref(10003)
-const amount = ref(100)
-const templateId = ref(1001)
-const copies = ref(1)
-const type = ref(tables.FormationTemplate[0]!.Type)
+const type = ref(props.formationType ?? tables.FormationTemplate[0]!.Type)
 const teamIndex = ref(1)
 const slots = computed(() => tables.FormationTemplate.find(row => row.Type === type.value)!.MaxUnits)
 const positions = ref<number[]>([])
@@ -124,9 +116,6 @@ function summon(count: number) {
 
 <template>
   <fieldset :disabled="busy">
-    <div class="tabs">
-      <button v-for="label in ['养成','装备','召唤','布阵','合成','商店','副本']" :key="label" :aria-pressed="tab === label" @click="tab = label">{{ label }}</button>
-    </div>
     <p v-if="notice" role="status">{{ notice }}</p>
     <template v-if="tab === '养成' || tab === '装备'">
       <div v-if="unit" class="line">
@@ -198,7 +187,6 @@ function summon(count: number) {
         <TrainingButton :key="type + '-' + teamIndex" :name="current.name" :target="{ type, teamIndex }" :disabled="!saved || busy" />
       </div>
     </template>
-    <DungeonPanel @sync="emit('sync', $event)" v-else-if="tab === '副本'" :current="current" />
     <ShopPanel @clear="emit('clear')" v-else-if="tab === '商店'" :current="current" @change="emit('shop', $event)" />
     <template v-else-if="recipe">
       <select v-model="recipeId" aria-label="合成目标">
@@ -212,30 +200,12 @@ function summon(count: number) {
       <p><label><input v-model="confirmed" type="checkbox"> 确认消耗所选角色及其重复数量。装备和饰品保留，原阵位清空。</label></p>
       <button :disabled="!complete || !confirmed" @click="emit('roster', { action: RosterAction.Compose, composeTemplateId: recipe.Id, materialUnitIds: [...materials] })">确认合成</button>
     </template>
-    <details v-if="tab === '养成'">
-      <summary>GM 养成测试</summary>
-      <p>以下操作直接修改当前存档。</p>
-      <select v-model="templateId" aria-label="角色模板"><option v-for="row in tables.UnitTemplate.filter(row => row.Id !== 9001)" :key="row.Id" :value="row.Id">{{ row.Name }}</option></select>
-      <button @click="emit('roster', { action: RosterAction.CreateUnit, templateId, count: 1 })">创建角色</button>
-      <div v-if="unit" class="line">
-        <input v-model.number="copies" type="number" aria-label="重复角色数量" min="0">
-        <button @click="emit('roster', { action: RosterAction.Duplicate, unitId: unit.id, count: copies })">设置重复数量</button>
-      </div>
-      <select v-model="itemId" aria-label="道具模板"><option v-for="item in tables.ItemTemplate" :key="item.Id" :value="item.Id">{{ item.Name }}</option></select>
-      <div class="line">
-        <input v-model.number="amount" aria-label="发放数量" type="number" min="1">
-        <button @click="emit('inventory', { action: InventoryAction.AddItem, id: itemId, count: amount })">发放道具</button>
-      </div>
-    </details>
   </fieldset>
 </template>
 
 <style scoped>
 fieldset { padding:0; border:0; min-width:0; margin:0 }
-.tabs,.stats,.line { display:flex; align-items:center; justify-content:space-between; gap:6px }
-.tabs { margin-bottom:10px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px }
-.tabs button { padding-inline:0 }
-@media (max-width:374px) { .tabs { grid-template-columns:repeat(4,1fr) } }
+.stats,.line { display:flex; align-items:center; justify-content:space-between; gap:6px }
 button { padding:9px 5px; font-size:14px }
 button:disabled { opacity:.55; cursor:default }
 .line { padding:8px 0; border-bottom:1px solid #d5b17c; flex-wrap:wrap }
@@ -248,5 +218,4 @@ input[type=number] { width:76px }
 small { max-width:68%; line-height:1.6 }
 p { line-height:1.6; font-size:14px }
 [role=status] { position:sticky; top:0; z-index:1; padding:9px; background:#f6eabc; border-radius:8px; color:#425423; overflow-wrap:anywhere }
-summary { cursor:pointer; padding-top:16px; font-weight:bold }
 </style>

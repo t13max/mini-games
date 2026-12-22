@@ -6,7 +6,12 @@ import {Constants} from '../../../core/combat/Constants.ts'
 import {CombatFactionIds} from '../../../core/combat/rule/CombatRuleTypes.ts'
 import {framesPerSecond, preferences} from '../../settings/SettingsState.ts'
 import type {BattleInfo} from '../../../core/contracts/DungeonContracts.ts'
-const props = defineProps<{battle?: BattleInfo; loadout?: Parameters<typeof prepareTraining>[0]}>()
+const props = defineProps<{
+    battle?: BattleInfo
+    stage?: number
+    hasNext?: boolean
+    loadout?: Parameters<typeof prepareTraining>[0]
+}>()
 defineEmits<{close: []}>()
 const dialog = ref<HTMLDialogElement>()
 const canvas = ref<HTMLCanvasElement>()
@@ -37,9 +42,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <dialog ref="dialog" :aria-label="battle ? '战斗回放' : '独立试战'" @cancel.prevent="$emit('close')">
+  <dialog ref="dialog" :aria-label="stage ? '冒险战斗' : battle ? '战斗回放' : '独立试战'" @cancel.prevent="$emit('close')">
     <div class="bar">
-      <b v-if="battle">战斗回放</b>
+      <b v-if="stage">第 {{ stage }} 场</b>
+      <b v-else-if="battle">战斗回放</b>
       <b v-else-if="loadout">{{ 'members' in loadout ? '队伍试战' : '配装试战' }}</b>
       <select v-else v-model="selected" aria-label="试战阵容" :disabled="!ready && !error" @change="loadAsync">
         <option value="duel">单挑 1v1</option>
@@ -71,7 +77,7 @@ onMounted(() => {
         <option value="survival">限时生存</option>
       </select>
       <time>{{ time.toFixed(2) }} 秒</time>
-      <button @click="$emit('close')">{{ battle ? '退出回放' : '退出试战' }}</button>
+      <button @click="$emit('close')">{{ stage ? (hasNext ? '下一场' : '查看结算') : battle ? '退出回放' : '退出试战' }}</button>
     </div>
     <div class="arena">
       <div class="teams" :class="{ royale: teams.length === 3 }">
@@ -103,7 +109,7 @@ onMounted(() => {
     </div>
     <div class="bar">
       <small v-if="wave">第 {{ wave }} 波</small>
-      <small v-else>{{ battle ? '已结算，回放不重复发奖' : '独立演练，不计入存档' }}</small>
+      <small v-else>{{ stage ? '冒险战斗' : battle ? '已结算，回放不重复发奖' : '独立演练，不计入存档' }}</small>
       <button v-if="!outcome" :disabled="!ready" @click="skip">跳过</button>
       <button :disabled="!ready" @click="changeSpeed">{{ speed }}×</button>
       <button :disabled="!ready" @click="toggle">{{ outcome ? '重播' : paused ? '继续' : '暂停' }}</button>

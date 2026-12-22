@@ -106,10 +106,10 @@ Unity 的 MonoSingleton 和静态全局引用改为会话持有. C# 的作用域
 | Preview/Kaykit/Skill | SkillView | CharacterActor, CharacterView 和 tools/models/prepare.ts, tools/portraits 离线捕获头像 |
 | Preview/Polygon | PolygonArsenalCameraController, PolygonArsenalCatalog, PolygonArsenalController, PolygonArsenalEntry | web/ui/debug/EffectPreviewPanel 和 render/EffectCatalog, 按已引用效果检索, 分类, 播放和轮播 |
 | Test | CombatTest, TestManager, TestScene, UnitTest | tests, tools/check-preview 和 tools/check-interoperability, 用 Vitest 及浏览器验证代替 Unity 测试场景 |
-| UI/Debug | AnimatorDebugPanel | 图鉴动作, ?preview=effects 渲染统计和设置中的帧率显示 |
-| UI/Menu | MainMenu, MainMenuScreen, ModListItem, ModMenu, ModScreen, SaveListItem | web/App, web/ui/menu 下的 SaveSelectScreen, ModScreen 和 web/ui/settings/SettingsScreen |
+| UI/Debug | AnimatorDebugPanel | CharacterScreen 图鉴动作, DebugPanel 管理 GM 工具, ?preview=effects 渲染统计和设置中的帧率显示 |
+| UI/Menu | MainMenu, MainMenuScreen, ModListItem, ModMenu, ModScreen, SaveListItem | web/App, web/ui/menu 下的 MainMenuScreen, ModScreen 和 web/ui/settings/SettingsScreen |
 | UI/Menu | SaveSelectMenu, SaveSelectScreen | web/App, web/ui/menu 下的 SaveSelectScreen, ModScreen 和 web/ui/settings/SettingsScreen |
-| UI/Runtime | CombatResultScreen, CombatResultUI, IconTexturePostprocessor, MainCityScreen, MainCityUI, RuntimeUi | SaveSelectScreen, RosterPanel, DungeonPanel 和 CombatScreen. 头像生成见 tools/portraits |
+| UI/Runtime | CombatResultScreen, CombatResultUI, IconTexturePostprocessor, MainCityScreen, MainCityUI, RuntimeUi | CityScreen, RosterPanel, DungeonPanel 和 CombatScreen. 头像生成见 tools/portraits |
 
 ## 工具对照
 
