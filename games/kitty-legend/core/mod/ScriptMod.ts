@@ -1,3 +1,5 @@
+import {GmManager} from '../gameplay/gm/GmManager.ts'
+import {GameEventBus} from '../event/GameEventBus.ts'
 import {
     TrySelectStarterEvent,
     OnStarterSelectedEvent,
@@ -7,7 +9,6 @@ import {
 import {SCRIPT_EVENT, type ScriptHook} from './ScriptHooks.ts'
 import {ModBase} from './ModBase.ts'
 import type {ModManifest} from './ModManager.ts'
-import type {GameSession} from '../GameSession.ts'
 
 /**
  * 脚本可读取和返回的标量.
@@ -34,6 +35,13 @@ const scripts = new WeakMap<ModManifest, readonly ScriptAction[]>()
  * 将已验证的指令绑定到当前数据包.
  */
 export function bindScript(manifest: ModManifest, actions: readonly ScriptAction[]) {
+    const commands = new Set<string>()
+    for (const action of actions) {
+        if (action.kind !== 'command') continue
+        const key = action.name.toLowerCase()
+        if (commands.has(key)) throw Error('GM 指令名重复')
+        commands.add(key)
+    }
     scripts.set(manifest, actions)
 }
 
@@ -45,8 +53,8 @@ export class ScriptMod extends ModBase {
 
     private readonly actions: readonly ScriptAction[]
 
-    constructor(manifest: ModManifest, context: GameSession) {
-        super(manifest, context)
+    constructor(manifest: ModManifest) {
+        super(manifest)
         const actions = scripts.get(manifest)
         if (!actions) throw Error('逻辑 Mod 尚未验证')
         this.actions = actions
@@ -56,7 +64,8 @@ export class ScriptMod extends ModBase {
      * 注册指令与事件, 由 ModManager 在装配失败时逆序回滚.
      */
     override initialize() {
-        const {events, gm} = this.context
+        const events = GameEventBus.inst()
+        const gm = GmManager.inst()
         for (const action of this.actions) {
             if (action.kind === 'log') {
                 this.log(action.text)

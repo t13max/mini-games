@@ -1,52 +1,93 @@
-import {createModManager} from './mod/ModRegistry.ts'
-import {GameLifecycleManager} from './GameLifecycleManager.ts'
+import {SaveManager} from './gameplay/save/SaveManager.ts'
+import {GmManager} from './gameplay/gm/GmManager.ts'
+import {TemplateManager} from './template/TemplateManager.ts'
+import {ModManager, type ModManifest} from './mod/ModManager.ts'
+import {GameEventBus} from './event/GameEventBus.ts'
+import {DataManager} from './data/DataManager.ts'
+import {CombatManager} from './combat/CombatManager.ts'
+import {ServiceBase} from './service/ServiceBase.ts'
 import {TickManager} from './service/TickManager.ts'
-import type {GameSession} from './GameSession.ts'
-import type {ModManifest} from './mod/ModManager.ts'
+import {configureMods} from './mod/ModRegistry.ts'
+import {vanillaTables, type GameTables} from './template/GameTables.ts'
 
 /**
- * 游戏引导器. 每个 Web 或 CLI 会话独立持有服务和时钟.
+ * 按照依赖顺序管理公共游戏服务的初始化和关闭.
  */
-export class GameBootstrap {
-    private readonly ticks = new TickManager()
+export class GameBootstrap extends ServiceBase {
+    private initialized = false
 
-    private readonly lifecycle: GameLifecycleManager
-
-    /**
-     * 当前会话的 Mod 列表和顺序管理.
-     */
-    readonly mods
-
-    constructor(session: GameSession, manifests?: readonly ModManifest[]) {
-        this.mods = createModManager(session, manifests)
-        this.lifecycle = GameLifecycleManager.create(session, manifests, this.ticks, this.mods)
+    private services() {
+        return [
+            TemplateManager.inst(),
+            GameEventBus.inst(),
+            DataManager.inst(),
+            SaveManager.inst(),
+            TickManager.inst(),
+            CombatManager.inst(),
+            GmManager.inst(),
+            ModManager.inst()
+        ]
     }
 
     /**
-     * 当前游戏公共服务是否已经初始化.
+     * 只在首次启动和切换 Mod 时装载配置与逻辑入口.
      */
-    get initialized() {
-        return this.lifecycle.isInitialized
+    start(content?: {tables: GameTables; manifests?: readonly ModManifest[]; keys?: ReadonlyMap<string, number>}) {
+        const tables = content?.tables ?? vanillaTables
+        if (this.initialized && TemplateManager.inst().tables === tables) return
+        this.shutdown()
+        TemplateManager.inst().setTables(tables, content?.keys)
+        configureMods(content?.manifests)
+        this.initialize()
     }
 
     /**
-     * 按依赖顺序启动公共服务.
+     * 公共游戏服务是否已经完成初始化.
      */
-    awake() {
-        this.lifecycle.initialize()
+    get isInitialized() {
+        return this.initialized
     }
 
     /**
-     * 按宿主经过的秒数推进固定逻辑帧.
+     * 按照依赖顺序初始化公共游戏服务.
      */
-    update(deltaTime: number) {
-        if (this.initialized) this.ticks.update(deltaTime)
+    override initialize() {
+        if (this.initialized) return
+        const started: ServiceBase[] = []
+        try {
+            for (const service of this.services()) {
+                started.push(service)
+                service.initialize()
+            }
+            this.initialized = true
+        } catch (cause) {
+            try {
+                this.shutdownServices(started)
+            } catch (cleanup) {
+                throw new AggregateError([cause, cleanup], '公共游戏服务初始化失败, 回滚关闭时也发生异常')
+            }
+            throw cause
+        }
     }
 
     /**
-     * 逆序释放当前会话的服务.
+     * 按照依赖关系的相反顺序关闭公共游戏服务.
      */
-    onDestroy() {
-        this.lifecycle.shutdown()
+    override shutdown() {
+        if (!this.initialized) return
+        this.initialized = false
+        this.shutdownServices(this.services())
+    }
+
+    private shutdownServices(services: ServiceBase[]) {
+        const errors: unknown[] = []
+        for (const service of services.reverse()) {
+            try {
+                service.shutdown()
+            } catch (error) {
+                errors.push(error)
+            }
+        }
+        if (errors.length) throw new AggregateError(errors, '公共游戏服务关闭失败')
     }
 }

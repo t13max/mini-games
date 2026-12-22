@@ -1,4 +1,4 @@
-import {BuffEffectCombatUtils} from '../effect/BuffEffectCombatUtils.ts'
+import * as BuffEffectCombatUtils from '../effect/BuffEffectCombatUtils.ts'
 import {OngoingCondition} from './OngoingCondition.ts'
 import {ConditionType} from './ConditionType.ts'
 

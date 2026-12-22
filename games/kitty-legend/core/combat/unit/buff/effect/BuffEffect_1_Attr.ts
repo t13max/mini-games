@@ -1,5 +1,5 @@
 import {BuffEffectBase} from './BuffEffectBase.ts'
-import {AttrUtils} from '../../attr/AttrUtils.ts'
+import * as AttrUtils from '../../attr/AttrUtils.ts'
 
 /**
  * 属性改变效果. 激活与移除使用同一组属性贡献.

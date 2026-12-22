@@ -1,4 +1,4 @@
-import type {MonsterTemplate} from '../../template/MonsterTemplate.ts'
+import type {MonsterTemplate} from '../../template/Templates.ts'
 import type {CombatRuleModule} from './CombatRuleModule.ts'
 import type {Fighter, CombatTables} from '../CombatScenario.ts'
 import type {RandomUtils} from '../../random/RandomUtils.ts'
@@ -31,7 +31,7 @@ export enum CombatModeType {
 /**
  * 战斗单位使用的 AI 职责类型.
  */
-export enum CombatAiProfileType {
+export enum UnitAiType {
     /**
      * 通用自动战斗单位.
      */

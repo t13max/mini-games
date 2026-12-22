@@ -2,7 +2,7 @@ import {UnitModuleBase} from '../UnitModuleBase.ts'
 import type {CombatAction} from '../../event/Events.ts'
 import {Constants} from '../../Constants.ts'
 import {AttrKey} from './AttrKey.ts'
-import {AttrUtils} from './AttrUtils.ts'
+import * as AttrUtils from './AttrUtils.ts'
 
 const f = Math.fround
 

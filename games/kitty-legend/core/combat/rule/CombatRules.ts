@@ -1,5 +1,4 @@
-import type {SurvivalStageTemplate} from '../../template/SurvivalStageTemplate.ts'
-import type {SurvivalWaveTemplate} from '../../template/SurvivalWaveTemplate.ts'
+import type {SurvivalStageTemplate, SurvivalWaveTemplate} from '../../template/Templates.ts'
 import type {CombatRuleModule} from './CombatRuleModule.ts'
 import type {Fighter} from '../CombatScenario.ts'
 import {

@@ -4,16 +4,16 @@ import {pathToFileURL} from 'node:url'
 import {FolderFileProvider} from './FolderFileProvider.ts'
 import {readFileSync, readdirSync, existsSync, mkdirSync, renameSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
-import {PathUtils} from './PathUtils.ts'
+import * as PathUtils from './PathUtils.ts'
 import {readContent, parseZip, type ContentMod} from '../core/mod/ContentMod.ts'
-import {TemplateManager} from '../core/template/TemplateManager.ts'
+import {buildContent} from '../core/template/TemplateManager.ts'
 import {tableSchema} from '../core/template/TemplateRegistry.ts'
 import type {Tables} from '../core/template/TemplateRegistry.ts'
 
 // 仅从项目源码中的可信目录发现入口. -m 提供的目录和 ZIP 只供数据与受限脚本解析.
 async function discoverEntriesAsync() {
     for (const root of ['example-mods', 'trusted-mods']) {
-        const folder = join(PathUtils.projectRootPath, root)
+        const folder = join(PathUtils.projectRootPath(), root)
         if (!existsSync(folder)) continue
         for (const child of readdirSync(folder, {withFileTypes: true})) {
             if (!child.isDirectory()) continue
@@ -74,16 +74,14 @@ function scanMods(path: string) {
 export function openMods(path: string) {
     const {packs, order} = scanMods(path)
     const base = Object.fromEntries(
-        Object.keys(tableSchema).map(name => [name, json(join(PathUtils.vanillaModPath, 'tables', name + '.json'))])
+        Object.keys(tableSchema).map(name => [name, json(join(PathUtils.vanillaModPath(), 'tables', name + '.json'))])
     ) as Tables
-    const dir = PathUtils.gameRootPath
+    const dir = PathUtils.gameRootPath()
     const file = join(dir, 'kitty-legend-mods.json')
     const stored = existsSync(file) ? json(file) : {entries: {}, profiles: {}}
     if (!stored?.profiles || typeof stored.profiles !== 'object' || Array.isArray(stored.profiles))
         throw Error('Mod 存档容器无效')
-    const templates = new TemplateManager(base, packs, stored.entries, order)
-    templates.initialize()
-    const content = templates.content
+    const content = buildContent(base, packs, stored.entries, order)
     const {profile, entries} = content
     function publish(profiles: Record<string, unknown>) {
         mkdirSync(dir, {recursive: true})
@@ -105,7 +103,6 @@ export function openMods(path: string) {
             writeFileSync(orderFile + '.tmp', JSON.stringify({Ids: ids}, null, 2) + '\n')
             renameSync(orderFile + '.tmp', orderFile)
         },
-        templates,
         load: () => stored.profiles[profile] ?? null,
         save: (value: unknown) => publish({...stored.profiles, [profile]: value})
     }

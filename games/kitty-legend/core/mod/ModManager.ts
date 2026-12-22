@@ -1,5 +1,5 @@
 import type {ModListResp, SetModOrderReq} from '../contracts/ModContracts.ts'
-import {fail, ok, type Result} from '../service/Result.ts'
+import {fail, ok, type Result} from '../defines/Result.ts'
 import {ErrorCode} from '../defines/ErrorCode.ts'
 import type {ModInfo} from './ModInfo.ts'
 import {ServiceBase} from '../service/ServiceBase.ts'
@@ -20,7 +20,7 @@ export type ModManifest = ModInfo & {
 }
 
 /**
- * 可信代码 Mod 的生命周期. 通过上下文注册资源并成对释放.
+ * 可信代码 Mod 的生命周期. 注册的资源必须成对释放.
  */
 export interface Mod {
     /**
@@ -41,47 +41,18 @@ export interface Mod {
 export class ModManager extends ServiceBase {
     private loaded: Mod[] = []
 
-    private readonly mods: Mod[]
+    private mods: Mod[] = []
 
-    private order: string[]
+    private order: string[] = []
 
     /**
      * 原版内容始终最先注册.
      */
-    constructor(mods: Mod[] = [], order: string[] = []) {
-        super()
+    configure(mods: Mod[], order: string[] = []) {
+        this.shutdown()
         this.mods = mods
         this.order = order
-    }
-
-    /**
-     * 先验证全部依赖和加载顺序, 供配表和逻辑共用.
-     */
-    resolveOrder() {
-        const base: Mod = {manifest: vanilla}
-        const known = new Map<string, Mod>()
-        for (const mod of [base, ...this.mods]) {
-            const id = mod.manifest.id.trim().toLowerCase()
-            if (!id || known.has(id)) throw Error('Mod ID 为空或重复: ' + id)
-            known.set(id, mod)
-        }
-        const pending = [...this.mods].sort((a, b) => a.manifest.loadOrder - b.manifest.loadOrder)
-        const sequence = new Set<Mod>()
-        const visiting = new Set<Mod>()
-        function visit(id: string) {
-            const mod = known.get(id.toLowerCase())
-            if (!mod) throw Error('缺少 Mod 依赖: ' + id)
-            if (visiting.has(mod)) throw Error('Mod 循环依赖: ' + id)
-            if (sequence.has(mod)) return
-            visiting.add(mod)
-            for (const dep of mod.manifest.dependencies) visit(dep)
-            visiting.delete(mod)
-            sequence.add(mod)
-        }
-        visit('vanilla')
-        for (const id of this.order) if (known.has(id.toLowerCase())) visit(id)
-        for (const mod of pending) visit(mod.manifest.id)
-        return [...sequence]
+        return this
     }
 
     /**
@@ -90,7 +61,7 @@ export class ModManager extends ServiceBase {
     override initialize() {
         if (this.loaded.length) return
         try {
-            for (const mod of this.resolveOrder()) {
+            for (const mod of resolveModOrder(this.mods, this.order)) {
                 this.loaded.push(mod)
                 mod.instance?.initialize()
             }
@@ -133,7 +104,7 @@ export class ModManager extends ServiceBase {
      */
     getAll(): ModListResp {
         return {
-            Mods: this.resolveOrder().map(({manifest}, order) => {
+            Mods: resolveModOrder(this.mods, this.order).map(({manifest}, order) => {
                 const source = MOD_SOURCES.get(manifest)
                 const builtIn = manifest === vanilla
                 return {
@@ -164,7 +135,9 @@ export class ModManager extends ServiceBase {
             return fail(ErrorCode.InvalidArgument, 'Mod 顺序包含空 ID')
         const keys = Ids.map(id => id.toLowerCase())
         if (new Set(keys).size !== keys.length) return fail(ErrorCode.InvalidArgument, 'Mod 顺序包含重复 ID')
-        const known = new Map(this.resolveOrder().map(({manifest}) => [manifest.id.toLowerCase(), manifest.id]))
+        const known = new Map(
+            resolveModOrder(this.mods, this.order).map(({manifest}) => [manifest.id.toLowerCase(), manifest.id])
+        )
         if (keys.some(id => !known.has(id))) return fail(ErrorCode.DataNotFound, 'Mod 顺序包含不存在的 Mod')
         const order = [...new Set([vanilla.id, ...keys.map(key => known.get(key)!), ...known.values()])]
         try {
@@ -188,6 +161,38 @@ export class ModManager extends ServiceBase {
                 failures.push(cause)
             }
         }
+        this.mods = []
+        this.order = []
         if (failures.length) throw new AggregateError(failures, 'Mod 清理失败')
     }
+}
+
+/**
+ * 先验证全部依赖和加载顺序, 供配表和逻辑共用.
+ */
+export function resolveModOrder(mods: readonly Mod[], order: readonly string[]) {
+    const base: Mod = {manifest: vanilla}
+    const known = new Map<string, Mod>()
+    for (const mod of [base, ...mods]) {
+        const id = mod.manifest.id.trim().toLowerCase()
+        if (!id || known.has(id)) throw Error('Mod ID 为空或重复: ' + id)
+        known.set(id, mod)
+    }
+    const pending = [...mods].sort((a, b) => a.manifest.loadOrder - b.manifest.loadOrder)
+    const sequence = new Set<Mod>()
+    const visiting = new Set<Mod>()
+    function visit(id: string) {
+        const mod = known.get(id.toLowerCase())
+        if (!mod) throw Error('缺少 Mod 依赖: ' + id)
+        if (visiting.has(mod)) throw Error('Mod 循环依赖: ' + id)
+        if (sequence.has(mod)) return
+        visiting.add(mod)
+        for (const dep of mod.manifest.dependencies) visit(dep)
+        visiting.delete(mod)
+        sequence.add(mod)
+    }
+    visit('vanilla')
+    for (const id of order) if (known.has(id.toLowerCase())) visit(id)
+    for (const mod of pending) visit(mod.manifest.id)
+    return [...sequence]
 }

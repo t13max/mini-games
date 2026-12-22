@@ -1,4 +1,4 @@
-import type {Result} from '../service/Result.ts'
+import type {Result} from '../defines/Result.ts'
 import type {RewardInfo} from './RewardContracts.ts'
 
 /**

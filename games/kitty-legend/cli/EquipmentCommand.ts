@@ -1,14 +1,17 @@
-import {InventoryAction, EquipmentAction} from '../core/defines/GameplayActions.ts'
+import {InventoryManager} from '../core/gameplay/inventory/InventoryManager.ts'
+import {EquipmentManager} from '../core/gameplay/equipment/EquipmentManager.ts'
+import {TemplateManager} from '../core/template/TemplateManager.ts'
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
 import type {FailureCode} from '../core/defines/ErrorCode.ts'
-import type {GameSession} from '../core/GameSession.ts'
-import type {InventoryReq} from '../core/contracts/InventoryContracts.ts'
+import type {GameOperation} from '../core/contracts/SaveContracts.ts'
 
 /**
  * 解析原版装备, 饰品和背包命令, 简写与完整命令共用存档入口.
  */
 export function equipmentCommand(
     command: string,
-    session: GameSession,
+
     reject: (message: string, errorCode?: FailureCode) => string
 ) {
     const [group, verb, ...args] = command.split(' ')
@@ -17,7 +20,7 @@ export function equipmentCommand(
     if (!accessory && !item && group !== 'equip' && group !== 'eq') return
     if (item && (verb === 'list' || verb === 'ls')) return
     if ((verb === 'list' || verb === 'ls') && !args.length) {
-        const current = session.getOverview()
+        const current = getGameOverview()
         if (!current) return reject('请先创建或加载存档')
         const rows = accessory ? current.accessories : current.equipment
         return (
@@ -36,37 +39,53 @@ export function equipmentCommand(
     const [id, second] = args.map(Number)
     if (id === undefined || args.length > 2 || args.some(value => !/^\d+$/.test(value)))
         return reject('参数无效, 输入 help 查看用法')
-    let req: InventoryReq
+    let operation: GameOperation
     if (item && (verb === 'show' || verb === 'sh') && second === undefined) {
-        const row = session.inventory.getItem({itemId: id})
+        const row = SaveManager.inst().query(() => {
+            const tables = TemplateManager.inst().tables
+            return {
+                name: tables.ItemTemplate.find(row => row.Id === id)?.Name ?? '',
+                count: InventoryManager.inst().getCount(id)
+            }
+        })
         if (!row) return reject('请先创建或加载存档')
         return id + '  ' + row.name + ' × ' + row.count
     }
     if (item && verb && second !== undefined && ['add', 'consume', 'sub', 'use'].includes(verb)) {
-        req = {
-            action:
+        const req = {itemId: id, count: second}
+        operation = () =>
+            InventoryManager.inst().describeChange(id, () =>
                 verb === 'add'
-                    ? InventoryAction.AddItem
+                    ? InventoryManager.inst().add(req)
                     : verb === 'use'
-                      ? InventoryAction.UseItem
-                      : InventoryAction.ConsumeItem,
-            id,
-            count: second
-        }
+                      ? InventoryManager.inst().use(req)
+                      : InventoryManager.inst().consume(req)
+            )
     } else if (item) return reject('参数无效, 输入 help 查看用法')
-    else if (verb === 'create' || verb === 'new')
-        req = {action: accessory ? EquipmentAction.CreateAccessory : EquipmentAction.Create, id, count: second ?? 1}
-    else if (!accessory && (verb === 'preset' || verb === 'pre'))
-        req = {action: EquipmentAction.Preset, id, count: second ?? 1}
+    else if (verb === 'create' || verb === 'new') {
+        const req = {templateId: id, count: second ?? 1}
+        operation = () =>
+            accessory ? EquipmentManager.inst().createAccessory(req) : EquipmentManager.inst().create(req)
+    } else if (!accessory && (verb === 'preset' || verb === 'pre'))
+        operation = () => EquipmentManager.inst().createPreset({presetId: id, count: second ?? 1})
     else if (second !== undefined && (verb === 'wear' || verb === 'put'))
-        req = {action: accessory ? EquipmentAction.WearAccessory : EquipmentAction.Equip, unitId: id, id: second}
+        operation = () =>
+            accessory
+                ? EquipmentManager.inst().wearAccessory({unitId: id, accessoryId: second})
+                : EquipmentManager.inst().equip({unitId: id, equipId: second})
     else if (second !== undefined && (verb === 'takeoff' || verb === 'off'))
-        req = {action: accessory ? EquipmentAction.TakeOffAccessory : EquipmentAction.Unequip, unitId: id, id: second}
+        operation = () =>
+            accessory
+                ? EquipmentManager.inst().takeOffAccessory({unitId: id, accessoryId: second})
+                : EquipmentManager.inst().unequip({unitId: id, slot: second})
     else if (second === undefined && (verb === 'remove' || verb === 'rm'))
-        req = {action: accessory ? EquipmentAction.RemoveAccessory : EquipmentAction.Remove, id}
+        operation = () =>
+            accessory
+                ? EquipmentManager.inst().removeAccessory({accessoryId: id})
+                : EquipmentManager.inst().remove({equipId: id})
     else if (!accessory && second === undefined && (verb === 'enhance' || verb === 'up'))
-        req = {action: EquipmentAction.Enhance, id}
+        operation = () => EquipmentManager.inst().enhance({equipId: id})
     else return reject('参数无效, 输入 help 查看用法')
-    const result = session.inventory.changeInventory(req)
+    const result = SaveManager.inst().mutate(operation)
     return result.success ? result.data : reject(result.message, result.errorCode)
 }

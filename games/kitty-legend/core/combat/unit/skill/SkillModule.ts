@@ -4,7 +4,7 @@ import {Constants} from '../../Constants.ts'
 import type {Fighter} from '../../CombatScenario.ts'
 import type {IUnitSkill} from './IUnitSkill.ts'
 import {SkillType} from './SkillType.ts'
-import {SkillFactory} from './SkillFactory.ts'
+import * as SkillFactory from './SkillFactory.ts'
 import {SkillInterruptReason} from './SkillInterruptReason.ts'
 import {SkillState} from './SkillState.ts'
 

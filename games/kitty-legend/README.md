@@ -8,7 +8,7 @@
 
 | 需要修改的内容 | 入口 |
 | --- | --- |
-| 角色, 背包, 商店, 副本与爬塔 | [GameSession](core/GameSession.ts) 组装[玩法服务](core/gameplay). [SaveManager](core/gameplay/save/SaveManager.ts) 管理存档事务与提交后的通知. |
+| 角色, 背包, 商店, 副本与爬塔 | Web 和 CLI 通过 [ServiceBase](core/service/ServiceBase.ts) 提供的 inst() 直接调用各玩法管理器. [SaveManager](core/gameplay/save/SaveManager.ts) 负责切档, 保存和失败回滚. |
 | 战斗与结算 | [战斗逻辑](core/combat). [事件定义](core/combat/event/Events.ts) 与 [游戏事件](core/event/Events.ts) 分开. |
 | 业务参数与对外格式 | [各业务协议](core/contracts) 使用小驼峰字段. [命令输出](cli/CommandOutput.ts) 保留 CLI JSON 的原版字段. |
 | 扩展 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](cli/ModLoader.ts), [Mod 加载](core/mod). 示例见 [Amber](example-mods/amber). |

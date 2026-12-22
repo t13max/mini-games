@@ -1,9 +1,15 @@
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
+import {GmManager} from '../core/gameplay/gm/GmManager.ts'
+import {TemplateManager} from '../core/template/TemplateManager.ts'
+import {ModManager} from '../core/mod/ModManager.ts'
 import {templateTypes} from '../core/template/TemplateRegistry.ts'
 import {ErrorCode, type FailureCode} from '../core/defines/ErrorCode.ts'
 import {commandResponse} from './CommandOutput.ts'
 import {commandHelp, normalizeArgs, catalogCommand} from './CommandRegistry.ts'
 import {MechanismTestCommand} from './MechanismTestCommand.ts'
-import {Log} from '../core/logging/Log.ts'
+import * as Log from '../core/logging/Log.ts'
 import {readFileSync, writeFileSync} from 'node:fs'
 import {dungeonTables} from '../core/template/BattleTables.ts'
 import {GameBootstrap} from '../core/GameBootstrap.ts'
@@ -14,7 +20,6 @@ import {equipmentCommand} from './EquipmentCommand.ts'
 import {combatCommand, parseCombatReport} from './CombatCommand.ts'
 import {createCatalog} from '../core/gameplay/unit/UnitCatalogBuilder.ts'
 
-import {GameSession} from '../core/GameSession.ts'
 import vanilla from '../mods/vanilla/mod.json'
 import type {openMods} from './ModLoader.ts'
 import {runScript} from './ScriptRunner.ts'
@@ -84,8 +89,7 @@ const HELP = `小猫猫传奇 · 开局与图鉴
  * Web 和 CLI 共用游戏逻辑. 只读查询不会自动创建玩家存档.
  */
 export async function runCli(options: Options) {
-    const quiet = Log.quiet
-    Log.quiet = options.args.some(arg => arg === '--quiet' || arg === '-q')
+    const quiet = Log.setQuiet(options.args.some(arg => arg === '--quiet' || arg === '-q'))
     try {
         await executeCliAsync(options)
     } catch (error) {
@@ -95,7 +99,7 @@ export async function runCli(options: Options) {
         }
         throw error
     } finally {
-        Log.quiet = quiet
+        Log.setQuiet(quiet)
     }
 }
 
@@ -127,33 +131,32 @@ async function executeCliAsync(options: Options) {
     const script = ['script', 'scr'].includes(args[0] ?? '')
     let pending: unknown
     // 脚本中的命令共用内存快照, 全部执行及清理成功后再持久化.
-    const session = new GameSession(
-        {
-            load,
-            save: script
-                ? value => {
-                      pending = value
-                  }
-                : save,
-            now: () => Math.floor(Date.now() / 1000)
-        },
-        name,
-        content?.tables
-    )
-    const bootstrap = new GameBootstrap(session, content?.manifests)
+    const bootstrap = GameBootstrap.inst()
     let output: string | undefined
     try {
-        bootstrap.awake()
+        bootstrap.start(content)
+        SaveManager.inst().open(
+            {
+                load,
+                save: script
+                    ? value => {
+                          pending = value
+                      }
+                    : save,
+                now: () => Math.floor(Date.now() / 1000)
+            },
+            name
+        )
         content?.publishRegistry()
         if (args[0] === 'mod' && args[1] === 'order') {
             if (!content) throw Error('请用 -m 指定 Mod 根目录')
-            const result = bootstrap.mods.setOrder({Ids: args.slice(2)}, content.saveOrder)
+            const result = ModManager.inst().setOrder({Ids: args.slice(2)}, content.saveOrder)
             if (!result.success) throw Object.assign(Error(result.message), {errorCode: ErrorCode[result.errorCode]})
-            console.log(json ? JSON.stringify(bootstrap.mods.getAll()) : '已保存 Mod 顺序, 下次启动生效')
+            console.log(json ? JSON.stringify(ModManager.inst().getAll()) : '已保存 Mod 顺序, 下次启动生效')
             return
         }
         if (args[0] === 'mod' && args[1] === 'list' && json) {
-            console.log(JSON.stringify(bootstrap.mods.getAll()))
+            console.log(JSON.stringify(ModManager.inst().getAll()))
             return
         }
         if (args[0] === 'combat' && args[1] === 'verify') {
@@ -175,28 +178,24 @@ async function executeCliAsync(options: Options) {
         }
         if (args[0] === 'combat' || args[0] === 'battle') {
             if (json || compact) args.push(compact ? '--compact' : '--json')
-            console.log(combatCommand(args, content?.tables, session))
+            console.log(combatCommand(args, content?.tables))
             return
         }
-        if (script && !session.getOverview()) {
-            const created = session.saves.create({name, seed: Date.now() | 0})
+        if (script && !getGameOverview()) {
+            const created = SaveManager.inst().create({name, seed: Date.now() | 0})
             if (!created.success) throw Error(created.message)
         }
         output = await runCommandsAsync(
             args,
             options.ask,
-            session,
+
             content,
             json && !script,
             compact && !script,
             script && json
         )
     } finally {
-        try {
-            bootstrap.onDestroy()
-        } finally {
-            content?.templates.shutdown()
-        }
+        bootstrap.shutdown()
     }
     if (pending !== undefined) save(pending)
     if (output) console.log(output)
@@ -205,7 +204,7 @@ async function executeCliAsync(options: Options) {
 async function runCommandsAsync(
     args: string[],
     ask: Options['ask'],
-    session: GameSession,
+
     content?: ReturnType<typeof openMods>,
     json = false,
     compact = false,
@@ -239,7 +238,7 @@ async function runCommandsAsync(
         }
         if (/^(combat|battle|cbt)\b/.test(command)) {
             try {
-                return combatCommand(command.replace(/^cbt /, 'combat ').split(' '), tables, session)
+                return combatCommand(command.replace(/^cbt /, 'combat ').split(' '), tables)
             } catch (cause) {
                 return reject(cause instanceof Error ? cause.message : '战斗失败')
             }
@@ -252,7 +251,7 @@ async function runCommandsAsync(
                 (Object.keys(content.tables) as (keyof typeof content.tables)[]).find(
                     name => name.toLowerCase() === lookup[1]!.toLowerCase()
                 )
-            const id = table && content?.templates.getByKey(templateTypes[table], lookup[2]!)?.Id
+            const id = table && TemplateManager.inst().getByKey(templateTypes[table], lookup[2]!)?.Id
             if (!id) return reject('未找到内容, 请检查 -m 路径及带命名空间的 Key')
             return key + '  ' + id
         }
@@ -260,13 +259,13 @@ async function runCommandsAsync(
             return mods.map(mod => mod.id + '  ' + mod.name + '  ' + mod.version).join('\n')
         if (['save list', 'sv ls'].includes(command))
             return (
-                session.saves
+                SaveManager.inst()
                     .list()
                     .map(slot => slot.name + '  seed=' + slot.seed)
                     .join('\n') || '暂无存档'
             )
         if (['save write', 'sv wr'].includes(command)) {
-            const result = session.saves.writeCurrent()
+            const result = SaveManager.inst().writeCurrent()
             return result.success ? '已保存 ' + result.data : reject(result.message, result.errorCode)
         }
         const transfer = /^(?:save|sv) (import|export|delete|del) (.+)$/.exec(command)
@@ -274,15 +273,15 @@ async function runCommandsAsync(
             const path = transfer[2]!
             if (transfer[1] === 'export') {
                 if (['script', 'scr'].includes(args[0] ?? '')) return reject('脚本事务内无法导出外部文件')
-                const result = session.saves.exportSave()
+                const result = SaveManager.inst().exportSave()
                 if (!result.success) return reject(result.message, result.errorCode)
                 writeFileSync(path, result.data, {flag: 'wx'})
                 return '已导出 ' + path
             }
             const importing = transfer[1] === 'import'
             const result = importing
-                ? session.saves.importSave({json: readFileSync(path, 'utf8')})
-                : session.saves.delete({name: path})
+                ? SaveManager.inst().importSave({json: readFileSync(path, 'utf8')})
+                : SaveManager.inst().delete({name: path})
             return result.success
                 ? (importing ? '已导入 ' : '已删除 ') + result.data
                 : reject(result.message, result.errorCode)
@@ -290,30 +289,30 @@ async function runCommandsAsync(
         const create = /^(?:save create|sv new) (\S+)(?: (-?\d+))?$/.exec(command)
         if (create) {
             const seed = create[2] === undefined ? Date.now() | 0 : Number(create[2])
-            const result = session.saves.create({name: create[1]!, seed})
+            const result = SaveManager.inst().create({name: create[1]!, seed})
             return result.success
                 ? '已创建 ' + result.data + '  seed=' + seed
                 : reject(result.message, result.errorCode)
         }
         const load = /^(?:save load|sv ld) (\S+)$/.exec(command)
         if (load) {
-            const result = session.saves.load({name: load[1]!})
+            const result = SaveManager.inst().load({name: load[1]!})
             return result.success ? '已加载 ' + result.data : reject(result.message, result.errorCode)
         }
         const select = /^(?:starter select|sta sel) (\d+)$/.exec(command)
         if (select) {
-            const result = session.selectStarterUnit({templateId: Number(select[1])})
+            const result = PlayerManager.inst().selectStarterUnit({templateId: Number(select[1])})
             return result.success
                 ? '已领取开局角色和奖励，实例 ID ' + result.data
                 : reject(result.message, result.errorCode)
         }
         const gm = /^gm (?:execute|exe) (.+)$/.exec(command)
         if (gm || ['gm list', 'gm ls'].includes(command)) {
-            const result = session.gm.execute({commandLine: gm?.[1] ?? 'help'}, tables ?? dungeonTables)
+            const result = GmManager.inst().execute({commandLine: gm?.[1] ?? 'help'}, tables ?? dungeonTables)
             if (!result.success) return reject(result.message, result.errorCode)
             if (json && gm) return JSON.stringify(result.data)
             if (Array.isArray(result.data.Data) && (!gm || /^(help|h)$/.test(gm[1]!))) {
-                return session.gm
+                return GmManager.inst()
                     .getCommands()
                     .map(row => row.usage + '  ' + row.description)
                     .join('\n')
@@ -322,20 +321,20 @@ async function runCommandsAsync(
         }
         const dungeon = dungeonCommand(
             command,
-            session,
+
             reject,
             tables,
             tables,
             compact ? 'compact' : json ? 'json' : 'text'
         )
         if (dungeon !== undefined) return dungeon
-        const shop = command === 'player overview' ? undefined : shopCommand(command, session, reject, tables, json)
+        const shop = command === 'player overview' ? undefined : shopCommand(command, reject, tables, json)
         if (shop !== undefined) return shop
-        const roster = rosterCommand(command, session, reject, json)
+        const roster = rosterCommand(command, reject, json)
         if (roster !== undefined) return roster
-        const equipment = equipmentCommand(command, session, reject)
+        const equipment = equipmentCommand(command, reject)
         if (equipment !== undefined) return equipment
-        const current = session.getOverview()
+        const current = getGameOverview()
         if (['save show', 'sv sh', 'unit', 'inventory list', 'inv ls'].includes(command)) {
             if (!current) return reject('尚未加载存档，请用 save create Cli 或 save load <名称>')
             if (command.startsWith('u'))
@@ -378,11 +377,11 @@ async function runCommandsAsync(
         return scriptJson ? JSON.stringify(result) : [...result.Output, '脚本执行完成 ' + result.Script].join('\n')
     }
     if (args.length) {
-        const start = json ? (session.saves.getSnapshot()?.NextInstanceId ?? 0) : 0
+        const start = json ? (SaveManager.inst().getSnapshot()?.NextInstanceId ?? 0) : 0
         const output = execute(args.join(' '))
         if (!output) throw Error('命令或单位编号无效\n' + HELP)
         if (json && !output.startsWith('{') && !output.startsWith('[')) {
-            const data = commandResponse(args, session, start, tables)
+            const data = commandResponse(args, start, tables)
             console.log(JSON.stringify(data, null, 2))
         } else console.log(output)
         return

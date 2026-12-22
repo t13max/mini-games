@@ -1,4 +1,3 @@
-import type {EquipmentAction} from '../defines/GameplayActions.ts'
 /**
  * 创建装备请求.
  */
@@ -203,20 +202,3 @@ export interface AccessoryListResp {
      */
     Accessories: AccessoryResp[]
 }
-
-/**
- * 存档中的装备, 饰品操作. 穿戴时传实例编号, 卸下装备时传槽位.
- */
-export type EquipmentReq =
-    | ({action: EquipmentAction.Create | EquipmentAction.Preset | EquipmentAction.CreateAccessory} & {
-          id: number
-          count: number
-      })
-    | ({
-          action:
-              | EquipmentAction.Equip
-              | EquipmentAction.Unequip
-              | EquipmentAction.WearAccessory
-              | EquipmentAction.TakeOffAccessory
-      } & {id: number; unitId: number})
-    | ({action: EquipmentAction.Enhance | EquipmentAction.Remove | EquipmentAction.RemoveAccessory} & {id: number})

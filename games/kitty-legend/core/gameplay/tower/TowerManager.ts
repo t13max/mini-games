@@ -1,7 +1,9 @@
+import {DungeonManager} from '../dungeon/DungeonManager.ts'
+import {DataManager} from '../../data/DataManager.ts'
+import {ServiceBase} from '../../service/ServiceBase.ts'
 import type {GetTowerReq, GenerateTowerReq} from '../../contracts/TowerContracts.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
-import {fail} from '../../service/Result.ts'
-import {GameplayService} from '../../service/GameplayService.ts'
+import {fail} from '../../defines/Result.ts'
 import {TowerNodeType} from '../../defines/GameplayEnums.ts'
 import type {CombatTables} from '../../combat/CombatScenario.ts'
 import type {DungeonTables} from '../dungeon/DungeonChallenge.ts'
@@ -9,12 +11,12 @@ import {RandomUtils} from '../../random/RandomUtils.ts'
 import type {AdventureResp} from '../../contracts/DungeonContracts.ts'
 import type {GetTowerNodeChallengeReq, RunTowerNodeReq} from '../../contracts/TowerContracts.ts'
 import {validateRewardData, complete} from '../dungeon/AdventureSettlement.ts'
-import {DungeonManager} from '../dungeon/DungeonManager.ts'
 
 /**
  * 爬塔管理器.
  */
-export class TowerManager extends GameplayService {
+export class TowerManager extends ServiceBase {
+
     /**
      * 获取当前塔进度.
      */
@@ -26,7 +28,7 @@ export class TowerManager extends GameplayService {
      * 当前主线路线与首通记录.
      */
     getData() {
-        return this.save.Tower
+        return DataManager.inst().save.Tower
     }
 
     /**
@@ -36,14 +38,14 @@ export class TowerManager extends GameplayService {
         const error = this.generateLevelData(tables)
         if (error) return error
         const tower = this.getData()
-        return complete(this.save, this.tables, [], 0, '第 ' + tower.Level + ' 层路线 ' + tower.NodeIds.join('、'))
+        return complete([], 0, '第 ' + tower.Level + ' 层路线 ' + tower.NodeIds.join('、'))
     }
 
     /**
      * 生成当前层节点, 已生成时保持原结果. 按权重无放回抽取.
      */
     generateLevelData(tables: DungeonTables) {
-        const save = this.save
+        const save = DataManager.inst().save
         const tower = save.Tower
         if (tower.NodeIds.length) return
         const row = tables.TowerTemplate.find(value => value.Level === tower.Level)
@@ -78,7 +80,7 @@ export class TowerManager extends GameplayService {
         const result = this.getCurrentNode(nodeId, tables)
         if (!result.success) return result
         if (result.data.Type !== TowerNodeType.Battle) return fail(ErrorCode.InvalidArgument, '奖励节点没有敌方阵容')
-        return this.getService(DungeonManager).getChallenge({dungeonId: result.data.DungeonId}, tables)
+        return DungeonManager.inst().getChallenge({dungeonId: result.data.DungeonId}, tables)
     }
 
     /**
@@ -89,26 +91,24 @@ export class TowerManager extends GameplayService {
         if (!current.success) return current
         const node = current.data
         const tower = this.getData()
-        const save = this.save,
-            game = this.tables
         let series: Omit<AdventureResp, 'message'> = {battles: [], won: true, duration: 0}
         if (node.Type === TowerNodeType.Battle) {
             const dungeon = tables.DungeonTemplate.find(row => row.Id === node.DungeonId)
             if (!dungeon) return fail(ErrorCode.TemplateNotFound, '副本不存在')
-            const result = this.getService(DungeonManager).runBattleData(dungeon, seed, false, tables, combat)
+            const result = DungeonManager.inst().runBattleData(dungeon, seed, false, tables, combat)
             if (!result.success) return result
             series = result.data
-            if (!series.won) return complete(save, game, [], 0, '第 ' + series.battles.length + ' 场未通过', series)
+            if (!series.won) return complete([], 0, '第 ' + series.battles.length + ' 场未通过', series)
         }
         const first = !tower.FirstClearedNodeIds.includes(node.Id)
         const ids = [node.RewardId, first ? node.FirstClearRewardId : 0]
-        const error = validateRewardData(save, game, ids)
+        const error = validateRewardData(ids)
         if (error) return error
         if (first) tower.FirstClearedNodeIds.push(node.Id)
         tower.SelectedNodeIds.push(node.Id)
         tower.NodeIds = []
         const level = tower.Level
         tower.Level++
-        return complete(save, game, ids, 1, '主线第 ' + level + ' 层已通关', series)
+        return complete(ids, 1, '主线第 ' + level + ' 层已通关', series)
     }
 }

@@ -8,7 +8,7 @@
 
 ## 表结构
 
-- 每张表在 core/template 下有独立模板类. 模板字段自动生成校验规则, 数值默认按整数解析, 数组默认按整数列表解析. 浮点数和字符串数组需在 TemplateRegistry.ts 的 overrides 中声明.
+- 各表的模板类集中定义在 core/template/Templates.ts. 模板字段自动生成校验规则, 数值默认按整数解析, 数组默认按整数列表解析. 浮点数和字符串数组需在 TemplateRegistry.ts 的 overrides 中声明.
 - 原版和 Mod 共用 TemplateLoader. 按类查询使用 templates.get(UnitTemplate, id), 外部名称只在注册表和输入输出边界解析.
 - Sheet 名必须等于对应 `TemplateRegistry.ts` 中的表名.
 - Sheet 名以 `_` 开头时视为草稿并跳过.

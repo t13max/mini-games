@@ -1,3 +1,6 @@
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {GmManager} from '../core/gameplay/gm/GmManager.ts'
 import {getShop} from '../core/gameplay/shop/ShopManager.ts'
 import {getInventory} from '../core/gameplay/inventory/InventoryManager.ts'
 import {getFormation} from '../core/gameplay/formation/FormationManager.ts'
@@ -12,14 +15,13 @@ import type {TowerResp} from '../core/contracts/TowerContracts.ts'
 import type {DungeonProgressResp} from '../core/contracts/DungeonContracts.ts'
 import type {StarterUnitsResp, PlayerOverviewResp, PlayerProgressResp} from '../core/contracts/PlayerContracts.ts'
 import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
-import type {GameSession} from '../core/GameSession.ts'
 
 /**
  * 将命令结果映射到原版 CLI 的 JSON 协议. 纯文本和 JSON 共用同一次玩法调用.
  */
 export function commandResponse(
     args: string[],
-    session: GameSession,
+
     start: number,
     tables: GameTables = vanillaTables
 ) {
@@ -28,14 +30,14 @@ export function commandResponse(
     const success = {Success: true}
     if (group === 'save' && action === 'list') {
         return {
-            Saves: session.saves
+            Saves: SaveManager.inst()
                 .getAll()
                 .map(({name: Name, updateAt: UpdateAt, createAt: CreateAt}) => ({Name, UpdateAt, CreateAt}))
         } satisfies SaveListResp
     }
     if (group === 'gm' && action === 'list') {
         return {
-            Commands: session.gm
+            Commands: GmManager.inst()
                 .getCommands()
                 .map(({command: Command, alias: Alias, usage: Usage, description: Description}) => ({
                     Command,
@@ -47,9 +49,9 @@ export function commandResponse(
     }
     if (group === 'save') {
         if (action === 'delete' || action === 'export') return success
-        return session.saves.getCurrent() ?? success
+        return SaveManager.inst().getCurrent() ?? success
     }
-    const data = session.saves.getSnapshot()
+    const data = SaveManager.inst().getSnapshot()
     if (group === 'starter' && action === 'list') {
         return {
             Selected: data?.PlayerProgress.StarterSelected ?? false,
@@ -64,7 +66,7 @@ export function commandResponse(
             return UnitMap[PlayerProgress.StarterUnitId]
         case 'player': {
             if (action === 'overview') {
-                const current = session.getOverview()!
+                const current = getGameOverview()!
                 return {
                     Name: current.name,
                     AvatarUnitTemplateId: current.avatarUnitTemplateId,

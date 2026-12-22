@@ -154,7 +154,8 @@ export function useCombatPlayback(
             const training = props.loadout && prepareTraining(props.loadout, content.value?.tables)
             const request = training?.request ?? battles[selected.value]
             const tables = training?.tables ?? content.value?.tables
-            const result = props.battle?.result ?? new CombatManager().runScenarioToEnd(request, tables, tracks, stacks)
+            const result =
+                props.battle?.result ?? CombatManager.inst().runScenarioToEnd(request, tables, tracks, stacks)
             equipment.value = props.battle?.equipment ?? describeEquipment(request, tables)
             substitutes.value = [
                 ...new Set(result.Report.Units.filter(u => !hasModel(u.UnitTemplateId)).map(u => u.Name.split('·')[0]!))

@@ -1,15 +1,15 @@
 <script setup lang="ts">
+import {PromotionManager} from '../../../core/gameplay/promotion/PromotionManager.ts'
 import {computed, ref, watch} from 'vue'
-import {RosterAction} from '../../../core/defines/GameplayActions.ts'
-import type {RosterReq} from '../../../core/contracts/UnitContracts.ts'
-import type {GameOverview} from '../../../core/GameSession.ts'
+import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
+import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import {vanillaTables} from '../../../core/template/GameTables.ts'
 import {content} from '../../mod/ModStorage.ts'
 import HeroCard from '../components/HeroCard.vue'
 import UnitPortrait from '../components/UnitPortrait.vue'
 
 const props = defineProps<{current: GameOverview}>()
-const emit = defineEmits<{roster: [req: RosterReq]}>()
+const emit = defineEmits<{roster: [req: GameOperation]}>()
 const tables = content.value?.tables ?? vanillaTables
 const recipeId = ref(tables.ComposeTemplate[0]?.Id)
 const recipe = computed(() => tables.ComposeTemplate.find(row => row.Id === recipeId.value))
@@ -66,7 +66,8 @@ function compose() {
         )
     )
         return
-    emit('roster', {action: RosterAction.Compose, composeTemplateId: rule.Id, materialUnitIds: [...materials.value]})
+    const req = {composeTemplateId: rule.Id, materialUnitIds: [...materials.value]}
+    emit('roster', () => PromotionManager.inst().compose(req))
 }
 </script>
 <template>

@@ -1,4 +1,4 @@
-import type {ProductTemplate} from '../../template/ProductTemplate.ts'
+import type {ProductTemplate} from '../../template/Templates.ts'
 import type {ProductData} from '../../data/Datas.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
 

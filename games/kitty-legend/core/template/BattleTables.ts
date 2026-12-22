@@ -1,25 +1,27 @@
 import {loadTemplate} from './TemplateLoader.ts'
-import {BuffEffectTemplate} from './BuffEffectTemplate.ts'
+import {
+    BuffEffectTemplate,
+    BuffTemplate,
+    DungeonTemplate,
+    EnemyGroupTemplate,
+    ImpactTemplate,
+    MonsterTemplate,
+    ProjectileTemplate,
+    SurvivalStageTemplate,
+    SurvivalWaveTemplate,
+    TowerNodeTemplate,
+    TowerTemplate
+} from './Templates.ts'
 import BuffEffectTemplateRows from '../../mods/vanilla/tables/BuffEffectTemplate.json'
-import {BuffTemplate} from './BuffTemplate.ts'
 import BuffTemplateRows from '../../mods/vanilla/tables/BuffTemplate.json'
-import {DungeonTemplate} from './DungeonTemplate.ts'
 import DungeonTemplateRows from '../../mods/vanilla/tables/DungeonTemplate.json'
-import {EnemyGroupTemplate} from './EnemyGroupTemplate.ts'
 import EnemyGroupTemplateRows from '../../mods/vanilla/tables/EnemyGroupTemplate.json'
-import {ImpactTemplate} from './ImpactTemplate.ts'
 import ImpactTemplateRows from '../../mods/vanilla/tables/ImpactTemplate.json'
-import {MonsterTemplate} from './MonsterTemplate.ts'
 import MonsterTemplateRows from '../../mods/vanilla/tables/MonsterTemplate.json'
-import {ProjectileTemplate} from './ProjectileTemplate.ts'
 import ProjectileTemplateRows from '../../mods/vanilla/tables/ProjectileTemplate.json'
-import {SurvivalStageTemplate} from './SurvivalStageTemplate.ts'
 import SurvivalStageTemplateRows from '../../mods/vanilla/tables/SurvivalStageTemplate.json'
-import {SurvivalWaveTemplate} from './SurvivalWaveTemplate.ts'
 import SurvivalWaveTemplateRows from '../../mods/vanilla/tables/SurvivalWaveTemplate.json'
-import {TowerNodeTemplate} from './TowerNodeTemplate.ts'
 import TowerNodeTemplateRows from '../../mods/vanilla/tables/TowerNodeTemplate.json'
-import {TowerTemplate} from './TowerTemplate.ts'
 import TowerTemplateRows from '../../mods/vanilla/tables/TowerTemplate.json'
 import {catalogTables} from './CatalogTables.ts'
 import {sharedTables} from './SharedTables.ts'

@@ -1,6 +1,8 @@
-import {RosterAction, InventoryAction} from '../core/defines/GameplayActions.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
+import {InventoryManager} from '../core/gameplay/inventory/InventoryManager.ts'
+import {DrawManager} from '../core/gameplay/draw/DrawManager.ts'
 import {expect, it} from 'vitest'
-import {GameSession} from '../core/GameSession.ts'
 import {vanillaTables} from '../core/template/GameTables.ts'
 import {dungeonTables} from '../core/template/BattleTables.ts'
 import {createCombatContext} from '../core/combat/CombatFactory.ts'
@@ -38,25 +40,34 @@ it('原版首通 20 组种子各抽 181 次, 核对骷髅占比, 重复星辉和
     let skeletons = 0,
         starshine = 0
     for (let sample = 0; sample < 20; sample++) {
-        const session = new GameSession({load: () => null, save: () => {}, now: () => 1})
-        expect(session.saves.create({name: 'Distribution' + sample, seed: 73000 + sample}).success).toBe(true)
-        expect(session.selectStarterUnit({templateId: 1001}).success).toBe(true)
+        const saves = SaveManager.inst().open({load: () => null, save: () => {}, now: () => 1})
+        expect(saves.create({name: 'Distribution' + sample, seed: 73000 + sample}).success).toBe(true)
+        expect(PlayerManager.inst().selectStarterUnit({templateId: 1001}).success).toBe(true)
         expect(
-            session.inventory.changeInventory({action: InventoryAction.AddItem, id: 10002, count: 167}).success
+            saves.mutate(() =>
+                InventoryManager.inst().describeChange(10002, () =>
+                    InventoryManager.inst().add({itemId: 10002, count: 167})
+                )
+            ).success
         ).toBe(true)
-        expect(session.inventory.changeInventory({action: InventoryAction.AddItem, id: 10005, count: 4}).success).toBe(
-            true
-        )
+        expect(
+            saves.mutate(() =>
+                InventoryManager.inst().describeChange(10005, () =>
+                    InventoryManager.inst().add({itemId: 10005, count: 4})
+                )
+            ).success
+        ).toBe(true)
         const distinct = new Set<number>()
         for (let batch = 0; batch < 28; batch++) {
-            const result = session.roster.changeRoster({
-                action: RosterAction.Draw,
-                poolId: 10001,
-                count: batch < 17 ? 10 : 1,
-                ticketItemId: batch < 24 ? 0 : 10005
-            })
-            if (!result.success || !result.response) throw Error('抽卡失败 ' + batch)
-            const {Reward, Duplicates} = result.response
+            const result = saves.mutate(() =>
+                DrawManager.inst().draw({
+                    poolId: 10001,
+                    count: batch < 17 ? 10 : 1,
+                    ticketItemId: batch < 24 ? 0 : 10005
+                })
+            )
+            if (!result.success || !result.draw) throw Error('抽卡失败 ' + batch)
+            const {Reward, Duplicates} = result.draw
             for (const {TemplateId} of [...Reward.Units, ...Duplicates]) {
                 distinct.add(TemplateId)
                 if (TemplateId === 1011) skeletons++

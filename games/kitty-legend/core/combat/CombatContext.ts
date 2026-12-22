@@ -7,7 +7,7 @@ import {
     OnCombatFinishedEvent,
     OnUnitPositionSampledEvent
 } from './event/Events.ts'
-import {RegistryManager} from '../registry/RegistryManager.ts'
+import {CombatRegistry} from '../registry/CombatRegistry.ts'
 import {combatRegistrations} from '../registry/RegistryAttributes.ts'
 import {BuffAffectType} from './unit/buff/BuffAffectType.ts'
 import {type CombatRuleContext} from './rule/CombatRuleTypes.ts'
@@ -69,7 +69,7 @@ export class CombatContext implements CombatRuleContext, ITick {
     /**
      * 本场战斗的效果注册中心.
      */
-    readonly registry: RegistryManager
+    readonly registry: CombatRegistry
 
     /**
      * 每场独立装配技能效果和 MOD 扩展.
@@ -180,7 +180,7 @@ export class CombatContext implements CombatRuleContext, ITick {
         zones: ZoneModule,
         readonly handlers: CombatHandlers
     ) {
-        this.registry = new RegistryManager(tables[combatRegistrations])
+        this.registry = new CombatRegistry(tables[combatRegistrations])
         this.registry.initialize()
         this.modules = [this.roster, damage, projectiles, summons, zones, rules, new CombatReportModule()]
     }

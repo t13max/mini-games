@@ -1,7 +1,5 @@
 import {templateName, type TemplateType} from '../../template/TemplateRegistry.ts'
-import {StarterUnitTemplate} from '../../template/StarterUnitTemplate.ts'
-import {UnitTemplate} from '../../template/UnitTemplate.ts'
-import {SkillTemplate} from '../../template/SkillTemplate.ts'
+import {StarterUnitTemplate, UnitTemplate, SkillTemplate} from '../../template/Templates.ts'
 import {catalogTables} from '../../template/CatalogTables.ts'
 
 function indexById<T extends TemplateType>(rows: readonly InstanceType<T>[], type: T) {

@@ -16,24 +16,9 @@ export interface ITick {
 }
 
 /**
- * 注册和注销固定 Tick 对象的宿主接口.
- */
-export interface ITickRegistry {
-    /**
-     * 注册固定 Tick 对象.
-     */
-    register(tick: ITick): void
-
-    /**
-     * 注销固定 Tick 对象.
-     */
-    unregister(tick: ITick): void
-}
-
-/**
  * 按固定逻辑帧推进已注册对象. 累加与扣减沿用原版单精度.
  */
-export class TickManager extends ServiceBase implements ITickRegistry {
+export class TickManager extends ServiceBase {
     private accumulator = 0
 
     private ticks = new Set<ITick>()

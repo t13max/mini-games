@@ -1,18 +1,24 @@
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {ShopManager} from '../core/gameplay/shop/ShopManager.ts'
+import {RechargeManager} from '../core/gameplay/shop/RechargeManager.ts'
+import {GiftPackManager} from '../core/gameplay/shop/GiftPackManager.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {RewardManager} from '../core/gameplay/reward/RewardManager.ts'
+import {DailyManager} from '../core/gameplay/daily/DailyManager.ts'
 import type {SignInResp} from '../core/contracts/DailyContracts.ts'
 import type {PurchaseGiftPackResp, RechargeResp} from '../core/contracts/PurchaseContracts.ts'
 import type {RewardResp} from '../core/contracts/RewardContracts.ts'
 import type {FailureCode} from '../core/defines/ErrorCode.ts'
-import type {Result} from '../core/service/Result.ts'
+import type {Result} from '../core/defines/Result.ts'
 import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
 import {getPurchaseCatalog} from '../core/gameplay/shop/PurchaseQuery.ts'
-import type {GameSession} from '../core/GameSession.ts'
 
 /**
  * 商店, 签到及奖励命令. 简写沿用原版 CLI.
  */
 export function shopCommand(
     command: string,
-    session: GameSession,
+
     reject: (message: string, errorCode?: FailureCode) => string,
     tables: GameTables = vanillaTables,
     json = false
@@ -47,7 +53,7 @@ export function shopCommand(
         ].includes(group)
     )
         return
-    const current = session.getOverview()
+    const current = getGameOverview()
     if (!current) return reject('请先创建或加载存档')
     const invalid = () => reject('参数无效, 输入 help 查看用法')
     if (extra.length || (arg !== undefined && !/^\d+$/.test(arg))) return invalid()
@@ -83,13 +89,17 @@ export function shopCommand(
         const id = Number(arg)
         return resultText(
             group === 'gift' || group === 'gft'
-                ? session.shop.purchaseGiftPack({giftPackId: id})
-                : session.shop.recharge({rechargeId: id})
+                ? SaveManager.inst().mutate(now => GiftPackManager.inst().purchase({giftPackId: id}, now))
+                : SaveManager.inst().mutate(now => RechargeManager.inst().purchase({rechargeId: id}, now))
         )
     }
     if (group === 'reward' || group === 'rwd') {
         if (!arg || !['preview', 'pre', 'receive', 'get'].includes(verb)) return invalid()
-        return resultText(session.shop.reward({rewardId: Number(arg), receive: ['receive', 'get'].includes(verb)}))
+        return resultText(
+            SaveManager.inst().mutate(() =>
+                RewardManager.inst().resolveReward({rewardId: Number(arg), receive: ['receive', 'get'].includes(verb)})
+            )
+        )
     }
     if (group === 'daily' || group === 'day') {
         if (arg) return invalid()
@@ -102,8 +112,10 @@ export function shopCommand(
                 '  ' +
                 (current.signed ? '已签到' : (current.signReward ?? '今日无签到奖励'))
             )
-        if (['sign', 'sig'].includes(verb)) return resultText(session.shop.signIn())
-        if (['next', 'nxt'].includes(verb)) return resultText(session.shop.advanceDay())
+        if (['sign', 'sig'].includes(verb))
+            return resultText(SaveManager.inst().mutate(() => DailyManager.inst().signIn()))
+        if (['next', 'nxt'].includes(verb))
+            return resultText(SaveManager.inst().mutate(() => DailyManager.inst().advanceDay()))
         return invalid()
     }
     if (show) {
@@ -131,7 +143,9 @@ export function shopCommand(
             )
         ].join('\n')
     }
-    if (verb === 'buy' && arg) return resultText(session.shop.buyProduct({index: Number(arg)}))
-    if (!arg && ['refresh', 'ref'].includes(verb)) return resultText(session.shop.refreshShop())
+    if (verb === 'buy' && arg)
+        return resultText(SaveManager.inst().mutate(() => ShopManager.inst().buy({index: Number(arg)})))
+    if (!arg && ['refresh', 'ref'].includes(verb))
+        return resultText(SaveManager.inst().mutate(() => ShopManager.inst().refresh()))
     return invalid()
 }

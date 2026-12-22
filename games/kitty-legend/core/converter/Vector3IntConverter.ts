@@ -1,4 +1,4 @@
-import {Constants} from '../defines/Constants.ts'
+import * as Constants from '../defines/Constants.ts'
 import {JsonConverter} from './JsonConverter.ts'
 
 /**

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {getLoadout, getTeamLoadout} from '../../../core/gameplay/unit/LoadoutQuery.ts'
 import TipsPanel from './TipsPanel.vue'
 import {defineAsyncComponent, ref, shallowRef} from 'vue'
 import type {prepareTraining} from '../../../core/combat/CombatScenario.ts'
@@ -18,10 +19,8 @@ async function trainAsync() {
     loading.value = true
     report.value = ''
     try {
-        const snapshot = await withSaveAsync(props.name, manager =>
-            'unitId' in props.target
-                ? manager.roster.getLoadout(props.target)
-                : manager.roster.getTeamLoadout(props.target)
+        const snapshot = await withSaveAsync(props.name, () =>
+            'unitId' in props.target ? getLoadout(props.target) : getTeamLoadout(props.target)
         )
         if (!snapshot) throw Error('存档角色或队伍不存在')
         loadout.value = snapshot

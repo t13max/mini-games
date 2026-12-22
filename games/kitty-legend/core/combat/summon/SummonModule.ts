@@ -1,5 +1,5 @@
 import type {CombatAction} from '../event/Events.ts'
-import {UnitFactory} from '../unit/UnitFactory.ts'
+import * as UnitFactory from '../unit/UnitFactory.ts'
 import {AttrKey} from '../unit/attr/AttrKey.ts'
 import {UnitState} from '../unit/ai/UnitState.ts'
 import {CombatModuleBase} from '../CombatModuleBase.ts'

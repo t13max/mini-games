@@ -2,7 +2,7 @@ import {OnProjectileHitEvent} from '../event/Events.ts'
 import type {CombatContext} from '../CombatContext.ts'
 import {CombatVector3, type Position} from '../math/CombatVector3.ts'
 import type {Fighter} from '../CombatScenario.ts'
-import type {ProjectileTemplate} from '../../template/ProjectileTemplate.ts'
+import type {ProjectileTemplate} from '../../template/Templates.ts'
 import {ProjectileState, type IProjectile} from './IProjectile.ts'
 
 const f = Math.fround

@@ -1,8 +1,8 @@
-import {ConditionFactory} from '../condition/ConditionFactory.ts'
+import * as ConditionFactory from '../condition/ConditionFactory.ts'
 import {OngoingCondition} from '../condition/OngoingCondition.ts'
-import type {BuffEffectTemplate} from '../../../../template/BuffEffectTemplate.ts'
+import type {BuffEffectTemplate} from '../../../../template/Templates.ts'
 import {BuffEffectBase, type BuffEffectHost} from './BuffEffectBase.ts'
-import {AttrUtils} from '../../attr/AttrUtils.ts'
+import * as AttrUtils from '../../attr/AttrUtils.ts'
 
 /**
  * 仅在持续条件满足期间提供属性, 条件变化时只处理差值.

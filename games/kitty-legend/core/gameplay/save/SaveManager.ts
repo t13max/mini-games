@@ -1,3 +1,5 @@
+import {ShopManager, getShop} from '../shop/ShopManager.ts'
+import {TemplateManager} from '../../template/TemplateManager.ts'
 import {getInventory} from '../inventory/InventoryManager.ts'
 import {getFormation} from '../formation/FormationManager.ts'
 import {OnSaveDataChangedEvent, OnRewardReceivedEvent} from '../../event/Events.ts'
@@ -12,15 +14,12 @@ import type {
 import type {RewardInfo} from '../../contracts/RewardContracts.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {ServiceBase} from '../../service/ServiceBase.ts'
-import {gameplay, releaseGameplay} from '../../service/GameplayService.ts'
 import {DataManager} from '../../data/DataManager.ts'
-import type {Result} from '../../service/Result.ts'
+import type {Result} from '../../defines/Result.ts'
 import type {SaveData} from '../../data/Datas.ts'
-import {ShopManager, getShop} from '../shop/ShopManager.ts'
 import {EquipmentManager} from '../equipment/EquipmentManager.ts'
 import {GameEventBus} from '../../event/GameEventBus.ts'
-import {readSlots} from './SaveCodec.ts'
-import {vanillaTables, type GameTables} from '../../template/GameTables.ts'
+import {createNew, readSlots} from './SaveCodec.ts'
 
 /**
  * CLI 与网页分别提供存档读写和秒级时间源.
@@ -46,55 +45,41 @@ export interface SaveHost {
  * 管理按名称隔离的存档. 持久化成功后再切换当前快照, 写入失败不发布事件.
  */
 export class SaveManager extends ServiceBase {
-    private readonly tables: GameTables
+    private slots: SaveData[] = []
 
-    private slots: SaveData[]
+    private storage?: SaveHost
 
-    private readonly host: SaveHost
-
-    private readonly data: DataManager
+    private get host() {
+        if (!this.storage) throw Error('尚未打开存档目录')
+        return this.storage
+    }
 
     private writing = false
 
     /**
-     * 选择开局角色的可取消事件和提交后的角色与奖励通知.
+     * 从宿主读取最新存档目录. 切档只替换当前数据.
      */
-    readonly events = new GameEventBus()
-
-    /**
-     * 初始化存档目录, 未创建的默认槽位不触发写入.
-     */
-    constructor(host: SaveHost, name = 'Cli', tables: GameTables = vanillaTables) {
-        super()
-        this.tables = tables
-        this.host = host
-        this.slots = readSlots(host.load(), tables)
-        this.data = new DataManager(tables, () => host.now())
-        const current = this.slots.find(row => row.Name === name)
-        if (current) this.data.setCurrent(current)
+    open(host: SaveHost, name = 'Cli') {
+        const slots = readSlots(host.load(), TemplateManager.inst().tables)
+        this.storage = host
+        this.slots = slots
+        DataManager.inst().setCurrent(slots.find(row => row.Name === name))
+        return this
     }
 
     /**
-     * 初始化当前会话的数据管理器.
+     * 释放仅在本次读写期间有效的存储回调.
      */
-    override initialize() {
-        this.data.initialize()
+    releaseStorage() {
+        this.storage = undefined
     }
 
     /**
-     * 保存脏数据并释放存档会话.
+     * 关闭游戏时释放存档目录.
      */
     override shutdown() {
-        this.flush()
-        for (const slot of this.slots) releaseGameplay(slot, this.tables)
-        this.data.shutdown()
-    }
-
-    /**
-     * 关闭前写入脏存档.
-     */
-    flush() {
-        if (this.current && this.data.dirty) this.saveCurrentData()
+        this.releaseStorage()
+        this.slots = []
     }
 
     /**
@@ -105,16 +90,11 @@ export class SaveManager extends ServiceBase {
         if (!this.current) return {success: false, errorCode: ErrorCode.DataNotFound, message: '请先创建或加载存档'}
         this.writing = true
         try {
-            this.saveCurrentData()
+            this.host.save({slots: this.slots})
             return {success: true, data: this.current.Name}
         } finally {
             this.writing = false
         }
-    }
-
-    private saveCurrentData() {
-        this.host.save({slots: this.slots})
-        this.data.markSaved()
     }
 
     /**
@@ -142,7 +122,7 @@ export class SaveManager extends ServiceBase {
             Equips: Object.values(snapshot.EquipMap),
             Accessories: Object.values(snapshot.AccessoryMap),
             Inventory: getInventory(snapshot),
-            Shop: getShop(snapshot.Shop, this.tables),
+            Shop: getShop(snapshot.Shop, TemplateManager.inst().tables),
             Formations: Object.values(snapshot.FormationMap).map(row => getFormation(row)),
             Dungeons: Object.values(snapshot.DungeonMap),
             DrawPools: Object.entries(snapshot.Draw.PoolMap).map(([id, progress]) => ({
@@ -180,7 +160,7 @@ export class SaveManager extends ServiceBase {
         let slot: SaveData
         try {
             const raw: unknown = JSON.parse(json.replace(/^\uFEFF/, ''))
-            slot = readSlots({slots: [raw]}, this.tables)[0]!
+            slot = readSlots({slots: [raw]}, TemplateManager.inst().tables)[0]!
         } catch (error) {
             return {
                 success: false,
@@ -192,7 +172,8 @@ export class SaveManager extends ServiceBase {
             return {success: false, errorCode: ErrorCode.InvalidState, message: '同名存档已经存在'}
         this.writing = true
         try {
-            if (!Object.keys(slot.Shop.ProductMap).length) gameplay(slot, this.tables, ShopManager).refreshData()
+            if (!Object.keys(slot.Shop.ProductMap).length)
+                DataManager.inst().executeIsolated(slot, () => ShopManager.inst().refreshData())
             this.commit(slot)
             return {success: true, data: slot.Name}
         } finally {
@@ -212,9 +193,8 @@ export class SaveManager extends ServiceBase {
             const slots = this.slots.filter(row => row !== target)
             this.host.save({slots})
             this.slots = slots
-            releaseGameplay(target, this.tables)
-            if (this.current === target) this.data.shutdown()
-            this.events.on(new OnSaveDataChangedEvent(name))
+            if (this.current === target) DataManager.inst().setCurrent(undefined)
+            GameEventBus.inst().on(new OnSaveDataChangedEvent(name))
             return {success: true, data: name}
         } finally {
             this.writing = false
@@ -222,17 +202,15 @@ export class SaveManager extends ServiceBase {
     }
 
     private get current() {
-        return this.data.current
+        return DataManager.inst().current
     }
 
     private commit(next: SaveData) {
         const slots = this.slots.filter(row => row.Name !== next.Name).concat(next)
         this.host.save({slots})
-        const replaced = this.slots.find(row => row.Name === next.Name)
-        if (replaced) releaseGameplay(replaced, this.tables)
         this.slots = slots
-        this.data.setCurrent(next)
-        this.events.on(new OnSaveDataChangedEvent(next.Name))
+        DataManager.inst().setCurrent(next)
+        GameEventBus.inst().on(new OnSaveDataChangedEvent(next.Name))
     }
 
     /**
@@ -252,7 +230,7 @@ export class SaveManager extends ServiceBase {
             return {success: false, errorCode: ErrorCode.InvalidState, message: '存档忙或同名存档已经存在'}
         this.writing = true
         try {
-            const next = this.data.executeIsolated(undefined, () => this.data.createNew(name, seed))
+            const next = createNew(name, seed, this.host.now(), TemplateManager.inst().tables)
             this.commit(next)
         } finally {
             this.writing = false
@@ -273,14 +251,14 @@ export class SaveManager extends ServiceBase {
         if (!slot) return {success: false, errorCode: ErrorCode.DataNotFound, message: '存档不存在'}
         if (!Object.keys(slot.Shop.ProductMap).length) {
             const next = structuredClone(slot)
-            gameplay(next, this.tables, ShopManager).refreshData()
+            DataManager.inst().executeIsolated(next, () => ShopManager.inst().refreshData())
             this.writing = true
             try {
                 this.commit(next)
             } finally {
                 this.writing = false
             }
-        } else this.data.setCurrent(slot)
+        } else DataManager.inst().setCurrent(slot)
         return {success: true, data: name}
     }
 
@@ -294,33 +272,32 @@ export class SaveManager extends ServiceBase {
     /**
      * 在隔离副本上执行业务变更. 持久化成功后才发布奖励与提交事件.
      */
-    mutate<T = string>(
-        apply: (next: SaveData, now: number) => Result<T> & {reward?: RewardInfo | undefined; rewards?: RewardInfo[]},
+    mutate<T = string, Extra = unknown>(
+        apply: (now: number) => Result<T> & Extra & {reward?: RewardInfo | undefined; rewards?: RewardInfo[]},
         committed?: (data: T) => void
-    ): Result<T> {
+    ): Extract<Result<T>, {success: false}> | (Result<T> & Extra) {
         const save = this.current
         if (!save) return {success: false, errorCode: ErrorCode.DataNotFound, message: '请先创建或加载存档'}
         if (this.writing) return {success: false, errorCode: ErrorCode.InvalidState, message: '正在保存'}
         this.writing = true
-        const next = structuredClone(save)
         try {
+            const next = structuredClone(save)
             const now = this.host.now()
-            const result = this.data.executeIsolated(next, () => {
-                const response = apply(next, now)
+            const result = DataManager.inst().executeIsolated(next, () => {
+                const response = apply(now)
                 if (response.success) {
-                    EquipmentManager.validateEquipment(next, this.tables)
-                    this.data.markDirty(now)
+                    EquipmentManager.validateEquipment(next, TemplateManager.inst().tables)
+                    next.UpdateAt = now
                 }
                 return response
             })
             if (!result.success) return result
             this.commit(next)
-            for (const reward of result.rewards ?? []) this.events.on(new OnRewardReceivedEvent(reward))
-            if (result.reward) this.events.on(new OnRewardReceivedEvent(result.reward))
+            for (const reward of result.rewards ?? []) GameEventBus.inst().on(new OnRewardReceivedEvent(reward))
+            if (result.reward) GameEventBus.inst().on(new OnRewardReceivedEvent(result.reward))
             committed?.(result.data)
             return result
         } finally {
-            if (this.current !== next) releaseGameplay(next, this.tables)
             this.writing = false
         }
     }

@@ -1,12 +1,11 @@
+import {vanillaTables, type GameTables} from './GameTables.ts'
 import {ContentRegistry} from '../registry/ContentRegistry.ts'
 import {loadTemplate} from './TemplateLoader.ts'
 import type {TemplateBase} from './TemplateBase.ts'
 import {resolveEntry} from '../mod/ModRegistry.ts'
 import {combatRegistrations, type CombatExtensions} from '../registry/RegistryAttributes.ts'
 import {ServiceBase} from '../service/ServiceBase.ts'
-import {readContent} from '../mod/ContentMod.ts'
-import type {IFileProvider} from '../io/IFileProvider.ts'
-import {ModManager} from '../mod/ModManager.ts'
+import {resolveModOrder} from '../mod/ModManager.ts'
 import {tableSchema, templateName, templateTypes, type TemplateType} from './TemplateRegistry.ts'
 import {validateCrossTableRules} from './TableValidator.ts'
 import type {Tables} from './TemplateRegistry.ts'
@@ -16,7 +15,7 @@ import type {ContentMod} from '../mod/ContentMod.ts'
  * 按依赖顺序叠加完整配置行. 只修改本次加载的临时索引,
  * 通过全部校验后才向图鉴, 存档和宿主发布配置.
  */
-function buildContent(base: Tables, packs: ContentMod[], previous: unknown, order: string[] = []) {
+export function buildContent(base: Tables, packs: ContentMod[], previous: unknown, order: string[] = []) {
     const registry = new ContentRegistry(base, previous)
     registry.initialize()
     const sources = packs.map(pack => ({
@@ -49,8 +48,7 @@ function buildContent(base: Tables, packs: ContentMod[], previous: unknown, orde
     }
     for (const name of Object.keys(tableSchema) as (keyof Tables)[])
         apply(name, loadTemplate(templateTypes[name], base[name]), 'game')
-    const manager = new ModManager(sources, order)
-    const manifests = manager.resolveOrder().map(mod => mod.manifest)
+    const manifests = resolveModOrder(sources, order).map(mod => mod.manifest)
     for (const manifest of manifests) {
         const source = sources.find(row => row.manifest === manifest)
         if (!source) continue
@@ -78,95 +76,43 @@ function buildContent(base: Tables, packs: ContentMod[], previous: unknown, orde
 }
 
 /**
- * 配置表管理器. 先用临时快照检查所有行和跨表引用, 成功后再切换当前版本.
+ * 当前生效的配置表和 Mod 内容键.
  */
 export class TemplateManager extends ServiceBase {
-    private snapshot?: ReturnType<typeof buildContent>
+    private active: GameTables = vanillaTables
 
-    private readonly providers: IFileProvider[] = []
+    private keys?: ReadonlyMap<string, number>
 
-    private readonly index = new Map<keyof Tables, Map<number, {readonly Id: number; readonly Key: string}>>()
-
-    private readonly listeners = new Set<() => void>()
-
-    constructor(
-        private readonly base: Tables,
-        private readonly packs: ContentMod[] = [],
-        private previous: unknown = {},
-        private readonly order: string[] = []
-    ) {
-        super()
+    /**
+     * 当前生效的玩法配置.
+     */
+    get tables() {
+        return this.active
     }
 
     /**
-     * 当前可用的配置快照.
+     * 切换配置时同步替换生效的内容键.
      */
-    get content() {
-        if (!this.snapshot) throw Error('配置尚未初始化')
-        return this.snapshot
-    }
-
-    /**
-     * 首次加载原版内容和启用的 Mod.
-     */
-    override initialize() {
-        if (!this.snapshot) this.reload()
-    }
-
-    /**
-     * 追加配置来源. 校验失败时保留原快照.
-     */
-    loadTablesFrom(provider: IFileProvider) {
-        const sources = [...this.providers, provider]
-        this.publish(sources)
-    }
-
-    /**
-     * 重新读取注册的来源并原子替换配置.
-     */
-    reload() {
-        this.publish(this.providers)
-    }
-
-    private publish(sources: IFileProvider[]) {
-        const packs = [...this.packs, ...sources.map(readContent)]
-        const next = buildContent(this.base, packs, this.previous, this.order)
-        this.providers.splice(0, this.providers.length, ...sources)
-        this.snapshot = next
-        this.previous = next.entries
-        this.index.clear()
-        for (const listener of [...this.listeners]) listener()
-    }
-
-    /**
-     * 注册重载完成通知, 返回取消注册函数.
-     */
-    onReloaded(listener: () => void) {
-        this.listeners.add(listener)
-        return () => {
-            this.listeners.delete(listener)
-        }
+    setTables(tables: GameTables = vanillaTables, keys?: ReadonlyMap<string, number>) {
+        this.active = tables
+        this.keys = keys
     }
 
     /**
      * 按主键查询, 保留具体表的字段类型.
      */
     get<T extends TemplateType>(type: T, id: number): InstanceType<T> | undefined {
-        const name = templateName(type)
-        let rows = this.index.get(name)
-        if (!rows) {
-            rows = new Map()
-            for (const row of this.content.tables[name]) rows.set(row.Id, row)
-            this.index.set(name, rows)
-        }
-        return rows.get(id) as InstanceType<T> | undefined
+        return this.getAll(type).find(row => row.Id === id)
     }
 
     /**
      * 按原版加载顺序返回表内全部配置.
      */
     getAll<T extends TemplateType>(type: T): ReadonlyArray<InstanceType<T>> {
-        return this.content.tables[templateName(type)] as unknown as ReadonlyArray<InstanceType<T>>
+        const name = templateName(type)
+        const rows = (this.active as Partial<Tables>)[name]
+        if (!rows) throw Error('配置表尚未加载 ' + name)
+        return rows as unknown as ReadonlyArray<InstanceType<T>>
     }
 
     /**
@@ -180,17 +126,14 @@ export class TemplateManager extends ServiceBase {
      * 通过完整的命名空间和 Key 查询配置.
      */
     getByKey<T extends TemplateType>(type: T, key: string) {
-        const id = this.content.keys.get((templateName(type) + ':' + key).toLowerCase())
+        const id = this.keys?.get((templateName(type) + ':' + key).toLowerCase())
         return id === undefined ? undefined : this.get(type, id)
     }
 
     /**
-     * 释放本上下文的表索引和监听者.
+     * 清理索引并恢复原版配置.
      */
     override shutdown() {
-        this.snapshot = undefined
-        this.providers.length = 0
-        this.index.clear()
-        this.listeners.clear()
+        this.setTables()
     }
 }

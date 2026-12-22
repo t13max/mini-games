@@ -1,12 +1,15 @@
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
+import {GameEventBus} from '../core/event/GameEventBus.ts'
 import {ErrorCode} from '../core/defines/ErrorCode.ts'
 import {ModBase} from '../core/mod/ModBase.ts'
-import {createModManager, registerModEntry} from '../core/mod/ModRegistry.ts'
+import {configureMods, registerModEntry} from '../core/mod/ModRegistry.ts'
 import {parseContent} from '../core/mod/ContentMod.ts'
 import {expect, it} from 'vitest'
 import {TrySelectStarterEvent, OnStarterSelectedEvent} from '../core/event/Events.ts'
 import {EventManager} from '../core/event/EventManager.ts'
 import {TickManager} from '../core/service/TickManager.ts'
-import {GameSession} from '../core/GameSession.ts'
 import {ModManager, type Mod} from '../core/mod/ModManager.ts'
 import {createNew, readSlots} from '../core/gameplay/save/SaveCodec.ts'
 import vanilla from '../mods/vanilla/mod.json'
@@ -58,7 +61,7 @@ it('深度限制与异常退出后能继续分发', () => {
 })
 
 it('30 Hz 固定帧按对象去重, 保留帧内快照, 关闭后清空累积', () => {
-    const ticks = new TickManager()
+    const ticks = TickManager.inst()
     const log: number[] = []
     const b = {tick: () => log.push(2)}
     const a = {
@@ -95,38 +98,39 @@ function storage() {
 
 it('多存档开局, 奖励和 12 支阵容只落盘一次, 重启读档一致', () => {
     const host = storage()
-    const game = new GameSession(host)
-    expect(game.saves.create({name: 'Cli', seed: 42}).success).toBe(true)
-    expect(game.saves.create({name: 'Cli', seed: 0}).success).toBe(false)
-    expect(game.selectStarterUnit({templateId: 9999}).success).toBe(false)
-    expect(game.selectStarterUnit({templateId: 1001}).success).toBe(true)
+    const game = SaveManager.inst().open(host)
+    expect(game.create({name: 'Cli', seed: 42}).success).toBe(true)
+    expect(game.create({name: 'Cli', seed: 0}).success).toBe(false)
+    expect(PlayerManager.inst().selectStarterUnit({templateId: 9999}).success).toBe(false)
+    expect(PlayerManager.inst().selectStarterUnit({templateId: 1001}).success).toBe(true)
     const snapshot = host.load()
-    expect(game.selectStarterUnit({templateId: 1002}).success).toBe(false)
+    expect(PlayerManager.inst().selectStarterUnit({templateId: 1002}).success).toBe(false)
     expect(host.load()).toEqual(snapshot)
     const slot = readSlots(snapshot)[0]!
     expect(slot.ItemMap).toEqual({10002: 10, 10003: 100})
     expect(slot.NextInstanceId).toBe(2)
     expect(Object.keys(slot.FormationMap)).toHaveLength(12)
     for (const row of Object.values(slot.FormationMap)) expect(row.Teams[0]?.UnitIdMap).toEqual({0: 1})
-    expect(game.getOverview()?.products).toHaveLength(6)
-    game.saves.create({name: 'B', seed: 42})
-    expect(game.getOverview()?.selected).toBe(false)
-    const restored = new GameSession(host)
-    expect(restored.getOverview()?.products).toEqual(game.getOverview()?.products)
-    expect(restored.getOverview()?.selected).toBe(true)
-    expect(restored.saves.load({name: 'B'}).success).toBe(true)
-    expect(restored.getOverview()?.items).toEqual([])
+    expect(getGameOverview()?.products).toHaveLength(6)
+    game.create({name: 'B', seed: 42})
+    expect(getGameOverview()?.selected).toBe(false)
+    const products = getGameOverview()?.products
+    const restored = SaveManager.inst().open(host)
+    expect(getGameOverview()?.products).toEqual(products)
+    expect(getGameOverview()?.selected).toBe(true)
+    expect(restored.load({name: 'B'}).success).toBe(true)
+    expect(getGameOverview()?.items).toEqual([])
 })
 
 it('监听取消或写盘失败不提交, 不通知, 可重新尝试', () => {
     const host = storage()
-    const session = new GameSession(host)
-    session.saves.create({name: 'Cli', seed: 1})
+    const saves = SaveManager.inst().open(host)
+    saves.create({name: 'Cli', seed: 1})
     const before = host.load()
-    const select = () => session.selectStarterUnit({templateId: 1001})
+    const select = () => PlayerManager.inst().selectStarterUnit({templateId: 1001})
     let count = 0
-    session.events.register(OnStarterSelectedEvent, () => count++)
-    const off = session.events.register(TrySelectStarterEvent, event => event.cancel())
+    GameEventBus.inst().register(OnStarterSelectedEvent, () => count++)
+    const off = GameEventBus.inst().register(TrySelectStarterEvent, event => event.cancel())
     expect(select()).toMatchObject({errorCode: ErrorCode.Cancelled})
     off()
     const save = host.save
@@ -136,7 +140,7 @@ it('监听取消或写盘失败不提交, 不通知, 可重新尝试', () => {
     expect(select).toThrow('写入失败')
     expect(host.load()).toEqual(before)
     expect(count).toBe(0)
-    expect(session.getOverview()?.selected).toBe(false)
+    expect(getGameOverview()?.selected).toBe(false)
     host.save = save
     expect(select().success).toBe(true)
     expect(count).toBe(1)
@@ -151,7 +155,7 @@ it('拒绝旧版本和损坏档, 不写入任何数据', () => {
     ]) {
         const host = storage()
         host.save({slots: [invalid]})
-        expect(() => new GameSession(host)).toThrow()
+        expect(() => SaveManager.inst().open(host)).toThrow()
         expect(host.load()).toEqual({slots: [invalid]})
     }
 })
@@ -175,16 +179,25 @@ it('Mod 依赖优先, 初始化幂等, 逆序回滚和卸载', () => {
     }
     const a = mod('a', ['b'])
     const b = mod('b')
-    const mods = new ModManager([a, b], ['a'])
+    const mods = ModManager.inst().configure([a, b], ['a'])
     mods.initialize()
     mods.initialize()
     expect(mods.getAll().Mods.map(m => m.Id)).toEqual(['vanilla', 'b', 'a'])
     mods.shutdown()
     mods.shutdown()
     expect(log).toEqual(['b', 'a', '-a', '-b'])
-    expect(() => new ModManager([a]).initialize()).toThrow('缺少')
-    expect(() => new ModManager([a, mod('b', ['a'])]).initialize()).toThrow('循环')
-    expect(() => new ModManager([b, mod('B')]).initialize()).toThrow('重复')
+    expect(() => ModManager.inst().configure([a]).initialize()).toThrow('缺少')
+    expect(() =>
+        ModManager.inst()
+            .configure([a, mod('b', ['a'])])
+            .initialize()
+    ).toThrow('循环')
+    expect(() =>
+        ModManager.inst()
+            .configure([b, mod('B')])
+            .initialize()
+    ).toThrow('重复')
+    mods.configure([a, b], ['a'])
     a.instance!.initialize = () => {
         throw Error('入口异常')
     }
@@ -198,7 +211,7 @@ it('逻辑 Mod 按 ID 和类型定位同一实例, 取消选择不落盘, 卸载
         private off?: () => void
 
         override initialize() {
-            this.off = this.context.events.register(TrySelectStarterEvent, event => event.cancel())
+            this.off = GameEventBus.inst().register(TrySelectStarterEvent, event => event.cancel())
         }
 
         override shutdown() {
@@ -208,19 +221,19 @@ it('逻辑 Mod 按 ID 和类型定位同一实例, 取消选择不落盘, 卸载
     const guard = {id: 'test', entry: 'TestMod'}
     onTestFinished(registerModEntry(guard.id, guard.entry, TestMod))
     const host = storage()
-    const game = new GameSession(host)
-    game.saves.create({name: 'Cli', seed: 42})
+    const game = SaveManager.inst().open(host)
+    game.create({name: 'Cli', seed: 42})
     const before = host.load()
     const {manifest} = parseContent(new Map([['mod.json', JSON.stringify(guard)]]))
-    const mods = createModManager(game, [manifest])
+    const mods = configureMods([manifest])
     mods.initialize()
     expect(mods.getMod(TestMod)).toBeInstanceOf(TestMod)
     expect(mods.getMod(guard.id)).toBe(mods.getMod(TestMod))
-    expect(game.selectStarterUnit({templateId: 1001})).toMatchObject({errorCode: ErrorCode.Cancelled})
+    expect(PlayerManager.inst().selectStarterUnit({templateId: 1001})).toMatchObject({errorCode: ErrorCode.Cancelled})
     expect(host.load()).toEqual(before)
     mods.shutdown()
     expect(mods.getMod(guard.id)).toBeUndefined()
-    expect(game.selectStarterUnit({templateId: 1001}).success).toBe(true)
+    expect(PlayerManager.inst().selectStarterUnit({templateId: 1001}).success).toBe(true)
 })
 
 it('同名且字段相同的事件按构造函数区分, 取消订阅只影响指定事件', () => {

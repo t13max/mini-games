@@ -1,8 +1,8 @@
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {expect, it} from 'vitest'
 import {dungeonCommand} from '../cli/DungeonCommand.ts'
-import {GameSession} from '../core/GameSession.ts'
 import {getChallengeData, getMonsterLevel, type DungeonTables} from '../core/gameplay/dungeon/DungeonChallenge.ts'
 import type {DungeonBattleData, SaveData} from '../core/data/Datas.ts'
 import {dungeonTables} from '../core/template/BattleTables.ts'
@@ -38,20 +38,24 @@ it('固定敌阵跨进程读取, 重复预览不写入, 配置失效不覆盖原
             data = structuredClone(value as typeof data)
         }
     }
-    const load = () => new GameSession(host)
-    load().saves.create({name: 'Cli', seed: 42})
+    const load = () => SaveManager.inst().open(host)
+    load().create({name: 'Cli', seed: 42})
     const reject = (message: string): never => {
         throw Error(message)
     }
-    expect(dungeonCommand('dgn prg 1', load(), reject)).toContain('解锁至第 1 层')
-    const preview = dungeonCommand('dgn pre 10005', load(), reject)
+    const run = (command: string, tables?: DungeonTables) => {
+        load()
+        return dungeonCommand(command, reject, tables)
+    }
+    expect(run('dgn prg 1')).toContain('解锁至第 1 层')
+    const preview = run('dgn pre 10005')
     expect(preview).toContain('第 3 场  护盾治疗 #200035')
     expect(writes).toBe(3)
-    expect(dungeonCommand('dungeon preview 10005', load(), reject)).toBe(preview)
+    expect(run('dungeon preview 10005')).toBe(preview)
     const tables: DungeonTables = structuredClone(dungeonTables)
     tables.DungeonTemplate.find(row => row.Id === 10005)!.EnemyLevelRates[0] = 50
-    expect(() => dungeonCommand('dgn pre 10005', load(), reject, tables)).toThrow('等级比例已经失效')
-    expect(() => dungeonCommand('dgn pre 99999', load(), reject)).toThrow('副本不存在')
+    expect(() => run('dgn pre 10005', tables)).toThrow('等级比例已经失效')
+    expect(() => run('dgn pre 99999')).toThrow('副本不存在')
     expect(writes).toBe(3)
     expect(host.load()!.slots[0]!.DungeonBattleMap[10005]).toEqual(original[10005])
 })

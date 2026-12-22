@@ -1,4 +1,4 @@
-import type {CombatModeType, CombatAiProfileType, CombatFinishReason} from '../combat/rule/CombatRuleTypes.ts'
+import type {CombatModeType, UnitAiType, CombatFinishReason} from '../combat/rule/CombatRuleTypes.ts'
 import type {CombatReportResp, CombatReportUnitInfo, CombatReportEntryInfo} from './CombatReportContracts.ts'
 import type {Position} from '../combat/math/CombatVector3.ts'
 import type {UnitState} from '../combat/unit/ai/UnitState.ts'
@@ -110,7 +110,7 @@ export interface ScenarioCombatUnitInfo {
     /**
      * 单位使用的 AI 职责类型.
      */
-    AiProfile: CombatAiProfileType
+    AiProfile: UnitAiType
 
     /**
      * 单位模板 ID.

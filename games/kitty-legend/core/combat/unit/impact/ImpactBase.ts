@@ -10,7 +10,7 @@ import type {SummonModule} from '../../summon/SummonModule.ts'
 import type {DamageMode, DamageModule} from '../../damage/DamageModule.ts'
 import type {DamageResult} from '../../damage/DamageResult.ts'
 import type {ConditionEvent} from '../buff/condition/ConditionEvent.ts'
-import type {ImpactTemplate} from '../../../template/ImpactTemplate.ts'
+import type {ImpactTemplate} from '../../../template/Templates.ts'
 import type {IImpact} from './IImpact.ts'
 import type {DamageType, DotType} from '../../damage/Enums.ts'
 

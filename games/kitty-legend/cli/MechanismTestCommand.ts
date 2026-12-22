@@ -1,14 +1,10 @@
 import {basename, join} from 'node:path'
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
-import {PathUtils} from './PathUtils.ts'
+import * as PathUtils from './PathUtils.ts'
 import {defaults, type CombatTables} from '../core/combat/CombatScenario.ts'
 import {runCombat, type SetupBuff} from '../core/combat/CombatFactory.ts'
 import {CombatReportEventType} from '../core/combat/report/CombatReportEventType.ts'
-import {
-    CombatReportTextWriter,
-    CombatReportTextDetail,
-    type CombatReport
-} from '../core/combat/report/CombatReportTextWriter.ts'
+import {write, CombatReportTextDetail, type CombatReport} from '../core/combat/report/CombatReportTextWriter.ts'
 import {DamageSource, DamageType} from '../core/combat/damage/Enums.ts'
 import {AttrKey} from '../core/combat/unit/attr/AttrKey.ts'
 import buffs from '../tools/battles/unity/fixtures/tables/BuffTemplate.json'
@@ -136,8 +132,8 @@ export class MechanismTestCommand {
     /**
      * 运行指定机制用例并写出报告.
      */
-    run(value = 'all', directory = join(PathUtils.projectRootPath, 'tools', 'battles', 'reports')) {
-        const cases = join(PathUtils.projectRootPath, 'tools', 'battles', 'unity', 'mechanisms')
+    run(value = 'all', directory = join(PathUtils.projectRootPath(), 'tools', 'battles', 'reports')) {
+        const cases = join(PathUtils.projectRootPath(), 'tools', 'battles', 'unity', 'mechanisms')
         const files =
             value === 'all'
                 ? readdirSync(cases)
@@ -156,7 +152,7 @@ export class MechanismTestCommand {
                 writeFileSync(join(directory, name + '.result.json'), JSON.stringify(result, null, 2))
                 writeFileSync(
                     join(directory, name + '.report.txt'),
-                    CombatReportTextWriter.write(result.Report, CombatReportTextDetail.Full, this.tables, result)
+                    write(result.Report, CombatReportTextDetail.Full, this.tables, result)
                 )
                 results.push({name, passed, deterministic, expectations})
                 lines.push(

@@ -38,86 +38,81 @@ import {BuffEffect_28_HpModifyAttr} from './effect/BuffEffect_28_HpModifyAttr.ts
 import {BuffEffect_11_Shield} from './effect/BuffEffect_11_Shield.ts'
 import {BuffEffect_62_OverhealShield} from './effect/BuffEffect_62_OverhealShield.ts'
 import {BuffEffect_67_ConditionAttribute} from './effect/BuffEffect_67_ConditionAttribute.ts'
-import type {BuffEffectTemplate} from '../../../template/BuffEffectTemplate.ts'
+import type {BuffEffectTemplate} from '../../../template/Templates.ts'
 import type {BuffEffectBase, BuffEffectHost} from './effect/BuffEffectBase.ts'
 import {BuffEffectType} from './effect/BuffEffectType.ts'
 
 type Constructor = new (template: BuffEffectTemplate, host: BuffEffectHost) => BuffEffectBase
 
 /**
- * 根据效果类型创建每次挂载独占的效果实例.
+ * 为每次挂载独立创建效果和条件. 完成替换判定后才挂入单位.
  */
-export class BuffFactory {
-    /**
-     * 为每次挂载独立创建效果和条件. 完成替换判定后才挂入单位.
-     */
-    static createBuffBox(
-        instanceId: number,
-        slot: number,
-        config: Buff,
-        host: BuffEffectHost,
-        action: CombatAction,
-        beforeEnergy: boolean
-    ) {
-        const effects = config.templates.map(template => this.createBuffEffect(template, host))
-        const box = new BuffBox(instanceId, slot, config, host, action, beforeEnergy, effects)
-        box.initialize()
-        return box
+export function createBuffBox(
+    instanceId: number,
+    slot: number,
+    config: Buff,
+    host: BuffEffectHost,
+    action: CombatAction,
+    beforeEnergy: boolean
+) {
+    const effects = config.templates.map(template => createBuffEffect(template, host))
+    const box = new BuffBox(instanceId, slot, config, host, action, beforeEnergy, effects)
+    box.initialize()
+    return box
+}
+
+const EFFECTS = new Map<BuffEffectType | 0, Constructor>([
+    [0, BuffEffect_0_Default],
+    [BuffEffectType.Cooldown, BuffEffect_6_Cooldown],
+    [BuffEffectType.DefMod, BuffEffect_8_DefModify],
+    [BuffEffectType.Silence, BuffEffect_14_Silence],
+    [BuffEffectType.RealDamage, BuffEffect_18_RealmDamage],
+    [BuffEffectType.Shelter, BuffEffect_21_Shelter],
+    [BuffEffectType.Immortal, BuffEffect_22_Immortal],
+    [BuffEffectType.CureModify, BuffEffect_30_CureModify],
+    [BuffEffectType.Forget, BuffEffect_33_Forget],
+
+    [BuffEffectType.MaxHpToAttribute, BuffEffect_34_MaxHpToAttribute],
+    [BuffEffectType.LowHpDamageBoost, BuffEffect_42_LowHpDamageBoost],
+    [BuffEffectType.ShieldBoost, BuffEffect_46_ShieldBoost],
+    [BuffEffectType.CriticalDamageReduction, BuffEffect_48_CriticalDamageReduction],
+    [BuffEffectType.SkillBlock, BuffEffect_50_SkillBlock],
+    [BuffEffectType.CommonLifeStealBoost, BuffEffect_56_CommonLifeStealBoost],
+    [BuffEffectType.CommonDamageReduction, BuffEffect_57_CommonDamageReduction],
+    [BuffEffectType.SkillDamageReduction, BuffEffect_58_SkillDamageReduction],
+    [BuffEffectType.ControlDurationUp, BuffEffect_60_ControlDurationUp],
+    [BuffEffectType.ControlDurationDown, BuffEffect_61_ControlDurationDown],
+    [BuffEffectType.SkillImpactModifier, BuffEffect_65_SkillImpactModifier],
+    [BuffEffectType.Impact, BuffEffect_32_Impact],
+    [BuffEffectType.Attr, BuffEffect_1_Attr],
+    [BuffEffectType.AttributeConvert, BuffEffect_63_AttributeConvert],
+    [BuffEffectType.StackAttribute, BuffEffect_66_StackAttribute],
+    [BuffEffectType.Dot, BuffEffect_4_Dot],
+    [BuffEffectType.Stack, BuffEffect_64_Stack],
+    [BuffEffectType.Coma, BuffEffect_5_Coma],
+    [BuffEffectType.MakeCritical, BuffEffect_20_Critical],
+    [BuffEffectType.BuffResist, BuffEffect_10_BuffResist],
+    [BuffEffectType.SharedDamage, BuffEffect_13_SharedDamage],
+    [BuffEffectType.DeathProtection, BuffEffect_44_DeathProtection],
+    [BuffEffectType.DamageCeiling, BuffEffect_23_DamageCeiling],
+    [BuffEffectType.HpModifyAttr, BuffEffect_28_HpModifyAttr],
+    [BuffEffectType.Shield, BuffEffect_11_Shield],
+    [BuffEffectType.OverhealShield, BuffEffect_62_OverhealShield],
+    [BuffEffectType.ConditionAttribute, BuffEffect_67_ConditionAttribute]
+])
+
+/**
+ * 安装原工程按数字注册的内置效果.
+ */
+export function registerBuiltins(registry: BuffEffectRegistry) {
+    for (const [id, Effect] of EFFECTS) {
+        registry.register('game:' + id, (template, host) => new Effect(template, host))
     }
+}
 
-    private static readonly effects = new Map<BuffEffectType | 0, Constructor>([
-        [0, BuffEffect_0_Default],
-        [BuffEffectType.Cooldown, BuffEffect_6_Cooldown],
-        [BuffEffectType.DefMod, BuffEffect_8_DefModify],
-        [BuffEffectType.Silence, BuffEffect_14_Silence],
-        [BuffEffectType.RealDamage, BuffEffect_18_RealmDamage],
-        [BuffEffectType.Shelter, BuffEffect_21_Shelter],
-        [BuffEffectType.Immortal, BuffEffect_22_Immortal],
-        [BuffEffectType.CureModify, BuffEffect_30_CureModify],
-        [BuffEffectType.Forget, BuffEffect_33_Forget],
-
-        [BuffEffectType.MaxHpToAttribute, BuffEffect_34_MaxHpToAttribute],
-        [BuffEffectType.LowHpDamageBoost, BuffEffect_42_LowHpDamageBoost],
-        [BuffEffectType.ShieldBoost, BuffEffect_46_ShieldBoost],
-        [BuffEffectType.CriticalDamageReduction, BuffEffect_48_CriticalDamageReduction],
-        [BuffEffectType.SkillBlock, BuffEffect_50_SkillBlock],
-        [BuffEffectType.CommonLifeStealBoost, BuffEffect_56_CommonLifeStealBoost],
-        [BuffEffectType.CommonDamageReduction, BuffEffect_57_CommonDamageReduction],
-        [BuffEffectType.SkillDamageReduction, BuffEffect_58_SkillDamageReduction],
-        [BuffEffectType.ControlDurationUp, BuffEffect_60_ControlDurationUp],
-        [BuffEffectType.ControlDurationDown, BuffEffect_61_ControlDurationDown],
-        [BuffEffectType.SkillImpactModifier, BuffEffect_65_SkillImpactModifier],
-        [BuffEffectType.Impact, BuffEffect_32_Impact],
-        [BuffEffectType.Attr, BuffEffect_1_Attr],
-        [BuffEffectType.AttributeConvert, BuffEffect_63_AttributeConvert],
-        [BuffEffectType.StackAttribute, BuffEffect_66_StackAttribute],
-        [BuffEffectType.Dot, BuffEffect_4_Dot],
-        [BuffEffectType.Stack, BuffEffect_64_Stack],
-        [BuffEffectType.Coma, BuffEffect_5_Coma],
-        [BuffEffectType.MakeCritical, BuffEffect_20_Critical],
-        [BuffEffectType.BuffResist, BuffEffect_10_BuffResist],
-        [BuffEffectType.SharedDamage, BuffEffect_13_SharedDamage],
-        [BuffEffectType.DeathProtection, BuffEffect_44_DeathProtection],
-        [BuffEffectType.DamageCeiling, BuffEffect_23_DamageCeiling],
-        [BuffEffectType.HpModifyAttr, BuffEffect_28_HpModifyAttr],
-        [BuffEffectType.Shield, BuffEffect_11_Shield],
-        [BuffEffectType.OverhealShield, BuffEffect_62_OverhealShield],
-        [BuffEffectType.ConditionAttribute, BuffEffect_67_ConditionAttribute]
-    ])
-
-    /**
-     * 安装原工程按数字注册的内置效果.
-     */
-    static registerBuiltins(registry: BuffEffectRegistry) {
-        for (const [id, Effect] of this.effects) {
-            registry.register('game:' + id, (template, host) => new Effect(template, host))
-        }
-    }
-
-    /**
-     * 根据配置创建 Buff 效果. 显式命名的 MOD 键优先.
-     */
-    static createBuffEffect(template: BuffEffectTemplate, host: BuffEffectHost): BuffEffectBase {
-        return host.registry.create(template.Key || 'game:' + template.Effect, template, host)
-    }
+/**
+ * 根据配置创建 Buff 效果. 显式命名的 MOD 键优先.
+ */
+export function createBuffEffect(template: BuffEffectTemplate, host: BuffEffectHost): BuffEffectBase {
+    return host.registry.create(template.Key || 'game:' + template.Effect, template, host)
 }

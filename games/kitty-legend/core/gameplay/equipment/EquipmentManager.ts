@@ -1,16 +1,15 @@
-import type {EquipPresetTemplate} from '../../template/EquipPresetTemplate.ts'
-import type {EquipTemplate} from '../../template/EquipTemplate.ts'
-import {EquipmentAction} from '../../defines/GameplayActions.ts'
+import {AccessoryTemplate, EquipPresetTemplate, EquipTemplate} from '../../template/Templates.ts'
+import {InventoryManager} from '../inventory/InventoryManager.ts'
+import {TemplateManager} from '../../template/TemplateManager.ts'
+import {DataManager} from '../../data/DataManager.ts'
+import {ServiceBase} from '../../service/ServiceBase.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import type {SaveData} from '../../data/Datas.ts'
-import {UuidUtils} from '../../utils/UuidUtils.ts'
+import {nextInstanceId} from '../save/InstanceId.ts'
 import {AttrKey} from '../../combat/unit/attr/AttrKey.ts'
-import {GameplayService} from '../../service/GameplayService.ts'
-import {InventoryManager} from '../inventory/InventoryManager.ts'
 import type {GameTables} from '../../template/GameTables.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
 import type {
-    EquipmentReq,
     CreateEquipReq,
     CreateEquipPresetReq,
     CreateAccessoryReq,
@@ -22,7 +21,7 @@ import type {
     RemoveAccessoryReq,
     EnhanceEquipReq
 } from '../../contracts/EquipmentContracts.ts'
-import {fail, ok, type Result} from '../../service/Result.ts'
+import {fail, ok} from '../../defines/Result.ts'
 
 import {getFinalAttrs} from './EquipmentAttributeCalculator.ts'
 import {buildPresetData, rollAttrs} from './EquipmentFactory.ts'
@@ -49,7 +48,8 @@ const attrNames: Record<number, string> = {
 /**
  * 装备管理器.
  */
-export class EquipmentManager extends GameplayService {
+export class EquipmentManager extends ServiceBase {
+
     /**
      * 验证实例编号, 属性和穿戴关系. 损坏档必须在任何写入前拒绝.
      */
@@ -126,7 +126,8 @@ export class EquipmentManager extends GameplayService {
      * 获取全部装备实例, 生成只读穿戴摘要和下一次强化的材料需求.
      */
     getAll() {
-        const {save, tables} = this
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
         const units = Object.values(save.UnitMap)
         return Object.values(save.EquipMap).map(row => {
             const template = tables.EquipTemplate.find(item => item.Id === row.TemplateId)!
@@ -165,7 +166,8 @@ export class EquipmentManager extends GameplayService {
      * 获取全部饰品实例.
      */
     getAllAccessories() {
-        const {save, tables} = this
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
         const units = Object.values(save.UnitMap)
         return Object.values(save.AccessoryMap).map(row => {
             const template = tables.AccessoryTemplate.find(item => item.Id === row.TemplateId)!
@@ -179,65 +181,70 @@ export class EquipmentManager extends GameplayService {
     }
 
     private createInstances(count: number, create: () => void) {
-        const start = this.save.NextInstanceId
+        const start = DataManager.inst().save.NextInstanceId
         if (!Number.isSafeInteger(count) || count < 1 || count > 0x7fffffff)
             return fail(ErrorCode.InvalidArgument, '数量无效')
         if (start + count > 0x7fffffff) return fail(ErrorCode.InvalidArgument, '实例编号超出范围')
         for (let i = 0; i < count; i++) create()
-        return ok('已创建实例 #' + start + (count > 1 ? ' ～ #' + (this.save.NextInstanceId - 1) : ''))
+        return ok('已创建实例 #' + start + (count > 1 ? ' ～ #' + (DataManager.inst().save.NextInstanceId - 1) : ''))
     }
 
     /**
      * 创建并持有装备实例.
      */
     create({templateId: id, count}: CreateEquipReq) {
-        const template = this.tables.EquipTemplate.find(row => row.Id === id)
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        const template = TemplateManager.inst().get(EquipTemplate, id)
         if (!template) return fail(ErrorCode.TemplateNotFound, '装备模板不存在')
-        const random = RandomUtils.forSave(this.save)
+        const random = RandomUtils.forSave(DataManager.inst().save)
         const result = this.createInstances(count, () => this.createData(template, random))
         return result
     }
 
     private createData(template: EquipTemplate, random: RandomUtils) {
-        const id = UuidUtils.nextId(this.save)
-        this.save.EquipMap[id] = rollAttrs(template, id, random, this.tables)
+        const id = nextInstanceId(DataManager.inst().save)
+        DataManager.inst().save.EquipMap[id] = rollAttrs(template, id, random, TemplateManager.inst().tables)
     }
 
     /**
      * 按确定配置创建并持有装备实例.
      */
     createPreset({presetId: id, count}: CreateEquipPresetReq) {
-        const preset = this.tables.EquipPresetTemplate.find(row => row.Id === id)
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        const preset = TemplateManager.inst().get(EquipPresetTemplate, id)
         if (!preset) return fail(ErrorCode.TemplateNotFound, '装备预设不存在')
-        if (!this.tables.EquipTemplate.some(row => row.Id === preset.EquipId))
+        if (!TemplateManager.inst().has(EquipTemplate, preset.EquipId))
             return fail(ErrorCode.TemplateNotFound, '装备模板不存在')
         return this.createInstances(count, () => this.createPresetData(preset))
     }
 
     private createPresetData(preset: EquipPresetTemplate) {
-        const id = UuidUtils.nextId(this.save)
-        this.save.EquipMap[id] = buildPresetData(preset, id)
+        const id = nextInstanceId(DataManager.inst().save)
+        DataManager.inst().save.EquipMap[id] = buildPresetData(preset, id)
     }
 
     /**
      * 创建并持有饰品实例.
      */
     createAccessory({templateId: id, count}: CreateAccessoryReq) {
-        if (!this.tables.AccessoryTemplate.some(row => row.Id === id))
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        if (!TemplateManager.inst().has(AccessoryTemplate, id))
             return fail(ErrorCode.TemplateNotFound, '饰品模板不存在')
         return this.createInstances(count, () => this.createAccessoryData(id))
     }
 
     private createAccessoryData(templateId: number) {
-        const id = UuidUtils.nextId(this.save)
-        this.save.AccessoryMap[id] = {Id: id, TemplateId: templateId}
+        const id = nextInstanceId(DataManager.inst().save)
+        DataManager.inst().save.AccessoryMap[id] = {Id: id, TemplateId: templateId}
     }
 
     /**
      * 将装备穿戴到单位的模板槽位.
      */
     equip({equipId: id, unitId}: EquipReq) {
-        const {save} = this
+        if (!Number.isSafeInteger(unitId)) return fail(ErrorCode.InvalidArgument, '单位编号无效')
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        const save = DataManager.inst().save
         const unit = save.UnitMap[unitId]
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
         const equip = save.EquipMap[id]
@@ -245,7 +252,7 @@ export class EquipmentManager extends GameplayService {
         if (Object.values(save.UnitMap).some(unit => Object.values(unit.EquipIdMap).includes(id)))
             return fail(ErrorCode.InvalidState, '装备正在被穿戴')
 
-        const slot = this.tables.EquipTemplate.find(row => row.Id === equip.TemplateId)!.Slot
+        const slot = TemplateManager.inst().get(EquipTemplate, equip.TemplateId)!.Slot
         unit.EquipIdMap[slot] = id
         return ok('已穿戴装备')
     }
@@ -254,7 +261,9 @@ export class EquipmentManager extends GameplayService {
      * 卸下指定槽位的装备.
      */
     unequip({slot: id, unitId}: UnequipReq) {
-        const {save} = this
+        if (!Number.isSafeInteger(unitId)) return fail(ErrorCode.InvalidArgument, '单位编号无效')
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        const save = DataManager.inst().save
         const unit = save.UnitMap[unitId]
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
         if (!unit.EquipIdMap[id]) return fail(ErrorCode.DataNotFound, '槽位没有装备')
@@ -266,7 +275,7 @@ export class EquipmentManager extends GameplayService {
      * 解除角色的全部装备和饰品绑定.
      */
     unequipAll(unitId: number) {
-        const unit = this.save.UnitMap[unitId]
+        const unit = DataManager.inst().save.UnitMap[unitId]
         if (!unit) return
         unit.EquipIdMap = {}
         unit.AccessoryIds = []
@@ -276,7 +285,8 @@ export class EquipmentManager extends GameplayService {
      * 删除未被穿戴的装备实例.
      */
     remove({equipId: id}: RemoveEquipReq) {
-        const {save} = this
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        const save = DataManager.inst().save
         const equip = save.EquipMap[id]
         if (!equip) return fail(ErrorCode.DataNotFound, '装备不存在')
         if (Object.values(save.UnitMap).some(unit => Object.values(unit.EquipIdMap).includes(id)))
@@ -290,14 +300,16 @@ export class EquipmentManager extends GameplayService {
      * 将装备强化一级并结算金币, 材料和词条成长.
      */
     enhance({equipId: id}: EnhanceEquipReq) {
-        const {save, tables} = this
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
         const equip = save.EquipMap[id]
         if (!equip) return fail(ErrorCode.DataNotFound, '装备不存在')
         const rule = tables.EquipEnhanceTemplate.find(row => row.Level === equip.Level + 1)
         if (!rule) return fail(ErrorCode.InvalidState, '装备已经达到最高强化等级')
         const costs = new Map([[rule.CoinItemId, rule.CoinCount]])
         costs.set(rule.MaterialItemId, (costs.get(rule.MaterialItemId) ?? 0) + rule.MaterialCount)
-        const inventory = this.getService(InventoryManager)
+        const inventory = InventoryManager.inst()
         for (const [key, amount] of costs) {
             if (!Number.isSafeInteger(amount) || amount < 0 || amount > 0x7fffffff)
                 return fail(ErrorCode.InvalidState, '强化消耗配置无效')
@@ -325,7 +337,9 @@ export class EquipmentManager extends GameplayService {
      * 为单位穿戴饰品.
      */
     wearAccessory({accessoryId: id, unitId}: WearAccessoryReq) {
-        const {save} = this
+        if (!Number.isSafeInteger(unitId)) return fail(ErrorCode.InvalidArgument, '单位编号无效')
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        const save = DataManager.inst().save
         const unit = save.UnitMap[unitId]
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
         const item = save.AccessoryMap[id]
@@ -343,7 +357,9 @@ export class EquipmentManager extends GameplayService {
      * 卸下单位的指定饰品.
      */
     takeOffAccessory({accessoryId: id, unitId}: TakeOffAccessoryReq) {
-        const {save} = this
+        if (!Number.isSafeInteger(unitId)) return fail(ErrorCode.InvalidArgument, '单位编号无效')
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        const save = DataManager.inst().save
         const unit = save.UnitMap[unitId]
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
         const index = unit.AccessoryIds.indexOf(id)
@@ -356,7 +372,8 @@ export class EquipmentManager extends GameplayService {
      * 移除未被穿戴的饰品实例.
      */
     removeAccessory({accessoryId: id}: RemoveAccessoryReq) {
-        const {save} = this
+        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
+        const save = DataManager.inst().save
         const item = save.AccessoryMap[id]
         if (!item) return fail(ErrorCode.DataNotFound, '饰品不存在')
         if (Object.values(save.UnitMap).some(unit => unit.AccessoryIds.includes(id)))
@@ -364,38 +381,6 @@ export class EquipmentManager extends GameplayService {
 
         delete save.AccessoryMap[id]
         return ok('已删除饰品')
-    }
-
-    /**
-     * 所有变更仅作用于事务副本. 成功后由 SaveManager 一次提交实例和随机计数.
-     */
-    changeEquipment(req: EquipmentReq): Result<string> {
-        const {id, action} = req
-        if ('unitId' in req && !Number.isSafeInteger(req.unitId)) return fail(ErrorCode.InvalidArgument, '单位编号无效')
-        if (!Number.isSafeInteger(id) || id <= 0) return fail(ErrorCode.InvalidArgument, '编号无效')
-
-        switch (action) {
-            case EquipmentAction.Create:
-                return this.create({templateId: id, count: req.count})
-            case EquipmentAction.Preset:
-                return this.createPreset({presetId: id, count: req.count})
-            case EquipmentAction.CreateAccessory:
-                return this.createAccessory({templateId: id, count: req.count})
-            case EquipmentAction.Equip:
-                return this.equip({equipId: id, unitId: req.unitId})
-            case EquipmentAction.Unequip:
-                return this.unequip({slot: id, unitId: req.unitId})
-            case EquipmentAction.WearAccessory:
-                return this.wearAccessory({accessoryId: id, unitId: req.unitId})
-            case EquipmentAction.TakeOffAccessory:
-                return this.takeOffAccessory({accessoryId: id, unitId: req.unitId})
-            case EquipmentAction.Enhance:
-                return this.enhance({equipId: id})
-            case EquipmentAction.Remove:
-                return this.remove({equipId: id})
-            case EquipmentAction.RemoveAccessory:
-                return this.removeAccessory({accessoryId: id})
-        }
     }
 
     /**

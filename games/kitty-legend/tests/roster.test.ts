@@ -1,9 +1,12 @@
-import {RosterAction} from '../core/defines/GameplayActions.ts'
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
+import {FormationManager} from '../core/gameplay/formation/FormationManager.ts'
+import {getTeamLoadout} from '../core/gameplay/unit/LoadoutQuery.ts'
 import {combatCommand} from '../cli/CombatCommand.ts'
 import {prepareTraining} from '../core/combat/CombatScenario.ts'
 import {runCombat} from '../core/combat/CombatFactory.ts'
 import {expect, it} from 'vitest'
-import {GameSession} from '../core/GameSession.ts'
 import type {SaveData} from '../core/data/Datas.ts'
 import {rosterCommand} from '../cli/RosterCommand.ts'
 import {equipmentCommand} from '../cli/EquipmentCommand.ts'
@@ -18,16 +21,16 @@ function start() {
             slots = structuredClone(data as typeof slots)
         }
     }
-    const load = () => new GameSession(host)
+    const load = () => SaveManager.inst().open(host)
     const game = load()
-    game.saves.create({name: 'Cli', seed: 42})
-    game.selectStarterUnit({templateId: 1001})
+    game.create({name: 'Cli', seed: 42})
+    PlayerManager.inst().selectStarterUnit({templateId: 1001})
     const reject = (message: string): never => {
         throw Error(message)
     }
     const run = (command: string) => {
-        const manager = load()
-        const result = rosterCommand(command, manager, reject) ?? equipmentCommand(command, manager, reject)
+        load()
+        const result = rosterCommand(command, reject) ?? equipmentCommand(command, reject)
         expect(result, command).toBeTruthy()
     }
     return {load, run, slot: () => slots!.slots[0]!}
@@ -97,7 +100,8 @@ it.each(['121 抽与卡池切换', '升星进化觉醒与命座', '消耗开局�
         groups[i]!.forEach(run)
         for (const [key, expected] of Object.entries(original[i]!))
             expect(slot()[key as keyof SaveData], key).toEqual(expected)
-        expect(load().selectStarterUnit({templateId: 1002}).success).toBe(false)
+        load()
+        expect(PlayerManager.inst().selectStarterUnit({templateId: 1002}).success).toBe(false)
     }
 )
 
@@ -137,10 +141,12 @@ it('重复角色按初始星级转换, 六命后拒绝升命座, 移除最后一
     for (let i = 0; i < 6; i++) run('pro con 1')
     expect(() => run('pro con 1')).toThrow('上限')
     run('u rm 1')
-    expect(load().getOverview()?.units).toEqual([])
+    load()
+    expect(getGameOverview()?.units).toEqual([])
     run('u new 1002 2')
     run('frm set 1 1 0:2,4:3')
-    expect(load().getOverview()?.units).toHaveLength(2)
+    load()
+    expect(getGameOverview()?.units).toHaveLength(2)
 })
 
 it('队伍试战保留空位和各自配装, 不改变库存或随机进度', () => {
@@ -151,15 +157,14 @@ it('队伍试战保留空位和各自配装, 不改变库存或随机进度', ()
     run('eq put 2 4')
     run('frm set 1 1 0:2,3:1')
     const before = structuredClone(slot())
-    const team = load().roster.getTeamLoadout({type: 1, teamIndex: 1})!
+    load()
+    const team = getTeamLoadout({type: 1, teamIndex: 1})!
     const {request, tables} = prepareTraining(team)
     expect(request.Units).toHaveLength(4)
     expect(request.Units[0]).toMatchObject({TemplateId: 1002, Position: '1|0|-4.5', EquipPresetIds: [-4]})
     expect(request.Units[1]).toMatchObject({TemplateId: 1001, Position: '2|0|-6.5', EquipPresetIds: [-3]})
-    expect(JSON.parse(combatCommand(['combat', 'team', '1', '1', '--json'], undefined, load()))).toEqual(
-        runCombat(request, tables)
-    )
-    expect(() => combatCommand(['combat', 'team', '1', '2'], undefined, load())).toThrow('队伍为空')
+    expect(JSON.parse(combatCommand(['combat', 'team', '1', '1', '--json']))).toEqual(runCombat(request, tables))
+    expect(() => combatCommand(['combat', 'team', '1', '2'])).toThrow('队伍为空')
     expect(slot()).toEqual(before)
 })
 
@@ -167,17 +172,15 @@ it('拒绝队内和跨队重复布阵, 并按主城相同口径显示队员战�
     const {load, run} = start()
     run('u new 1002')
     const game = load()
-    const before = game.getOverview()!
+    const before = getGameOverview()!
     expect(before.units.reduce((sum, unit) => sum + unit.power, 0)).toBe(before.power)
     const change = (teamIndex: number, positions: Record<number, number>) =>
-        game.roster.changeRoster({action: RosterAction.Formation, type: 1, teamIndex, positions})
+        game.mutate(() => FormationManager.inst().set({type: 1, teamIndex, positions}))
     expect(change(1, {0: 1, 1: 1}).success).toBe(false)
     expect(change(2, {0: 1}).success).toBe(false)
-    expect(load().getOverview()!.teams).toEqual(before.teams)
+    load()
+    expect(getGameOverview()!.teams).toEqual(before.teams)
     expect(change(1, {0: 2, 1: 1}).success).toBe(true)
-    expect(
-        load()
-            .getOverview()!
-            .teams.find(row => row.type === 1 && row.index === 1)?.positions
-    ).toEqual({0: 2, 1: 1})
+    load()
+    expect(getGameOverview()!.teams.find(row => row.type === 1 && row.index === 1)?.positions).toEqual({0: 2, 1: 1})
 })

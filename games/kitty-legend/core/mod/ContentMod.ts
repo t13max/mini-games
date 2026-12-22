@@ -7,7 +7,7 @@ import {ZipFileProvider} from '../io/ZipFileProvider.ts'
 import type {IFileProvider} from '../io/IFileProvider.ts'
 
 /**
- * 清单关联的 SDK 回调仅在当前会话启用时注册.
+ * 清单关联的 SDK 回调仅在对应扩展启用时注册.
  */
 export interface ContentMod {
     /**

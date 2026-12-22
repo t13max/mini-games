@@ -1,4 +1,4 @@
-import type {BuffEffectTemplate} from './BuffEffectTemplate.ts'
+import type {BuffEffectTemplate} from './Templates.ts'
 import {BuffEffectType} from '../combat/unit/buff/effect/BuffEffectType.ts'
 import type {Tables} from './TemplateRegistry.ts'
 

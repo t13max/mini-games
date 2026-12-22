@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {SETTING_RULES} from '../../../core/settings/SettingsManager.ts'
 import TipsPanel from '../components/TipsPanel.vue'
 import {onMounted, ref} from 'vue'
 import {preferences, settings} from '../../settings/SettingsState.ts'
@@ -7,24 +8,10 @@ defineEmits<{close: []}>()
 const panel = ref<HTMLDialogElement>()
 const error = ref('')
 const controls = [
-    {
-        key: 'renderScale',
-        name: '渲染比例',
-        min: 0.3,
-        max: 1,
-        step: 0.05,
-        set: (v: number) => settings.setRenderScale(v)
-    },
-    {
-        key: 'mouseSensitivity',
-        name: '旋转灵敏度',
-        min: 0.1,
-        max: 10,
-        step: 0.1,
-        set: (v: number) => settings.setMouseSensitivity(v)
-    },
-    {key: 'masterVolume', name: '主音量', min: 0, max: 1, step: 0.05, set: (v: number) => settings.setMasterVolume(v)},
-    {key: 'sfxVolume', name: '战斗音效', min: 0, max: 1, step: 0.05, set: (v: number) => settings.setSfxVolume(v)}
+    {key: 'renderScale', name: '渲染比例', step: 0.05},
+    {key: 'mouseSensitivity', name: '旋转灵敏度', step: 0.1},
+    {key: 'masterVolume', name: '主音量', step: 0.05},
+    {key: 'sfxVolume', name: '战斗音效', step: 0.05}
 ] as const
 
 function update(apply: () => void) {
@@ -44,16 +31,16 @@ onMounted(() => panel.value?.showModal())
     <div class="title"><strong>游戏设置</strong><button aria-label="关闭设置" @click="panel?.close()">×</button></div>
     <label v-for="c in controls" :key="c.key">
       {{ c.name }}
-      <input type="range" :min="c.min" :max="c.max" :step="c.step" :value="preferences[c.key]" :aria-label="c.name"
-        @input="update(() => c.set(($event.target as HTMLInputElement).valueAsNumber))">
+      <input type="range" :min="SETTING_RULES[c.key].min" :max="SETTING_RULES[c.key].max" :step="c.step" :value="preferences[c.key]" :aria-label="c.name"
+        @input="update(() => settings.update({[c.key]: ($event.target as HTMLInputElement).valueAsNumber}))">
       <output>{{ c.key === 'mouseSensitivity' ? preferences[c.key].toFixed(1) : Math.round(preferences[c.key]*100)+'%' }}</output>
     </label>
     <label>目标帧率
-      <select aria-label="目标帧率" :value="preferences.targetFrameRate" @change="update(() => settings.setTargetFrameRate(Number(($event.target as HTMLSelectElement).value)))">
+      <select aria-label="目标帧率" :value="preferences.targetFrameRate" @change="update(() => settings.update({targetFrameRate: Number(($event.target as HTMLSelectElement).value)}))">
         <option v-for="fps in [30,60,90,120]" :key="fps" :value="fps">{{ fps }} FPS</option>
       </select>
     </label>
-    <label>显示帧率<input type="checkbox" :checked="preferences.showFps" @change="update(() => settings.setShowFps(!preferences.showFps))"></label>
+    <label>显示帧率<input type="checkbox" :checked="preferences.showFps" @change="update(() => settings.update({showFps: !preferences.showFps}))"></label>
     <TipsPanel :message="error"/>
     <div class="actions">
       <button @click="update(() => settings.reset())">重置设置</button>

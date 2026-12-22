@@ -1,14 +1,17 @@
 <script setup lang="ts">
+import {ShopManager} from '../../../core/gameplay/shop/ShopManager.ts'
+import {RechargeManager} from '../../../core/gameplay/shop/RechargeManager.ts'
+import {GiftPackManager} from '../../../core/gameplay/shop/GiftPackManager.ts'
 import ItemIcon from '../components/ItemIcon.vue'
 import RewardLabel from '../components/RewardLabel.vue'
 import {ref} from 'vue'
 import {getPurchaseCatalog} from '../../../core/gameplay/shop/PurchaseQuery.ts'
 import {content} from '../../mod/ModStorage.ts'
-import type {GameOverview} from '../../../core/GameSession.ts'
-import type {ShopOperation} from './ShopOperation.ts'
+import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
+import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
 
 const props = defineProps<{current: GameOverview}>()
-const emit = defineEmits<{clear: []; change: [req: ShopOperation]}>()
+const emit = defineEmits<{clear: []; change: [req: GameOperation]}>()
 
 const tab = ref('日常')
 const catalog = getPurchaseCatalog(content.value?.tables)
@@ -40,13 +43,13 @@ const orders = ref<HTMLDialogElement>()
         <small>库存 {{ p.count }} · 今日已购 {{ p.bought }}/{{ p.limit }}</small>
       </div>
       <button :aria-label="'购买槽位 ' + p.slot + ' ' + p.name" :disabled="p.locked || !p.count || p.bought >= p.limit"
-        @click="emit('change', session => session.shop.buyProduct({index:p.slot}))">
+        @click="emit('change', () => ShopManager.inst().buy({index:p.slot}))">
         <ItemIcon v-if="!p.locked && p.count && p.bought < p.limit" :id="p.currencyId"/>
         {{ p.locked ? '未解锁' : !p.count ? '已售罄' : p.bought >= p.limit ? '已达限购' : p.cost + ' ' + p.currency }}
       </button>
     </div>
     <footer>
-      <button :disabled="current.refreshCost === undefined" @click="emit('change', session => session.shop.refreshShop())">
+      <button :disabled="current.refreshCost === undefined" @click="emit('change', () => ShopManager.inst().refresh())">
         {{ current.refreshCost === undefined ? '今日刷新已用完' : '刷新 · ' + current.refreshCost + ' ' + current.currency }}
       </button>
     </footer>
@@ -58,7 +61,7 @@ const orders = ref<HTMLDialogElement>()
         <small><RewardLabel :id="row.rewardId"/></small>
         <small>持有 {{ balance(row.itemId) }} {{ row.currency }}</small>
       </div>
-      <button :aria-label="'购买' + row.name" @click="emit('change', session => session.shop.purchaseGiftPack({giftPackId:row.id}))">
+      <button :aria-label="'购买' + row.name" @click="emit('change', now => GiftPackManager.inst().purchase({giftPackId:row.id}, now))">
         <ItemIcon :id="row.itemId"/>{{ row.cost }} {{ row.currency }}
       </button>
     </div>
@@ -67,7 +70,7 @@ const orders = ref<HTMLDialogElement>()
     <div class="balance">只发放游戏道具，不会真实扣款。</div>
     <div class="product" v-for="row in catalog.recharges" :key="row.id">
       <b><RewardLabel :id="row.rewardId"/></b>
-      <button @click="emit('change', session => session.shop.recharge({rechargeId:row.id}))">模拟 {{ row.price }} 元</button>
+      <button @click="emit('change', now => RechargeManager.inst().purchase({rechargeId:row.id}, now))">模拟 {{ row.price }} 元</button>
     </div>
   </div>
   <dialog ref="orders" aria-label="购买记录">

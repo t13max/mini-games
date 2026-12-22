@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import {computed, defineAsyncComponent, onMounted, ref} from 'vue'
+import {GameBootstrap} from '../core/GameBootstrap.ts'
+import {computed, defineAsyncComponent, onMounted, onUnmounted, ref} from 'vue'
 import {framesPerSecond, preferences} from './settings/SettingsState.ts'
 import {content, restoreModsAsync} from './mod/ModStorage.ts'
 import {useSaveSelection} from './ui/menu/useSaveSelection.ts'
@@ -58,8 +59,15 @@ async function selectAsync(id: number) {
 
 async function refreshAsync() {
     restoreError.value = ''
-    await game.refreshAsync()
+    try {
+        GameBootstrap.inst().start(content.value)
+        await game.refreshAsync()
+    } catch (cause) {
+        restoreError.value = cause instanceof Error ? cause.message : '启动游戏失败'
+    }
 }
+
+onUnmounted(() => GameBootstrap.inst().shutdown())
 
 onMounted(async () => {
     try {

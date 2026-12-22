@@ -1,6 +1,4 @@
-import type {EquipPresetTemplate} from '../../template/EquipPresetTemplate.ts'
-import type {EquipTemplate} from '../../template/EquipTemplate.ts'
-import type {EquipAffixTemplate} from '../../template/EquipAffixTemplate.ts'
+import type {EquipPresetTemplate, EquipTemplate, EquipAffixTemplate} from '../../template/Templates.ts'
 import type {GameTables} from '../../template/GameTables.ts'
 import type {EquipData} from '../../data/Datas.ts'
 import type {RandomUtils} from '../../random/RandomUtils.ts'

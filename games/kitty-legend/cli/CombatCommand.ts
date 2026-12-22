@@ -1,13 +1,14 @@
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {getLoadout, getTeamLoadout} from '../core/gameplay/unit/LoadoutQuery.ts'
 import {
-    CombatReportTextWriter,
+    write,
     CombatReportTextDetail,
     type CombatResult,
     type CombatReport
 } from '../core/combat/report/CombatReportTextWriter.ts'
 import {join, basename} from 'node:path'
 import {mkdirSync, writeFileSync, existsSync} from 'node:fs'
-import {PathUtils} from './PathUtils.ts'
-import type {GameSession} from '../core/GameSession.ts'
+import * as PathUtils from './PathUtils.ts'
 import {readFileSync} from 'node:fs'
 import {battles} from '../tools/battles/index.ts'
 import {CombatManager} from '../core/combat/CombatManager.ts'
@@ -16,7 +17,7 @@ import {describeEquipment, prepareTraining, type CombatTables} from '../core/com
 /**
  * 运行独立战斗. 文本和 JSON 共用同一份结构化战报, 不修改进度或发放奖励.
  */
-export function combatCommand(args: string[], tables?: CombatTables, session?: GameSession) {
+export function combatCommand(args: string[], tables?: CombatTables) {
     const teamMode = args[1] === 'team'
     const saved = args[1] === 'saved'
     const [name = 'duel', detail, ...extra] = args.slice(
@@ -27,8 +28,8 @@ export function combatCommand(args: string[], tables?: CombatTables, session?: G
             '用法: combat run <duel, pair, melee, ranged, marks, ult, storm, clash, ambush, revive, vow, power2, formation2, armory, thorns, aegis, choir, parade, chain, balance, seeds, healing, army, debug, towerDefense, battleRoyale, survival 或 JSON 文件> [full|--json]'
         )
     const loadout = teamMode
-        ? session?.roster.getTeamLoadout({type: Number(args[2]), teamIndex: Number(name)})
-        : saved && session?.roster.getLoadout({unitId: Number(name)})
+        ? getTeamLoadout({type: Number(args[2]), teamIndex: Number(name)})
+        : saved && getLoadout({unitId: Number(name)})
     if (teamMode && !loadout) throw Error('队伍为空或阵容不存在, 用法: combat team <玩法> <队号>')
     if (saved && !loadout) throw Error('存档角色不存在')
     const training = loadout ? prepareTraining(loadout, tables) : undefined
@@ -38,11 +39,11 @@ export function combatCommand(args: string[], tables?: CombatTables, session?: G
         (Object.hasOwn(battles, name)
             ? battles[name as keyof typeof battles]
             : JSON.parse(readFileSync(name, 'utf8').replace(/^\uFEFF/, '')))
-    const result = new CombatManager().runScenarioToEnd(request, tables)
-    if (detail === '--compact') return JSON.stringify(compactReport(result, session?.getOverview()?.name), null, 2)
+    const result = CombatManager.inst().runScenarioToEnd(request, tables)
+    if (detail === '--compact') return JSON.stringify(compactReport(result, getGameOverview()?.name), null, 2)
     if (detail === '--json') return JSON.stringify(result, null, 2)
 
-    return CombatReportTextWriter.write(
+    return write(
         result.Report,
         detail === 'full' ? CombatReportTextDetail.Full : CombatReportTextDetail.Readable,
         tables,
@@ -56,7 +57,7 @@ export function combatCommand(args: string[], tables?: CombatTables, session?: G
  */
 export function compactReport(result: CombatResult, name = 'Cli') {
     const directory = join(
-        PathUtils.projectRootPath,
+        PathUtils.projectRootPath(),
         'outputs',
         'cli-reports',
         name.replace(/[^a-zA-Z0-9_\u4e00-\u9fff-]/g, '_') || 'Cli'
@@ -73,7 +74,7 @@ export function compactReport(result: CombatResult, name = 'Cli') {
  */
 export function parseCombatReport(path: string, detail = 'readable', tables?: CombatTables) {
     if (!['readable', 'full'].includes(detail)) throw Error('战报模式必须是 readable 或 full')
-    const dir = join(PathUtils.projectRootPath, 'tools', 'battles', 'reports')
+    const dir = join(PathUtils.projectRootPath(), 'tools', 'battles', 'reports')
     const file = [path, join(dir, basename(path)), join(dir, basename(path) + '.json')].find(candidate =>
         existsSync(candidate)
     )
@@ -83,7 +84,7 @@ export function parseCombatReport(path: string, detail = 'readable', tables?: Co
     const result = 'Report' in value ? value : undefined
     const report = 'Report' in value ? value.Report : value
     if (!Array.isArray(report?.Entries) || !Array.isArray(report.Units)) throw Error('战报内容无效')
-    return CombatReportTextWriter.write(
+    return write(
         report,
         detail === 'full' ? CombatReportTextDetail.Full : CombatReportTextDetail.Readable,
         tables,

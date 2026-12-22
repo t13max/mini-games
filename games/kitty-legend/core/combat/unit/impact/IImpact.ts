@@ -1,4 +1,4 @@
-import type {ImpactTemplate} from '../../../template/ImpactTemplate.ts'
+import type {ImpactTemplate} from '../../../template/Templates.ts'
 import type {CombatContext} from '../../CombatContext.ts'
 import type {ImpactType} from './ImpactType.ts'
 

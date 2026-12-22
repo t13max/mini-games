@@ -1,3 +1,14 @@
+import type {DrawResp} from './DrawContracts.ts'
+import type {ConvertDuplicateUnitResp} from './PromotionContracts.ts'
+import type {Result} from '../defines/Result.ts'
+
+/**
+ * 网页和命令行提交的玩法操作. 时间由存档宿主提供.
+ */
+export type GameOperation = (
+    now: number
+) => Result<string> & {draw?: DrawResp; response?: unknown; conversion?: ConvertDuplicateUnitResp}
+
 import type {UnitResp} from './UnitContracts.ts'
 import type {EquipResp, AccessoryResp} from './EquipmentContracts.ts'
 import type {InventoryResp} from './InventoryContracts.ts'

@@ -1,38 +1,40 @@
-import {UnitTemplate} from './UnitTemplate.ts'
-import {SkillTemplate} from './SkillTemplate.ts'
-import {ImpactTemplate} from './ImpactTemplate.ts'
-import {ProjectileTemplate} from './ProjectileTemplate.ts'
-import {BuffTemplate} from './BuffTemplate.ts'
-import {BuffEffectTemplate} from './BuffEffectTemplate.ts'
-import {MonsterTemplate} from './MonsterTemplate.ts'
-import {EquipTemplate} from './EquipTemplate.ts'
-import {ItemTemplate} from './ItemTemplate.ts'
-import {ProductTemplate} from './ProductTemplate.ts'
-import {PromotionTemplate} from './PromotionTemplate.ts'
-import {ComposeTemplate} from './ComposeTemplate.ts'
-import {DrawPoolTemplate} from './DrawPoolTemplate.ts'
-import {DungeonTemplate} from './DungeonTemplate.ts'
-import {FormationTemplate} from './FormationTemplate.ts'
-import {TowerTemplate} from './TowerTemplate.ts'
-import {TowerNodeTemplate} from './TowerNodeTemplate.ts'
-import {EquipAffixTemplate} from './EquipAffixTemplate.ts'
-import {EquipEnhanceTemplate} from './EquipEnhanceTemplate.ts'
-import {SuitTemplate} from './SuitTemplate.ts'
-import {AccessoryTemplate} from './AccessoryTemplate.ts'
-import {QualityRuleTemplate} from './QualityRuleTemplate.ts'
-import {ConstellationTemplate} from './ConstellationTemplate.ts'
-import {SignInTemplate} from './SignInTemplate.ts'
-import {StarterUnitTemplate} from './StarterUnitTemplate.ts'
-import {EquipPresetTemplate} from './EquipPresetTemplate.ts'
-import {RewardTemplate} from './RewardTemplate.ts'
-import {UnitStageTemplate} from './UnitStageTemplate.ts'
-import {DrawEntryTemplate} from './DrawEntryTemplate.ts'
-import {GiftPackTemplate} from './GiftPackTemplate.ts'
-import {RechargeTemplate} from './RechargeTemplate.ts'
-import {SurvivalStageTemplate} from './SurvivalStageTemplate.ts'
-import {SurvivalWaveTemplate} from './SurvivalWaveTemplate.ts'
-import {EnemyGroupTemplate} from './EnemyGroupTemplate.ts'
-import {ShopRuleTemplate} from './ShopRuleTemplate.ts'
+import {
+    UnitTemplate,
+    SkillTemplate,
+    ImpactTemplate,
+    ProjectileTemplate,
+    BuffTemplate,
+    BuffEffectTemplate,
+    MonsterTemplate,
+    EquipTemplate,
+    ItemTemplate,
+    ProductTemplate,
+    PromotionTemplate,
+    ComposeTemplate,
+    DrawPoolTemplate,
+    DungeonTemplate,
+    FormationTemplate,
+    TowerTemplate,
+    TowerNodeTemplate,
+    EquipAffixTemplate,
+    EquipEnhanceTemplate,
+    SuitTemplate,
+    AccessoryTemplate,
+    QualityRuleTemplate,
+    ConstellationTemplate,
+    SignInTemplate,
+    StarterUnitTemplate,
+    EquipPresetTemplate,
+    RewardTemplate,
+    UnitStageTemplate,
+    DrawEntryTemplate,
+    GiftPackTemplate,
+    RechargeTemplate,
+    SurvivalStageTemplate,
+    SurvivalWaveTemplate,
+    EnemyGroupTemplate,
+    ShopRuleTemplate
+} from './Templates.ts'
 
 /**
  * 外部表名与构造器的显式对应关系, 构建压缩不会改变表名.

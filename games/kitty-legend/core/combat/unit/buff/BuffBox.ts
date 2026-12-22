@@ -1,5 +1,5 @@
 import type {CombatAction} from '../../event/Events.ts'
-import {ConditionFactory} from './condition/ConditionFactory.ts'
+import * as ConditionFactory from './condition/ConditionFactory.ts'
 import {EventCondition} from './condition/EventCondition.ts'
 import {Event_0_Direct} from './condition/Event_0_Direct.ts'
 import {Event_19_HpRate} from './condition/Event_19_HpRate.ts'

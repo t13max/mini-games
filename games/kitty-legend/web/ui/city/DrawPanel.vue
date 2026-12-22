@@ -1,17 +1,17 @@
 <script setup lang="ts">
+import {DrawManager} from '../../../core/gameplay/draw/DrawManager.ts'
 import {computed, ref, watch} from 'vue'
-import {RosterAction} from '../../../core/defines/GameplayActions.ts'
 import {ItemUseType, DrawType} from '../../../core/defines/GameplayEnums.ts'
-import type {GameOverview} from '../../../core/GameSession.ts'
+import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import type {DrawResp} from '../../../core/contracts/DrawContracts.ts'
-import type {RosterReq} from '../../../core/contracts/UnitContracts.ts'
+import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
 import {vanillaTables} from '../../../core/template/GameTables.ts'
 import {content} from '../../mod/ModStorage.ts'
 import ItemIcon from '../components/ItemIcon.vue'
 import HeroCard from '../components/HeroCard.vue'
 
 const props = defineProps<{current: GameOverview; draw?: DrawResp; busy: boolean}>()
-const emit = defineEmits<{roster: [req: RosterReq]; dismiss: []}>()
+const emit = defineEmits<{roster: [req: GameOperation]; dismiss: []}>()
 const tables = content.value?.tables ?? vanillaTables
 const poolId = ref(props.current.poolId)
 const pool = computed(() => tables.DrawPoolTemplate.find(row => row.Id === poolId.value)!)
@@ -63,13 +63,8 @@ function summon(count: DrawType) {
     lastCount.value = count
     result.value?.close()
     emit('dismiss')
-    emit('roster', {
-        action: RosterAction.Draw,
-        count,
-        poolId: poolId.value,
-        ticketItemId: special.value,
-        allowDiamond: offer.useAlternative
-    })
+    const req = {count, poolId: poolId.value, ticketItemId: special.value, allowDiamond: offer.useAlternative}
+    emit('roster', () => DrawManager.inst().draw(req))
 }
 </script>
 

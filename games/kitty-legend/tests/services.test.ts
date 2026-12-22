@@ -1,8 +1,17 @@
+import {DailyManager} from '../core/gameplay/daily/DailyManager.ts'
+import {StaminaManager} from '../core/gameplay/daily/StaminaManager.ts'
+import {TemplateManager} from '../core/template/TemplateManager.ts'
+import {vanillaTables} from '../core/template/GameTables.ts'
+import {ItemTemplate} from '../core/template/Templates.ts'
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
+import {GmManager} from '../core/gameplay/gm/GmManager.ts'
+import {getProgress} from '../core/gameplay/dungeon/AdventureSettlement.ts'
 import '../web/mod/ModDiscovery.ts'
-import {expect, it} from 'vitest'
-import {GameLifecycleManager} from '../core/GameLifecycleManager.ts'
-import {ServiceBase} from '../core/service/ServiceBase.ts'
-import {GameSession} from '../core/GameSession.ts'
+import {expect, it, vi} from 'vitest'
+import {GameBootstrap} from '../core/GameBootstrap.ts'
+import {GameEventBus} from '../core/event/GameEventBus.ts'
 import {dungeonTables} from '../core/template/BattleTables.ts'
 import {FolderFileProvider} from '../cli/FolderFileProvider.ts'
 import {ZipFileProvider} from '../core/io/ZipFileProvider.ts'
@@ -12,26 +21,31 @@ import {fileURLToPath} from 'node:url'
 
 it('初始化失败后逆序回滚, 关闭异常不跳过先前的服务', () => {
     const calls: string[] = []
-    class TestService extends ServiceBase {
-        constructor(private readonly name: string) {
-            super()
-        }
-
-        override initialize() {
-            calls.push(this.name)
-            if (this.name === 'b') throw Error('启动失败')
-        }
-
-        override shutdown() {
-            calls.push('-' + this.name)
-            if (this.name === 'b') throw Error('关闭失败')
-        }
+    const lifecycle = GameBootstrap.inst()
+    const templates = TemplateManager.inst()
+    const events = GameEventBus.inst()
+    try {
+        vi.spyOn(templates, 'initialize').mockImplementation(() => {
+            calls.push('a')
+        })
+        vi.spyOn(events, 'initialize').mockImplementation(() => {
+            calls.push('b')
+            throw Error('启动失败')
+        })
+        vi.spyOn(templates, 'shutdown').mockImplementation(() => {
+            calls.push('-a')
+        })
+        vi.spyOn(events, 'shutdown').mockImplementation(() => {
+            calls.push('-b')
+            throw Error('关闭失败')
+        })
+        expect(() => lifecycle.initialize()).toThrow(AggregateError)
+        lifecycle.shutdown()
+        expect(lifecycle.isInitialized).toBe(false)
+        expect(calls).toEqual(['a', 'b', '-b', '-a'])
+    } finally {
+        vi.restoreAllMocks()
     }
-    const lifecycle = new GameLifecycleManager(['a', 'b', 'c'].map(name => new TestService(name)))
-    expect(() => lifecycle.initialize()).toThrow(AggregateError)
-    lifecycle.shutdown()
-    expect(lifecycle.isInitialized).toBe(false)
-    expect(calls).toEqual(['a', 'b', '-b', '-a'])
 })
 
 it('目录和 ZIP 使用相同文件接口, 只列出直接子文件', () => {
@@ -54,13 +68,13 @@ it('原版 GM 命令共用存档事务, 跳层不发奖励, 重开后保留独�
             data = structuredClone(value)
         }
     }
-    const session = new GameSession(host)
-    const lifecycle = GameLifecycleManager.create(session)
+    const saves = SaveManager.inst().open(host)
+    const lifecycle = GameBootstrap.inst()
     lifecycle.initialize()
-    session.saves.create({name: 'Cli', seed: 42})
-    session.selectStarterUnit({templateId: 1001})
-    expect(session.gm.getCommands()).toHaveLength(22)
-    const items = session.getOverview()!.items
+    saves.create({name: 'Cli', seed: 42})
+    PlayerManager.inst().selectStarterUnit({templateId: 1001})
+    expect(GmManager.inst().getCommands()).toHaveLength(22)
+    const items = getGameOverview()!.items
     for (const line of [
         'lvl 1 5',
         'stg 1 2',
@@ -73,17 +87,46 @@ it('原版 GM 命令共用存档事务, 跳层不发奖励, 重开后保留独�
         'sed 123',
         'inf 1'
     ]) {
-        expect(session.gm.execute({commandLine: line}, dungeonTables).success, line).toBe(true)
+        expect(GmManager.inst().execute({commandLine: line}, dungeonTables).success, line).toBe(true)
     }
-    expect(session.getOverview()!.items).toEqual(items)
+    expect(getGameOverview()!.items).toEqual(items)
     const before = structuredClone(data)
-    expect(session.gm.execute({commandLine: 'sta set -1'}).success).toBe(false)
+    expect(GmManager.inst().execute({commandLine: 'sta set -1'}).success).toBe(false)
     expect(data).toEqual(before)
     lifecycle.shutdown()
-    expect(session.gm.getCommands()).toEqual([])
-    const restored = new GameSession(host)
-    expect(restored.getOverview()).toMatchObject({stamina: 119, seed: 123})
-    expect(restored.adventures.getProgress({type: 1})).toMatchObject({
+    expect(GmManager.inst().getCommands()).toEqual([])
+    SaveManager.inst().open(host)
+    expect(getGameOverview()).toMatchObject({stamina: 119, seed: 123})
+    expect(getProgress({type: 1})).toMatchObject({
         data: {ClearedIds: [10001], BestDurationMap: {10001: 2.5}}
     })
+})
+
+it('单例按具体类区分, 先访问父类也不会覆盖子类', () => {
+    const stamina = StaminaManager.inst()
+    const daily = DailyManager.inst()
+    expect(daily).toBeInstanceOf(DailyManager)
+    expect(daily).not.toBe(stamina)
+    expect(StaminaManager.inst()).toBe(stamina)
+    expect(DailyManager.inst()).toBe(daily)
+})
+
+it('同一配置重复启动保留注册, 切换配置清理旧指令和旧表', () => {
+    const game = GameBootstrap.inst()
+    const templates = TemplateManager.inst()
+    const item = vanillaTables.ItemTemplate[0]!
+    const replacement = {...item, Name: '测试物品'}
+    try {
+        game.start()
+        expect(templates.get(ItemTemplate, item.Id)).toBe(item)
+        GmManager.inst().register('test.only', () => ({success: true, data: 'ok'}))
+        game.start()
+        expect(GmManager.inst().execute({commandLine: 'test.only'}).success).toBe(true)
+        game.start({tables: {...vanillaTables, ItemTemplate: [replacement]}})
+        expect(templates.get(ItemTemplate, item.Id)).toBe(replacement)
+        expect(GmManager.inst().execute({commandLine: 'test.only'}).success).toBe(false)
+    } finally {
+        game.shutdown()
+    }
+    expect(templates.get(ItemTemplate, item.Id)).toBe(item)
 })

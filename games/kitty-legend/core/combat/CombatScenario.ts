@@ -1,11 +1,11 @@
 import {combatTables as defaults} from '../template/BattleTables.ts'
 export {defaults}
-import {UnitFactory} from './unit/UnitFactory.ts'
+import * as UnitFactory from './unit/UnitFactory.ts'
 import {isObject, isInt32} from './ValidationUtils.ts'
 import type {CombatExtensions} from '../registry/RegistryAttributes.ts'
 import {Constants} from './Constants.ts'
 import {CombatModeType} from './rule/CombatRuleTypes.ts'
-import type {GameSession} from '../GameSession.ts'
+import type {getLoadout, getTeamLoadout} from '../gameplay/unit/LoadoutQuery.ts'
 import training from './training.json'
 import type {Tables} from '../template/TemplateRegistry.ts'
 
@@ -108,7 +108,7 @@ export function describeEquipment(
     })
 }
 
-type TrainingLoadout = NonNullable<ReturnType<GameSession['roster']['getLoadout' | 'getTeamLoadout']>>
+type TrainingLoadout = NonNullable<ReturnType<typeof getLoadout | typeof getTeamLoadout>>
 
 /**
  * 使用存档配装挑战同人数的练习对手. 不覆盖全局预设, 不推进存档随机源.

@@ -1,29 +1,33 @@
-import {RosterAction} from '../core/defines/GameplayActions.ts'
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {UnitManager} from '../core/gameplay/unit/UnitManager.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {PromotionManager} from '../core/gameplay/promotion/PromotionManager.ts'
+import {FormationManager} from '../core/gameplay/formation/FormationManager.ts'
+import {DrawManager} from '../core/gameplay/draw/DrawManager.ts'
 import type {FailureCode} from '../core/defines/ErrorCode.ts'
-import type {RosterReq} from '../core/contracts/UnitContracts.ts'
-import type {GameSession} from '../core/GameSession.ts'
+import type {GameOperation} from '../core/contracts/SaveContracts.ts'
 
 /**
  * 解析角色, 养成, 卡池和阵容的完整命令与简写.
  */
 export function rosterCommand(
     command: string,
-    session: GameSession,
+
     reject: (message: string, errorCode?: FailureCode) => string,
     json = false
 ) {
     const [group, verb, ...args] = command.split(' ')
     if (!group || !verb || !['unit', 'u', 'promote', 'pro', 'formation', 'frm', 'gm', 'draw', 'drw'].includes(group))
         return
-    const current = session.getOverview()
+    const current = getGameOverview()
     if (!current) return reject('请先创建或加载存档')
     const invalid = () => reject('参数无效, 输入 help 查看用法')
     const numeric = (value: string) => /^\d+$/.test(value)
     const unitId = Number(args[0])
-    function change(req: RosterReq) {
-        const result = session.roster.changeRoster(req)
+    function change(req: GameOperation) {
+        const result = SaveManager.inst().mutate(req)
         if (json && result.success && result.conversion) return JSON.stringify(result.conversion)
-        if (json && result.success && result.response) return JSON.stringify(result.response)
+        if (json && result.success && result.draw) return JSON.stringify(result.draw)
         return result.success ? result.data : reject(result.message, result.errorCode)
     }
     const units = current.units
@@ -53,9 +57,9 @@ export function rosterCommand(
             return unit ? describe(unit) : reject('单位不存在')
         }
         if (args.length === 1 && ['remove', 'rm'].includes(verb))
-            return change({action: RosterAction.RemoveUnit, unitId})
+            return change(() => UnitManager.inst().remove({unitId}))
         if (args.length >= 1 && args.length <= 2 && ['create', 'new'].includes(verb)) {
-            return change({action: RosterAction.CreateUnit, templateId: unitId, count: Number(args[1] ?? 1)})
+            return change(() => UnitManager.inst().create({templateId: unitId, count: Number(args[1] ?? 1)}))
         }
     }
     if (
@@ -65,28 +69,30 @@ export function rosterCommand(
         ['duplicate', 'dup'].includes(args[0]!) &&
         args.slice(1).every(numeric)
     ) {
-        return change({action: RosterAction.Duplicate, unitId: Number(args[1]), count: Number(args[2])})
+        return change(() => PromotionManager.inst().setDuplicate({unitId: Number(args[1]), count: Number(args[2])}))
     }
     if (group === 'promote' || group === 'pro') {
         if (!args[0] || !numeric(args[0])) return invalid()
         if (args.length === 1) {
-            if (['stage', 'stg'].includes(verb)) return change({action: RosterAction.Stage, unitId})
-            if (['quality', 'qua'].includes(verb)) return change({action: RosterAction.Quality, unitId})
-            if (['constellation', 'con'].includes(verb)) return change({action: RosterAction.Constellation, unitId})
+            if (['stage', 'stg'].includes(verb)) return change(() => PromotionManager.inst().advanceStage({unitId}))
+            if (['quality', 'qua'].includes(verb)) return change(() => PromotionManager.inst().upgradeQuality({unitId}))
+            if (['constellation', 'con'].includes(verb))
+                return change(() => PromotionManager.inst().upgradeConstellation({unitId}))
         }
         if (args.length === 2) {
             if (['compose', 'cmp'].includes(verb) && args[1]!.split(',').every(numeric)) {
-                return change({
-                    action: RosterAction.Compose,
-                    composeTemplateId: unitId,
-                    materialUnitIds: args[1]!.split(',').map(Number)
-                })
+                return change(() =>
+                    PromotionManager.inst().compose({
+                        composeTemplateId: unitId,
+                        materialUnitIds: args[1]!.split(',').map(Number)
+                    })
+                )
             }
             if (!numeric(args[1]!)) return invalid()
             if (['level', 'lvl'].includes(verb))
-                return change({action: RosterAction.Level, unitId, targetLevel: Number(args[1])})
+                return change(() => PromotionManager.inst().levelUp({unitId, targetLevel: Number(args[1])}))
             if (['convert', 'cvt'].includes(verb))
-                return change({action: RosterAction.Convert, unitId, count: Number(args[1])})
+                return change(() => PromotionManager.inst().convertDuplicate({unitId, count: Number(args[1])}))
         }
     }
     if (group === 'formation' || group === 'frm') {
@@ -102,7 +108,7 @@ export function rosterCommand(
                 if (Object.hasOwn(positions, slot!)) return reject('布阵位置重复')
                 positions[slot!] = id!
             }
-            return change({action: RosterAction.Formation, type, teamIndex: Number(args[1]), positions})
+            return change(() => FormationManager.inst().set({type, teamIndex: Number(args[1]), positions}))
         }
         if (args.length === 1 && ['show', 'sh'].includes(verb)) {
             return (
@@ -139,13 +145,14 @@ export function rosterCommand(
                 : reject('卡池不存在')
         }
         if (verb === 'one' || verb === 'ten')
-            return change({
-                action: RosterAction.Draw,
-                count: verb === 'one' ? 1 : 10,
-                poolId,
-                ticketItemId: Number(options[1] ?? 0),
-                allowDiamond: args.includes('--allow-diamond')
-            })
+            return change(() =>
+                DrawManager.inst().draw({
+                    count: verb === 'one' ? 1 : 10,
+                    poolId,
+                    ticketItemId: Number(options[1] ?? 0),
+                    allowDiamond: args.includes('--allow-diamond')
+                })
+            )
     }
     return invalid()
 }

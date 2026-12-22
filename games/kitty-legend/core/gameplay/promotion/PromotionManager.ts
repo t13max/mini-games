@@ -1,12 +1,14 @@
+import {ItemTemplate, UnitTemplate} from '../../template/Templates.ts'
+import {UnitManager} from '../unit/UnitManager.ts'
+import {InventoryManager} from '../inventory/InventoryManager.ts'
+import {TemplateManager} from '../../template/TemplateManager.ts'
+import {DataManager} from '../../data/DataManager.ts'
+import {ServiceBase} from '../../service/ServiceBase.ts'
 import type {ConvertDuplicateUnitResp} from '../../contracts/PromotionContracts.ts'
-import {InventoryAction} from '../../defines/GameplayActions.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {type Cost, levelCosts, stageCosts} from './PromotionRules.ts'
-import {GameplayService, gameplay} from '../../service/GameplayService.ts'
-import type {GameTables} from '../../template/GameTables.ts'
-import {InventoryManager} from '../inventory/InventoryManager.ts'
-import type {SaveData, UnitData} from '../../data/Datas.ts'
-import {fail, ok} from '../../service/Result.ts'
+import type {UnitData} from '../../data/Datas.ts'
+import {fail, ok} from '../../defines/Result.ts'
 import type {
     ComposeUnitReq,
     LevelUpUnitReq,
@@ -16,18 +18,18 @@ import type {
     SetDuplicateReq,
     ConvertDuplicateUnitReq
 } from '../../contracts/PromotionContracts.ts'
-import {UnitManager} from '../unit/UnitManager.ts'
 
 /**
  * 单位养成管理器.
  */
-export class PromotionManager extends GameplayService {
+export class PromotionManager extends ServiceBase {
+
     /**
      * 提升单位等级.
      */
     levelUp(req: LevelUpUnitReq) {
-        const {save, tables} = this
-        const unit = this.getService(UnitManager).getData(req.unitId)
+        const tables = TemplateManager.inst().tables
+        const unit = UnitManager.inst().getData(req.unitId)
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
         const quality = this.getQuality(unit)
         if (!Number.isInteger(req.targetLevel) || req.targetLevel <= unit.Level)
@@ -35,7 +37,7 @@ export class PromotionManager extends GameplayService {
         const rule = tables.QualityRuleTemplate.find(row => row.Quality === quality)
         if (!rule) return fail(ErrorCode.TemplateNotFound, '品质规则配置不存在')
         if (req.targetLevel > rule.MaxLevel) return fail(ErrorCode.InvalidState, '目标等级超过当前品质上限')
-        const error = pay(save, tables, levelCosts(tables, unit, req.targetLevel), '升级材料不足')
+        const error = pay(levelCosts(tables, unit, req.targetLevel), '升级材料不足')
         if (error) return error
         unit.Level = req.targetLevel
         return ok('已升级至 Lv.' + unit.Level)
@@ -45,10 +47,10 @@ export class PromotionManager extends GameplayService {
      * 将指定单位提升到下一成长阶段.
      */
     advanceStage(req: AdvanceUnitStageReq) {
-        const {save, tables} = this
-        const unit = this.getService(UnitManager).getData(req.unitId)
+        const tables = TemplateManager.inst().tables
+        const unit = UnitManager.inst().getData(req.unitId)
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
-        const error = pay(save, tables, stageCosts(tables, unit), '成长阶段材料不足')
+        const error = pay(stageCosts(tables, unit), '成长阶段材料不足')
         if (error) return error
         unit.Stage++
         return ok(unit.Stage === 1 ? '已进化' : '已觉醒')
@@ -58,14 +60,14 @@ export class PromotionManager extends GameplayService {
      * 消耗星辉提升目标单位星级.
      */
     upgradeQuality(req: UpgradeUnitQualityReq) {
-        const {save, tables} = this
-        const unit = this.getService(UnitManager).getData(req.unitId)
+        const tables = TemplateManager.inst().tables
+        const unit = UnitManager.inst().getData(req.unitId)
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
         const quality = this.getQuality(unit)
         if (quality >= 6) return fail(ErrorCode.InvalidState, '单位星级已经达到上限')
         const rule = tables.QualityRuleTemplate.find(row => row.Quality === quality + 1)
         if (!rule || rule.UpgradeCostCount <= 0) return fail(ErrorCode.TemplateNotFound, '升星消耗配置不存在')
-        const error = pay(save, tables, [[rule.UpgradeCostItemId, rule.UpgradeCostCount]], '星辉不足')
+        const error = pay([[rule.UpgradeCostItemId, rule.UpgradeCostCount]], '星辉不足')
         if (error) return error
         unit.Quality++
         return ok('已升至 ' + (quality + 1) + '★')
@@ -75,8 +77,8 @@ export class PromotionManager extends GameplayService {
      * 消耗一个重复角色数量提升命座.
      */
     upgradeConstellation(req: UpgradeConstellationReq) {
-        const {tables} = this
-        const unit = this.getService(UnitManager).getData(req.unitId)
+        const tables = TemplateManager.inst().tables
+        const unit = UnitManager.inst().getData(req.unitId)
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
         if (unit.Constellation >= 6) return fail(ErrorCode.InvalidState, '单位命座已经达到上限')
         if (!unit.DuplicateCount) return fail(ErrorCode.ResourceNotEnough, '没有可用的重复角色')
@@ -96,7 +98,7 @@ export class PromotionManager extends GameplayService {
      * 设置重复角色数量.
      */
     setDuplicate(req: SetDuplicateReq) {
-        const unit = this.getService(UnitManager).getData(req.unitId)
+        const unit = UnitManager.inst().getData(req.unitId)
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
         if (!Number.isInteger(req.count) || req.count < 0 || req.count > 0x7fffffff)
             return fail(ErrorCode.InvalidArgument, '重复角色数量无效')
@@ -108,8 +110,8 @@ export class PromotionManager extends GameplayService {
      * 将指定数量的重复角色转换为星辉.
      */
     convertDuplicate(req: ConvertDuplicateUnitReq) {
-        const {tables} = this
-        const unit = this.getService(UnitManager).getData(req.unitId)
+        const tables = TemplateManager.inst().tables
+        const unit = UnitManager.inst().getData(req.unitId)
         if (!unit) return fail(ErrorCode.DataNotFound, '单位不存在')
         const quality = this.getQuality(unit)
         if (!Number.isInteger(req.count) || req.count < 1) return fail(ErrorCode.InvalidArgument, '转换数量必须大于 0')
@@ -118,16 +120,17 @@ export class PromotionManager extends GameplayService {
         const rule = tables.QualityRuleTemplate.find(row => row.Quality === quality - unit.Quality)
         if (!rule || rule.DuplicateStarshineCount <= 0)
             return fail(ErrorCode.TemplateNotFound, '重复角色转换配置不存在')
-        const result = this.getService(InventoryManager).changeItem({
-            action: InventoryAction.AddItem,
-            id: rule.UpgradeCostItemId,
-            count: req.count * rule.DuplicateStarshineCount
-        })
+        const result = InventoryManager.inst().describeChange(rule.UpgradeCostItemId, () =>
+            InventoryManager.inst().add({
+                itemId: rule.UpgradeCostItemId,
+                count: req.count * rule.DuplicateStarshineCount
+            })
+        )
         if (!result.success) return result
         unit.DuplicateCount -= req.count
         const conversion: ConvertDuplicateUnitResp = {
             Unit: structuredClone(unit),
-            Starshine: this.getService(InventoryManager).get({itemId: rule.UpgradeCostItemId}),
+            Starshine: InventoryManager.inst().get({itemId: rule.UpgradeCostItemId}),
             ConvertedCount: req.count
         }
         return {...result, conversion}
@@ -137,15 +140,16 @@ export class PromotionManager extends GameplayService {
      * 根据模板初始星级和品质增量计算当前星级.
      */
     getQuality(unit: UnitData) {
-        return this.tables.UnitTemplate.find(row => row.Id === unit.TemplateId)!.Star + unit.Quality
+        return TemplateManager.inst().get(UnitTemplate, unit.TemplateId)!.Star + unit.Quality
     }
 
     /**
      * 消耗指定单位实例进行合成.
      */
     compose(req: ComposeUnitReq) {
-        const {save, tables} = this
-        const units = this.getService(UnitManager)
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
+        const units = UnitManager.inst()
         const recipe = tables.ComposeTemplate.find(row => row.Id === req.composeTemplateId)
         if (!recipe || !tables.UnitTemplate.some(row => row.Id === recipe.ResultUnitId))
             return fail(ErrorCode.TemplateNotFound, '合成配置不存在')
@@ -168,12 +172,12 @@ export class PromotionManager extends GameplayService {
     }
 }
 
-function pay(save: SaveData, tables: GameTables, costs: Cost[] | undefined, message: string) {
+function pay(costs: Cost[] | undefined, message: string) {
     if (!costs) return fail(ErrorCode.TemplateNotFound, '养成消耗配置不完整')
     for (const [id, count] of costs) {
-        if (!Number.isSafeInteger(count) || count < 0 || !tables.ItemTemplate.some(row => row.Id === id))
+        if (!Number.isSafeInteger(count) || count < 0 || !TemplateManager.inst().has(ItemTemplate, id))
             return fail(ErrorCode.TemplateNotFound, '养成消耗道具配置无效')
-        if (!gameplay(save, tables, InventoryManager).consume({itemId: id, count: count}).success)
+        if (!InventoryManager.inst().consume({itemId: id, count: count}).success)
             return fail(ErrorCode.ResourceNotEnough, message)
     }
 }

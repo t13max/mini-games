@@ -1,7 +1,7 @@
 import {UnitModuleBase} from '../UnitModuleBase.ts'
 import type {BtNode} from '../../../bt/BtNode.ts'
 import {CombatBtContext} from './CombatBtContext.ts'
-import {BtFactory} from './BtFactory.ts'
+import * as BtFactory from './BtFactory.ts'
 
 /**
  * 通过行为树为战斗单位持续生成行动决策.
@@ -28,11 +28,11 @@ export class BtModule extends UnitModuleBase {
     }
 
     /**
-     * 单位挂载后按自身职责和本场玩法构造行为树.
+     * 单位挂载后按自身职责构造行为树.
      */
     override initialize() {
         this.state = new CombatBtContext(this.owner, this.context.roster)
-        this.tree = BtFactory.create(this.owner.aiProfile, this.context.rules.modeType)
+        this.tree = BtFactory.create(this.owner.aiType)
     }
 
     /**

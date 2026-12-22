@@ -1,14 +1,13 @@
-import {Log} from '../logging/Log.ts'
+import * as Log from '../logging/Log.ts'
 import type {ModManifest} from './ModManager.ts'
-import type {GameSession} from '../GameSession.ts'
 import type {IMod} from './IMod.ts'
 
 /**
- * 通过当前游戏上下文注入服务. 入口实例只属于本次存档会话.
+ * 逻辑扩展入口. 按清单加载和卸载.
  */
 export abstract class ModBase implements IMod {
 
-    constructor(private readonly manifest: ModManifest, protected readonly context: GameSession) {}
+    constructor(private readonly manifest: ModManifest) {}
 
     /**
      * 清单中的唯一标识.

@@ -1,19 +1,21 @@
 import {loadTemplate} from './TemplateLoader.ts'
-import {AccessoryTemplate} from './AccessoryTemplate.ts'
+import {
+    AccessoryTemplate,
+    ConstellationTemplate,
+    EquipEnhanceTemplate,
+    EquipPresetTemplate,
+    EquipTemplate,
+    FormationTemplate,
+    QualityRuleTemplate,
+    SuitTemplate
+} from './Templates.ts'
 import AccessoryTemplateRows from '../../mods/vanilla/tables/AccessoryTemplate.json'
-import {ConstellationTemplate} from './ConstellationTemplate.ts'
 import ConstellationTemplateRows from '../../mods/vanilla/tables/ConstellationTemplate.json'
-import {EquipEnhanceTemplate} from './EquipEnhanceTemplate.ts'
 import EquipEnhanceTemplateRows from '../../mods/vanilla/tables/EquipEnhanceTemplate.json'
-import {EquipPresetTemplate} from './EquipPresetTemplate.ts'
 import EquipPresetTemplateRows from '../../mods/vanilla/tables/EquipPresetTemplate.json'
-import {EquipTemplate} from './EquipTemplate.ts'
 import EquipTemplateRows from '../../mods/vanilla/tables/EquipTemplate.json'
-import {FormationTemplate} from './FormationTemplate.ts'
 import FormationTemplateRows from '../../mods/vanilla/tables/FormationTemplate.json'
-import {QualityRuleTemplate} from './QualityRuleTemplate.ts'
 import QualityRuleTemplateRows from '../../mods/vanilla/tables/QualityRuleTemplate.json'
-import {SuitTemplate} from './SuitTemplate.ts'
 import SuitTemplateRows from '../../mods/vanilla/tables/SuitTemplate.json'
 
 /**

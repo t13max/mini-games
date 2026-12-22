@@ -1,7 +1,6 @@
 import {ScriptMod} from './ScriptMod.ts'
 import type {CombatAssembly} from '../registry/RegistryAttributes.ts'
 import {ModManager, type ModManifest} from './ModManager.ts'
-import type {GameSession} from '../GameSession.ts'
 import type {IMod} from './IMod.ts'
 
 /**
@@ -13,7 +12,7 @@ export interface ModConstructor {
      */
     readonly combat?: CombatAssembly
 
-    new (manifest: ModManifest, context: GameSession): IMod
+    new (manifest: ModManifest): IMod
 }
 
 /**
@@ -48,14 +47,15 @@ export function resolveEntry(manifest: ModManifest): ModConstructor | undefined 
 }
 
 /**
- * 配置已按依赖顺序完成合并. 逻辑沿用同一顺序, 每次会话创建独立实例.
+ * 按依赖顺序创建当前配置的逻辑入口.
  */
-export function createModManager(context: GameSession, manifests: readonly ModManifest[] = []) {
-    return new ModManager(
-        manifests.map(manifest => {
-            const Entry = resolveEntry(manifest)
-            return {manifest, instance: Entry && new Entry(manifest, context)}
-        }),
+export function configureMods(manifests: readonly ModManifest[] = []) {
+    const mods = manifests.map(manifest => {
+        const Entry = resolveEntry(manifest)
+        return {manifest, instance: Entry && new Entry(manifest)}
+    })
+    return ModManager.inst().configure(
+        mods,
         manifests.map(manifest => manifest.id)
     )
 }

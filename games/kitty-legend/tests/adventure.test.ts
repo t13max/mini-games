@@ -1,10 +1,12 @@
-import {ErrorCode} from '../core/defines/ErrorCode.ts'
-import {AdventureAction} from '../core/defines/GameplayActions.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
 import {FormationManager} from '../core/gameplay/formation/FormationManager.ts'
+import {adventure} from '../core/gameplay/dungeon/AdventureSettlement.ts'
+import {ErrorCode} from '../core/defines/ErrorCode.ts'
+import {DataManager} from '../core/data/DataManager.ts'
 import {CombatSeriesManager} from '../core/combat/CombatSeriesManager.ts'
 import {vanillaTables} from '../core/template/GameTables.ts'
 import {expect, it} from 'vitest'
-import {GameSession} from '../core/GameSession.ts'
 import type {SaveData} from '../core/data/Datas.ts'
 import {dungeonTables} from '../core/template/BattleTables.ts'
 import {dungeonCommand} from '../cli/DungeonCommand.ts'
@@ -21,20 +23,18 @@ function start() {
             data = structuredClone(value as typeof data)
         }
     }
-    const load = () => new GameSession(host)
+    const load = () => SaveManager.inst().open(host)
     const slot = () => data!.slots[0]!
     const game = load()
-    game.saves.create({name: 'Cli', seed: 42})
-    game.selectStarterUnit({templateId: 1001})
+    game.create({name: 'Cli', seed: 42})
+    PlayerManager.inst().selectStarterUnit({templateId: 1001})
     const reject = (message: string): never => {
         throw Error(message)
     }
     const run = (command: string) => {
-        const manager = load()
+        load()
         const result =
-            dungeonCommand(command, manager, reject) ??
-            rosterCommand(command, manager, reject) ??
-            equipmentCommand(command, manager, reject)
+            dungeonCommand(command, reject) ?? rosterCommand(command, reject) ?? equipmentCommand(command, reject)
         expect(result, command).toBeTruthy()
         return result
     }
@@ -78,21 +78,24 @@ it('未解锁, 扫荡未首通, 体力不足均不改档. 战败扣体力, 不�
     expect(() => run('dgn sweep 10001')).toThrow('副本尚未通关')
     expect(() => run('tower run 10005')).toThrow('不在当前路线')
     expect(slot()).toEqual(before)
-    const result = load().adventures.adventure({action: AdventureAction.Tower, id: 10001, seed: 123}, dungeonTables)
+    load()
+    const result = adventure({nodeId: 10001, seed: 123}, dungeonTables)
     expect(result).toMatchObject({success: true, data: {won: false}})
     expect(slot().Tower.Level).toBe(1)
     expect(slot().Tower.NodeIds).toHaveLength(2)
     expect(slot().Daily.Stamina).toBe(120)
     const tables = structuredClone(dungeonTables)
     tables.DungeonTemplate[0] = {...tables.DungeonTemplate[0]!, RequiredTowerLevel: 0}
-    const fight = load().adventures.adventure({action: AdventureAction.Run, id: 10001}, tables)
+    load()
+    const fight = adventure({dungeonId: 10001}, tables)
     expect(fight).toMatchObject({success: true, data: {won: false}})
     expect(slot().ItemMap).toEqual(before.ItemMap)
     expect(slot().Daily.Stamina).toBe(114)
     expect(slot().RandomCount).toBe(15)
     const after = structuredClone(slot())
     tables.DungeonTemplate[0] = {...tables.DungeonTemplate[0]!, StaminaCost: 115}
-    expect(load().adventures.adventure({action: AdventureAction.Run, id: 10001}, tables)).toMatchObject({
+    load()
+    expect(adventure({dungeonId: 10001}, tables)).toMatchObject({
         success: false,
         message: '体力不足'
     })
@@ -121,7 +124,8 @@ it('三场连续战斗与原版 CLI 的子种子, 战斗编号, 帧数, 击杀�
         }
         teams.push({TeamIndex: i + 1, UnitIdMap: positions})
     }
-    const result = load().adventures.adventure({action: AdventureAction.Run, id: 10005, seed: 987}, dungeonTables)
+    load()
+    const result = adventure({dungeonId: 10005, seed: 987}, dungeonTables)
     if (!result.success) throw Error(result.message)
     expect(result.data.battles.map(({result: r}) => [r.CombatId, r.Seed, r.TickCount, r.KillCount])).toEqual([
         [124, 1655105663, 680, 5],
@@ -150,7 +154,10 @@ it('跨队限制和连战失败中止, 失败不发首通奖励', () => {
         EnemyLevelRates: [100, 92],
         RequiredTowerLevel: 0
     }
-    const fight = () => load().adventures.adventure({action: AdventureAction.Run, id: 10001, seed: 35}, tables)
+    const fight = () => {
+        load()
+        return adventure({dungeonId: 10001, seed: 35}, tables)
+    }
     const before = structuredClone(slot())
     expect(fight()).toMatchObject({success: false, message: '第 2 队尚未完成布阵'})
     expect(slot()).toEqual(before)
@@ -174,8 +181,10 @@ it('快速扫荡包含临界值, 只重复普通奖励, 不改最快时间', () 
     const best = slot().DungeonMap[1]!.BestDurationMap[10001]!
     tables.DungeonTemplate[0] = {...tables.DungeonTemplate[0]!, SweepFastDuration: best, SweepFastBonusCount: 2}
     const before = structuredClone(slot())
-    const sweep = (count: number) =>
-        load().adventures.adventure({action: AdventureAction.Sweep, id: 10001, count}, tables)
+    const sweep = (count: number) => {
+        load()
+        return adventure({dungeonId: 10001, count}, tables)
+    }
     expect(sweep(0).success).toBe(false)
     expect(sweep(20).success).toBe(false)
     expect(slot()).toEqual(before)
@@ -206,7 +215,8 @@ it('三支满级满命队伍从第一层连续挑战至第三十层, 最后一�
         const ids = slot().Tower.NodeIds
         expect(ids).toHaveLength(2)
         for (const id of ids) {
-            const battle = load().adventures.adventure({action: AdventureAction.Tower, id, seed: 123}, dungeonTables)
+            load()
+            const battle = adventure({nodeId: id, seed: 123}, dungeonTables)
             if (!battle.success) throw Error(battle.message)
             if (battle.data.won) {
                 expect(battle.data.battles).toHaveLength(Math.ceil(level / 10))
@@ -224,14 +234,19 @@ it('连续战斗拒绝非法队伍数和空敌阵, 不消耗随机序列', () =>
     const {slot} = start()
     const save = slot()
     const before = save.RandomCount
-    const formations = new FormationManager(save)
+    const data = DataManager.inst()
+    data.setCurrent(save)
+    const formations = FormationManager.inst()
     for (const count of [0, 4]) {
         expect(formations.getTeamUnitData(1, count, 5)).toMatchObject({
             success: false,
             errorCode: ErrorCode.InvalidState
         })
     }
-    const series = new CombatSeriesManager(save, dungeonTables)
-    expect(series.runData(10001, [], [], 0)).toMatchObject({success: false, errorCode: ErrorCode.InvalidArgument})
+    const series = CombatSeriesManager.inst()
+    expect(series.runData(10001, [], [], 0, dungeonTables)).toMatchObject({
+        success: false,
+        errorCode: ErrorCode.InvalidArgument
+    })
     expect(save.RandomCount).toBe(before)
 })

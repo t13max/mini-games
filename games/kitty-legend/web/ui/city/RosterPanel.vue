@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {RosterAction} from '../../../core/defines/GameplayActions.ts'
+import {PromotionManager} from '../../../core/gameplay/promotion/PromotionManager.ts'
 import SkillIcon from '../components/SkillIcon.vue'
 import {createCatalog} from '../../../core/gameplay/unit/UnitCatalogBuilder.ts'
 import HeroCard from '../components/HeroCard.vue'
@@ -9,13 +9,13 @@ import ComposePanel from './ComposePanel.vue'
 import FormationPanel from './FormationPanel.vue'
 import type {DrawResp} from '../../../core/contracts/DrawContracts.ts'
 import ShopPanel from './ShopPanel.vue'
-import type {ShopOperation} from './ShopOperation.ts'
-import type {RosterReq} from '../../../core/contracts/UnitContracts.ts'
-import type {InventoryReq} from '../../../core/contracts/InventoryContracts.ts'
+
+import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
+
 import {computed, ref, watch} from 'vue'
 import {vanillaTables} from '../../../core/template/GameTables.ts'
 import {getLevelCosts} from '../../../core/gameplay/promotion/PromotionRules.ts'
-import type {GameOverview} from '../../../core/GameSession.ts'
+import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import {content} from '../../mod/ModStorage.ts'
 import EquipmentPanel from './EquipmentPanel.vue'
 
@@ -29,9 +29,9 @@ const props = defineProps<{
 const emit = defineEmits<{
     clear: []
     dismiss: []
-    shop: [req: ShopOperation]
-    roster: [req: RosterReq]
-    inventory: [req: InventoryReq]
+    shop: [req: GameOperation]
+    roster: [req: GameOperation]
+    inventory: [req: GameOperation]
 }>()
 const tables = content.value?.tables ?? vanillaTables
 const selected = ref(props.current.units[0]?.id)
@@ -61,6 +61,22 @@ const cost = computed(() =>
         : undefined
 )
 const picker = ref<HTMLDetailsElement>()
+
+function levelUp(unitId: number, targetLevel: number) {
+    emit('roster', () => PromotionManager.inst().levelUp({unitId, targetLevel}))
+}
+function advanceStage(unitId: number) {
+    emit('roster', () => PromotionManager.inst().advanceStage({unitId}))
+}
+function upgradeQuality(unitId: number) {
+    emit('roster', () => PromotionManager.inst().upgradeQuality({unitId}))
+}
+function upgradeConstellation(unitId: number) {
+    emit('roster', () => PromotionManager.inst().upgradeConstellation({unitId}))
+}
+function convertDuplicate(unitId: number, convertCount: number) {
+    emit('roster', () => PromotionManager.inst().convertDuplicate({unitId, count: convertCount}))
+}
 </script>
 
 <template>
@@ -89,26 +105,26 @@ const picker = ref<HTMLDetailsElement>()
         </details>
         <div v-if="unit.level < unit.maxLevel" class="line">
           <label>升至 <input v-model.number="targetLevel" aria-label="目标等级" type="number" :min="unit.level + 1" :max="unit.maxLevel"> / {{ unit.maxLevel }}</label>
-          <button :disabled="!cost" @click="emit('roster', { action: RosterAction.Level, unitId: unit.id, targetLevel })">升级</button>
+          <button :disabled="!cost" @click="levelUp(unit.id, targetLevel)">升级</button>
           <small><ItemIcon v-if="cost" :id="tables.PromotionTemplate.find(row=>row.Level===unit!.level+1)!.CostItemId"/>{{ cost || '请选择有效等级' }}</small>
         </div>
         <p v-else>当前星级已满级</p>
         <div v-if="unit.stageCost" class="line">
           <small><ItemIcon v-for="id in tables.UnitStageTemplate.find(row=>row.UnitId===unit!.templateId && row.FromStage===unit!.stage)!.CostItemIds" :key="id" :id="id"/>{{ unit.stageCost }}</small>
-          <button @click="emit('roster', { action: RosterAction.Stage, unitId: unit.id })">{{ unit.stage ? '觉醒' : '进化' }}</button>
+          <button @click="advanceStage(unit.id)">{{ unit.stage ? '觉醒' : '进化' }}</button>
         </div>
         <div v-if="unit.qualityCost" class="line">
           <small><ItemIcon :id="tables.QualityRuleTemplate.find(row=>row.Quality===unit!.star+1)!.UpgradeCostItemId"/>{{ unit.qualityCost }}</small>
-          <button @click="emit('roster', { action: RosterAction.Quality, unitId: unit.id })">升星</button>
+          <button @click="upgradeQuality(unit.id)">升星</button>
         </div>
         <div class="line">
           <small>{{ unit.constellation >= 6 ? '命座已满' : '消耗 1 个重复角色' }}</small>
-          <button :disabled="!unit.duplicates || unit.constellation >= 6" @click="emit('roster', { action: RosterAction.Constellation, unitId: unit.id })">提升命座</button>
+          <button :disabled="!unit.duplicates || unit.constellation >= 6" @click="upgradeConstellation(unit.id)">提升命座</button>
         </div>
         <div v-if="unit.duplicates" class="line">
           <input v-model.number="convertCount" aria-label="转换数量" type="number" min="1" :max="unit.duplicates">
           <button :disabled="!Number.isInteger(convertCount) || convertCount < 1 || convertCount > unit.duplicates"
-            @click="emit('roster', { action: RosterAction.Convert, unitId: unit.id, count: convertCount })">转为 {{ convertCount * unit.starshine }} 星辉</button>
+            @click="convertDuplicate(unit.id, convertCount)">转为 {{ convertCount * unit.starshine }} 星辉</button>
         </div>
       </template>
     </template>

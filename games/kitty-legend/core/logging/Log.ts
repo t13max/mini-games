@@ -19,42 +19,46 @@ export enum LogLevel {
 }
 
 /**
- * 根据当前运行环境输出日志. CLI 保留标准输出供 JSON 战报和命令结果使用.
+ * 是否只输出错误日志.
  */
-export class Log {
-    /**
-     * 是否只输出错误日志.
-     */
-    static quiet = false
+let isQuiet = false
 
-    /**
-     * 记录普通信息.
-     */
-    static info(message: string) {
-        if (!this.quiet) this.write(LogLevel.Info, message)
-    }
+/**
+ * 设定静默模式并返回原状态, 便于命令结束时恢复.
+ */
+export function setQuiet(value: boolean) {
+    const previous = isQuiet
+    isQuiet = value
+    return previous
+}
 
-    /**
-     * 记录警告.
-     */
-    static warning(message: string) {
-        if (!this.quiet) this.write(LogLevel.Warning, message)
-    }
+/**
+ * 记录普通信息.
+ */
+export function info(message: string) {
+    if (!isQuiet) write(LogLevel.Info, message)
+}
 
-    /**
-     * 记录错误.
-     */
-    static error(message: string) {
-        this.write(LogLevel.Error, message)
-    }
+/**
+ * 记录警告.
+ */
+export function warning(message: string) {
+    if (!isQuiet) write(LogLevel.Warning, message)
+}
 
-    private static write(level: LogLevel, message: string) {
-        if (typeof window === 'undefined')
-            console.error(
-                level === LogLevel.Info && message.startsWith('[') ? message : '[' + LogLevel[level] + '] ' + message
-            )
-        else if (level === LogLevel.Error) console.error(message)
-        else if (level === LogLevel.Warning) console.warn(message)
-        else console.info(message)
-    }
+/**
+ * 记录错误.
+ */
+export function error(message: string) {
+    write(LogLevel.Error, message)
+}
+
+function write(level: LogLevel, message: string) {
+    if (typeof window === 'undefined')
+        console.error(
+            level === LogLevel.Info && message.startsWith('[') ? message : '[' + LogLevel[level] + '] ' + message
+        )
+    else if (level === LogLevel.Error) console.error(message)
+    else if (level === LogLevel.Warning) console.warn(message)
+    else console.info(message)
 }

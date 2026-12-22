@@ -1,14 +1,18 @@
+import {RewardManager} from '../reward/RewardManager.ts'
+import {InventoryManager} from '../inventory/InventoryManager.ts'
+import {TemplateManager} from '../../template/TemplateManager.ts'
+import {DataManager} from '../../data/DataManager.ts'
+import {getIssuedReward} from '../reward/RewardResult.ts'
+import {ServiceBase} from '../../service/ServiceBase.ts'
 import type {ShopResp} from '../../contracts/ShopContracts.ts'
 import type {GameTables} from '../../template/GameTables.ts'
 import type {ShopData} from '../../data/Datas.ts'
 import type {RefreshShopReq} from '../../contracts/ShopContracts.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
-import {GameplayService} from '../../service/GameplayService.ts'
 import {buildProducts} from './ProductGenerator.ts'
-import {InventoryManager} from '../inventory/InventoryManager.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
-import {RewardManager, describeReward} from '../reward/RewardManager.ts'
-import {fail} from '../../service/Result.ts'
+import {describeReward} from '../reward/RewardManager.ts'
+import {fail} from '../../defines/Result.ts'
 import type {BuyProductReq} from '../../contracts/ShopContracts.ts'
 
 /**
@@ -21,19 +25,21 @@ export function actualCost(cost: number, rate: number) {
 /**
  * 商店管理器.
  */
-export class ShopManager extends GameplayService {
+export class ShopManager extends ServiceBase {
+
     /**
      * 获取当前货架与购买记录.
      */
     getData() {
-        return this.save.Shop
+        return DataManager.inst().save.Shop
     }
 
     /**
      * 展示当前商店和签到信息. 只读取奖励描述, 打开面板不抽取奖励.
      */
     get() {
-        const {save, tables} = this
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
         const {Shop: shop, Daily: daily} = save
         const rule = tables.ShopRuleTemplate[0]!
         const sign = tables.SignInTemplate.find(row => row.Day === daily.Day)
@@ -73,7 +79,8 @@ export class ShopManager extends GameplayService {
      * 购买指定槽位商品. 当日限购按商品模板累计, 刷新货架不重置.
      */
     buy({index}: BuyProductReq) {
-        const {save, tables} = this
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
         const shop = save.Shop
         const product = shop.ProductMap[index]
         if (!product || product.Lock) return fail(ErrorCode.NotUnlocked, '商品不存在或尚未解锁')
@@ -83,15 +90,20 @@ export class ShopManager extends GameplayService {
         const bought = shop.DailyBuyCountMap[template.Id] ?? 0
         if (bought >= template.DailyBuyLimit) return fail(ErrorCode.InvalidState, '商品已经达到每日购买上限')
         const cost = actualCost(template.CostCount, product.PriceRate)
-        if (!this.getService(InventoryManager).consume({itemId: template.CostItemId, count: cost}).success)
+        if (!InventoryManager.inst().consume({itemId: template.CostItemId, count: cost}).success)
             return fail(ErrorCode.ResourceNotEnough, '购买货币不足')
-        const preview = this.getService(RewardManager).preview({rewardId: template.RewardId})
+        const preview = RewardManager.inst().preview({rewardId: template.RewardId})
         if (!preview.success) return preview
-        const reward = this.getService(RewardManager).receive({rewardId: template.RewardId})
+        const firstId = save.NextInstanceId
+        const reward = RewardManager.inst().receive({rewardId: template.RewardId})
         if (!reward.success) return reward
         product.Count--
         shop.DailyBuyCountMap[template.Id] = bought + 1
-        return {...reward, data: '购买成功，获得 ' + reward.data}
+        return {
+            ...reward,
+            response: getIssuedReward(save, firstId, reward.entries),
+            data: '购买成功，获得 ' + reward.data
+        }
     }
 
     /**
@@ -99,14 +111,14 @@ export class ShopManager extends GameplayService {
      */
     refresh(_req: RefreshShopReq = {}) {
         const shop = this.getData()
-        const rule = this.tables.ShopRuleTemplate[0]!
+        const rule = TemplateManager.inst().tables.ShopRuleTemplate[0]!
         const active = Object.keys(shop.ProductMap).length > 0
         if (active) {
             if (shop.DailyRefreshCount >= rule.DailyRefreshLimit)
                 return fail(ErrorCode.InvalidState, '今日商店主动刷新次数已经用完')
             const count = rule.RefreshCosts[shop.DailyRefreshCount]
             if (count === undefined) return fail(ErrorCode.InvalidState, '商店刷新消耗配置不存在')
-            const cost = this.getService(InventoryManager).consume({itemId: rule.RefreshCostItemId, count})
+            const cost = InventoryManager.inst().consume({itemId: rule.RefreshCostItemId, count})
             if (!cost.success)
                 return fail(
                     cost.errorCode === ErrorCode.ResourceNotEnough
@@ -124,7 +136,8 @@ export class ShopManager extends GameplayService {
      * 换日和主动刷新共用同一随机序列.
      */
     refreshData() {
-        const {save, tables} = this
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
         const shop = this.getData()
         const random = RandomUtils.forSave(save)
         shop.ProductMap = buildProducts(random, tables.ProductTemplate)

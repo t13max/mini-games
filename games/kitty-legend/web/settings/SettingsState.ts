@@ -5,7 +5,7 @@ const key = 'mini-games:kitty-legend:settings'
 /**
  * 当前浏览器设置服务.
  */
-export const settings = new SettingsManager({
+export const settings = SettingsManager.inst().setStorage({
     read: () => localStorage.getItem(key),
     write: text => localStorage.setItem(key, text)
 })
@@ -36,11 +36,11 @@ export class RenderClock {
      * 根据显示器时间戳累计帧间隔, 避免分数毫秒舍入导致帧率减半.
      */
     shouldRender(time: number) {
-        const fps = settings.targetFrameRate
+        const fps = settings.values.targetFrameRate
         if (fps > 0 && time + 0.5 < this.next) return false
         const step = fps > 0 ? 1000 / fps : 0
         this.next = (this.next && time - this.next < step ? this.next : time) + step
-        if (settings.showFps) {
+        if (settings.values.showFps) {
             if (!this.sampleStart) this.sampleStart = time
             this.frames++
             const duration = time - this.sampleStart
@@ -60,6 +60,6 @@ export class RenderClock {
      * 按渲染比例和设备像素比计算实际像素密度.
      */
     get pixelRatio() {
-        return Math.min(devicePixelRatio, 2) * settings.renderScale
+        return Math.min(devicePixelRatio, 2) * settings.values.renderScale
     }
 }

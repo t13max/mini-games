@@ -41,7 +41,7 @@ export interface ICombatUnit extends ITick {
     /**
      * 使用的 AI 职责类型.
      */
-    readonly aiProfile: number
+    readonly aiType: number
 
     /**
      * 唯一编号.
@@ -165,8 +165,8 @@ export class CombatUnit implements ICombatUnit {
     /**
      * 行为树职责.
      */
-    get aiProfile() {
-        return this.data.aiProfile
+    get aiType() {
+        return this.data.aiType
     }
 
     /**

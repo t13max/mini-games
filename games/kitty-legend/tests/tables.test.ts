@@ -1,5 +1,5 @@
 import {loadTemplate} from '../core/template/TemplateLoader.ts'
-import {UnitTemplate} from '../core/template/UnitTemplate.ts'
+import {UnitTemplate} from '../core/template/Templates.ts'
 import {vanillaTables} from '../core/template/GameTables.ts'
 import {combatTables} from '../core/template/BattleTables.ts'
 import {catalogTables} from '../core/template/CatalogTables.ts'

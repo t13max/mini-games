@@ -1,4 +1,4 @@
-import type {BuffEffectTemplate} from '../../template/BuffEffectTemplate.ts'
+import type {BuffEffectTemplate} from '../../template/Templates.ts'
 import {Constants} from '../Constants.ts'
 import type {BuffEffectBase} from './buff/effect/BuffEffectBase.ts'
 import {BuffEffectType} from './buff/effect/BuffEffectType.ts'

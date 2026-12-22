@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import {InventoryManager} from '../../../core/gameplay/inventory/InventoryManager.ts'
 import ItemIcon from '../components/ItemIcon.vue'
-import type {GameOverview} from '../../../core/GameSession.ts'
-import {InventoryAction} from '../../../core/defines/GameplayActions.ts'
-import type {InventoryReq} from '../../../core/contracts/InventoryContracts.ts'
+import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
+import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
 defineProps<{current: GameOverview; busy: boolean}>()
-const emit = defineEmits<{change: [req: InventoryReq]}>()
+const emit = defineEmits<{change: [req: GameOperation]}>()
 </script>
 <template>
         <h3>背包</h3>
@@ -12,7 +12,7 @@ const emit = defineEmits<{change: [req: InventoryReq]}>()
         <p v-for="item in current.items" :key="item.id">
           <ItemIcon :id="item.id" :size="46"/>
           {{ item.name }} × {{ item.count }}
-          <button v-if="item.usable" :disabled="busy" @click="emit('change', { action: InventoryAction.UseItem, id: item.id, count: 1 })">使用</button>
+          <button v-if="item.usable" :disabled="busy" @click="emit('change', () => InventoryManager.inst().describeChange(item.id, () => InventoryManager.inst().use({itemId:item.id,count:1})))">使用</button>
         </p></div>
 </template>
 <style scoped>

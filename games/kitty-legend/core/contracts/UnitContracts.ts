@@ -1,8 +1,3 @@
-import type {RosterAction} from '../defines/GameplayActions.ts'
-import type {ComposeUnitReq, LevelUpUnitReq, SetDuplicateReq} from './PromotionContracts.ts'
-import type {SetFormationReq} from './FormationContracts.ts'
-import type {DrawReq} from './DrawContracts.ts'
-
 /**
  * 查询单位请求.
  */
@@ -97,17 +92,3 @@ export interface UnitListResp {
      */
     Units: UnitResp[]
 }
-
-/**
- * 角色实例, 养成, 召唤与布阵共用同一存档事务.
- */
-export type RosterReq =
-    | ({action: RosterAction.CreateUnit} & CreateUnitReq)
-    | ({
-          action: RosterAction.RemoveUnit | RosterAction.Stage | RosterAction.Quality | RosterAction.Constellation
-      } & GetUnitReq)
-    | ({action: RosterAction.Level} & LevelUpUnitReq)
-    | ({action: RosterAction.Duplicate | RosterAction.Convert} & SetDuplicateReq)
-    | ({action: RosterAction.Compose} & ComposeUnitReq)
-    | ({action: RosterAction.Formation} & SetFormationReq)
-    | ({action: RosterAction.Draw} & DrawReq)

@@ -1,4 +1,3 @@
-import type {PrepareCombatReplayReq} from '../contracts/GameFlowContracts.ts'
 import type {PrepareCombatReq, CompleteCombatReq} from '../contracts/CombatContracts.ts'
 import type {
     StartCombatReq,
@@ -12,8 +11,8 @@ import type {
     CombatEventsResp
 } from '../contracts/CombatContracts.ts'
 export type {StartCombatReq, RunCombatReq} from '../contracts/CombatContracts.ts'
-import type {SaveData} from '../data/Datas.ts'
-import {UuidUtils} from '../utils/UuidUtils.ts'
+import {DataManager} from '../data/DataManager.ts'
+import {nextInstanceId} from '../gameplay/save/InstanceId.ts'
 import {RandomUtils} from '../random/RandomUtils.ts'
 import {getMonsterLevel, type DungeonTables} from '../gameplay/dungeon/DungeonChallenge.ts'
 import {buildLoadout} from './CombatLoadout.ts'
@@ -22,7 +21,7 @@ import {Constants} from './Constants.ts'
 import {defaults, describeEquipment, type CombatTables} from './CombatScenario.ts'
 import type {ProjectileTracks} from './ProjectileModule.ts'
 import {ServiceBase} from '../service/ServiceBase.ts'
-import type {ITick, ITickRegistry} from '../service/TickManager.ts'
+import {TickManager, type ITick} from '../service/TickManager.ts'
 import {CombatContext} from './CombatContext.ts'
 import {createCombatContext, runCombat} from './CombatFactory.ts'
 import {FixedSpawnRule, WaveSpawnRule} from './rule/CombatRules.ts'
@@ -40,18 +39,9 @@ export class CombatManager extends ServiceBase implements ITick {
 
     private pending?: unknown
 
-    private pendingReplay?: CombatReport
-
     private scene = ''
 
     private completed?: CombatReport
-
-    constructor(
-        private readonly ticks?: ITickRegistry,
-        private readonly profile?: {save: SaveData; tables: DungeonTables; combat?: CombatTables}
-    ) {
-        super()
-    }
 
     /**
      * 最近一次战斗完成后应返回的场景名称.
@@ -68,20 +58,21 @@ export class CombatManager extends ServiceBase implements ITick {
     }
 
     /**
-     * 注册到当前会话的固定帧服务.
+     * 注册到固定帧服务.
      */
     override initialize() {
-        this.ticks?.register(this)
+        TickManager.inst().register(this)
     }
 
     /**
      * 注销帧更新并清理全部战斗.
      */
     override shutdown() {
-        this.ticks?.unregister(this)
+        TickManager.inst().unregister(this)
         for (const combat of this.ordered()) combat.stop()
         this.combats.clear()
-        this.pending = this.pendingReplay = this.completed = undefined
+        this.instanceId = 0
+        this.pending = this.completed = undefined
         this.scene = ''
     }
 
@@ -102,15 +93,6 @@ export class CombatManager extends ServiceBase implements ITick {
     }
 
     /**
-     * 保存进入战斗场景后需要播放的结构化战报.
-     */
-    prepareReplay(req: PrepareCombatReplayReq) {
-        this.pendingReplay = req.Report
-        this.scene = req.ReturnScene ?? ''
-        this.complete(req)
-    }
-
-    /**
      * 读取并消费等待启动的场景战斗请求.
      */
     tryTakePrepared() {
@@ -120,21 +102,11 @@ export class CombatManager extends ServiceBase implements ITick {
     }
 
     /**
-     * 读取并消费等待播放的结构化战报.
-     */
-    tryTakeReplay() {
-        const report = this.pendingReplay
-        this.pendingReplay = undefined
-        return report
-    }
-
-    /**
      * 读取当前存档的实际穿戴和阵容, 与独立场景共用单位装配.
      */
-    private createCombatData(req: RunCombatReq) {
-        if (!this.profile) throw Error('战斗未绑定存档')
+    private createCombatData(req: RunCombatReq, tables: DungeonTables, combat: CombatTables = defaults) {
         if (req.DungeonId <= 0 || !req.AttackerUnitIds.length) throw Error('战斗请求无效')
-        const {save, tables, combat = defaults} = this.profile
+        const save = DataManager.inst().save
         const dungeon = tables.DungeonTemplate.find(row => row.Id === req.DungeonId)
         if (!dungeon) throw Error('副本配置不存在')
         const units = req.AttackerUnitIds.map(id => {
@@ -173,14 +145,14 @@ export class CombatManager extends ServiceBase implements ITick {
             Units: [...team.map(row => row.hero), ...enemies]
         }
 
-        return {request, config, allocateId: () => UuidUtils.nextId(save)}
+        return {request, config, allocateId: () => nextInstanceId(save)}
     }
 
     /**
      * 启动实时副本战斗.
      */
-    startCombat(req: StartCombatReq) {
-        const {request, config, allocateId} = this.createCombatData(req)
+    startCombat(req: StartCombatReq, tables: DungeonTables, combat: CombatTables = defaults) {
+        const {request, config, allocateId} = this.createCombatData(req, tables, combat)
         const response = this.prepareScenarioCombat(request, config, allocateId)
         this.startPreparedCombat(response.CombatId)
         return response
@@ -189,8 +161,8 @@ export class CombatManager extends ServiceBase implements ITick {
     /**
      * 执行单次战斗并保留回放轨迹, 不发放副本奖励.
      */
-    runUnitsToEnd(req: RunCombatReq) {
-        const {request, config, allocateId} = this.createCombatData(req)
+    runUnitsToEnd(req: RunCombatReq, tables: DungeonTables, combat: CombatTables = defaults) {
+        const {request, config, allocateId} = this.createCombatData(req, tables, combat)
         const tracks: ProjectileTracks = new Map()
         const stacks = new Map<number, {buffId: number; count: number}>()
         const result = this.runScenarioToEnd(request, config, tracks, stacks, allocateId)
@@ -200,8 +172,8 @@ export class CombatManager extends ServiceBase implements ITick {
     /**
      * 同步执行存档战斗, 只返回战斗结果.
      */
-    runToEnd(req: RunCombatReq) {
-        return this.runUnitsToEnd(req).result
+    runToEnd(req: RunCombatReq, tables: DungeonTables, combat: CombatTables = defaults) {
+        return this.runUnitsToEnd(req, tables, combat).result
     }
 
     /**
@@ -213,7 +185,7 @@ export class CombatManager extends ServiceBase implements ITick {
             tables,
             undefined,
             undefined,
-            allocateId ?? (() => (this.profile ? UuidUtils.nextId(this.profile.save) : ++this.instanceId))
+            allocateId ?? (() => ++this.instanceId)
         )
         try {
             combat.prepare()

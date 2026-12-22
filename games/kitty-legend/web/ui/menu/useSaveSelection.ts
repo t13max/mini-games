@@ -1,11 +1,14 @@
-import type {Result} from '../../../core/service/Result.ts'
-import {RosterAction} from '../../../core/defines/GameplayActions.ts'
-import type {RosterReq} from '../../../core/contracts/UnitContracts.ts'
-import type {InventoryReq} from '../../../core/contracts/InventoryContracts.ts'
+import {getGameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
+import {SaveManager} from '../../../core/gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../../../core/gameplay/player/PlayerManager.ts'
+import {GmManager} from '../../../core/gameplay/gm/GmManager.ts'
+import type {Result} from '../../../core/defines/Result.ts'
+import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
+
 import type {DrawResp} from '../../../core/contracts/DrawContracts.ts'
 import {ref, shallowRef} from 'vue'
 import {transactionAsync} from '../../storage/IndexedDbStorage.ts'
-import type {GameOverview, GameSession} from '../../../core/GameSession.ts'
+import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
 import {content} from '../../mod/ModStorage.ts'
 
@@ -42,10 +45,10 @@ export function useSaveSelection() {
         let refresh: string | undefined
         try {
             const json = file ? await file.text() : ''
-            const result = await withSaveAsync(slot, session => {
-                if (action === 'import') return session.saves.importSave({json})
-                if (action === 'delete') return session.saves.delete({name: slot})
-                return session.saves.exportSave()
+            const result = await withSaveAsync(slot, () => {
+                if (action === 'import') return SaveManager.inst().importSave({json})
+                if (action === 'delete') return SaveManager.inst().delete({name: slot})
+                return SaveManager.inst().exportSave()
             })
             if (!result.success) message.value = result.message
             else if (action === 'export') {
@@ -75,18 +78,18 @@ export function useSaveSelection() {
         try {
             const dungeons =
                 content.value?.tables ?? (await import('../../../core/template/BattleTables.ts')).dungeonTables
-            const response = await withSaveAsync(name.value, session => {
-                const result = session.gm.execute({commandLine: command}, dungeons)
+            const response = await withSaveAsync(name.value, () => {
+                const result = GmManager.inst().execute({commandLine: command}, dungeons)
                 if (!result.success) throw Error(result.message)
                 const output = /^(help|h)$/i.test(command)
-                    ? session.gm
+                    ? GmManager.inst()
                           .getCommands()
                           .map(row => row.usage + '  ' + row.description)
                           .join('\n')
                     : typeof result.data.Data === 'string'
                       ? result.data.Data
                       : JSON.stringify(result.data.Data, null, 2)
-                return {summary: session.getOverview(), output}
+                return {summary: getGameOverview(), output}
             })
             current.value = response.summary
             gmOutput.value = response.output
@@ -122,43 +125,29 @@ export function useSaveSelection() {
     }
 
     function loadAsync(slot: string) {
-        return updateAsync(slot, session => session.saves.load({name: slot}))
+        return updateAsync(slot, () => SaveManager.inst().load({name: slot}))
     }
 
     async function createAsync() {
         const slot = newName.value.trim()
-        await updateAsync(slot, session =>
-            session.saves.create({name: slot, seed: crypto.getRandomValues(new Int32Array(1))[0]!})
+        await updateAsync(slot, () =>
+            SaveManager.inst().create({name: slot, seed: crypto.getRandomValues(new Int32Array(1))[0]!})
         )
         if (!message.value) newName.value = ''
     }
 
     function selectAsync(templateId: number) {
-        return updateAsync(name.value, session => session.selectStarterUnit({templateId}))
+        return updateAsync(name.value, () => PlayerManager.inst().selectStarterUnit({templateId}))
     }
 
-    function changeInventoryAsync(req: InventoryReq) {
-        return updateAsync(name.value, session => session.inventory.changeInventory(req), true)
-    }
-
-    function changeRosterAsync(req: RosterReq) {
-        return updateAsync(
-            name.value,
-            session => session.roster.changeRoster(req),
-            true,
-            req.action === RosterAction.Draw
-        )
-    }
-
-    function changeShopAsync(operation: (session: GameSession) => Result<string>) {
-        return updateAsync(name.value, operation, true)
+    function applyOperationAsync(operation: GameOperation) {
+        return updateAsync(name.value, () => SaveManager.inst().mutate(operation), true)
     }
 
     async function updateAsync(
         slot: string,
-        operation?: (session: GameSession) => Result<string | number> & {response?: DrawResp},
-        showNotice = false,
-        isDraw = false
+        operation?: () => Result<string | number> & {draw?: DrawResp},
+        showNotice = false
     ) {
         if (busy.value) return
         busy.value = true
@@ -167,14 +156,16 @@ export function useSaveSelection() {
             const last = !slot
                 ? await transactionAsync(recentKey(), value => (typeof value === 'string' ? value : ''))
                 : ''
-            const response = await withSaveAsync(slot, session => {
-                const result = operation?.(session)
-                const names = session.saves.list().map(entry => entry.name)
+            const response = await withSaveAsync(slot, () => {
+                const result = operation?.()
+                const names = SaveManager.inst()
+                    .list()
+                    .map(entry => entry.name)
                 return {
                     names,
-                    draw: isDraw && result?.success ? result.response : undefined,
-                    notice: showNotice && result?.success && !isDraw ? String(result.data) : '',
-                    summary: session.getOverview(),
+                    draw: result?.success ? result.draw : undefined,
+                    notice: showNotice && result?.success && !result.draw ? String(result.data) : '',
+                    summary: getGameOverview(),
                     failure: result && !result.success ? result.message : ''
                 }
             })
@@ -215,8 +206,6 @@ export function useSaveSelection() {
         loadAsync,
         createAsync,
         selectAsync,
-        changeInventoryAsync,
-        changeRosterAsync,
-        changeShopAsync
+        applyOperationAsync
     }
 }

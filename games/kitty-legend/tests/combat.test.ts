@@ -162,8 +162,8 @@ it('星座等级, 装备预设和饰品都有 C# 战报覆盖', () => {
 })
 
 it('准备战斗后等待启动, 分帧消费事件与同步执行产生相同的战报', () => {
-    const ticks = new TickManager()
-    const manager = new CombatManager(ticks)
+    const ticks = TickManager.inst()
+    const manager = CombatManager.inst()
     manager.initialize()
     const request = manager.prepareScenarioCombat(duel)
     ticks.update(1 / 30)

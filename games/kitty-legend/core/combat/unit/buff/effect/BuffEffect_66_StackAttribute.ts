@@ -1,7 +1,7 @@
 import {OnStackChangedEvent} from '../../../event/Events.ts'
-import type {BuffEffectTemplate} from '../../../../template/BuffEffectTemplate.ts'
+import type {BuffEffectTemplate} from '../../../../template/Templates.ts'
 import {BuffEffectBase, type BuffEffectHost} from './BuffEffectBase.ts'
-import {AttrUtils} from '../../attr/AttrUtils.ts'
+import * as AttrUtils from '../../attr/AttrUtils.ts'
 
 /**
  * 层数属性投影. Param1 为层数效果模板 ID, Param11 为每层属性, Param12 为满层属性.

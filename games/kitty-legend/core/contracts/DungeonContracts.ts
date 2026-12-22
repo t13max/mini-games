@@ -1,4 +1,4 @@
-import type {AdventureAction} from '../defines/GameplayActions.ts'
+import type {RunTowerNodeReq} from './TowerContracts.ts'
 import type {RunCombatResp} from './CombatContracts.ts'
 import type {DailyResp} from './DailyContracts.ts'
 import type {RewardResp} from './RewardContracts.ts'
@@ -223,10 +223,7 @@ export interface SweepDungeonResp {
 /**
  * 副本挑战, 扫荡和主线塔节点操作.
  */
-export type AdventureReq =
-    | {action: AdventureAction.Generate}
-    | ({action: AdventureAction.Run | AdventureAction.Tower} & {id: number; seed?: number})
-    | ({action: AdventureAction.Sweep} & {id: number; count: number})
+export type AdventureReq = {generateRoute: true} | RunTowerNodeReq | RunDungeonReq | SweepDungeonReq
 
 /**
  * 战报只供本次展示, 存档保留通关进度和奖励.

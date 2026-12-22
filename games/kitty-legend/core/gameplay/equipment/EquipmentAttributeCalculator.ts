@@ -1,4 +1,4 @@
-import type {EquipEnhanceTemplate} from '../../template/EquipEnhanceTemplate.ts'
+import type {EquipEnhanceTemplate} from '../../template/Templates.ts'
 import type {EquipData} from '../../data/Datas.ts'
 const f = Math.fround
 

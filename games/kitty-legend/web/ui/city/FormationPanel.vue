@@ -1,15 +1,15 @@
 <script setup lang="ts">
+import {FormationManager} from '../../../core/gameplay/formation/FormationManager.ts'
 import {computed, ref, watch} from 'vue'
-import {RosterAction} from '../../../core/defines/GameplayActions.ts'
-import type {RosterReq} from '../../../core/contracts/UnitContracts.ts'
-import type {GameOverview} from '../../../core/GameSession.ts'
+import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
+import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import {vanillaTables} from '../../../core/template/GameTables.ts'
 import {content} from '../../mod/ModStorage.ts'
 import HeroCard from '../components/HeroCard.vue'
 import TrainingButton from '../components/TrainingButton.vue'
 
 const props = defineProps<{current: GameOverview; busy: boolean; formationType?: number}>()
-const emit = defineEmits<{roster: [req: RosterReq]}>()
+const emit = defineEmits<{roster: [req: GameOperation]}>()
 const tables = content.value?.tables ?? vanillaTables
 const type = ref(props.formationType ?? tables.FormationTemplate[0]!.Type)
 const teamIndex = ref(1)
@@ -48,12 +48,8 @@ function place(id: number, slot: number) {
 }
 function saveTeam() {
     const entries = positions.value.flatMap((id, slot) => (id ? [[slot, id]] : []))
-    emit('roster', {
-        action: RosterAction.Formation,
-        type: type.value,
-        teamIndex: teamIndex.value,
-        positions: Object.fromEntries(entries)
-    })
+    const req = {type: type.value, teamIndex: teamIndex.value, positions: Object.fromEntries(entries)}
+    emit('roster', () => FormationManager.inst().set(req))
 }
 </script>
 

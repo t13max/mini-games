@@ -1,7 +1,7 @@
 import {OnProjectileLaunchedEvent} from './event/Events.ts'
 import {CombatModuleBase} from './CombatModuleBase.ts'
 import {CombatVector3, type Position} from './math/CombatVector3.ts'
-import type {ProjectileTemplate} from '../template/ProjectileTemplate.ts'
+import type {ProjectileTemplate} from '../template/Templates.ts'
 import {ProjectileState, type IProjectile} from './projectile/IProjectile.ts'
 import {LinearProjectile} from './projectile/LinearProjectile.ts'
 import {TrackingProjectile} from './projectile/TrackingProjectile.ts'

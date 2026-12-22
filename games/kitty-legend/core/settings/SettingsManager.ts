@@ -1,6 +1,24 @@
-import {Log} from '../logging/Log.ts'
+import * as Log from '../logging/Log.ts'
 import {ServiceBase} from '../service/ServiceBase.ts'
 import {SettingsData} from './SettingsData.ts'
+
+type NumericKey = {[K in keyof SettingsData]: SettingsData[K] extends number ? K : never}[keyof SettingsData]
+
+/**
+ * 设置加载和界面控件共用的数值范围.
+ */
+export const SETTING_RULES = {
+    renderDistance: {min: 6, max: 18, isInteger: true},
+    renderScale: {min: 0.3, max: 1},
+    targetFrameRate: {isInteger: true},
+    masterVolume: {min: 0, max: 1},
+    sfxVolume: {min: 0, max: 1},
+    musicVolume: {min: 0, max: 1},
+    mouseSensitivity: {min: 0.1, max: 10}
+} satisfies Record<
+    NumericKey,
+    {min: number; max: number} | {isInteger: true} | {min: number; max: number; isInteger: true}
+>
 
 /**
  * 宿主负责设置文件的实际存储. 设置不随存档槽位切换.
@@ -27,8 +45,15 @@ export class SettingsManager extends ServiceBase {
 
     private readonly listeners = new Set<() => void>()
 
-    constructor(private readonly storage: SettingsStorage) {
-        super()
+    private storage!: SettingsStorage
+
+    /**
+     * 绑定宿主的本地设置存储.
+     */
+    setStorage(storage: SettingsStorage) {
+        this.shutdown()
+        this.storage = storage
+        return this
     }
 
     /**
@@ -42,10 +67,7 @@ export class SettingsManager extends ServiceBase {
             if (raw) {
                 const stored: unknown = JSON.parse(raw.replace(/^\uFEFF/, ''))
                 if (!stored || typeof stored !== 'object' || Array.isArray(stored)) throw Error('设置格式错误')
-                for (const key of Object.keys(this.data) as (keyof SettingsData)[]) {
-                    const value = Reflect.get(stored, key)
-                    if (value !== undefined) this.assign(key, value)
-                }
+                this.data = this.merge(stored)
             }
         } catch (error) {
             this.data = new SettingsData()
@@ -58,7 +80,7 @@ export class SettingsManager extends ServiceBase {
      * 返回独立副本, 避免绕过校验修改设置.
      */
     settingsData() {
-        return {...this.data, modOrder: this.modOrder}
+        return {...this.data, modOrder: [...this.data.modOrder]}
     }
 
     /**
@@ -78,61 +100,33 @@ export class SettingsManager extends ServiceBase {
         this.save(new SettingsData())
     }
 
-    private clamp(value: number, min: number, max: number) {
-        if (!Number.isFinite(value)) throw Error('设置值必须为有限数值')
-        return Math.min(max, Math.max(min, value))
-    }
-
-    private assign(key: keyof SettingsData, value: unknown) {
-        const current = this.data[key]
-        if (Array.isArray(current)) {
-            if (!Array.isArray(value) || !value.every(item => typeof item === 'string'))
-                throw Error('设置列表无效 ' + key)
-            Reflect.set(this.data, key, [...value])
-            return
-        }
-        if (typeof current !== typeof value) throw Error('设置类型无效 ' + key)
-        if (typeof value === 'number') {
-            if (
-                !Number.isFinite(value) ||
-                ((key === 'targetFrameRate' || key === 'renderDistance') && !Number.isInteger(value))
-            )
-                throw Error('设置数值无效 ' + key)
-            switch (key) {
-                case 'renderDistance':
-                    this.data.renderDistance = this.clamp(value, 6, 18)
-                    return
-                case 'renderScale':
-                    this.data.renderScale = this.clamp(value, 0.3, 1)
-                    return
-                case 'masterVolume':
-                    this.data.masterVolume = this.clamp(value, 0, 1)
-                    return
-                case 'sfxVolume':
-                    this.data.sfxVolume = this.clamp(value, 0, 1)
-                    return
-                case 'musicVolume':
-                    this.data.musicVolume = this.clamp(value, 0, 1)
-                    return
-                case 'mouseSensitivity':
-                    this.data.mouseSensitivity = this.clamp(value, 0.1, 10)
-                    return
+    private merge(changes: object) {
+        const next = this.settingsData()
+        for (const key of Object.keys(next) as (keyof SettingsData)[]) {
+            if (!Object.hasOwn(changes, key)) continue
+            const value: unknown = Reflect.get(changes, key)
+            if (Array.isArray(next[key])) {
+                if (!Array.isArray(value) || !value.every(item => typeof item === 'string'))
+                    throw Error('设置列表无效 ' + key)
+                Reflect.set(next, key, [...value])
+                continue
             }
+            if (typeof value !== typeof next[key]) throw Error('设置类型无效 ' + key)
+            if (typeof value === 'number') {
+                const rule = SETTING_RULES[key as NumericKey]
+                if (!Number.isFinite(value) || ('isInteger' in rule && !Number.isInteger(value)))
+                    throw Error('设置数值无效 ' + key)
+                Reflect.set(next, key, 'min' in rule ? Math.min(rule.max, Math.max(rule.min, value)) : value)
+            } else Reflect.set(next, key, value)
         }
-        Reflect.set(this.data, key, value)
+        return next
     }
 
-    private update<K extends keyof SettingsData>(key: K, value: SettingsData[K]) {
-        const previous = this.data
-        this.data = this.settingsData()
-        try {
-            this.assign(key, value)
-            this.storage.write(JSON.stringify(this.data, null, 2))
-        } catch (error) {
-            this.data = previous
-            throw error
-        }
-        this.apply()
+    /**
+     * 合并并一次保存设置, 校验或写入失败时保留原值.
+     */
+    update(changes: Partial<SettingsData>) {
+        this.save(this.merge(changes))
     }
 
     private save(next: SettingsData) {
@@ -146,7 +140,7 @@ export class SettingsManager extends ServiceBase {
     }
 
     /**
-     * 解除设置监听并清除会话状态.
+     * 解除设置监听并恢复默认值.
      */
     override shutdown() {
         this.listeners.clear()
@@ -155,198 +149,9 @@ export class SettingsManager extends ServiceBase {
     }
 
     /**
-     * 渲染距离.
+     * 只读设置供渲染循环使用, 避免每帧复制.
      */
-    get renderDistance() {
-        return this.data.renderDistance
-    }
-
-    /**
-     * 更新渲染距离.
-     */
-    setRenderDistance(value: number) {
-        this.update('renderDistance', value)
-    }
-
-    /**
-     * 是否只生成视锥内内容.
-     */
-    get generateOnlyInFrustum() {
-        return this.data.generateOnlyInFrustum
-    }
-
-    /**
-     * 更新是否只生成视锥内内容.
-     */
-    setGenerateOnlyInFrustum(value: boolean) {
-        this.update('generateOnlyInFrustum', value)
-    }
-
-    /**
-     * 渲染比例.
-     */
-    get renderScale() {
-        return this.data.renderScale
-    }
-
-    /**
-     * 更新渲染比例.
-     */
-    setRenderScale(value: number) {
-        this.update('renderScale', value)
-    }
-
-    /**
-     * 目标帧率.
-     */
-    get targetFrameRate() {
-        return this.data.targetFrameRate
-    }
-
-    /**
-     * 更新目标帧率.
-     */
-    setTargetFrameRate(value: number) {
-        this.update('targetFrameRate', value)
-    }
-
-    /**
-     * 是否显示调试图表.
-     */
-    get debugGraphy() {
-        return this.data.debugGraphy
-    }
-
-    /**
-     * 更新是否显示调试图表.
-     */
-    setDebugGraphy(value: boolean) {
-        this.update('debugGraphy', value)
-    }
-
-    /**
-     * 主音量.
-     */
-    get masterVolume() {
-        return this.data.masterVolume
-    }
-
-    /**
-     * 更新主音量.
-     */
-    setMasterVolume(value: number) {
-        this.update('masterVolume', value)
-    }
-
-    /**
-     * 音效音量.
-     */
-    get sfxVolume() {
-        return this.data.sfxVolume
-    }
-
-    /**
-     * 更新音效音量.
-     */
-    setSfxVolume(value: number) {
-        this.update('sfxVolume', value)
-    }
-
-    /**
-     * 音乐音量.
-     */
-    get musicVolume() {
-        return this.data.musicVolume
-    }
-
-    /**
-     * 更新音乐音量.
-     */
-    setMusicVolume(value: number) {
-        this.update('musicVolume', value)
-    }
-
-    /**
-     * Mod 加载顺序.
-     */
-    get modOrder() {
-        return [...this.data.modOrder]
-    }
-
-    /**
-     * 更新Mod 加载顺序.
-     */
-    setModOrder(value: readonly string[]) {
-        this.update('modOrder', [...value])
-    }
-
-    /**
-     * 鼠标灵敏度.
-     */
-    get mouseSensitivity() {
-        return this.data.mouseSensitivity
-    }
-
-    /**
-     * 更新鼠标灵敏度.
-     */
-    setMouseSensitivity(value: number) {
-        this.update('mouseSensitivity', value)
-    }
-
-    /**
-     * 是否反转 Y 轴.
-     */
-    get invertY() {
-        return this.data.invertY
-    }
-
-    /**
-     * 更新是否反转 Y 轴.
-     */
-    setInvertY(value: boolean) {
-        this.update('invertY', value)
-    }
-
-    /**
-     * 是否自动跳跃.
-     */
-    get autoJump() {
-        return this.data.autoJump
-    }
-
-    /**
-     * 更新是否自动跳跃.
-     */
-    setAutoJump(value: boolean) {
-        this.update('autoJump', value)
-    }
-
-    /**
-     * 是否显示帧率.
-     */
-    get showFps() {
-        return this.data.showFps
-    }
-
-    /**
-     * 更新是否显示帧率.
-     */
-    setShowFps(value: boolean) {
-        this.update('showFps', value)
-    }
-
-    /**
-     * 语言代码.
-     */
-    get language() {
-        return this.data.language
-    }
-
-    /**
-     * 更新语言代码.
-     */
-    setLanguage(value: string) {
-        this.update('language', value)
+    get values(): Readonly<Omit<SettingsData, 'modOrder'>> & {readonly modOrder: readonly string[]} {
+        return this.data
     }
 }

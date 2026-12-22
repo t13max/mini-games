@@ -1,6 +1,6 @@
 import {join} from 'node:path'
 import {readFileSync} from 'node:fs'
-import {PathUtils} from './PathUtils.ts'
+import * as PathUtils from './PathUtils.ts'
 import {loadTemplate} from '../core/template/TemplateLoader.ts'
 import {templateTypes, templateName, type TemplateType, type Tables} from '../core/template/TemplateRegistry.ts'
 
@@ -287,7 +287,7 @@ export function catalogCommand(action: string, tables?: Tables) {
     function rows(type: TemplateType) {
         const name = templateName(type)
         if (tables) return tables[name]
-        const file = join(PathUtils.vanillaModPath, 'tables', name + '.json')
+        const file = join(PathUtils.vanillaModPath(), 'tables', name + '.json')
         return loadTemplate(type, JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')))
     }
     if (action === 'all')

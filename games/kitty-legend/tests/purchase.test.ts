@@ -1,5 +1,8 @@
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
+import {TemplateManager} from '../core/template/TemplateManager.ts'
 import {expect, it} from 'vitest'
-import {GameSession} from '../core/GameSession.ts'
 import type {SaveData} from '../core/data/Datas.ts'
 import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
 import {shopCommand} from '../cli/ShopCommand.ts'
@@ -14,16 +17,20 @@ function start(tables: GameTables = vanillaTables) {
             data = structuredClone(value as typeof data)
         }
     }
-    const load = () => new GameSession(host, 'Cli', tables)
+    TemplateManager.inst().setTables(tables)
+    const load = () => SaveManager.inst().open(host)
     const reject = (message: string): never => {
         throw Error(message)
     }
-    const run = (command: string) => shopCommand(command, load(), reject, tables)
+    const run = (command: string) => {
+        load()
+        return shopCommand(command, reject, tables)
+    }
     expect(run('cat gft')).toContain('新手礼包')
     expect(run('catalog recharge')).toContain('8880')
     const game = load()
-    game.saves.create({name: 'Cli', seed: 42})
-    game.selectStarterUnit({templateId: 1001})
+    game.create({name: 'Cli', seed: 42})
+    PlayerManager.inst().selectStarterUnit({templateId: 1001})
     return {run, load, slot: () => data!.slots[0]!}
 }
 
@@ -44,11 +51,8 @@ it('六档模拟充值和三种礼包交错购买, 重复购买和换日后与�
     ]
     for (const command of commands) expect(run(command)).toBeTruthy()
     expect(slot()).toMatchObject(original)
-    expect(
-        load()
-            .getOverview()
-            ?.orders.map(row => row.orderId)
-    ).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1])
+    load()
+    expect(getGameOverview()?.orders.map(row => row.orderId)).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1])
     expect(run('orders')).toContain('#10  礼包 10001')
     expect(run('ply sh')).toContain('#1')
 })

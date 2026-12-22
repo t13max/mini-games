@@ -1,18 +1,16 @@
+import {TemplateManager} from '../../template/TemplateManager.ts'
+import {DataManager} from '../../data/DataManager.ts'
+import {ServiceBase} from '../../service/ServiceBase.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
-import {GameplayService} from '../../service/GameplayService.ts'
-import {vanillaTables, type GameTables} from '../../template/GameTables.ts'
 import {describeUnit} from '../promotion/PromotionRules.ts'
 import type {SaveData, UnitData, FormationData} from '../../data/Datas.ts'
-import {fail, type Result} from '../../service/Result.ts'
+import {fail, type Result} from '../../defines/Result.ts'
 import type {SetFormationReq, GetFormationReq, FormationResp} from '../../contracts/FormationContracts.ts'
 
 /**
  * 布阵管理器. 读取本次操作使用的存档快照.
  */
-export class FormationManager extends GameplayService {
-    constructor(save: SaveData, tables: GameTables = vanillaTables) {
-        super(save, tables)
-    }
+export class FormationManager extends ServiceBase {
 
     /**
      * 获取指定玩法的全部队伍.
@@ -29,14 +27,15 @@ export class FormationManager extends GameplayService {
     getUnits({type, teamIndex}: GetFormationReq) {
         const result = this.getUnitData(type, teamIndex)
         if (!result.success) return result
-        return {success: true as const, data: result.data.map(row => describeUnit(row, this.tables))}
+        return {success: true as const, data: result.data.map(row => describeUnit(row, TemplateManager.inst().tables))}
     }
 
     /**
      * 保存指定玩法的一支完整队伍.
      */
     set(req: SetFormationReq): Result<string> {
-        const {save, tables} = this
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
         const {type, teamIndex, positions} = req
         if (!Number.isSafeInteger(type) || ![1, 2, 3].includes(teamIndex))
             return fail(ErrorCode.InvalidArgument, '队伍序号必须在 1 到 3 之间')
@@ -60,7 +59,7 @@ export class FormationManager extends GameplayService {
      * 读取当前存档的阵容数据.
      */
     getData(type: number) {
-        return this.save.FormationMap[type]
+        return DataManager.inst().save.FormationMap[type]
     }
 
     /**
@@ -73,7 +72,7 @@ export class FormationManager extends GameplayService {
         }
         const units: UnitData[] = []
         for (const id of Object.values(team.UnitIdMap)) {
-            const unit = this.save.UnitMap[id]
+            const unit = DataManager.inst().save.UnitMap[id]
             if (!unit) return {success: false, errorCode: ErrorCode.DataNotFound, message: '布阵数据已经失效'}
             units.push(unit)
         }

@@ -1,13 +1,15 @@
-import {InventoryAction, EquipmentAction} from '../../defines/GameplayActions.ts'
+import {UnitManager} from '../unit/UnitManager.ts'
+import {InventoryManager} from '../inventory/InventoryManager.ts'
+import {EquipmentManager} from '../equipment/EquipmentManager.ts'
+import {TemplateManager} from '../../template/TemplateManager.ts'
+import {DataManager} from '../../data/DataManager.ts'
+import {getIssuedReward, previewReward} from './RewardResult.ts'
+import {ServiceBase} from '../../service/ServiceBase.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
-import {GameplayService} from '../../service/GameplayService.ts'
 import {RewardType} from '../../defines/GameplayEnums.ts'
 import type {GameTables} from '../../template/GameTables.ts'
 import type {SaveData} from '../../data/Datas.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
-import {EquipmentManager} from '../equipment/EquipmentManager.ts'
-import {InventoryManager} from '../inventory/InventoryManager.ts'
-import {UnitManager} from '../unit/UnitManager.ts'
 import type {RewardInfo, RewardReq, ResolveRewardReq} from '../../contracts/RewardContracts.ts'
 
 function selectWeighted(save: SaveData, weights: number[]) {
@@ -62,12 +64,21 @@ export function describeReward(tables: GameTables, rewardId: number) {
 /**
  * 奖励解析与发放管理器.
  */
-export class RewardManager extends GameplayService {
+export class RewardManager extends ServiceBase {
+
     /**
      * 根据领取标记选择预览或发放奖励.
      */
     resolveReward({rewardId, receive}: ResolveRewardReq) {
-        return this.resolve(rewardId, receive)
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
+        const firstId = save.NextInstanceId
+        const result = this.resolve(rewardId, receive)
+        if (!result.success) return result
+        const response = receive
+            ? getIssuedReward(save, firstId, result.entries)
+            : previewReward(result.entries, tables)
+        return {...result, response}
     }
 
     /**
@@ -103,7 +114,8 @@ export class RewardManager extends GameplayService {
      * 仅在存档事务副本上执行, 任一条目失败时由调用方放弃整次操作.
      */
     private resolve(rewardId: number, receive: boolean) {
-        const {save, tables} = this
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
         const template = tables.RewardTemplate.find(row => row.Id === rewardId)
         if (!template)
             return {success: false, errorCode: ErrorCode.TemplateNotFound, message: '奖励模板不存在'} as const
@@ -127,19 +139,14 @@ export class RewardManager extends GameplayService {
             for (const {type, id, count} of entries) {
                 const result =
                     type === RewardType.Item
-                        ? this.getService(InventoryManager).changeItem({action: InventoryAction.AddItem, id, count})
+                        ? InventoryManager.inst().add({itemId: id, count})
                         : type === RewardType.Unit
-                          ? this.getService(UnitManager).create({templateId: id, count})
-                          : this.getService(EquipmentManager).changeEquipment({
-                                action:
-                                    type === RewardType.Equip
-                                        ? EquipmentAction.Create
-                                        : type === RewardType.EquipPreset
-                                          ? EquipmentAction.Preset
-                                          : EquipmentAction.CreateAccessory,
-                                id,
-                                count
-                            })
+                          ? UnitManager.inst().create({templateId: id, count})
+                          : type === RewardType.Equip
+                            ? EquipmentManager.inst().create({templateId: id, count})
+                            : type === RewardType.EquipPreset
+                              ? EquipmentManager.inst().createPreset({presetId: id, count})
+                              : EquipmentManager.inst().createAccessory({templateId: id, count})
                 if (!result.success) return result
             }
         }

@@ -1,4 +1,4 @@
-import type {ProjectileTemplate} from '../../template/ProjectileTemplate.ts'
+import type {ProjectileTemplate} from '../../template/Templates.ts'
 import type {ITick} from '../../service/TickManager.ts'
 import type {CombatContext} from '../CombatContext.ts'
 import type {Position} from '../math/CombatVector3.ts'

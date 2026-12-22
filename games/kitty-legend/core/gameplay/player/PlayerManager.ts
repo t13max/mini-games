@@ -1,16 +1,19 @@
+import {UnitTemplate} from '../../template/Templates.ts'
+import {DataManager} from '../../data/DataManager.ts'
+import {UnitManager} from '../unit/UnitManager.ts'
+import {SaveManager} from '../save/SaveManager.ts'
+import {RewardManager} from '../reward/RewardManager.ts'
+import {FormationManager} from '../formation/FormationManager.ts'
+import {TemplateManager} from '../../template/TemplateManager.ts'
 import type {GetPlayerProgressReq, GetPlayerOverviewReq, GetStarterUnitsReq} from '../../contracts/PlayerContracts.ts'
-import {TrySelectStarterEvent} from '../../event/Events.ts'
+import type {SelectStarterUnitReq} from '../../contracts/PlayerContracts.ts'
+import {OnStarterSelectedEvent, TrySelectStarterEvent} from '../../event/Events.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import {ServiceBase} from '../../service/ServiceBase.ts'
-import {gameplay} from '../../service/GameplayService.ts'
-import type {GameTables} from '../../template/GameTables.ts'
 import type {SaveData} from '../../data/Datas.ts'
-import type {Result} from '../../service/Result.ts'
-import {FormationManager} from '../formation/FormationManager.ts'
-import {UnitManager} from '../unit/UnitManager.ts'
-import {RewardManager} from '../reward/RewardManager.ts'
+import type {Result} from '../../defines/Result.ts'
 import type {RewardInfo} from '../../contracts/RewardContracts.ts'
-import type {GameEventBus} from '../../event/GameEventBus.ts'
+import {GameEventBus} from '../../event/GameEventBus.ts'
 
 // 与 C# Math.Round 默认的中点舍入到偶数保持一致.
 function roundPower(value: number) {
@@ -22,14 +25,6 @@ function roundPower(value: number) {
  * 玩家初始流程管理器.
  */
 export class PlayerManager extends ServiceBase {
-    constructor(private readonly tables: GameTables, private readonly events: GameEventBus) {
-        super()
-    }
-
-    /**
-     * 释放玩家服务.
-     */
-    shutdown() {}
 
     /**
      * 获取开局可选角色.
@@ -38,35 +33,42 @@ export class PlayerManager extends ServiceBase {
         return {
             selected: save.PlayerProgress.StarterSelected,
             selectedUnitId: save.PlayerProgress.StarterUnitId,
-            unitTemplateIds: [...new Set(this.tables.StarterUnitTemplate.map(row => row.UnitId))]
+            unitTemplateIds: [...new Set(TemplateManager.inst().tables.StarterUnitTemplate.map(row => row.UnitId))]
         }
     }
 
     /**
      * 选择并领取开局角色. 先预览奖励, 创建角色后再正式领取.
      */
-    selectStarterUnit(save: SaveData, templateId: number): Result<number> & {reward?: RewardInfo} {
+    selectStarterUnit({templateId}: SelectStarterUnitReq): Result<number> {
+        return SaveManager.inst().mutate(
+            () => this.createStarter(DataManager.inst().save, templateId),
+            unitId => GameEventBus.inst().on(Object.freeze(new OnStarterSelectedEvent(templateId, unitId)))
+        )
+    }
+
+    private createStarter(save: SaveData, templateId: number): Result<number> & {reward?: RewardInfo} {
         const progress = save.PlayerProgress
         if (progress.StarterSelected)
             return {success: false, errorCode: ErrorCode.InvalidState, message: '不能重复选择开局角色'}
-        const starter = this.tables.StarterUnitTemplate.find(row => row.UnitId === templateId)
+        const starter = TemplateManager.inst().tables.StarterUnitTemplate.find(row => row.UnitId === templateId)
         if (!starter) return {success: false, errorCode: ErrorCode.InvalidArgument, message: '角色不在开局可选范围内'}
-        const preview = gameplay(save, this.tables, RewardManager).preview({rewardId: starter.RewardId})
+        const preview = RewardManager.inst().preview({rewardId: starter.RewardId})
         if (!preview.success) return preview
-        const unitId = gameplay(save, this.tables, UnitManager).createData(templateId)
-        const result = gameplay(save, this.tables, RewardManager).receive({rewardId: starter.RewardId})
+        const unitId = UnitManager.inst().createData(templateId)
+        const result = RewardManager.inst().receive({rewardId: starter.RewardId})
         if (!result.success) return result
         progress.StarterSelected = true
         progress.StarterUnitId = unitId
-        for (const type of new Set(this.tables.FormationTemplate.map(row => row.Type))) {
-            const formation = gameplay(save, this.tables, FormationManager).set({
+        for (const type of new Set(TemplateManager.inst().tables.FormationTemplate.map(row => row.Type))) {
+            const formation = FormationManager.inst().set({
                 type,
                 teamIndex: 1,
                 positions: {0: unitId}
             })
             if (!formation.success) return formation
         }
-        if (!this.events.fireTry(new TrySelectStarterEvent(templateId))) {
+        if (!GameEventBus.inst().fireTry(new TrySelectStarterEvent(templateId))) {
             return {success: false, errorCode: ErrorCode.Cancelled, message: '选择已取消'}
         }
         return {success: true, data: unitId, reward: result.reward}
@@ -95,7 +97,7 @@ export class PlayerManager extends ServiceBase {
      */
     getUnitPower(unit: SaveData['UnitMap'][number]) {
         const f = Math.fround
-        const template = this.tables.UnitTemplate.find(row => row.Id === unit.TemplateId)!
+        const template = TemplateManager.inst().get(UnitTemplate, unit.TemplateId)!
         let growth = f(1 + f((unit.Level - 1) * f(0.05)))
         growth = f(growth + f(unit.Quality * f(0.15)))
         growth = f(growth + f(unit.Stage * 0.25))

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import {DailyManager} from '../../../core/gameplay/daily/DailyManager.ts'
 import {defineAsyncComponent, ref} from 'vue'
-import type {GameOverview} from '../../../core/GameSession.ts'
+import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import type {useSaveSelection} from '../menu/useSaveSelection.ts'
 import UnitPortrait from '../components/UnitPortrait.vue'
 import RewardLabel from '../components/RewardLabel.vue'
@@ -10,7 +11,7 @@ import RosterPanel from './RosterPanel.vue'
 
 const DungeonPanel = defineAsyncComponent(() => import('../dungeon/DungeonPanel.vue'))
 const props = defineProps<{game: ReturnType<typeof useSaveSelection>; current: GameOverview}>()
-const {busy, draw, notice, message, changeInventoryAsync, changeShopAsync, changeRosterAsync} = props.game
+const {busy, draw, notice, message, applyOperationAsync} = props.game
 const tabs = ['养成', '装备', '召唤', '布阵', '合成', '商店', '背包', '副本'] as const
 const tab = ref<(typeof tabs)[number] | '主城'>('主城')
 const formationType = ref<number>()
@@ -24,7 +25,7 @@ function advanceDay() {
     const {signed, signReward, day} = props.current
     const warning = !signed && signReward !== undefined ? '今天还没签到, 换日后将错过奖励. ' : ''
     if (window.confirm(warning + '进入第 ' + (day + 1) + ' 天后, 体力将重置为 120, 商店会刷新. 确定继续吗?')) {
-        void changeShopAsync(session => session.shop.advanceDay())
+        void applyOperationAsync(() => DailyManager.inst().advanceDay())
     }
 }
 
@@ -54,7 +55,7 @@ function open(target: typeof tab.value, type?: number) {
       </div>
       <div class="daily">
         <div><b>第 {{ current.day }} 天</b><br><RewardLabel v-if="current.signRewardId" :id="current.signRewardId"/><small v-else>今日无签到奖励</small></div>
-        <button :disabled="busy || current.signed || !current.signReward" @click="changeShopAsync(session => session.shop.signIn())">{{ current.signed ? '已签到' : '领取签到' }}</button>
+        <button :disabled="busy || current.signed || !current.signReward" @click="applyOperationAsync(() => DailyManager.inst().signIn())">{{ current.signed ? '已签到' : '领取签到' }}</button>
         <button :disabled="busy" @click="advanceDay">下一天</button>
       </div>
       <p>主线第 {{ current.tower.Level }} 层</p>
@@ -74,9 +75,9 @@ function open(target: typeof tab.value, type?: number) {
       </div>
       <DungeonPanel v-if="tab === '副本' || formationType" v-show="tab === '副本'" :current="current"
         @sync="game.current.value = $event" @loading="busy = $event" @formation="open('布阵', $event)" />
-      <InventoryPanel v-if="tab === '背包'" :busy="busy" :current="current" @change="changeInventoryAsync" />
+      <InventoryPanel v-if="tab === '背包'" :busy="busy" :current="current" @change="applyOperationAsync" />
       <RosterPanel v-else-if="tab !== '副本'" :current="current" :tab="tab" :formation-type="formationType" :busy="busy" :draw="draw" @dismiss="draw = undefined"
-        @clear="clear" @shop="changeShopAsync" @inventory="changeInventoryAsync" @roster="changeRosterAsync" />
+        @clear="clear" @shop="applyOperationAsync" @inventory="applyOperationAsync" @roster="applyOperationAsync" />
     </article>
   </div>
 </template>

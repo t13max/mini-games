@@ -74,7 +74,7 @@ export class EventManager<Event extends IEvent> extends ServiceBase {
     }
 
     /**
-     * 关闭时释放本上下文全部监听者.
+     * 关闭时释放全部监听者.
      */
     override shutdown() {
         this.listeners.clear()

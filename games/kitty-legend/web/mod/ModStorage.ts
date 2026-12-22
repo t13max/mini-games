@@ -1,11 +1,11 @@
 import {transactionAsync} from '../storage/IndexedDbStorage.ts'
 import {ref, shallowRef} from 'vue'
-import type {TemplateManager} from '../../core/template/TemplateManager.ts'
+import type {buildContent} from '../../core/template/TemplateManager.ts'
 
 /**
  * 当前启用的只读配置快照. 验证与事务均完成后才替换.
  */
-export const content = shallowRef<TemplateManager['content']>()
+export const content = shallowRef<ReturnType<typeof buildContent>>()
 /**
  * 本浏览器中是否有可恢复的扩展包.
  */

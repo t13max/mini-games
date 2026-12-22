@@ -1,4 +1,4 @@
-import type {BuffEffectTemplate} from '../../../../template/BuffEffectTemplate.ts'
+import type {BuffEffectTemplate} from '../../../../template/Templates.ts'
 import type {Ongoing_1_Time} from '../condition/Ongoing_1_Time.ts'
 import type {ConditionRegistry} from '../condition/ConditionFactory.ts'
 import type {TriggerContext} from '../../../CombatTriggerContext.ts'

@@ -1,4 +1,4 @@
-import {BuffEffectCombatUtils} from './BuffEffectCombatUtils.ts'
+import * as BuffEffectCombatUtils from './BuffEffectCombatUtils.ts'
 import type {Fighter} from '../../../CombatScenario.ts'
 import {Constants} from '../../../Constants.ts'
 import {BuffEffectBase} from './BuffEffectBase.ts'

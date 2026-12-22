@@ -1,9 +1,10 @@
+import {GmManager} from '../core/gameplay/gm/GmManager.ts'
+import {GameEventBus} from '../core/event/GameEventBus.ts'
 import {expect, it} from 'vitest'
 import {strToU8, zipSync} from 'fflate'
 import {parseZip} from '../core/mod/ContentMod.ts'
-import {createModManager} from '../core/mod/ModRegistry.ts'
+import {configureMods} from '../core/mod/ModRegistry.ts'
 import {TrySelectStarterEvent} from '../core/event/Events.ts'
-import {GameSession} from '../core/GameSession.ts'
 
 function readScript(source: string) {
     return parseZip(
@@ -15,24 +16,23 @@ function readScript(source: string) {
 }
 
 it('外部脚本只能访问指定事件字段和指令参数, 关闭与初始化失败时撤销注册', () => {
-    const save = new GameSession({load: () => null, save: () => {}, now: () => 0})
+    GmManager.inst().initialize()
     const source = 'mod.on("trySelectStarter", e => e.templateId !== 1001);mod.command("hi",args=>"hello "+args[0]);'
-    const mods = createModManager(save, [readScript(source)])
-    const allowed = (id: number) => save.events.fireTry(new TrySelectStarterEvent(id))
+    const mods = configureMods([readScript(source)])
+    const allowed = (id: number) => GameEventBus.inst().fireTry(new TrySelectStarterEvent(id))
     mods.initialize()
     expect(allowed(1001)).toBe(false)
     expect(allowed(1002)).toBe(true)
-    expect(save.gm.execute({commandLine: 'trial.hi kitten'})).toMatchObject({
+    expect(GmManager.inst().execute({commandLine: 'trial.hi kitten'})).toMatchObject({
         success: true,
         data: {Data: 'hello kitten'}
     })
     mods.shutdown()
     expect(allowed(1001)).toBe(true)
-    expect(save.gm.execute({commandLine: 'trial.hi'}).success).toBe(false)
-    const invalid = createModManager(save, [readScript(source + source)])
-    expect(() => invalid.initialize()).toThrow('重复')
+    expect(GmManager.inst().execute({commandLine: 'trial.hi'}).success).toBe(false)
+    expect(() => readScript(source + source)).toThrow('重复')
     expect(allowed(1001)).toBe(true)
-    expect(save.gm.execute({commandLine: 'trial.hi'}).success).toBe(false)
+    expect(GmManager.inst().execute({commandLine: 'trial.hi'}).success).toBe(false)
 })
 
 it('在注册前拒绝任意调用, 原型访问, 循环和未开放字段', () => {

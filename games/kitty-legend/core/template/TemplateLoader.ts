@@ -1,4 +1,4 @@
-import {BuffEffectTemplate} from './BuffEffectTemplate.ts'
+import {BuffEffectTemplate} from './Templates.ts'
 import {templateName, tableSchema, type TemplateType} from './TemplateRegistry.ts'
 import {isTableValue, validateEffect} from './TableValidator.ts'
 

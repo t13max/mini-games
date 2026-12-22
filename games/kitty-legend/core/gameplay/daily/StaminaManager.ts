@@ -1,11 +1,13 @@
+import {DataManager} from '../../data/DataManager.ts'
+import {ServiceBase} from '../../service/ServiceBase.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
-import {GameplayService} from '../../service/GameplayService.ts'
-import {fail} from '../../service/Result.ts'
+import {fail} from '../../defines/Result.ts'
 
 /**
  * 体力的读取和变更只依赖当前存档, 背包使用道具时无需加载签到奖励与商店.
  */
-export class StaminaManager extends GameplayService {
+export class StaminaManager extends ServiceBase {
+
     /**
      * 每个游戏日的基础体力.
      */
@@ -15,7 +17,7 @@ export class StaminaManager extends GameplayService {
      * 获取当前游戏日数据.
      */
     getData() {
-        return this.save.Daily
+        return DataManager.inst().save.Daily
     }
 
     /**

@@ -1,6 +1,3 @@
-import type {InventoryAction} from '../defines/GameplayActions.ts'
-import type {EquipmentReq} from './EquipmentContracts.ts'
-
 /**
  * 查询道具请求.
  */
@@ -100,16 +97,3 @@ export interface InventoryResp {
      */
     Items: ItemResp[]
 }
-
-/**
- * 背包操作包含道具增减, 主动使用和装备变更.
- */
-export type InventoryReq = EquipmentReq | ItemReq
-
-/**
- * 背包道具操作.
- */
-export type ItemReq =
-    | {action: InventoryAction.AddItem; id: number; count: number}
-    | {action: InventoryAction.ConsumeItem; id: number; count: number}
-    | {action: InventoryAction.UseItem; id: number; count: number}

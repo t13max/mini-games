@@ -1,4 +1,4 @@
-import type {FailureCode} from '../defines/ErrorCode.ts'
+import type {FailureCode} from './ErrorCode.ts'
 
 /**
  * 业务调用结果. 成功时返回数据, 失败时保留错误码和原因.

@@ -23,7 +23,7 @@ import {Impact_26_AttackEffect} from './Impact_26_AttackEffect.ts'
 import {ServiceBase} from '../../../service/ServiceBase.ts'
 import {ImpactType} from './ImpactType.ts'
 import type {ImpactExecution} from './ImpactBase.ts'
-import type {ImpactTemplate} from '../../../template/ImpactTemplate.ts'
+import type {ImpactTemplate} from '../../../template/Templates.ts'
 import type {IImpact} from './IImpact.ts'
 
 type Constructor = new (execution: ImpactExecution, template: ImpactTemplate) => IImpact

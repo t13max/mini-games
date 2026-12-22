@@ -1,5 +1,5 @@
 import {ServiceBase} from '../../../../service/ServiceBase.ts'
-import type {BuffEffectTemplate} from '../../../../template/BuffEffectTemplate.ts'
+import type {BuffEffectTemplate} from '../../../../template/Templates.ts'
 import type {BuffEffectBase, BuffEffectHost} from './BuffEffectBase.ts'
 
 /**

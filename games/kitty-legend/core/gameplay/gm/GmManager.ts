@@ -1,18 +1,18 @@
-import type {ExecuteGmReq, ExecuteGmResp, GrantAllGmReq, GrantAllGmResp} from '../../contracts/GmContracts.ts'
-import type {GetGmCommandsReq} from '../../contracts/GmContracts.ts'
-import {InventoryAction, EquipmentAction} from '../../defines/GameplayActions.ts'
-import {ErrorCode} from '../../defines/ErrorCode.ts'
-import {gameplay} from '../../service/GameplayService.ts'
-import {ServiceBase} from '../../service/ServiceBase.ts'
-import {fail, type Result} from '../../service/Result.ts'
-import type {GameTables} from '../../template/GameTables.ts'
-import type {DungeonTables} from '../dungeon/DungeonChallenge.ts'
-import type {SaveData} from '../../data/Datas.ts'
+import {DataManager} from '../../data/DataManager.ts'
 import {UnitManager} from '../unit/UnitManager.ts'
+import {ShopManager} from '../shop/ShopManager.ts'
+import {SaveManager} from '../save/SaveManager.ts'
+import {RewardManager} from '../reward/RewardManager.ts'
 import {InventoryManager} from '../inventory/InventoryManager.ts'
 import {EquipmentManager} from '../equipment/EquipmentManager.ts'
-import {ShopManager} from '../shop/ShopManager.ts'
-import {RewardManager} from '../reward/RewardManager.ts'
+import {TemplateManager} from '../../template/TemplateManager.ts'
+import type {ExecuteGmReq, ExecuteGmResp, GrantAllGmReq, GrantAllGmResp} from '../../contracts/GmContracts.ts'
+import type {GetGmCommandsReq} from '../../contracts/GmContracts.ts'
+import {ErrorCode} from '../../defines/ErrorCode.ts'
+import {ServiceBase} from '../../service/ServiceBase.ts'
+import {fail, type Result} from '../../defines/Result.ts'
+import type {DungeonTables} from '../dungeon/DungeonChallenge.ts'
+import type {SaveData} from '../../data/Datas.ts'
 import type {GmCommandResult, GmData} from '../../contracts/GmContracts.ts'
 
 const definitions = [
@@ -42,7 +42,6 @@ const definitions = [
 
 type Command = (typeof definitions)[number][0]
 type Handler = (args: string[], dungeons?: DungeonTables) => GmCommandResult
-type Execute = (fn: (save: SaveData) => GmCommandResult) => Result<GmData>
 
 function ok<T extends GmData>(data: T) {
     return {success: true as const, data: structuredClone(data)}
@@ -68,10 +67,6 @@ export class GmManager extends ServiceBase {
         {command: string; alias: string; description: string; usage: string}
     >()
 
-    constructor(private readonly apply: Execute, private readonly tables: GameTables) {
-        super()
-    }
-
     /**
      * 按原版注册顺序安装命令及简写.
      */
@@ -81,7 +76,9 @@ export class GmManager extends ServiceBase {
             const handler = (args: string[], dungeons?: DungeonTables) => {
                 if (command === 'help')
                     return args.length ? fail(ErrorCode.InvalidArgument, 'GM 指令格式: help') : ok(this.getCommands())
-                return this.apply(save => this.dispatch(command, args, save, usage, dungeons))
+                return SaveManager.inst().mutate(() =>
+                    this.dispatch(command, args, DataManager.inst().save, usage, dungeons)
+                )
             }
             this.commandList.set(command, {command, alias, description, usage})
             this.commands.set(command, handler)
@@ -90,7 +87,7 @@ export class GmManager extends ServiceBase {
     }
 
     /**
-     * 注销本次会话的所有命令.
+     * 注销所有命令.
      */
     override shutdown() {
         this.commands.clear()
@@ -149,7 +146,7 @@ export class GmManager extends ServiceBase {
         const id = values[0]!
         const value = values[1]!
         const exact = (count: number) => args.length === count && args.every(integer)
-        const tables = this.tables
+        const tables = TemplateManager.inst().tables
         switch (command) {
             case 'unit':
             case 'equip':
@@ -161,17 +158,12 @@ export class GmManager extends ServiceBase {
                 const first = save.NextInstanceId
                 const result =
                     command === 'unit'
-                        ? gameplay(save, tables, UnitManager).create({templateId: id, count})
-                        : gameplay(save, tables, EquipmentManager).changeEquipment({
-                              action:
-                                  command === 'equip'
-                                      ? EquipmentAction.Create
-                                      : command === 'preset'
-                                        ? EquipmentAction.Preset
-                                        : EquipmentAction.CreateAccessory,
-                              id,
-                              count
-                          })
+                        ? UnitManager.inst().create({templateId: id, count})
+                        : command === 'equip'
+                          ? EquipmentManager.inst().create({templateId: id, count})
+                          : command === 'preset'
+                            ? EquipmentManager.inst().createPreset({presetId: id, count})
+                            : EquipmentManager.inst().createAccessory({templateId: id, count})
                 if (!result.success) return result
                 const map =
                     command === 'unit' ? save.UnitMap : command === 'accessory' ? save.AccessoryMap : save.EquipMap
@@ -186,11 +178,9 @@ export class GmManager extends ServiceBase {
                 if (!tables.ItemTemplate.some(row => row.Id === item))
                     return fail(ErrorCode.TemplateNotFound, '道具模板不存在')
                 if (verb === 'add')
-                    return gameplay(save, tables, InventoryManager).changeItem({
-                        action: InventoryAction.AddItem,
-                        id: item,
-                        count
-                    })
+                    return InventoryManager.inst().describeChange(item, () =>
+                        InventoryManager.inst().add({itemId: item, count})
+                    )
                 if (verb !== 'remove' && verb !== 'set') return invalid()
                 if (count < 0 || (verb === 'remove' && !count)) return invalid()
                 const remain = verb === 'set' ? count : (save.ItemMap[item] ?? 0) - count
@@ -200,7 +190,7 @@ export class GmManager extends ServiceBase {
                 return ok({itemId: item, count: remain})
             }
             case 'reward':
-                return exact(1) ? gameplay(save, tables, RewardManager).receive({rewardId: id}) : invalid()
+                return exact(1) ? RewardManager.inst().receive({rewardId: id}) : invalid()
             case 'level':
             case 'quality':
             case 'stage':
@@ -277,7 +267,7 @@ export class GmManager extends ServiceBase {
                 save.RandomCount = 0
                 return ok(id)
             case 'shop':
-                return args.length ? invalid() : gameplay(save, tables, ShopManager).refresh()
+                return args.length ? invalid() : ShopManager.inst().refresh()
             case 'save':
                 return args.length ? invalid() : ok(save.Name)
             case 'awesome':
@@ -351,21 +341,21 @@ export class GmManager extends ServiceBase {
      * 发放缺少的角色和全部材料, 已有数量更高时保留原值.
      */
     grantAll({itemCount}: GrantAllGmReq) {
-        return this.apply(save => this.grantAllData(save, itemCount))
+        return SaveManager.inst().mutate(() => this.grantAllData(DataManager.inst().save, itemCount))
     }
 
     private grantAllData(save: SaveData, itemCount: number) {
         if (itemCount < 1) return fail(ErrorCode.InvalidArgument, '材料数量必须大于 0')
         const owned = new Set(Object.values(save.UnitMap).map(unit => unit.TemplateId))
-        const missing = this.tables.UnitTemplate.filter(row => !owned.has(row.Id))
+        const missing = TemplateManager.inst().tables.UnitTemplate.filter(row => !owned.has(row.Id))
         if (save.NextInstanceId + missing.length > 0x7fffffff)
             return fail(ErrorCode.InvalidArgument, '实例编号超出范围')
-        for (const template of missing) gameplay(save, this.tables, UnitManager).createData(template.Id)
-        for (const item of this.tables.ItemTemplate)
+        for (const template of missing) UnitManager.inst().createData(template.Id)
+        for (const item of TemplateManager.inst().tables.ItemTemplate)
             save.ItemMap[item.Id] = Math.max(save.ItemMap[item.Id] ?? 0, itemCount)
         return ok({
             AddedUnitCount: missing.length,
-            ItemTypeCount: this.tables.ItemTemplate.length,
+            ItemTypeCount: TemplateManager.inst().tables.ItemTemplate.length,
             ItemCount: itemCount
         } satisfies GrantAllGmResp)
     }

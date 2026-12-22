@@ -1,7 +1,7 @@
 import {existsSync, mkdirSync, readFileSync, writeFileSync, renameSync} from 'node:fs'
 import {createInterface} from 'node:readline'
 import {join} from 'node:path'
-import {PathUtils} from './PathUtils.ts'
+import * as PathUtils from './PathUtils.ts'
 import {runCli} from './main.ts'
 
 const rl = createInterface({
@@ -18,7 +18,7 @@ async function ask(prompt: string) {
     return line.value.trim()
 }
 
-const dir = PathUtils.gameRootPath
+const dir = PathUtils.gameRootPath()
 const path = join(dir, 'kitty-legend.json')
 const load = () => {
     if (!existsSync(path)) return null

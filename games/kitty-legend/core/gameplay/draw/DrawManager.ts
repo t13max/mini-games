@@ -1,23 +1,26 @@
+import {UnitManager} from '../unit/UnitManager.ts'
+import {InventoryManager} from '../inventory/InventoryManager.ts'
+import {TemplateManager} from '../../template/TemplateManager.ts'
+import {DataManager} from '../../data/DataManager.ts'
+import {ServiceBase} from '../../service/ServiceBase.ts'
 import {ErrorCode} from '../../defines/ErrorCode.ts'
 import type {DrawResp, DrawReq, GetDrawProgressReq, DrawPoolProgressResp} from '../../contracts/DrawContracts.ts'
-import {GameplayService} from '../../service/GameplayService.ts'
 import {ItemUseType, DrawType} from '../../defines/GameplayEnums.ts'
-import {UnitManager} from '../unit/UnitManager.ts'
 import type {SaveData} from '../../data/Datas.ts'
-import {InventoryManager} from '../inventory/InventoryManager.ts'
 import {RandomUtils} from '../../random/RandomUtils.ts'
-import {fail} from '../../service/Result.ts'
+import {fail} from '../../defines/Result.ts'
 
 /**
  * 抽卡管理器.
  */
-export class DrawManager extends GameplayService {
+export class DrawManager extends ServiceBase {
+
     /**
      * 获取指定卡池的抽卡和保底进度.
      */
     getProgress(req: GetDrawProgressReq) {
-        const poolId = req.poolId || this.save.DrawPoolId
-        return DrawManager.toProgressResp(poolId, this.save.Draw.PoolMap[poolId])
+        const poolId = req.poolId || DataManager.inst().save.DrawPoolId
+        return DrawManager.toProgressResp(poolId, DataManager.inst().save.Draw.PoolMap[poolId])
     }
 
     /**
@@ -36,7 +39,8 @@ export class DrawManager extends GameplayService {
      * 按配置顺序抽取, 每次抽取都更新未拥有保护和双保底进度.
      */
     draw(req: DrawReq) {
-        const {save, tables} = this
+        const save = DataManager.inst().save
+        const tables = TemplateManager.inst().tables
         if (req.count !== DrawType.One && req.count !== DrawType.Ten)
             return fail(ErrorCode.InvalidArgument, '抽取次数类型无效')
         const id = req.poolId === undefined || req.poolId === 0 ? save.DrawPoolId : req.poolId
@@ -64,7 +68,7 @@ export class DrawManager extends GameplayService {
             minimum = Number(parts[2])
             costId = ticket.Id
             cost = req.count
-        } else if (!this.getService(InventoryManager).hasEnough(costId, cost)) {
+        } else if (!InventoryManager.inst().hasEnough(costId, cost)) {
             if (req.allowDiamond !== true || pool.AlternativeCostItemId <= 0 || pool.AlternativeCostCount <= 0) {
                 return fail(ErrorCode.ResourceNotEnough, '召唤券不足, 未使用钻石')
             }
@@ -75,7 +79,7 @@ export class DrawManager extends GameplayService {
         const currency = tables.ItemTemplate.find(item => item.Id === costId)
         if (!currency || !Number.isSafeInteger(cost) || cost < 0)
             return fail(ErrorCode.TemplateNotFound, '抽卡消耗配置无效')
-        if (!this.getService(InventoryManager).consume({itemId: costId, count: cost}).success)
+        if (!InventoryManager.inst().consume({itemId: costId, count: cost}).success)
             return fail(ErrorCode.ResourceNotEnough, currency.Name + '不足')
         const progress = save.Draw.PoolMap[id] ?? {TotalCount: 0, FourStarPityCount: 0, FiveStarPityCount: 0}
         const random = RandomUtils.forSave(save)
@@ -118,7 +122,7 @@ export class DrawManager extends GameplayService {
                 response.Duplicates.push({UnitId, TemplateId, DuplicateCount})
                 results.push(name + ' 重复 +1')
             } else {
-                const instance = this.getService(UnitManager).createData(selected.UnitId)
+                const instance = UnitManager.inst().createData(selected.UnitId)
                 owned.set(selected.UnitId, save.UnitMap[instance]!)
                 response.Reward.Units.push(structuredClone(save.UnitMap[instance]!))
                 results.push(name + ' #' + instance)
@@ -126,6 +130,6 @@ export class DrawManager extends GameplayService {
         }
         save.Draw.PoolMap[id] = progress
         save.DrawPoolId = id
-        return {success: true as const, response, data: currency.Name + ' −' + cost + '　' + results.join('、')}
+        return {success: true as const, draw: response, data: currency.Name + ' −' + cost + '　' + results.join('、')}
     }
 }

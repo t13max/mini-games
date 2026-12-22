@@ -22,7 +22,7 @@ export class BattleAudio {
      * 音频只由表现层触发. 浏览器禁止自动播放时战斗继续.
      */
     play(type: CombatReportEventType, ultimate: boolean, missed: boolean, value: number) {
-        const volume = settings.masterVolume * settings.sfxVolume
+        const volume = settings.values.masterVolume * settings.values.sfxVolume
         if (!volume || missed) return
         let sound: Sound
         switch (type) {

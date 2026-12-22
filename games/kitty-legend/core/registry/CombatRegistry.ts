@@ -1,15 +1,14 @@
 import {BuffEffectAttribute, ImpactAttribute, ConditionAttribute} from './RegistryAttributes.ts'
 import type {ConditionCreator} from '../combat/unit/buff/condition/ConditionFactory.ts'
-import {ServiceBase} from '../service/ServiceBase.ts'
-import {BuffFactory} from '../combat/unit/buff/BuffFactory.ts'
+import * as BuffFactory from '../combat/unit/buff/BuffFactory.ts'
 import {BuffEffectRegistry} from '../combat/unit/buff/effect/BuffEffectRegistry.ts'
 import {ImpactRegistry} from '../combat/unit/impact/ImpactRegistry.ts'
 import type {CombatAssembly, CombatRegistration} from './RegistryAttributes.ts'
 
 /**
- * 注册表管理器. 原版命名空间为 game, 后加载的同名实现按原版字典赋值规则覆盖.
+ * 每场战斗独立的效果注册表. 原版命名空间为 game, 后加载的同名实现按原版字典赋值规则覆盖.
  */
-export class RegistryManager extends ServiceBase {
+export class CombatRegistry {
     /**
      * 增益效果注册中心.
      */
@@ -25,14 +24,12 @@ export class RegistryManager extends ServiceBase {
      */
     readonly conditions = new Map<string, ConditionCreator>()
 
-    constructor(private readonly registrations: readonly CombatRegistration[] = []) {
-        super()
-    }
+    constructor(private readonly registrations: readonly CombatRegistration[] = []) {}
 
     /**
      * 装配原版和本场启用的 MOD. 任一入口失败时清理已注册实现.
      */
-    override initialize() {
+    initialize() {
         this.shutdown()
         try {
             BuffFactory.registerBuiltins(this.buffEffects)
@@ -65,7 +62,7 @@ export class RegistryManager extends ServiceBase {
     /**
      * 关闭并清理全部战斗实现注册.
      */
-    override shutdown() {
+    shutdown() {
         this.buffEffects.shutdown()
         this.impacts.shutdown()
         this.conditions.clear()

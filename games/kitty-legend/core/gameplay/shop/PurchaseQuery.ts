@@ -1,8 +1,6 @@
-import {gameplay} from '../../service/GameplayService.ts'
-import {GiftPackManager} from './GiftPackManager.ts'
 import {RechargeManager} from './RechargeManager.ts'
+import {GiftPackManager} from './GiftPackManager.ts'
 import {vanillaTables, type GameTables} from '../../template/GameTables.ts'
-import type {SaveData} from '../../data/Datas.ts'
 import {describeReward} from '../reward/RewardManager.ts'
 
 /**
@@ -32,9 +30,8 @@ export function getPurchaseCatalog(tables: GameTables = vanillaTables) {
 /**
  * 获取礼包购买记录和充值购买记录, 新订单排在前面.
  */
-export function getOrders(save: SaveData, tables: GameTables) {
-    return [
-        ...gameplay(save, tables, GiftPackManager).getProgress(),
-        ...gameplay(save, tables, RechargeManager).getProgress()
-    ].sort((a, b) => b.orderId - a.orderId)
+export function getOrders() {
+    return [...GiftPackManager.inst().getProgress(), ...RechargeManager.inst().getProgress()].sort(
+        (a, b) => b.orderId - a.orderId
+    )
 }

@@ -1,6 +1,13 @@
+import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
+import {ShopManager} from '../core/gameplay/shop/ShopManager.ts'
+import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
+import {RewardManager} from '../core/gameplay/reward/RewardManager.ts'
+import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
+import {DailyManager} from '../core/gameplay/daily/DailyManager.ts'
+import {TemplateManager} from '../core/template/TemplateManager.ts'
+import {GameEventBus} from '../core/event/GameEventBus.ts'
 import {OnRewardReceivedEvent} from '../core/event/Events.ts'
 import {expect, it} from 'vitest'
-import {GameSession} from '../core/GameSession.ts'
 import type {SaveData} from '../core/data/Datas.ts'
 import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
 import {shopCommand} from '../cli/ShopCommand.ts'
@@ -16,16 +23,17 @@ function start(tables: GameTables = vanillaTables) {
             slots = structuredClone(data as typeof slots)
         }
     }
-    const load = () => new GameSession(host, 'Cli', tables)
+    TemplateManager.inst().setTables(tables)
+    const load = () => SaveManager.inst().open(host)
     const game = load()
-    game.saves.create({name: 'Cli', seed: 42})
-    expect(game.selectStarterUnit({templateId: 1001}).success).toBe(true)
+    game.create({name: 'Cli', seed: 42})
+    expect(PlayerManager.inst().selectStarterUnit({templateId: 1001}).success).toBe(true)
     const reject = (message: string): never => {
         throw Error(message)
     }
     const run = (command: string) => {
-        const manager = load()
-        const result = shopCommand(command, manager, reject) ?? equipmentCommand(command, manager, reject)
+        load()
+        const result = shopCommand(command, reject) ?? equipmentCommand(command, reject)
         expect(result, command).toBeTruthy()
         return result
     }
@@ -123,7 +131,7 @@ it('随机预览只推进抽取序列, 自定义混合奖励按顺序创建实�
 
 it('奖励事件仅在领取写入成功后触发, 预览和失败不通知', () => {
     let blocked = false
-    const game = new GameSession({
+    const game = SaveManager.inst().open({
         load: () => null,
         now: () => 1,
         save: () => {
@@ -131,21 +139,23 @@ it('奖励事件仅在领取写入成功后触发, 预览和失败不通知', ()
         }
     })
     const received: number[] = []
-    game.events.register(OnRewardReceivedEvent, reward => {
+    GameEventBus.inst().register(OnRewardReceivedEvent, reward => {
         expect(Object.isFrozen(reward.entries[0])).toBe(true)
         received.push(reward.rewardId)
     })
-    game.saves.create({name: 'Cli', seed: 42})
-    game.selectStarterUnit({templateId: 1001})
-    game.shop.reward({rewardId: 10101, receive: false})
-    game.shop.signIn()
-    game.shop.signIn()
-    const before = game.getOverview()
+    game.create({name: 'Cli', seed: 42})
+    PlayerManager.inst().selectStarterUnit({templateId: 1001})
+    game.mutate(() => RewardManager.inst().resolveReward({rewardId: 10101, receive: false}))
+    game.mutate(() => DailyManager.inst().signIn())
+    game.mutate(() => DailyManager.inst().signIn())
+    const before = getGameOverview()
     blocked = true
-    expect(() => game.shop.buyProduct({index: 1})).toThrow('写入失败')
-    expect(game.getOverview()).toEqual(before)
+    expect(() => game.mutate(() => ShopManager.inst().buy({index: 1}))).toThrow('写入失败')
+    expect(getGameOverview()).toEqual(before)
     expect(received).toEqual([70001, 30001])
     blocked = false
-    game.shop.buyProduct({index: 1})
+    const purchase = game.mutate(() => ShopManager.inst().buy({index: 1}))
+    expect(purchase).toHaveProperty('response')
+    expect(purchase).not.toHaveProperty('draw')
     expect(received).toEqual([70001, 30001, 40001])
 })

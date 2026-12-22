@@ -1,4 +1,4 @@
-import {Constants} from '../defines/Constants.ts'
+import * as Constants from '../defines/Constants.ts'
 import type {ConditionCreator} from '../combat/unit/buff/condition/ConditionFactory.ts'
 import type {BuffEffectFactory} from '../combat/unit/buff/effect/BuffEffectRegistry.ts'
 import type {ImpactFactory} from '../combat/unit/impact/ImpactRegistry.ts'

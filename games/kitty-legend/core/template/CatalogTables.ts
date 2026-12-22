@@ -1,9 +1,7 @@
 import {loadTemplate} from './TemplateLoader.ts'
-import {SkillTemplate} from './SkillTemplate.ts'
+import {SkillTemplate, StarterUnitTemplate, UnitTemplate} from './Templates.ts'
 import SkillTemplateRows from '../../mods/vanilla/tables/SkillTemplate.json'
-import {StarterUnitTemplate} from './StarterUnitTemplate.ts'
 import StarterUnitTemplateRows from '../../mods/vanilla/tables/StarterUnitTemplate.json'
-import {UnitTemplate} from './UnitTemplate.ts'
 import UnitTemplateRows from '../../mods/vanilla/tables/UnitTemplate.json'
 
 /**
