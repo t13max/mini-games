@@ -1,17 +1,12 @@
 <script setup lang="ts">
-import {computed} from 'vue'
+import {useIcon} from './useIcon.ts'
 
 const props = defineProps<{id: number; size?: number}>()
-const images = import.meta.glob<string>('../../../assets/skills/*.png', {
-    query: '?url&no-inline',
-    import: 'default',
-    eager: true
-})
-const src = computed(() => images['../../../assets/skills/' + props.id + '.png'])
+const src = useIcon(() => 'skills' + '/' + props.id)
 </script>
 
 <template>
-  <img v-if="src" class="skill-icon" :width="size ?? 50" :height="size ?? 50" :src="src" alt="" decoding="async">
+  <img v-if="src" class="skill-icon" :width="size ?? 50" :height="size ?? 50" :src="src" alt="" decoding="auto">
 </template>
 
 <style scoped>

@@ -27,7 +27,7 @@ export function useCombatPlayback(
     const isCheering = ref(false)
     const outcome = ref('')
     const selected = ref<keyof typeof battles>('duel')
-    const equipment = ref<string[]>([])
+    const equipment = ref<BattleInfo['equipment']>([])
     const substitutes = ref<string[]>([])
     const advanced = computed(() =>
         props.battle

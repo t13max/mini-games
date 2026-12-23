@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ChoicePanel from '../components/ChoicePanel.vue'
+import DetailIcon from '../components/DetailIcon.vue'
 import {ref, onMounted} from 'vue'
 import {useCombatPlayback} from './useCombatPlayback.ts'
 import type {prepareTraining} from '../../../gameplay/combat/scenario/CombatScenario.ts'
@@ -13,6 +15,7 @@ const props = defineProps<{
     loadout?: Parameters<typeof prepareTraining>[0]
 }>()
 defineEmits<{close: []}>()
+const isInspecting = ref(false)
 const dialog = ref<HTMLDialogElement>()
 const canvas = ref<HTMLCanvasElement>()
 const {
@@ -42,7 +45,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <dialog ref="dialog" :aria-label="stage ? '冒险战斗' : battle ? '战斗回放' : '独立试战'" @cancel.prevent="$emit('close')">
+  <dialog class="combat" ref="dialog" :aria-label="stage ? '冒险战斗' : battle ? '战斗回放' : '独立试战'" @cancel.prevent="$emit('close')">
     <div class="bar">
       <b v-if="stage">第 {{ stage }} 场</b>
       <b v-else-if="battle">战斗回放</b>
@@ -106,23 +109,31 @@ onMounted(() => {
       <button :disabled="!ready" @click="toggle">{{ outcome ? '重播' : paused ? '继续' : '暂停' }}</button>
     </div>
     <small v-if="substitutes.length" class="substitutes">暂用职业模型 · {{ substitutes.join('、') }}</small>
-    <details v-if="equipment.length" :key="selected">
-      <summary>查看双方配装</summary>
-      <div v-for="(line, index) in equipment" :key="index">{{ line }}</div>
-    </details>
+    <button class="inspect-battle" @click="isInspecting=true">查看双方配装</button>
+    <ChoicePanel v-if="isInspecting" title="双方配装" @close="isInspecting=false">
+      <div v-for="(row,index) in equipment" :key="index" class="loadout">
+        <div><DetailIcon kind="units" :id="row.unitId" :size="32"/> {{ row.label }}</div>
+        <span v-if="!row.equipment.length && !row.accessories.length">未穿戴</span>
+        <DetailIcon v-for="(item,i) in row.equipment" :key="'gear'+i" kind="equipment" :id="item.id" :size="42">
+          <template #label><span class="level">+{{ item.level }}</span></template>
+          强化 +{{ item.level }}
+        </DetailIcon>
+        <DetailIcon v-for="(id,i) in row.accessories" :key="'acc'+i" kind="accessories" :id="id" :size="42"/>
+      </div>
+    </ChoicePanel>
   </dialog>
 </template>
 
 <style scoped>
-dialog { width:min(96vw,900px); max-width:96vw; padding:0; background:#502d22; color:#fff2c8; border:3px solid #bc8246; border-radius:19px; box-shadow:0 14px 50px #160b08a1 }
-dialog::backdrop { background:#14242bd1 }
+dialog.combat { width:min(96vw,900px); max-width:96vw; padding:0; background:#502d22; color:#fff2c8; border:3px solid #bc8246; border-radius:19px; box-shadow:0 14px 50px #160b08a1 }
+.combat::backdrop { background:#14242bd1 }
 .bar { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .bar { padding:10px 3%; background:linear-gradient(#844629,#502d22) }
 small { margin-right:auto }
 .substitutes { display:block; padding:4px 12px; color:#ffe7ac }
-details { padding:0 3% 10px; font-size:13px; line-height:1.8; overflow-wrap:anywhere }
-summary { cursor:pointer; color:#ffd984; padding:5px 0 }
-details div:nth-child(5) { border-top:1px solid #9a6a49; margin-top:5px; padding-top:5px }
+.inspect-battle { margin:0 3% 8px }
+.loadout { padding:6px 0; font-size:13px; border-bottom:1px solid #cd9e60 }
+.level { position:absolute; right:1px; bottom:0; font-size:11px; background:#432715; color:white; border-radius:4px; padding:0 3px }
 button { flex:none; padding:7px 12px; font-size:14px }
 time { font-variant-numeric:tabular-nums }
 .loading { white-space:nowrap; font-size:clamp(16px,5vw,24px) }

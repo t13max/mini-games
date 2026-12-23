@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import HelpButton from '../components/HelpButton.vue'
 import PagedPanel from '../components/PagedPanel.vue'
 import {RechargeManager} from '../../../gameplay/shop/RechargeManager.ts'
 import {GiftPackManager} from '../../../gameplay/shop/GiftPackManager.ts'
@@ -32,7 +33,13 @@ const orders = ref<HTMLDialogElement>()
   <div v-if="tab === '日常'" role="region" aria-label="每日商店">
     <div class="balance">
       <b><DetailIcon :id="current.currencyId" :count="current.balance"/></b>
+      <HelpButton title="商店说明" text="商品每天重置, 手动刷新会消耗对应货币."/>
       <span>已刷新 {{ current.refreshCount }}/{{ current.refreshLimit }}</span>
+      <DetailIcon v-if="current.refreshCost!==undefined" :id="current.currencyId"><template #label>{{ formatAmount(current.refreshCost) }}</template>刷新消耗 {{ current.refreshCost }}</DetailIcon>
+      <button :aria-label="current.refreshCost===undefined ? '今日刷新已用完' : '刷新 · ' + current.refreshCost + ' ' + current.currency" :disabled="current.refreshCost === undefined" @click="emit('change', () => ShopManager.inst().refresh())">
+        <template v-if="current.refreshCost===undefined">今日刷新已用完</template>
+        <template v-else>刷新</template>
+      </button>
     </div>
     <PagedPanel :items="current.products" :size="3" v-slot="{rows}">
     <div class="product" v-for="p in rows" :key="p.slot">
@@ -51,13 +58,6 @@ const orders = ref<HTMLDialogElement>()
       </div>
     </div>
     </PagedPanel>
-    <footer>
-      <DetailIcon v-if="current.refreshCost!==undefined" :id="current.currencyId"><template #label>{{ formatAmount(current.refreshCost) }}</template>刷新消耗 {{ current.refreshCost }}</DetailIcon>
-      <button :aria-label="current.refreshCost===undefined ? '今日刷新已用完' : '刷新 · ' + current.refreshCost + ' ' + current.currency" :disabled="current.refreshCost === undefined" @click="emit('change', () => ShopManager.inst().refresh())">
-        <template v-if="current.refreshCost===undefined">今日刷新已用完</template>
-        <template v-else>刷新</template>
-      </button>
-    </footer>
   </div>
   <div v-else-if="tab === '礼包'" role="region" aria-label="钻石礼包">
     <PagedPanel :items="catalog.gifts" :size="4" v-slot="{rows}">
@@ -103,7 +103,7 @@ const orders = ref<HTMLDialogElement>()
 .pages button { flex:auto; padding:7px 2px; font-size:13px }
 .product { overflow-wrap:anywhere }
 .price { display:grid; flex:none; gap:3px; font-size:13px }
-.product,.balance,footer { display:flex; justify-content:space-between; align-items:center; gap:6px }
+.product,.balance { display:flex; justify-content:space-between; align-items:center; gap:6px }
 dialog { background:#fff0c9; color:#502b19; border:4px solid #713f24; border-radius:18px; width:min(450px,94vw) }
 dialog::backdrop { background:#27160ccc }
 .history { text-align:right }
@@ -114,11 +114,11 @@ small { display:block; line-height:1.6; color:#744527; overflow-wrap:anywhere }
 em { margin-left:6px; padding:2px 5px; font: bold 12px sans-serif; color:#fff7da; background:#a33f22; border-radius:5px }
 button { flex:none; padding:9px; font-size:13px }
 button:disabled { opacity:.55; cursor:default }
-footer { margin-top:12px; flex-wrap:wrap }
+.balance { flex-wrap:wrap }
 @media(max-height:740px) {
   .balance,.product { padding:3px }
   .product small { line-height:1.2 }
-  .price button,footer button { padding:6px 8px }
+  .price button,.balance button { padding:6px 8px }
   .price { gap:0 }
 }
 </style>

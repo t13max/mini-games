@@ -6,7 +6,7 @@ import {RewardType} from '../../../gameplay/defines/Enums.ts'
 import DetailIcon from './DetailIcon.vue'
 import {formatAmount} from './formatAmount.ts'
 
-const props = defineProps<{id: number}>()
+const props = defineProps<{id: number; isFirst?: boolean}>()
 const tables = TemplateManager.inst().tables
 const labels = computed(() =>
     getRewardLabels(tables, props.id)?.map(entry => {
@@ -28,6 +28,7 @@ const labels = computed(() =>
 </script>
 <template>
   <span v-for="(entry,index) in labels" :key="index" class="reward">
+    <b v-if="isFirst">首通</b>
     <DetailIcon v-if="entry.id!==undefined" :kind="entry.kind" :id="entry.id">
       <template #label>×{{ formatAmount(entry.count!) }}</template>
       {{ entry.text }}
@@ -36,5 +37,6 @@ const labels = computed(() =>
   </span>
 </template>
 <style scoped>
-.reward { display:inline-flex; align-items:center; margin:3px 6px 3px 0; vertical-align:middle }
+b { position:absolute; top:-7px; left:-2px; z-index:1; pointer-events:none; font-size:10px; background:#a63917; color:white; padding:0 3px; border-radius:4px }
+.reward { position:relative; display:inline-flex; align-items:center; margin:3px 6px 3px 0; vertical-align:middle }
 </style>

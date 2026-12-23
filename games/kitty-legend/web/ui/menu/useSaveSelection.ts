@@ -92,7 +92,8 @@ export function useSaveSelection() {
             current.value = response.summary
             gmOutput.value = response.output
         } catch (cause) {
-            message.value = cause instanceof Error ? cause.message : 'GM 命令执行失败'
+            message.value =
+                'Gm 指令执行失败 [' + command + '] ' + (cause instanceof Error ? cause.message : String(cause))
         } finally {
             busy.value = false
         }

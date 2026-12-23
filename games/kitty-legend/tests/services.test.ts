@@ -6,6 +6,7 @@ import {StaminaManager} from '../gameplay/daily/StaminaManager.ts'
 import {ItemTemplate} from '../gameplay/template/Templates.ts'
 import {SaveManager} from '../gameplay/save/SaveManager.ts'
 import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {DrawManager} from '../gameplay/draw/DrawManager.ts'
 import {GmManager} from '../gameplay/gm/GmManager.ts'
 import {DungeonManager} from '../gameplay/dungeon/DungeonManager.ts'
 import '../web/mod/ModDiscovery.ts'
@@ -138,4 +139,46 @@ it('同一配置重复启动保留注册, 切换配置清理旧指令和旧表',
         game.shutdown()
     }
     expect(templates.get(ItemTemplate, item.Id)).toBe(item)
+})
+
+it('awesome 一次补齐英雄和材料, 重复执行不重复创建, 无效数量不写档', () => {
+    let data: unknown = null
+    const saves = SaveManager.inst().open({
+        now: () => 1,
+        load: () => data,
+        save: value => {
+            data = structuredClone(value)
+        }
+    })
+    GameBootstrap.inst().initialize()
+    try {
+        saves.create({name: 'Grant', seed: 42})
+        PlayerManager.inst().selectStarterUnit({templateId: 1001})
+        const gm = GmManager.inst()
+        expect(gm.execute({commandLine: 'awesome'})).toMatchObject({success: true})
+        const overview = PlayerManager.inst().getGameOverview()!
+        expect(overview.units.map(row => row.templateId).sort()).toEqual(
+            getVanillaTables()
+                .UnitTemplate.filter(row => row.Id !== 9001)
+                .map(row => row.Id)
+                .sort()
+        )
+        expect(gm.execute({commandLine: 'unit 9001'}).success).toBe(false)
+        expect(overview.items.filter(item => item.count >= 999999)).toHaveLength(getVanillaTables().ItemTemplate.length)
+        const result = saves.mutate(() => DrawManager.inst().draw({poolId: 10001, count: 10, ticketItemId: 0}))
+        if (!result.success || !result.draw) throw Error('全英雄存档十连失败')
+        expect(result.draw.Duplicates).toHaveLength(10)
+        expect(result.draw.Reward.Units).toHaveLength(0)
+        expect(
+            result.draw.Duplicates.some(
+                unit => overview.units.find(row => row.templateId === unit.TemplateId)!.star >= 4
+            )
+        ).toBe(true)
+        expect(gm.execute({commandLine: 'awesome 1'})).toMatchObject({success: true, data: {Data: {AddedUnitCount: 0}}})
+        const before = structuredClone(data)
+        expect(gm.execute({commandLine: 'awesome 0'}).success).toBe(false)
+        expect(data).toEqual(before)
+    } finally {
+        GameBootstrap.inst().shutdown()
+    }
 })

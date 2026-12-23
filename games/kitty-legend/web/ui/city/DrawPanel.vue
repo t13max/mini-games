@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import HelpButton from '../components/HelpButton.vue'
+import ChoicePanel from '../components/ChoicePanel.vue'
 import OptionPanel from '../components/OptionPanel.vue'
 import {DrawManager} from '../../../gameplay/draw/DrawManager.ts'
 import {computed, ref, watch} from 'vue'
@@ -20,6 +22,14 @@ const special = ref(0)
 const tickets = tables.ItemTemplate.filter(item => item.UseType === ItemUseType.DrawTicket)
 const countOf = (id: number) => props.current.items.find(item => item.id === id)?.count ?? 0
 const nameOf = (id: number) => tables.ItemTemplate.find(item => item.Id === id)!.Name
+const pending = ref<DrawType>()
+const isPreviewOpen = ref(false)
+const poolUnits = computed(() => {
+    const ids = new Set(
+        tables.DrawEntryTemplate.filter(row => row.PoolId === poolId.value && row.Weight > 0).map(row => row.UnitId)
+    )
+    return tables.UnitTemplate.filter(row => ids.has(row.Id)).sort((a, b) => b.Star - a.Star)
+})
 const result = ref<HTMLDialogElement>()
 const lastCount = ref(DrawType.One)
 const cards = computed(() => {
@@ -53,13 +63,11 @@ const offers = computed(() => [price(DrawType.One), price(DrawType.Ten)])
 function summon(count: DrawType) {
     const offer = price(count)
     if (props.busy || !offer.canBuy) return
-    if (
-        offer.useAlternative &&
-        !window.confirm(
-            '召唤券不足, 是否消耗 ' + offer.total + ' ' + nameOf(offer.id) + ' 完成本次召唤? 剩余召唤券将保留.'
-        )
-    )
+    if (offer.useAlternative && pending.value !== count) {
+        pending.value = count
         return
+    }
+    pending.value = undefined
     lastCount.value = count
     result.value?.close()
     emit('dismiss')
@@ -70,15 +78,20 @@ function summon(count: DrawType) {
 
 <template>
   <OptionPanel v-model="poolId" title="召唤卡池" :options="current.pools" @update:model-value="special=0"/>
-  <div class="wallet">
-    <b v-for="id in [special || pool.CostItemId,pool.AlternativeCostItemId].filter(Boolean)" :key="id">
-      <DetailIcon :id="id" :size="30" :count="countOf(id)"/>
-    </b>
-  </div>
-  <h2>累计 {{ progress.total }}</h2>
+  <div class="pool-row"><b>累计 {{ progress.total }}</b><HelpButton :text="pool.Desc" title="召唤说明"/><button @click="isPreviewOpen=true">卡池预览</button></div>
+  <ChoicePanel v-if="isPreviewOpen" :title="pool.Name" @close="isPreviewOpen=false">
+    <div class="results">
+      <DetailIcon v-for="hero in poolUnits" :key="hero.Id" kind="units" :id="hero.Id">
+        <template #icon><HeroCard is-compact :id="hero.Id" :name="hero.Name" :star="hero.Star"/></template>
+      </DetailIcon>
+    </div>
+  </ChoicePanel>
+  <ChoicePanel v-if="pending" title="确认召唤" @close="pending=undefined">
+    <p>召唤券不足, 消耗 {{ price(pending).total }} {{ nameOf(price(pending).id) }} 召唤 {{ pending }} 次? 剩余召唤券将保留.</p>
+    <button class="gold" @click="summon(pending)">确认召唤</button>
+  </ChoicePanel>
   <label>四星保底 <progress :value="progress.four" :max="pool.FourStarGuarantee"/> {{ progress.four }}/{{ pool.FourStarGuarantee }}</label>
   <label>五星保底 <progress :value="progress.five" :max="pool.FiveStarGuarantee"/> {{ progress.five }}/{{ pool.FiveStarGuarantee }}</label>
-  <p>{{ pool.Desc }}</p>
   <OptionPanel v-model="special" title="召唤券类型" :options="[0,...tickets.map(ticket=>ticket.Id)].map(id=>({id,name:nameOf(id||pool.CostItemId)+' × '+countOf(id||pool.CostItemId)}))"/>
   <div class="offers">
     <div v-for="offer in offers" :key="offer.count" class="offer">
@@ -92,12 +105,11 @@ function summon(count: DrawType) {
     <template v-if="draw">
       <h2>召唤结果</h2>
       <div class="results">
-        <div v-for="(card,index) in cards" :key="index" class="hero-tile">
+        <div v-for="(card,index) in cards" :key="index" class="result-card">
           <DetailIcon :id="card.id" kind="units">
-          <template #icon><HeroCard :id="card.id" :name="card.unit.Name" :star="card.unit.Star">
-            <strong v-if="!card.duplicates">NEW</strong>
-            <span v-else>重复 +1 · 共 {{ card.duplicates }}</span>
-          </HeroCard></template>
+          <template #icon><HeroCard is-compact :id="card.id" :name="card.unit.Name" :star="card.unit.Star"/>
+            <span class="badge" :class="{fresh:!card.duplicates}">{{ card.duplicates?'重复':'新' }}</span>
+          </template>
           </DetailIcon>
         </div>
       </div>
@@ -114,23 +126,24 @@ function summon(count: DrawType) {
 </template>
 
 <style scoped>
-.wallet,.offers,label { display:flex; align-items:center; gap:8px; margin:12px 0; font-size:14px }
-.wallet { flex-wrap:wrap; background:#57331e; color:#ffefbd; padding:12px; border-radius:12px; justify-content:space-around }
+.offers,label { display:flex; align-items:center; gap:8px; margin:12px 0; font-size:14px }
 progress { min-width:0; flex:1; accent-color:#9651b5 }
 label+label progress { accent-color:#e19518 }
 .offer { flex:1; display:grid; justify-items:center; gap:6px; font-size:13px }
 .offer>button:last-child { width:100% }
 .offers { align-items:end; flex-wrap:wrap }
-.results :deep(.inspect) { white-space:normal; width:100%; padding:0 }
+.results :deep(.inspect) { padding:2px; width:100% }
 dialog { background:radial-gradient(#fff6db,#f5d69b); color:#57341c; width:min(610px,94vw); border:5px solid #763a1e; border-radius:20px; text-align:center; padding:14px }
 dialog::backdrop { background:#182424d9 }
 .results { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; max-height:52svh; overflow:auto; padding:4px }
-.results>div:only-child { grid-column:1/-1; width:140px; justify-self:center }
-strong { color:#a33814; letter-spacing:1px }
+.results>div:only-child { grid-column:1/-1; width:80px; justify-self:center }
+.pool-row { display:flex; align-items:center; justify-content:space-between; margin:8px 0 }
+.pool-row button { padding:6px 12px; font-size:14px }
+.badge { position:absolute; bottom:3px; background:#553621; color:white; padding:1px 5px; border-radius:5px; font-size:12px }
+.fresh { background:#b63218 }
 @media(max-width:520px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-height:740px) {
-  .wallet,.offers,label,h2,p { margin:5px 0 }
-  .wallet { padding:5px }
+  .offers,label,h2,p { margin:5px 0 }
   p { font-size:13px }
 }
 </style>

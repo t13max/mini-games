@@ -38,5 +38,13 @@ export function combatCommand(args: string[], tables?: CombatTables) {
         return JSON.stringify(compactReport(result, PlayerManager.inst().getGameOverview()?.name), null, 2)
     if (detail === '--json') return JSON.stringify(result, null, 2)
 
-    return write(result.Report, mode, tables, result, describeEquipment(request, tables))
+    return write(
+        result.Report,
+        mode,
+        tables,
+        result,
+        describeEquipment(request, tables)
+            .filter(row => row.hasLoadout)
+            .map(row => row.label)
+    )
 }

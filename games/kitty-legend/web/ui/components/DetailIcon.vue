@@ -77,7 +77,7 @@ button.inspect { display:inline-flex; align-items:center; justify-content:center
 .tile :deep(img) { margin:0 }
 .tile .amount,.badge { position:absolute; bottom:2px; right:3px; padding:1px 4px; background:#402715; color:#fff6ce; border-radius:5px; font:bold 12px/16px Arial,sans-serif }
 .worn { filter:grayscale(1); opacity:.72 }
-.badge { left:3px; text-align:center }
+.badge { left:3px; top:2px; bottom:auto; text-align:center }
 .detail { display:flex; align-items:center; gap:14px; padding:10px 4px; line-height:1.7; overflow-wrap:anywhere; font-size:14px }
 .use { display:block; margin:10px auto 0; padding:8px 36px }
 </style>

@@ -17,13 +17,22 @@ const DungeonPanel = defineAsyncComponent(() => import('../dungeon/DungeonPanel.
 defineEmits<{menu: []; settings: []}>()
 const props = defineProps<{game: ReturnType<typeof useSaveSelection>; current: GameOverview}>()
 const {busy, draw, notice, message, applyOperationAsync} = props.game
-const TABS = ['角色', '装备', '召唤', '布阵', '合成', '商店', '背包', '副本'] as const
-const tab = ref<(typeof TABS)[number] | '主城'>('主城')
+const TABS = ['主城', '角色', '装备', '召唤', '布阵', '合成', '商店', '背包', '副本'] as const
+const tab = ref<(typeof TABS)[number]>('主城')
 const battleDungeon = ref<DungeonTemplate>()
 
 const hasSeenSwitchHint = ref(false)
 const resourceClicks = ref(0)
 const isGmOpen = ref(false)
+function handleResources() {
+    if (resourceClicks.value < 5) {
+        resourceClicks.value++
+        if (resourceClicks.value === 5) notice.value = 'Gm 已解锁, 再次点击资源栏打开'
+        return
+    }
+    clear()
+    isGmOpen.value = true
+}
 const {gmOutput, executeGmAsync} = props.game
 const workshop = ref<HTMLElement>()
 async function signInAsync() {
@@ -59,19 +68,17 @@ function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
   <div class="city" :aria-busy="busy">
     <header>
       <button :disabled="busy" @click="$emit('menu')">主菜单</button>
-    <button class="status" aria-label="资源栏" @click="resourceClicks++">
+    <button class="status" aria-label="资源栏" :disabled="busy" @click="handleResources">
       <span class="identity"><b>{{ current.name }}</b>第 {{ current.day }} 天 · 战力 {{ current.power }}</span>
-      <span>体力 {{ current.stamina }}</span>
+      <span aria-label="体力"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffce36" stroke="#ffef9a" stroke-linejoin="round" d="M14 2 4 14h7l-2 8 11-13h-8z"/></svg>{{ current.stamina }}</span>
       <span v-for="id in [10001,10015]" :key="id" :aria-label="id === 10001 ? '金币' : '钻石'"><ItemIcon :id="id"/>{{ formatAmount(current.items.find(row=>row.id===id)?.count ?? 0) }}</span>
     </button>
       <div class="tools">
-        <button v-if="resourceClicks>=5" :disabled="busy" @click="clear();isGmOpen=true">Gm</button>
         <button :disabled="busy" @click="$emit('settings')">设置</button>
       </div>
     </header>
     <ChoicePanel v-if="isGmOpen" title="Gm" @close="isGmOpen=false">
       <GmPanel is-expanded :busy="busy" :output="gmOutput" @execute="executeGmAsync"/>
-      <p v-if="message" role="alert">{{ message }}</p>
     </ChoicePanel>
     <article v-if="tab === '主城'" class="home">
       <div class="daily">
@@ -90,19 +97,16 @@ function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
       <button class="gold" :disabled="busy" @click="open('副本')">出发冒险</button>
     </article>
     <article v-else ref="workshop" class="workshop">
-      <div class="heading">
-        <button :disabled="busy" @click="open('主城')">返回主城</button>
-        <strong>{{ battleDungeon ? '战前布阵' : tab }}</strong>
-        <button v-if="battleDungeon" :disabled="busy" @click="open('副本')">返回关卡</button>
-      </div>
+
       <DungeonPanel v-if="tab === '副本' || battleDungeon" v-show="tab === '副本'" :current="current"
         @sync="game.current.value = $event" @loading="busy = $event" @formation="open('布阵', $event)" />
       <InventoryPanel v-if="tab === '背包'" :busy="busy" :current="current" @change="applyOperationAsync" />
       <RosterPanel v-else-if="tab !== '副本'" :has-seen-switch-hint="hasSeenSwitchHint" @hint-shown="hasSeenSwitchHint=true" :current="current" :tab="tab" :battle-dungeon="battleDungeon" :busy="busy" :draw="draw" @dismiss="draw = undefined"
         @clear="clear" @shop="applyOperationAsync" @inventory="applyOperationAsync" @roster="battleDungeon ? saveFormationAsync($event) : applyOperationAsync($event)" />
     </article>
-    <nav v-if="!battleDungeon" aria-label="主城功能">
-      <button v-for="label in TABS" :key="label" :aria-pressed="tab === label" :class="{gold:tab===label}" :disabled="busy || tab===label" @click="open(label)">{{ label }}</button>
+    <nav aria-label="主城功能">
+      <button v-if="battleDungeon" :disabled="busy" @click="open('副本')">返回关卡</button>
+      <button v-for="label in battleDungeon ? [] : TABS" :key="label" :aria-pressed="tab === label" :class="{gold:tab===label}" :disabled="busy || tab===label" @click="open(label)">{{ label }}</button>
     </nav>
   </div>
 </template>
@@ -110,7 +114,7 @@ function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
 <style scoped>
 .city { width:min(680px,100%); height:100dvh; margin:auto; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:9px; padding:4px 6px max(6px,env(safe-area-inset-bottom)) }
 header,nav { border-radius:14px; padding:5px; gap:4px; width:100%; height:auto }
-header>button,nav button,.daily button,.heading button { flex:none; font-size:14px; padding:8px 6px }
+header>button,nav button,.daily button { flex:none; font-size:14px; padding:8px 6px }
 .tools { display:grid; gap:2px }
 .tools button { font-size:13px; padding:5px }
 .status { flex:1; min-width:0; display:flex; flex-wrap:wrap; justify-content:space-evenly; gap:2px 5px; align-items:center; box-shadow:none; text-shadow:none; background:#17322ded; color:#ffefc9; border:1px solid #e1b770; padding:4px; font-size:13px; font-weight:normal }
@@ -119,19 +123,18 @@ header>button,nav button,.daily button,.heading button { flex:none; font-size:14
 .identity b { color:#ffdc70; overflow:hidden; text-overflow:ellipsis }
 article { padding:10px 12px; border-width:5px; border-radius:16px; overflow:auto; overscroll-behavior:contain; min-width:0 }
 .home { text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px }
-.daily,.heading,.portraits { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.daily,.portraits { display:flex; align-items:center; justify-content:space-between; gap:6px }
 .daily { width:100% }
 .available { position:relative }
 .available::after { content:""; position:absolute; right:-4px; top:-4px; width:9px; height:9px; background:#dc3c25; border:1px solid #fff1c0; border-radius:50% }
 .home h2 { margin:auto 0 0 }
 .home p { font-weight:bold; color:#855024; margin:8px 0 }
 .home .gold { flex:none; width:min(80%,300px); margin-bottom:auto }
-.heading { font-size:18px; margin-bottom:8px }
-.heading strong { margin:auto }
-.heading:not(:has(button+strong+button))::after { content:""; width:72px }
 .portraits { justify-content:center; flex-wrap:wrap }
-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) }
 nav button { min-height:40px }
+nav button:first-child { grid-row:span 2; height:100% }
+nav:has(:only-child) { grid-template-columns:1fr }
 nav button[aria-pressed=true] { opacity:1; filter:none }
 @media(max-width:370px) {
   header>button,.status { font-size:12px; padding-inline:3px }
@@ -139,7 +142,7 @@ nav button[aria-pressed=true] { opacity:1; filter:none }
 }
 @media(max-height:730px) {
   .city { gap:6px }
-  nav button,.heading button { min-height:34px; padding-block:5px }
+  nav button { min-height:34px; padding-block:5px }
   article { padding-block:6px }
 }
 </style>

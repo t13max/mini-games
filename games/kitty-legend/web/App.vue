@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {provideIcons} from './ui/components/useIcon.ts'
 import {useMusic} from './render/Music.ts'
 import {GameBootstrap} from '../gameplay/GameBootstrap.ts'
 import {computed, defineAsyncComponent, onMounted, onUnmounted, ref} from 'vue'
@@ -31,6 +32,7 @@ const showMods = ref(false)
 const restoring = ref(true)
 const restoreError = ref('')
 const game = useSaveSelection()
+provideIcons()
 const {current, busy, message, notice, recent, newName} = game
 const isLocked = computed(() => busy.value || restoring.value)
 

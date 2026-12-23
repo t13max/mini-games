@@ -94,6 +94,7 @@ export class DungeonManager extends ServiceBase {
                 const unit = TemplateManager.inst().get(UnitTemplate, monster.UnitId)!
                 return {
                     id,
+                    unitId: unit.Id,
                     name: unit.Name,
                     level: this.getMonsterLevel(monster.Level, row.EnemyLevelRate),
                     stage: monster.Stage

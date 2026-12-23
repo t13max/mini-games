@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import HelpButton from '../components/HelpButton.vue'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import PagedPanel from '../components/PagedPanel.vue'
 import ChoicePanel from '../components/ChoicePanel.vue'
@@ -34,6 +35,7 @@ const part = ref(0)
 const suit = ref(0)
 const selected = ref<number>()
 const isBrowsing = computed(() => unitId.value === undefined)
+const isEnhancing = ref(false)
 const isPicking = ref(false)
 const suits = [{id: 0, name: '全部套装'}, ...tables.SuitTemplate.map(row => ({id: row.Id, name: row.Name}))]
 const worn = computed(() => props.current.accessories.filter(row => row.owner === unitId.value))
@@ -41,14 +43,12 @@ const slots = computed(() => [
     ...PARTS.slice(1, ACCESSORY).map((name, index) => {
         const part = index + 1
         const item = props.current.equipment.find(row => row.owner === unitId.value && row.slot === part)
-        const quality = item && tables.EquipTemplate.find(row => row.Id === item.templateId)!.Quality
-        return {name, part, item, quality}
+        return {name, part, item}
     }),
     ...[0, 1].map(index => ({
         name: '饰品 ' + (index + 1),
         part: ACCESSORY,
-        item: worn.value[index],
-        quality: undefined
+        item: worn.value[index]
     }))
 ])
 const items = computed(() =>
@@ -64,7 +64,7 @@ const items = computed(() =>
 const preview = computed(() => items.value.find(row => row.id === selected.value) ?? items.value[0])
 const enhancement = computed(() => {
     const item = preview.value
-    if (isBrowsing.value && item && 'slot' in item && item.cost) {
+    if (isEnhancing.value && item && 'slot' in item && item.cost) {
         return EquipmentManager.inst().previewEnhancement(item.id)
     }
 })
@@ -85,6 +85,7 @@ function remove(slot: number) {
     change(() => EquipmentManager.inst().unequip({slot, unitId: unitId.value!}))
 }
 function enhance(equipId: number) {
+    isEnhancing.value = false
     change(() => EquipmentManager.inst().enhance({equipId}))
 }
 function toggleAccessory(accessoryId: number, isWorn: boolean) {
@@ -100,7 +101,6 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
     </div>
     <div v-if="!isBrowsing" class="slots">
       <button v-for="slot in slots" :key="slot.name" class="hero-tile"
-        :class="slot.quality ? 'rank-'+slot.quality : undefined"
         :aria-label="slot.name" :title="slot.item?.name" @click="open(slot)">
         <template v-if="slot.item">
           <ItemIcon :kind="slot.part===ACCESSORY?'accessories':'equipment'" :id="slot.item.templateId" :size="44"/>
@@ -114,33 +114,38 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
     <component v-if="isBrowsing || isPicking" :is="isPicking ? ChoicePanel : 'div'" :title="isPicking ? '选择'+PARTS[part] : undefined" @close="isPicking=false">
       <div v-if="preview" class="gear">
         <b><ItemIcon :kind="'slot' in preview?'equipment':'accessories'" :id="preview.templateId" :size="42"/>{{ preview.name }}{{ 'level' in preview ? ' +'+preview.level : '' }}</b>
-        <p>{{ 'attrs' in preview ? preview.attrs.join(' · ') : preview.desc }}</p>
-        <p v-if="preview.owner && preview.owner!==unitId">{{ current.units.find(hero=>hero.id===preview?.owner)?.name }} 已穿戴</p>
+        <p class="attributes">{{ 'attrs' in preview ? preview.attrs.join(' · ') : preview.desc }}</p>
+        <small v-if="preview.owner && preview.owner!==unitId">佩戴者 {{ current.units.find(hero=>hero.id===preview?.owner)?.name }}</small>
         <div v-if="isPicking && (!preview.owner || preview.owner===unitId) && 'slot' in preview" class="row">
           <button v-if="preview.owner" @click="remove(preview.slot)">卸下</button>
           <button v-else @click="wear(preview.id)">{{ slots[preview.slot-1]?.item ? '替换' : '穿戴' }}</button>
         </div>
         <div v-if="isBrowsing && 'slot' in preview" class="row">
-          <small>+{{ preview.level }}{{ preview.cost ? ' → +'+(preview.level+1) : '' }}</small>
-          <template v-if="preview.cost">
+          <button v-if="preview.cost" @click="isEnhancing=true">强化</button>
+          <small v-else>已满级</small>
+          <ChoicePanel v-if="isEnhancing" title="装备强化" @close="isEnhancing=false">
+            <b>{{ preview.name }} +{{ preview.level }} → +{{ preview.level+1 }}</b>
+            <p>{{ enhancement }}</p>
             <small><DetailIcon :id="enhanceCost(preview.level).CoinItemId" :required="enhanceCost(preview.level).CoinCount" :count="countOf(enhanceCost(preview.level).CoinItemId)"/>
             <DetailIcon :id="enhanceCost(preview.level).MaterialItemId" :required="enhanceCost(preview.level).MaterialCount" :count="countOf(enhanceCost(preview.level).MaterialItemId)"/></small>
-            <button @click="enhance(preview.id)">强化</button>
-          </template>
-          <small v-else>已满级</small>
+            <div><button class="gold" :disabled="busy" @click="enhance(preview.id)">确认强化</button></div>
+          </ChoicePanel>
         </div>
-        <p v-if="enhancement">{{ enhancement }}</p>
-        <button v-if="isPicking && !('slot' in preview) && (!preview.owner || preview.owner===unitId)" @click="toggleAccessory(preview.id,!!preview.owner)">{{ preview.owner ? '卸下饰品' : '佩戴' }}</button>
+        <button class="wear-accessory" v-if="isPicking && !('slot' in preview) && (!preview.owner || preview.owner===unitId)" @click="toggleAccessory(preview.id,!!preview.owner)">{{ preview.owner ? '卸下饰品' : '佩戴' }}</button>
       </div>
       <div class="filters">
+        <HelpButton title="装备说明" text="点击图标查看属性. 在角色页穿戴或卸下装备, 在装备页查看强化消耗和属性变化."/>
         <OptionPanel v-if="!isPicking" v-model="part" title="按部位筛选" :options="PARTS.map((name,id)=>({id,name}))" @update:model-value="suit=0"/>
         <OptionPanel v-if="part!==ACCESSORY" v-model="suit" title="按套装筛选" :options="suits"/>
       </div>
       <PagedPanel v-if="items.length" :key="part+'-'+suit" :items="items" :size="8" :initial-index="items.findIndex(row=>row.id===preview?.id)" @turn="selected=$event.id" v-slot="{rows}">
       <div class="hero-grid">
-        <button v-for="row in rows" :key="row.id" class="hero-tile" :class="{occupied:row.owner}" :aria-label="row.name" :aria-pressed="preview?.id===row.id" @click="selected=row.id">
-          <ItemIcon :kind="'slot' in row?'equipment':'accessories'" :id="row.templateId" :size="46"/>
-          <small>{{ 'level' in row ? '+'+row.level : '' }} {{ row.owner?'已穿戴':'' }}</small>
+        <button v-for="row in rows" :key="row.id" class="hero-tile" :aria-label="row.name" :aria-pressed="preview?.id===row.id" @click="selected=row.id">
+          <span class="gear-icon">
+            <ItemIcon :kind="'slot' in row?'equipment':'accessories'" :id="row.templateId" :size="50"/>
+            <small v-if="row.owner" class="worn">已穿戴</small>
+            <small v-if="'level' in row" class="enhance">+{{ row.level }}</small>
+          </span>
         </button>
       </div>
       </PagedPanel>
@@ -151,22 +156,23 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
 <style scoped>
 .slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
 .hero-tile { display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 1px; overflow-wrap:anywhere }
-.hero-tile.occupied { filter:grayscale(1); opacity:.62 }
-.slots .hero-tile { position:relative; justify-self:center; justify-content:center; width:min(100%,72px); aspect-ratio:1; padding:0 }
-.slots .hero-tile :deep(img) { width:84%; height:84%; margin:0 }
-.slots .rank-2 { border-color:#437162 }
-.slots .rank-3 { border-color:#1d639f }
-.slots .rank-4 { border-color:#8744a4 }
-.slots .rank-5,.slots .rank-6 { border-color:#ac5410 }
+.gear-icon { position:relative; display:inline-flex }
+.gear-icon :deep(img) { margin:0 }
+.worn { position:absolute; left:0; top:0; background:#245540; color:white; border-radius:4px; padding:0 4px }
+.slots .hero-tile { position:relative; justify-self:center; justify-content:center; width:48px; height:48px; padding:0; border:0; box-shadow:none; background:none }
+.slots .hero-tile :deep(img) { width:100%; height:100%; margin:0 }
 .empty { width:64%; color:#817b71; opacity:.62 }
 .enhance { position:absolute; bottom:2px; right:2px; padding:0 4px; border-radius:5px; background:#291907ed; color:#fff; font:bold 11px/15px Arial,sans-serif }
 .filters { display:flex; gap:8px; margin-top:10px }
 .filters :deep(.trigger) { flex:1; min-width:0 }
-.gear { background:#fff7df; border:1px solid #bc8b52; border-radius:12px; padding:10px; min-height:110px }
+.gear { background:#fff7df; border:1px solid #bc8b52; border-radius:12px; padding:10px; height:156px; overflow:auto; display:grid; grid-template-rows:auto minmax(0,1fr) auto; position:relative }
 fieldset { min-width:0; margin:0; padding:0; border:0 }
 .hero-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin:5px 0 }
 .hero-grid button { padding:3px 0; font-size:12px }
 .hero-grid small { font-size:11px; margin:0 }
+.attributes { overflow:auto }
+.gear>.row,.gear>.wear-accessory { position:absolute; top:5px; right:8px }
+.gear>b { padding-right:68px }
 .gear b { display:flex; align-items:center; gap:5px }
 button { flex:none; padding:7px 10px; font-size:13px }
 .row { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin:8px 0 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import HelpButton from '../components/HelpButton.vue'
 import PagedPanel from '../components/PagedPanel.vue'
 import {ref} from 'vue'
 import {InventoryManager} from '../../../gameplay/inventory/InventoryManager.ts'
@@ -18,6 +19,7 @@ function useItem(itemId: number) {
 </script>
 <template>
   <div class="categories">
+      <HelpButton title="背包说明" text="点击图标查看详情. 可使用的道具会显示使用按钮, 装备和饰品可在角色页穿戴."/>
     <button v-for="(name,key) in CATEGORIES" :key="key" :aria-pressed="category===key" :class="{gold:category===key}" @click="category=key">{{ name }} · {{ current[key].length }}</button>
   </div>
   <p v-if="!current[category].length">暂无{{ CATEGORIES[category] }}</p>
@@ -39,8 +41,8 @@ function useItem(itemId: number) {
 </template>
 <style scoped>
 .categories { display:flex; gap:5px; margin-bottom:10px }
-.categories button { font-size:13px; padding:8px 0 }
+.categories>button:not(.help) { font-size:13px; padding:8px 0 }
 .bag { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(72px,calc((100% - 18px) / 4)),1fr)); justify-items:center; gap:6px }
 .bag :deep(.inspect.tile) { width:min(100%,80px); height:auto; aspect-ratio:1 }
-.level { position:absolute; top:2px; right:3px; font:bold 12px Arial,sans-serif; color:#ffe29a; background:#402715; padding:2px 4px; border-radius:5px }
+.level { position:absolute; bottom:2px; right:3px; font:bold 12px Arial,sans-serif; color:#ffe29a; background:#402715; padding:2px 4px; border-radius:5px }
 </style>

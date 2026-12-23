@@ -52,7 +52,7 @@ function grantItem(itemId: number, count: number) {
     <details>
       <summary>GM 养成测试</summary>
       <p>以下操作直接修改当前存档。</p>
-      <select v-model="templateId" aria-label="角色模板"><option v-for="row in tables.UnitTemplate.filter(row => row.Id !== 9001)" :key="row.Id" :value="row.Id">{{ row.Name }}</option></select>
+      <select v-model="templateId" aria-label="角色模板"><option v-for="row in UnitManager.inst().getPlayerTemplates()" :key="row.Id" :value="row.Id">{{ row.Name }}</option></select>
       <button @click="create(templateId)">创建角色</button>
       <select v-model="selected" aria-label="目标角色">
         <option v-for="hero in current.units" :key="hero.id" :value="hero.id">{{ hero.name }} #{{ hero.id }}</option>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import HelpButton from '../components/HelpButton.vue'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
 import {PromotionManager} from '../../../gameplay/promotion/PromotionManager.ts'
@@ -28,6 +29,15 @@ function choice(unit: GameOverview['units'][number], index: number) {
     if (unit.level < recipe.value!.RequiredLevel) return {canSelect: false, label: ''}
     return {canSelect: true, label: unit.id === materials.value[index] ? '取消选择' : '选择'}
 }
+const heroes = computed(() =>
+    props.current.units
+        .map(unit => ({
+            ...unit,
+            ...choice(unit, active.value),
+            isMatch: unit.templateId === recipe.value!.CostUnitIds[active.value]
+        }))
+        .sort((a, b) => Number(b.isMatch) - Number(a.isMatch))
+)
 const slots = computed(
     () =>
         recipe.value?.CostUnitIds.map((id, index) => {
@@ -69,6 +79,7 @@ function compose() {
 <template>
   <div v-if="recipe">
 
+    <HelpButton title="合成说明" text="点击目标切换配方. 选择材料后, 匹配的英雄排在前面. 合成消耗所选英雄及其重复数量, 保留装备与饰品."/>
     <h2>合成目标</h2>
     <button class="target" aria-label="选择合成目标" aria-haspopup="dialog" @click="isChoosing=true">
       <HeroCard is-compact can-switch :id="recipe.ResultUnitId" :size="76" :name="template(recipe.ResultUnitId).Name" :star="template(recipe.ResultUnitId).Star"/>
@@ -90,21 +101,24 @@ function compose() {
       </button>
     </div>
     <h2>持有英雄</h2>
-    <div class="hero-grid" v-if="slots[active]!.choices.length">
-      <button class="hero-tile" v-for="hero in slots[active]!.choices" :key="hero.id" :disabled="!hero.canSelect"
+    <div class="hero-grid" v-if="heroes.length">
+      <button class="hero-tile" v-for="hero in heroes" :key="hero.id" :disabled="!hero.isMatch || !hero.canSelect"
         :aria-pressed="materials[active]===hero.id" @click="materials[active]=materials[active]===hero.id ? 0 : hero.id">
         <HeroCard is-compact :is-level-short="hero.level<recipe.RequiredLevel" :is-star-short="hero.star<recipe.RequiredQuality" :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
-          <span>重复 {{ hero.duplicates }}</span>
-          <span v-if="hero.label">{{ hero.label }}</span>
+          <span v-if="hero.isMatch && hero.label">{{ hero.label }}</span>
         </HeroCard>
       </button>
     </div>
-    <p v-else>尚未获得这名英雄</p>
+    <p v-else>尚未获得英雄</p>
     <div class="actions"><button @click="fill">一键选择</button><button :disabled="!selected || selected!==slots.length" @click="compose">确认合成</button></div>
   </div>
   <p v-else>暂无合成配方</p>
 </template>
 <style scoped>
+.hero-grid { grid-template-columns:repeat(4,minmax(0,1fr)); align-content:start; gap:4px }
+.hero-grid .hero-tile { padding:5px 0; align-self:start }
+.hero-grid :deep(.portrait) { max-width:16vw }
+.help { float:right }
 h2 { font-size:16px; margin:6px 0 }
 .pending :deep(.portrait), .hero-tile:disabled :deep(.portrait) { filter:grayscale(1) brightness(.72) }
 button.hero-tile:disabled { filter:none; opacity:1 }

@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import {dungeonName, firstEmptyTeam} from './dungeonDisplay.ts'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
-import ChoicePanel from '../components/ChoicePanel.vue'
+import {TowerNodeType} from '../../../gameplay/defines/Enums.ts'
+import HelpButton from '../components/HelpButton.vue'
 import OptionPanel from '../components/OptionPanel.vue'
 import {PlayerManager, type GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import {DungeonManager} from '../../../gameplay/dungeon/DungeonManager.ts'
@@ -65,12 +67,6 @@ const replay = shallowRef<BattleInfo>()
 const challenge = shallowRef<ReturnType<DungeonManager['describeChallenge']>>()
 const error = ref('')
 const loading = ref(false)
-const labels: Record<string, string> = {coin: '金币', exp: '经验', material: '材料', equip: '装备', accessory: '饰品'}
-
-function typeName(value: number) {
-    const desc = tables.DungeonTemplate.find(row => row.Type === value)!.Desc
-    return value === 100 ? '主线塔' : (labels[desc.split(' ')[0]!] ?? '副本')
-}
 
 const lockReason = computed(() => {
     const row = dungeon.value
@@ -79,15 +75,19 @@ const lockReason = computed(() => {
     if (row.Level > (progress.value?.UnlockedLevel ?? 1)) return '需先通关上一层'
     return ''
 })
-function teamNames(index: number) {
-    const team = props.current.teams.find(row => row.type === type.value && row.index === index)
-    return (
-        team &&
-        Object.values(team.positions)
-            .map(id => props.current.units.find(unit => unit.id === id)?.name)
-            .join(' / ')
-    )
-}
+const isBattle = computed(() => !node.value || node.value.Type === TowerNodeType.Battle)
+const firstReward = computed(() =>
+    node.value
+        ? tower.value.FirstClearedNodeIds.includes(node.value.Id)
+            ? 0
+            : node.value.FirstClearRewardId
+        : best.value === undefined
+          ? dungeon.value?.FirstClearRewardId
+          : 0
+)
+const missingTeam = computed(() =>
+    dungeon.value && isBattle.value ? firstEmptyTeam(props.current.teams, dungeon.value) : undefined
+)
 
 function selectLevel() {
     const route = tables.TowerNodeTemplate.find(row => row.Id === tower.value.NodeIds[0])
@@ -167,6 +167,15 @@ async function fightAsync(dungeonId: number, nodeId?: number) {
     )
 }
 
+watch(
+    [id, selected, isBattle, () => !!result.value],
+    async () => {
+        if (result.value || !isBattle.value || (type.value === 100 && !selected.value)) return
+        await previewAsync()
+    },
+    {immediate: true}
+)
+
 async function previewAsync() {
     const dungeonId = id.value
     if (!dungeonId || loading.value) return
@@ -191,48 +200,47 @@ async function previewAsync() {
 <template>
   <div v-if="dungeon" role="region" aria-label="副本敌阵">
     <template v-if="!result">
-      <OptionPanel v-model="type" title="副本玩法" :disabled="loading" :options="types.map(id=>({id,name:typeName(id)+' · 玩法 '+id}))"/>
+      <div class="selectors">
+        <OptionPanel v-model="type" title="副本玩法" :disabled="loading" :options="types.map(id=>({id,name:dungeonName(id,tables.DungeonTemplate)}))"/>
+        <b v-if="type===100">{{ finished ? '主线已通关' : '第 ' + tower.Level + ' 层' }}</b>
+        <OptionPanel v-else v-model="id" title="副本关卡" :disabled="loading" :options="levels.map(row=>({id:row.Id,name:'第 '+row.Level+' 层'}))"/>
+        <HelpButton title="副本说明" text="选择路线或关卡后会保存敌阵, 不消耗体力. 普通副本挑战失败也会扣除体力. 通关后可扫荡, 扫荡只发放普通奖励."/>
+      </div>
       <div v-if="type === 100" class="routes">
-        <b>{{ finished ? '主线已通关' : '主线第 ' + tower.Level + ' 层' }}</b>
         <button v-if="!finished && !tower.NodeIds.length" class="gold" :disabled="loading" @click="generateAsync()">生成当前路线</button>
         <button v-for="(route, i) in tower.NodeIds" :key="route" :disabled="loading" :aria-pressed="node?.Id === route"
           @click="id = tables.TowerNodeTemplate.find(row => row.Id === route)?.DungeonId">路线 {{ i + 1 }}</button>
       </div>
-      <p v-if="type === 100 && !finished && !tower.NodeIds.length">生成路线后, 选择一条路线查看敌阵和奖励. 出战前可在布阵中查看队伍.</p>
       <template v-if="type !== 100 || selected">
-        <OptionPanel v-if="type!==100" v-model="id" title="副本关卡" :disabled="loading" :options="levels.map(row=>({id:row.Id,name:'第 '+row.Level+' 层'}))"/>
-        <div class="summary">{{ dungeon.BattleCount }} 场 · 每队最多 {{ dungeon.FormationLimit }} 人 · 挑战消耗 {{ dungeon.StaminaCost }} 体力</div>
-        <p v-if="node?.RewardId || dungeon.RewardId">通关奖励　<RewardLabel :id="node?.RewardId ?? dungeon.RewardId"/></p>
-        <p v-if="(node?.FirstClearRewardId || dungeon.FirstClearRewardId) && (node ? !tower.FirstClearedNodeIds.includes(node.Id) : best === undefined)">
-          首次通关　<RewardLabel :id="node?.FirstClearRewardId ?? dungeon.FirstClearRewardId"/>
-        </p>
-        <p v-if="best !== undefined">通关 {{ progress?.ClearCountMap[dungeon.Id] }} 次 · 最快 {{ best.toFixed(2) }} 秒</p>
-        <div v-for="index in dungeon.BattleCount" :key="index" class="team">
-          <b>第 {{ index }} 队</b>
-          <span>{{ teamNames(index) || '尚未布阵' }}</span>
+        <div class="rewards">
+          <b>通关奖励</b>
+          <RewardLabel v-if="node?.RewardId ?? dungeon.RewardId" :id="node?.RewardId ?? dungeon.RewardId"/>
+          <RewardLabel v-if="firstReward" :id="firstReward" is-first/>
         </div>
-        <button :disabled="loading" @click="emit('formation', dungeon)">战前布阵</button>
-        <div class="routes">
-          <button v-if="node" class="gold" :disabled="loading" @click="fightAsync(dungeon.Id, node.Id)">挑战主线</button>
-          <button v-else :disabled="loading || !!lockReason"
-            @click="fightAsync(dungeon.Id)">挑战副本</button>
-          <strong v-if="lockReason">{{ lockReason }}</strong>
-          <template v-if="best !== undefined && !node">
-            <input v-model.number="count" type="number" min="1" aria-label="扫荡次数">
-            <button :disabled="loading || !Number.isInteger(count) || count < 1" @click="sweepAsync(dungeon.Id)">扫荡 · {{ count * dungeon.StaminaCost }} 体力</button>
-          </template>
-        </div>
-        <button :disabled="loading || (!!node && !selected)" @click="previewAsync">预览固定敌阵</button>
-        <small>首次预览会保存敌阵，不消耗体力。</small>
-        <ChoicePanel v-if="challenge" title="固定敌阵" @close="challenge=undefined">
-          <div v-for="row in challenge" :key="row.index" class="enemy">
-            <b>第 {{ row.index }} 场 · {{ row.theme }}</b>
-            <small>编组 #{{ row.groupId }} · 等级 {{ row.rate }}%</small>
-            <div class="monster" v-for="(monster, index) in row.monsters" :key="index">
-              <span>{{ monster.name }}</span><span>Lv.{{ monster.level }}</span>
-            </div>
+        <div v-for="row in challenge" :key="row.index" class="enemy">
+          <b>敌阵 {{ row.index }} · {{ row.theme }}</b>
+          <div class="faces">
+            <DetailIcon v-for="(monster,index) in row.monsters" :key="index" kind="units" :id="monster.unitId" :size="40">
+              <template #label><small>Lv.{{ monster.level }}</small></template>
+              第 {{ row.index }} 场 · Lv.{{ monster.level }}
+            </DetailIcon>
           </div>
-        </ChoicePanel>
+        </div>
+        <p v-if="best !== undefined">通关 {{ progress?.ClearCountMap[dungeon.Id] }} 次 · 最快 {{ best.toFixed(2) }} 秒</p>
+        <p v-if="isBattle">{{ dungeon.BattleCount }} 场 · 每队最多 {{ dungeon.FormationLimit }} 人 {{ missingTeam ? ' · 第 '+missingTeam+' 队未布阵':'' }}</p>
+        <p v-if="lockReason">{{ lockReason }}</p>
+        <div class="routes">
+          <button v-if="isBattle" :disabled="loading" @click="emit('formation',dungeon)">布阵</button>
+          <button class="gold" :disabled="loading || !!lockReason" @click="missingTeam ? emit('formation',dungeon) : fightAsync(dungeon.Id,node?.Id)">
+            {{ isBattle ? '开始挑战 · '+(node?0:dungeon.StaminaCost)+' 体力':'领取奖励' }}
+          </button>
+        </div>
+        <div v-if="!node" class="routes">
+          <input v-model.number="count" type="number" min="1" aria-label="扫荡次数" :disabled="loading || best===undefined">
+          <button :disabled="loading || best===undefined || !!lockReason || !Number.isSafeInteger(count) || count<1" @click="sweepAsync(dungeon.Id)">
+            扫荡 · {{ best===undefined?'通关后解锁':count*dungeon.StaminaCost+' 体力' }}
+          </button>
+        </div>
       </template>
       <TipsPanel is-single-line :message="error"/>
     </template>
@@ -255,15 +263,16 @@ async function previewAsync() {
 .routes b { font-size:14px }
 .routes button { width:auto; min-width:66px }
 .routes input { width:55px; padding:8px; border:1px solid #bc8b52; border-radius:7px }
-.team { display:flex; gap:12px; font-size:14px; margin:5px 0; line-height:1.6 }
-.team b { flex:none }
+.selectors { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; text-align:center; align-items:center }
+.rewards,.faces { display:flex; align-items:center; white-space:nowrap; overflow-x:auto; gap:5px; padding:10px 1px 4px; font-size:13px }
+.faces { justify-content:space-evenly; padding:4px 0 }
+.faces :deep(.inspect) { flex-direction:column; gap:3px }
+.faces small { margin:0; font-size:11px }
+.routes .gold { flex:1 }
 .enemy button { margin-top:8px }
 button:disabled { opacity:.55; cursor:default }
 button { width:100%; padding:7px; font-size:14px }
-.summary { padding:10px; border-radius:9px; background:#613821; color:#ffe1a1; font-size:14px }
-p,.monster { font-size:14px; line-height:1.6; margin:7px 0 }
+p { font-size:14px; line-height:1.6; margin:7px 0 }
 small { display:block; margin:6px 0; color:#744527 }
 .enemy { background:#fff6dc; border:1px solid #c39357; border-radius:10px; margin:10px 0; padding:10px }
-.monster { display:flex; justify-content:space-between; gap:6px; border-top:1px solid #e6c799; padding-top:4px }
-.monster span:last-child { flex:none }
 </style>

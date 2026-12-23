@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import HelpButton from '../components/HelpButton.vue'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
@@ -125,6 +126,7 @@ function convertDuplicate(unitId: number, convertCount: number) {
       </template>
       <p v-else>暂无角色, 可以前往召唤.</p>
       <div v-if="unit" class="sections">
+      <HelpButton title="角色说明" text="点击头像切换英雄. 在属性页查看技能, 装备页更换配装, 养成页升级或提升星级."/>
         <button v-for="name in SECTIONS" :aria-label="name==='装备' ? '角色装备' : name" :key="name" :aria-pressed="section===name" :class="{gold:section===name}" @click="section=name">{{ name }}</button>
       </div>
       <div v-if="unit && section==='属性'">

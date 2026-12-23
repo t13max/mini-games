@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import {onMounted, ref} from 'vue'
-defineProps<{title: string}>()
+defineProps<{title: string; requiresClose?: boolean}>()
 defineEmits<{close: []}>()
 const panel = ref<HTMLDialogElement>()
 onMounted(() => panel.value!.showModal())
 </script>
 <template>
-  <dialog ref="panel" :aria-label="title" @close="$emit('close')" @click.self="panel?.close()">
+  <dialog ref="panel" :aria-label="title" @close="$emit('close')" @cancel="requiresClose && $event.preventDefault()" @click.self="!requiresClose && panel?.close()">
     <div class="sheet">
       <div class="caption"><strong>{{ title }}</strong><button @click="panel?.close()">关闭</button></div>
       <slot/>

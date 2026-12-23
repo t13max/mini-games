@@ -49,13 +49,21 @@ export class UnitManager extends ServiceBase {
     }
 
     /**
+     * 玩家角色必须有初始星级的成长规则, 战斗专用召唤物不参与发放.
+     */
+    getPlayerTemplates() {
+        const tables = TemplateManager.inst().tables
+        const stars = new Set(tables.QualityRuleTemplate.map(row => row.Quality))
+        return tables.UnitTemplate.filter(row => stars.has(row.Star))
+    }
+
+    /**
      * 创建并持有单位实例.
      */
     create(req: CreateUnitReq) {
         const save = DataManager.inst().save
-        const tables = TemplateManager.inst().tables
-        if (!tables.UnitTemplate.some(row => row.Id === req.templateId))
-            return fail(ErrorCode.TemplateNotFound, '单位模板不存在')
+        if (!this.getPlayerTemplates().some(row => row.Id === req.templateId))
+            return fail(ErrorCode.TemplateNotFound, '该模板不可作为玩家角色')
         const start = save.NextInstanceId
         if (!Number.isInteger(req.count) || req.count < 1 || req.count + start > 0x7fffffff)
             return fail(ErrorCode.InvalidArgument, '创建数量无效')

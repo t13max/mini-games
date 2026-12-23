@@ -105,9 +105,11 @@ export class DrawManager extends ServiceBase {
                       ? 4
                       : 0
             const quality = Math.max(minimum, guarantee)
-            const candidates = entries.filter(
-                row => row.Quality >= quality && (progress.TotalCount >= pool.UniqueDrawCount || !owned.has(row.UnitId))
-            )
+            const eligible = entries.filter(row => row.Quality >= quality)
+            // 未拥有保护只在有符合保底星级的新英雄时生效.
+            const unowned =
+                progress.TotalCount < pool.UniqueDrawCount ? eligible.filter(row => !owned.has(row.UnitId)) : []
+            const candidates = unowned.length ? unowned : eligible
             if (!candidates.length) return fail(ErrorCode.InvalidState, '卡池缺少符合保底条件的角色')
             let weight = random.next(candidates.reduce((sum, row) => sum + row.Weight, 0))
             const selected = candidates.find(row => (weight -= row.Weight) < 0)!

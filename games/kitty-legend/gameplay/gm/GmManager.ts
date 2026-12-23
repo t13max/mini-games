@@ -353,7 +353,9 @@ export class GmManager extends ServiceBase {
     private grantAllData(save: SaveData, itemCount: number) {
         if (itemCount < 1) return fail(ErrorCode.InvalidArgument, '材料数量必须大于 0')
         const owned = new Set(Object.values(save.UnitMap).map(unit => unit.TemplateId))
-        const missing = TemplateManager.inst().tables.UnitTemplate.filter(row => !owned.has(row.Id))
+        const missing = UnitManager.inst()
+            .getPlayerTemplates()
+            .filter(row => !owned.has(row.Id))
         if (save.NextInstanceId + missing.length > 0x7fffffff)
             return fail(ErrorCode.InvalidArgument, '实例编号超出范围')
         for (const template of missing) UnitManager.inst().createData(template.Id)

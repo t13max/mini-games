@@ -1,9 +1,21 @@
+import {firstEmptyTeam, dungeonName} from '../web/ui/dungeon/dungeonDisplay.ts'
 import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {expect, it} from 'vitest'
 import {dungeonCommand} from '../cli/command/DungeonCommand.ts'
 import {DungeonManager, type DungeonTables} from '../gameplay/dungeon/DungeonManager.ts'
 import type {SaveData} from '../gameplay/data/Datas.ts'
 import {SaveManager} from '../gameplay/save/SaveManager.ts'
+
+it('战前布阵定位当前玩法首支空队, 忽略其他玩法和超出场次的队伍', () => {
+    const rows = getVanillaTables().DungeonTemplate
+    const dungeon = rows.find(row => row.Type === 1 && row.BattleCount === 2)!
+    expect(dungeonName(dungeon.Type, rows)).toBe('金币')
+    const first = {type: 1, index: 1, positions: {0: 1}}
+    const second = {type: 1, index: 2, positions: {4: 2}}
+    expect(firstEmptyTeam([], dungeon)).toBe(1)
+    expect(firstEmptyTeam([first, {...second, type: 2}, {...second, positions: {}}], dungeon)).toBe(2)
+    expect(firstEmptyTeam([first, second], dungeon)).toBeUndefined()
+})
 
 it('全部关卡固定敌阵的场次数和等级取整符合配置', () => {
     const save = SaveManager.inst().createNew('Cli', 42, 1)

@@ -8,7 +8,7 @@ import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {expect, it} from 'vitest'
 import type {SaveData} from '../gameplay/data/Datas.ts'
 import {AttrKey} from '../gameplay/combat/unit/attr/AttrKey.ts'
-import {prepareScenario, prepareTraining} from '../gameplay/combat/scenario/CombatScenario.ts'
+import {describeEquipment, prepareScenario, prepareTraining} from '../gameplay/combat/scenario/CombatScenario.ts'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {combatCommand} from '../cli/command/CombatCommand.ts'
 
@@ -125,6 +125,13 @@ it('穿戴后的网页试战与 CLI 使用相同强化值, 战报和随机种子
         ModeType: 1
     })
     expect(training.request.Units[1]).toMatchObject({TemplateId: 9001, Level: 1, Quality: 2, FactionId: 2})
+    const gear = describeEquipment(training.request, training.tables)
+    expect(gear[0]).toMatchObject({
+        unitId: training.request.Units[0]!.TemplateId,
+        equipment: [{id: slot().EquipMap[2]!.TemplateId, level: slot().EquipMap[2]!.Level}],
+        accessories: [10001]
+    })
+    expect(gear[1]).toMatchObject({unitId: 9001, equipment: [], accessories: []})
     const report = runCombat(training.request, training.tables)
     expect(report).toEqual(JSON.parse(combatCommand(['combat', 'saved', '1', '--json'])))
     const overview = PlayerManager.inst().getGameOverview()!

@@ -82,27 +82,33 @@ export function describeEquipment(
     },
     tables: CombatTables = getVanillaTables()
 ) {
-    return request.Units.flatMap(unit => {
-        if (!unit.Constellation && !unit.EquipPresetIds.length && !unit.AccessoryTemplateIds.length) return []
+    return request.Units.map(unit => {
         const name = tables.UnitTemplate.find(row => row.Id === unit.TemplateId)!.Name.split('·')[0]
+        const equipment = []
         const items = new Map<string, number>()
         for (const id of unit.EquipPresetIds) {
             const preset = tables.EquipPresetTemplate.find(row => row.Id === id)!
             const equip = tables.EquipTemplate.find(row => row.Id === preset.EquipId)!
+            equipment.push({id: equip.Id, level: preset.Level})
             const label = equip.SuitId ? tables.SuitTemplate.find(row => row.Id === equip.SuitId)!.Name : equip.Name
             items.set(label, (items.get(label) ?? 0) + 1)
         }
         const labels = [...items].map(([key, count]) => (count > 1 ? key + '×' + count : key))
         for (const id of unit.AccessoryTemplateIds)
             labels.push(tables.AccessoryTemplate.find(row => row.Id === id)!.Name)
-        return [
-            (unit.FactionId === CombatFactionIds.Player ? '我方 ' : '敌方 ') +
+        return {
+            hasLoadout: !!unit.Constellation || labels.length > 0,
+            unitId: unit.TemplateId,
+            equipment,
+            accessories: [...unit.AccessoryTemplateIds],
+            label:
+                (unit.FactionId === CombatFactionIds.Player ? '我方 ' : '敌方 ') +
                 name +
                 ' · 星座 ' +
                 unit.Constellation +
                 '  ' +
                 labels.join(' / ')
-        ]
+        }
     })
 }
 

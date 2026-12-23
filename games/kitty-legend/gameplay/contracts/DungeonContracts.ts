@@ -1,3 +1,4 @@
+import type {describeEquipment} from '../combat/scenario/CombatScenario.ts'
 import type {RunCombatResp} from './CombatContracts.ts'
 import type {DailyResp} from './DailyContracts.ts'
 import type {RewardResp, RewardInfo} from './RewardContracts.ts'
@@ -261,7 +262,7 @@ export interface BattleInfo {
     /**
      * 各单位装备说明.
      */
-    equipment: string[]
+    equipment: ReturnType<typeof describeEquipment>
 }
 
 /**
