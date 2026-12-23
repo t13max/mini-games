@@ -241,6 +241,7 @@
 ## 游戏版本
 
 - 游戏版本以本目录 package.json 的 version 为准. 不改大厅, 存档协议和 Mod 版本.
-- 首次版本为 0.1.0. 提交本游戏改动前执行 npm run version:bump, 普通提交末位加 1. 用户明确说更新版本时执行 npm run version:bump -- minor, 中间位加 1 且末位归零. 用户明确发布正式版时执行 npm run version:bump -- release, 版本设为 1.0.0.
+- 首次版本为 0.1.0. 仅游戏运行代码, 配置, 资源或构建入口发生变化时执行 npm run version:bump, 末位加 1. 纯文档, 开发规范, 测试, 开发工具和版本元数据不自动升版. 混合提交包含游戏内容时升一次. 路径判定见 tools/version/Version.ts 的 shouldBumpVersion, 新增运行目录时同步维护.
+- 用户明确说更新版本时执行 npm run version:bump -- minor, 中间位加 1 且末位归零. 用户明确发布正式版时执行 npm run version:bump -- release, 版本设为 1.0.0.
 - 同一提交以 HEAD 为基准, 重试时保留已准备的目标版本. 核对本目录 package.json 和仓库根 package-lock.json 的差异并随本次提交纳入. 仅构建, 推送和重复部署不升版本.
 - 新工作区可在 Git Bash 安装本游戏的提交钩子, 命令见 README.md. 已安装时普通提交自动执行上述版本步骤. 不覆盖其他钩子.

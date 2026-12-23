@@ -261,11 +261,12 @@ npm run format:check -- gameplay/combat/unit/skill
 
 | 场景 | 提交前命令 | 示例 |
 | --- | --- | --- |
-| 普通提交 | 已安装钩子时自动执行, 否则运行 `npm run version:bump` | 0.1.0 -> 0.1.1 |
+| 仅文档, 规范, 测试或开发工具 | 无需升版 | 0.1.0 -> 0.1.0 |
+| 包含游戏运行代码, 配置, 资源或构建入口 | 已安装钩子时自动执行, 否则运行 `npm run version:bump` | 0.1.0 -> 0.1.1 |
 | 明确更新版本 | `npm run version:bump -- minor` | 0.1.1 -> 0.2.0 |
 | 发布正式版 | `npm run version:bump -- release` | 0.2.0 -> 1.0.0 |
 
-手动升版后将游戏 package.json 和根目录 package-lock.json 一起暂存. 钩子仅在本游戏有暂存改动时运行. 版本以 HEAD 为基准, 重试提交不会重复加一. 重新构建和部署同一提交沿用原版本.
+钩子按[暂存路径](tools/version/Version.ts)判断, 包括 Web 和 CLI 使用的 tools/battles 试战阵容. 仅改版本文件不会触发自动升版. 手动升版后将游戏 package.json 和根目录 package-lock.json 一起暂存. 版本以 HEAD 为基准, 重试提交不会重复加一. 重新构建和部署同一提交沿用原版本.
 
 ## 模块位置
 

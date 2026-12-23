@@ -1,7 +1,30 @@
 import {expect, it, vi} from 'vitest'
-import {nextVersion} from '../tools/version/Version.ts'
+import {nextVersion, shouldBumpVersion} from '../tools/version/Version.ts'
 import {version} from '../package.json'
 import {runCli} from '../cli/main.ts'
+
+it('仅文档, 测试, 开发工具或版本元数据不触发升版', () => {
+    expect(shouldBumpVersion(['README.md', 'docs/wechat.md', 'AGENTS.md', 'web/README.md'])).toBe(false)
+    expect(
+        shouldBumpVersion(['tests/version.test.ts', 'tools/version/Version.ts', 'vitest.config.ts', 'package.json'])
+    ).toBe(false)
+    expect(shouldBumpVersion(['tools/battles/reports/duel.json', 'tools/battles/unity/fixtures/test.json'])).toBe(false)
+})
+
+it('混合提交只要包含游戏内容就升版', () => {
+    for (const path of [
+        'web/App.vue',
+        'gameplay/GameBootstrap.ts',
+        'assets/hero.glb',
+        'tables/GameTemplate.xlsx',
+        'mods/vanilla/mod.json',
+        'cli/main.ts',
+        'tools/battles/duel.json',
+        'tools/battles/unity/battle-mode-survival.json'
+    ]) {
+        expect(shouldBumpVersion(['docs/wechat.md', path]), path).toBe(true)
+    }
+})
 
 it('初次发布保留版本, 提交重试不重复递增', () => {
     expect(nextVersion(undefined, '0.1.0', 'patch')).toBe('0.1.0')
