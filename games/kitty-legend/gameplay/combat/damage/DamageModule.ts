@@ -1,3 +1,4 @@
+import {Constants} from '../Constants.ts'
 import {BuffEffect_42_LowHpDamageBoost} from '../unit/buff/effect/BuffEffect_42_LowHpDamageBoost.ts'
 import {BuffEffect_48_CriticalDamageReduction} from '../unit/buff/effect/BuffEffect_48_CriticalDamageReduction.ts'
 import {BuffEffect_50_SkillBlock} from '../unit/buff/effect/BuffEffect_50_SkillBlock.ts'
@@ -8,16 +9,9 @@ import type {Fighter} from '../scenario/CombatScenario.ts'
 import {AttrKey} from '../unit/attr/AttrKey.ts'
 import {SkillType} from '../unit/skill/SkillType.ts'
 import {DamageResult} from './DamageResult.ts'
-import {DamageType, DotType} from './Enums.ts'
+import {DamageMode, DamageType, DotType} from './Enums.ts'
 
 const f = Math.fround
-const armorConstant = 300
-const maxDodgeRate = 75
-
-/**
- * 区分伤害结算路径和护盾处理方式.
- */
-export type DamageMode = 'normal' | 'execution' | 'ignite' | 'flat' | 'shared' | 'initial' | 'reflect'
 
 /**
  * 计算战斗伤害, 统一处理闪避, 暴击, 防御与双方的伤害修正.
@@ -50,12 +44,13 @@ export class DamageModule extends CombatModuleBase {
         mode: DamageMode,
         skillId: number
     ) {
-        const skillType = dotType || mode === 'reflect' ? SkillType.Common : this.resolveSkillType(skillId)
-        if (mode === 'execution') return new DamageResult(enemy.hp, false, DamageType.True, false, skillType, true)
-        if (mode === 'ignite' || mode === 'shared' || dotType === DotType.Poison) {
+        const skillType = dotType || mode === DamageMode.Reflect ? SkillType.Common : this.resolveSkillType(skillId)
+        if (mode === DamageMode.Execution)
+            return new DamageResult(enemy.hp, false, DamageType.True, false, skillType, true)
+        if (mode === DamageMode.Ignite || mode === DamageMode.Shared || dotType === DotType.Poison) {
             return new DamageResult(base, false, damageType, false, skillType)
         }
-        if (mode !== 'normal') return this.calcFlatDamage(unit, enemy, base, damageType, skillType)
+        if (mode !== DamageMode.Normal) return this.calcFlatDamage(unit, enemy, base, damageType, skillType)
         if (this.checkMiss(unit, enemy)) return new DamageResult(0, false, damageType, true, skillType)
 
         // 真实伤害不能暴击, 其他伤害使用逻辑上下文中的确定性随机源判定暴击.
@@ -96,7 +91,7 @@ export class DamageModule extends CombatModuleBase {
 
     private checkMiss(unit: Fighter, enemy: Fighter) {
         const dodge = f(enemy.attributes.get(AttrKey.Dodge)! - unit.attributes.get(AttrKey.HitChance)!)
-        const rate = Math.min(maxDodgeRate, Math.max(0, dodge))
+        const rate = Math.min(Constants.MAX_DODGE_RATE, Math.max(0, dodge))
         return rate > 0 && this.context.random.next(100) < rate
     }
 
@@ -127,7 +122,7 @@ export class DamageModule extends CombatModuleBase {
         const flat = unit.attributes.get(magic ? AttrKey.MagicResistPierce : AttrKey.ArmorPierce)!
         const defense = enemy.attributes.get(magic ? AttrKey.MagicResist : AttrKey.Armor)!
         const effective = Math.max(0, f(f(defense * f(1 - f(pierce / 100))) - flat))
-        return f(armorConstant / f(armorConstant + effective))
+        return f(Constants.ARMOR_CONSTANT / f(Constants.ARMOR_CONSTANT + effective))
     }
 
     private applyBuffModifiers(unit: Fighter, enemy: Fighter, result: DamageResult) {

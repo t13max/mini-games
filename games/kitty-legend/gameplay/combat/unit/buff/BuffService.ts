@@ -1,6 +1,7 @@
+import {BreakupMode} from '../../Enums.ts'
 import type {ImpactTemplate, BuffTemplate, BuffEffectTemplate} from '../../../template/Templates.ts'
 import type {CombatAction} from '../../event/Events.ts'
-import type {DestroyReason} from './DestroyReason.ts'
+import {DestroyReason} from './DestroyReason.ts'
 import {OnBuffHookEvent, OnBubbleTipsEvent, OnStackChangedEvent} from '../../event/Events.ts'
 
 import type {BuffEffectBase, BuffEffectHost} from './effect/BuffEffectBase.ts'
@@ -122,7 +123,7 @@ export class BuffService {
         }
     }
 
-    private remove(target: Fighter, entry: BuffBox, action: CombatAction, reason: keyof typeof DestroyReason) {
+    private remove(target: Fighter, entry: BuffBox, action: CombatAction, reason: DestroyReason) {
         this.moduleFor(target).disposedBuff(entry.instanceId, reason, action)
     }
 
@@ -221,23 +222,23 @@ export class BuffService {
     /**
      * 按驱散模式排序并移除符合条件的效果.
      */
-    breakup(target: Fighter, id: number, action: CombatAction, purpose: number, count: number, mode: number) {
+    breakup(target: Fighter, id: number, action: CombatAction, purpose: number, count: number, mode: BreakupMode) {
         const effects = this.moduleFor(target).getBuffMap()
         const candidates = [...effects.values()].sort((a, b) => a.slot - b.slot)
         // 先按原版顺序洗牌全部容器, 随后过滤不可驱散的效果, 保留随机调用次数.
-        if (mode === 2) {
+        if (mode === BreakupMode.Random) {
             for (let i = candidates.length - 1; i > 0; i--) {
                 const j = this.getContext().random.next(i + 1)
                 const swap = candidates[i]!
                 candidates[i] = candidates[j]!
                 candidates[j] = swap
             }
-        } else if (mode === 3) candidates.sort((a, b) => a.instanceId - b.instanceId)
+        } else if (mode === BreakupMode.InstanceId) candidates.sort((a, b) => a.instanceId - b.instanceId)
         else candidates.sort((a, b) => a.config.buff.Priority - b.config.buff.Priority)
         const removed = candidates
             .filter(({config}) => config.buff.CanBreak && config.buff.Purpose === purpose && (!id || config.id === id))
             .slice(0, count)
-        for (const entry of removed) this.remove(target, entry, action, 'Breakup')
+        for (const entry of removed) this.remove(target, entry, action, DestroyReason.Breakup)
         return removed
     }
 
@@ -332,7 +333,7 @@ export class BuffService {
                 const created = this.apply(entry.host.generator, target, entry.config, action)
                 if (!created) continue
                 entry.migrateTo(created)
-                if (shouldRemove) this.remove(source, entry, action, 'Transfer')
+                if (shouldRemove) this.remove(source, entry, action, DestroyReason.Transfer)
             }
         }
     }

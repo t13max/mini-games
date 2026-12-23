@@ -1,3 +1,5 @@
+import {SAVE_VERSION} from '../defines/Constants.ts'
+import {UnitStage} from '../defines/Enums.ts'
 import {getVanillaTables, TemplateManager} from '../template/TemplateManager.ts'
 import {DailyManager} from '../daily/DailyManager.ts'
 import type {SaveData, GiftPackOrderData, RechargeOrderData} from '../data/Datas.ts'
@@ -315,7 +317,7 @@ export class SaveManager extends ServiceBase {
         const random = new RandomUtils(seed)
         const productMap = ShopManager.inst().buildProducts(random, tables.ProductTemplate)
         return {
-            Version: 4,
+            Version: SAVE_VERSION,
             Name: name,
             Seed: seed,
             RandomCount: random.count,
@@ -374,7 +376,7 @@ export class SaveManager extends ServiceBase {
             throw Error('存档容器无效')
         const names = new Set<string>()
         return value.slots.map((row: unknown) => {
-            if (!this.isRecord(row) || row.Version !== 4) throw Error('存档版本不匹配')
+            if (!this.isRecord(row) || row.Version !== SAVE_VERSION) throw Error('存档版本不匹配')
             const save = row as SaveData & Record<string, unknown>
             if (typeof save.Name !== 'string' || !save.Name.trim() || names.has(save.Name))
                 throw Error('存档名称无效或重复')
@@ -476,7 +478,7 @@ export class SaveManager extends ServiceBase {
                     ![unit.Stage, unit.Quality, unit.Constellation, unit.DuplicateCount].every(
                         n => Number.isInteger(n) && n >= 0
                     ) ||
-                    unit.Stage > 2 ||
+                    unit.Stage > UnitStage.Awakened ||
                     unit.Constellation > 6 ||
                     !Number.isSafeInteger(unit.Level) ||
                     unit.Level < 1 ||

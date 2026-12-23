@@ -1,3 +1,4 @@
+import {Constants} from '../combat/Constants.ts'
 import {AccessoryTemplate, EquipPresetTemplate, EquipTemplate, type Tables} from '../template/Templates.ts'
 import {InventoryManager} from '../inventory/InventoryManager.ts'
 import {TemplateManager} from '../template/TemplateManager.ts'
@@ -138,7 +139,7 @@ export class EquipmentManager extends ServiceBase {
                         (attrNames[key] ?? key) +
                         ' +' +
                         Number(value.toFixed(2)) +
-                        (key % 10 === 2 || key >= AttrKey.CriticalDamage ? '%' : '')
+                        (key % 10 === Constants.PERCENT_OFFSET || key >= AttrKey.CriticalDamage ? '%' : '')
                 )
             const cost =
                 rule &&

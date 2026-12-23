@@ -1,3 +1,4 @@
+import {DotScaling} from '../../../Enums.ts'
 import {BuffEffectBase} from './BuffEffectBase.ts'
 import {AttrKey} from '../../attr/AttrKey.ts'
 import {Constants} from '../../../Constants.ts'
@@ -51,12 +52,12 @@ export class BuffEffect_4_Dot extends BuffEffectBase {
         const {generator, target} = this.host
         if (!generator.hp || !target.hp || !this.stacks) return
         const {Param1: rate, Param2: type, Param5: mode, Param6: doubleControl, Param7: dot} = this.template
-        if (mode === 2 || mode === 3) {
+        if (mode === DotScaling.MaxHpPercent || mode === DotScaling.MaxHpPerMille) {
             const multiplier = doubleControl && this.host.isStunned() ? 2 : 1
-            const divisor = mode === 3 ? 1000 : Constants.MAX_RATE
+            const divisor = mode === DotScaling.MaxHpPerMille ? Constants.PER_MILLE : Constants.MAX_RATE
             this.host.damage(f(f(f(f(target.maxHp * rate) * this.stacks) / divisor) * multiplier), type, dot, true)
         } else {
-            const scaling = mode === 1 ? AttrKey.Magic : AttrKey.Attack
+            const scaling = mode === DotScaling.Magic ? AttrKey.Magic : AttrKey.Attack
             this.host.damage(
                 f(f(this.getAttribute(generator, scaling) * f(rate * this.stacks)) / Constants.MAX_RATE),
                 type,

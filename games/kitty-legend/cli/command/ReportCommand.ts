@@ -1,9 +1,5 @@
-import {
-    write,
-    CombatReportTextDetail,
-    type CombatResult,
-    type CombatReport
-} from '../../gameplay/combat/report/CombatReportTextWriter.ts'
+import {CombatReportTextDetail} from '../../gameplay/combat/report/CombatReportTextDetail.ts'
+import {write, type CombatResult, type CombatReport} from '../../gameplay/combat/report/CombatReportTextWriter.ts'
 import {join, basename} from 'node:path'
 import {mkdirSync, writeFileSync, existsSync, readFileSync} from 'node:fs'
 import * as PathUtils from '../utils/PathUtils.ts'
@@ -27,10 +23,20 @@ export function compactReport(result: CombatResult, name = 'Cli') {
 }
 
 /**
+ * 将命令行战报参数转换为战报详细程度.
+ */
+export function parseReportDetail(detail = 'readable') {
+    if (detail === 'readable') return CombatReportTextDetail.Readable
+    if (detail === 'full') return CombatReportTextDetail.Full
+    return undefined
+}
+
+/**
  * 支持完整结果和只含 Report 内容的旧文件.
  */
-export function parseCombatReport(path: string, detail = 'readable', tables?: CombatTables) {
-    if (!['readable', 'full'].includes(detail)) throw Error('战报模式必须是 readable 或 full')
+export function parseCombatReport(path: string, detail?: string, tables?: CombatTables) {
+    const mode = parseReportDetail(detail)
+    if (mode === undefined) throw Error('战报模式必须是 readable 或 full')
     const dir = join(PathUtils.projectRootPath(), 'tools', 'battles', 'reports')
     const file = [path, join(dir, basename(path)), join(dir, basename(path) + '.json')].find(candidate =>
         existsSync(candidate)
@@ -41,10 +47,5 @@ export function parseCombatReport(path: string, detail = 'readable', tables?: Co
     const result = 'Report' in value ? value : undefined
     const report = 'Report' in value ? value.Report : value
     if (!Array.isArray(report?.Entries) || !Array.isArray(report.Units)) throw Error('战报内容无效')
-    return write(
-        report,
-        detail === 'full' ? CombatReportTextDetail.Full : CombatReportTextDetail.Readable,
-        tables,
-        result
-    )
+    return write(report, mode, tables, result)
 }

@@ -1,10 +1,11 @@
+import {UnitStage} from '../../defines/Enums.ts'
 import type {MonsterTemplate, UnitTemplate} from '../../template/Templates.ts'
 import type {BuffEffect_32_Impact} from './buff/effect/BuffEffect_32_Impact.ts'
 import {Constants} from '../Constants.ts'
 import {AttrKey} from './attr/AttrKey.ts'
 import {UnitState} from './ai/UnitState.ts'
 import {SkillType} from './skill/SkillType.ts'
-import {UnitAiType} from '../rule/CombatRuleTypes.ts'
+import {CombatFactionIds, UnitAiType} from '../rule/CombatRuleTypes.ts'
 import {applyEquipmentAttributes} from './CombatEquipmentCalculator.ts'
 import type {CombatTables, Fighter} from '../scenario/CombatScenario.ts'
 import {isObject, isInt32} from '../utils/ValidationUtils.ts'
@@ -41,7 +42,7 @@ export function createUnit(
     )
         throw Error('单位参数无效')
     if (
-        (row.Stage !== 0 && row.Stage !== 1 && row.Stage !== 2) ||
+        (row.Stage !== UnitStage.Initial && row.Stage !== UnitStage.Evolved && row.Stage !== UnitStage.Awakened) ||
         !isInt32(row.Constellation) ||
         row.Constellation < 0 ||
         row.Constellation > 6 ||
@@ -66,7 +67,7 @@ export function createUnit(
     const ultimateSkill = unlocked.find(x => x?.Type === SkillType.Ultimate)
     const passiveSkill = unlocked.find(x => x?.Type === SkillType.Passive)
     if (
-        stage === 2 &&
+        stage === UnitStage.Awakened &&
         (!passiveSkill ||
             passiveSkill.CastTime ||
             passiveSkill.Cooldown ||
@@ -79,7 +80,7 @@ export function createUnit(
         throw Error('未支持的被动配置: ' + template.Id)
     }
     if (
-        stage >= 1 &&
+        stage >= UnitStage.Evolved &&
         (!ultimateSkill ||
             ultimateSkill.ProjectileId ||
             ultimateSkill.TriggerEvery ||
@@ -256,7 +257,7 @@ export function createSummon(
         {
             TemplateId: templateId,
             FactionId: owner.faction,
-            Stage: 0,
+            Stage: UnitStage.Initial,
             Constellation: 0,
             Level: 1,
             Quality: 0,
@@ -285,7 +286,7 @@ export function createMonster(
     return createUnit(
         {
             TemplateId: monster.UnitId,
-            FactionId: 2,
+            FactionId: CombatFactionIds.Enemy,
             Level: monster.Level,
             Stage: monster.Stage,
             Quality: monster.Quality,

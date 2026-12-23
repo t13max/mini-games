@@ -1,3 +1,4 @@
+import {DamageMode} from '../../damage/Enums.ts'
 import {ImpactBase} from './ImpactBase.ts'
 import {Constants} from '../../Constants.ts'
 
@@ -16,7 +17,7 @@ export class Impact_21_ContextDamage extends ImpactBase {
         const template = this.template
         for (const target of targets) {
             const base = f(f(context.trigger.current.value * template.Param1) / Constants.MAX_RATE)
-            if (base > 0) dealDamage(unit, target, action, base, template.Param2, 0, 'reflect')
+            if (base > 0) dealDamage(unit, target, action, base, template.Param2, 0, DamageMode.Reflect)
         }
     }
 }

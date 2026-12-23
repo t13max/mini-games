@@ -58,7 +58,7 @@ export class BuffModule extends UnitModuleBase {
         if (!this.owner.hp) return
         for (const box of [...this.buffMap.values()]) {
             box.tick(deltaTime)
-            if (box.isExpired()) this.disposedBuff(box.instanceId, 'Remove', box.action)
+            if (box.isExpired()) this.disposedBuff(box.instanceId, DestroyReason.Remove, box.action)
         }
     }
 
@@ -68,7 +68,7 @@ export class BuffModule extends UnitModuleBase {
     dispatch(event: ConditionEvent, action: CombatAction) {
         for (const box of [...this.buffMap.values()]) {
             box.dispatch(event)
-            if (box.isExpired()) this.disposedBuff(box.instanceId, 'Remove', action)
+            if (box.isExpired()) this.disposedBuff(box.instanceId, DestroyReason.Remove, action)
         }
     }
 
@@ -107,7 +107,7 @@ export class BuffModule extends UnitModuleBase {
                     return
                 }
                 case ReplaceRule.Replace:
-                    for (const box of same) this.disposedBuff(box.instanceId, 'Replace', action)
+                    for (const box of same) this.disposedBuff(box.instanceId, DestroyReason.Replace, action)
                     break
                 case ReplaceRule.Coexist:
                     break
@@ -124,7 +124,7 @@ export class BuffModule extends UnitModuleBase {
     /**
      * 移除增益. 自然到期先停用属性再卸载容器, 替换时先发布移除事件.
      */
-    disposedBuff(id: number, reason: keyof typeof DestroyReason, action: CombatAction) {
+    disposedBuff(id: number, reason: DestroyReason, action: CombatAction) {
         if (this.disposing.has(id)) return
         this.disposing.add(id)
         try {
@@ -134,17 +134,18 @@ export class BuffModule extends UnitModuleBase {
         }
     }
 
-    private detach(id: number, reason: keyof typeof DestroyReason, action: CombatAction) {
+    private detach(id: number, reason: DestroyReason, action: CombatAction) {
         const box = this.buffMap.get(id)
         if (!box) return
-        if (!this.context.combatEventBus.try(new TryDisposedBuffEvent(box, DestroyReason[reason]))) return
+        if (!this.context.combatEventBus.try(new TryDisposedBuffEvent(box, reason))) return
         box.action = action
-        const expire = reason === 'Remove' && !box.getEffect(BuffEffect_11_Shield) && !box.getEffect(BuffEffect_4_Dot)
+        const expire =
+            reason === DestroyReason.Remove && !box.getEffect(BuffEffect_11_Shield) && !box.getEffect(BuffEffect_4_Dot)
         if (expire) box.destroy()
         this.buffMap.delete(id)
         this.vacant.push(box.slot)
         this.context.combatEventBus.on(
-            new OnDisposedBuffEvent(box.generatorId, this.owner.id, box.config.id, reason, action)
+            new OnDisposedBuffEvent(box.generatorId, this.owner.id, box.config.id, DestroyReason[reason], action)
         )
         if (!expire) box.destroy()
     }

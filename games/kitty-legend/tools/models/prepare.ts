@@ -1,3 +1,4 @@
+import {UnitRigSize} from '../../gameplay/combat/unit/UnitRigSize.ts'
 import {mkdir, readFile, writeFile} from 'node:fs/promises'
 import {posix, join} from 'node:path'
 import {AnimationClip} from 'three'
@@ -103,7 +104,7 @@ for (const unit of units.filter(row => row.Id !== 9001)) {
         const file = await exportAssetAsync(findAsset(original, path), folder)
         hands.push({side, file})
     }
-    catalog.push({id: unit.Id, model, hands, large: unit.RigSize === 2, style: unit.CombatStyle})
+    catalog.push({id: unit.Id, model, hands, large: unit.RigSize === UnitRigSize.Large, style: unit.CombatStyle})
 }
 await outputAsync(new URL('characters/catalog.json', assets), JSON.stringify(catalog, null, 2) + '\n')
 

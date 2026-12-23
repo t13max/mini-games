@@ -81,3 +81,23 @@ export enum TowerNodeType {
      */
     Reward = 2
 }
+
+/**
+ * 单位成长阶段.
+ */
+export enum UnitStage {
+    /**
+     * 初始.
+     */
+    Initial = 0,
+
+    /**
+     * 进化.
+     */
+    Evolved = 1,
+
+    /**
+     * 觉醒.
+     */
+    Awakened = 2
+}

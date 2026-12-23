@@ -1,3 +1,4 @@
+import {KillAssistType} from '../../../Enums.ts'
 import {EventCondition} from './EventCondition.ts'
 import {ConditionType} from './ConditionType.ts'
 import type {ConditionEvent} from './ConditionEvent.ts'
@@ -13,8 +14,8 @@ export class Event_28_KillAssist extends EventCondition {
      */
     constructor(ownerId: number, key: string, args: number[]) {
         super(ConditionType.KillAssist, ownerId, key)
-        if (args[0] !== 1 && args[0] !== 2) throw Error('击杀助攻关系无效')
-        this.isKill = args[0] === 1
+        if (args[0] !== KillAssistType.Kill && args[0] !== KillAssistType.Assist) throw Error('击杀助攻关系无效')
+        this.isKill = args[0] === KillAssistType.Kill
     }
 
     /**

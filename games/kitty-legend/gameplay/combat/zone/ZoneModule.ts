@@ -1,3 +1,4 @@
+import {ZoneTargetMode} from '../Enums.ts'
 import {CombatModuleBase} from '../CombatModuleBase.ts'
 import type {Position} from '../math/CombatVector3.ts'
 import {CombatRelationType} from '../rule/CombatRuleTypes.ts'
@@ -24,7 +25,7 @@ export class ZoneModule extends CombatModuleBase {
         radius: number,
         duration: number,
         interval: number,
-        targetMode: number
+        targetMode: ZoneTargetMode
     ) {
         const action = this.context.action
         this.zones.add(
@@ -63,9 +64,9 @@ export class ZoneModule extends CombatModuleBase {
         const find = (relation: CombatRelationType) =>
             this.context.roster.findUnitsInRange(zone.center, zone.radius, generator.faction, relation)
         const targets = new Set<Fighter>()
-        if (zone.targetMode === 0 || zone.targetMode === 2)
+        if (zone.targetMode === ZoneTargetMode.Enemy || zone.targetMode === ZoneTargetMode.Both)
             for (const unit of find(CombatRelationType.Enemy)) targets.add(unit)
-        if (zone.targetMode === 1 || zone.targetMode === 2)
+        if (zone.targetMode === ZoneTargetMode.Ally || zone.targetMode === ZoneTargetMode.Both)
             for (const unit of find(CombatRelationType.Ally)) targets.add(unit)
         if (targets.size)
             this.apply(

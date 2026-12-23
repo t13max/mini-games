@@ -3,7 +3,7 @@ import * as UnitFactory from '../unit/UnitFactory.ts'
 import {isObject, isInt32} from '../utils/ValidationUtils.ts'
 import type {CombatExtensions} from '../../registry/RegistryAttributes.ts'
 import {Constants} from '../Constants.ts'
-import {CombatModeType} from '../rule/CombatRuleTypes.ts'
+import {CombatFactionIds, CombatModeType} from '../rule/CombatRuleTypes.ts'
 import type {UnitManager} from '../../unit/UnitManager.ts'
 import type {Tables} from '../../template/Templates.ts'
 
@@ -48,7 +48,7 @@ export function prepareScenario(request: unknown, tables: CombatTables = getVani
         let spawn: string | undefined
         if (!row.Position) {
             if (!formation) throw Error('阵容类型不存在')
-            const side = row.FactionId === 1 ? 0 : 1
+            const side = row.FactionId === CombatFactionIds.Player ? 0 : 1
             const positions = side === 0 ? formation.AttackerPositions : formation.DefenderPositions
             const slot = slots[side]!
             if (slot >= formation.MaxUnits || !positions[slot]) throw Error('单位数超出阵型上限')
@@ -57,7 +57,7 @@ export function prepareScenario(request: unknown, tables: CombatTables = getVani
         }
         return UnitFactory.createUnit(row, index, count, spawn, tables)
     })
-    if (survival && !counts.has(1)) throw Error('生存玩法必须提供关卡和玩家单位')
+    if (survival && !counts.has(CombatFactionIds.Player)) throw Error('生存玩法必须提供关卡和玩家单位')
     if (!survival && counts.size < 2) throw Error('双方都需要至少一个单位')
     return {units, tables, seed: request.Seed, dungeonId: request.DungeonId, modeType, survivalStageId, maxDuration}
 }
@@ -96,7 +96,7 @@ export function describeEquipment(
         for (const id of unit.AccessoryTemplateIds)
             labels.push(tables.AccessoryTemplate.find(row => row.Id === id)!.Name)
         return [
-            (unit.FactionId === 1 ? '我方 ' : '敌方 ') +
+            (unit.FactionId === CombatFactionIds.Player ? '我方 ' : '敌方 ') +
                 name +
                 ' · 星座 ' +
                 unit.Constellation +

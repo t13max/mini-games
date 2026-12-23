@@ -1,3 +1,4 @@
+import {UnitStage} from '../defines/Enums.ts'
 import {type Tables, ItemTemplate, UnitTemplate} from '../template/Templates.ts'
 import {UnitManager} from '../unit/UnitManager.ts'
 import {InventoryManager} from '../inventory/InventoryManager.ts'
@@ -57,7 +58,7 @@ export class PromotionManager extends ServiceBase {
         const error = this.pay(this.stageCosts(tables, unit), '成长阶段材料不足')
         if (error) return error
         unit.Stage++
-        return ok(unit.Stage === 1 ? '已进化' : '已觉醒')
+        return ok(unit.Stage === UnitStage.Evolved ? '已进化' : '已觉醒')
     }
 
     /**

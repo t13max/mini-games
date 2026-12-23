@@ -1,3 +1,4 @@
+import {UnitStage} from '../../../gameplay/defines/Enums.ts'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import {CombatReportEventType} from '../../../gameplay/combat/report/CombatReportEventType.ts'
 import {AttrKey} from '../../../gameplay/combat/unit/attr/AttrKey.ts'
@@ -33,7 +34,7 @@ export function useCombatPlayback(
             ? true
             : props.loadout
               ? ('members' in props.loadout ? props.loadout.members : [props.loadout]).some(
-                    member => member.hero.Stage > 0
+                    member => member.hero.Stage > UnitStage.Initial
                 )
               : battles[selected.value].Units.some(unit => 'Stage' in unit && Number(unit.Stage) > 0)
     )

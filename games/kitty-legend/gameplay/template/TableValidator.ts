@@ -1,3 +1,4 @@
+import {UnitStage} from '../defines/Enums.ts'
 import {CombatModeType} from '../combat/rule/CombatRuleTypes.ts'
 import type {BuffEffectTemplate, Tables} from './Templates.ts'
 import {BuffEffectType} from '../combat/unit/buff/effect/BuffEffectType.ts'
@@ -71,8 +72,8 @@ export function validateCrossTableRules(t: Tables) {
         training.Quality < 0 ||
         training.Level < 1 ||
         training.Level > (levels.get(opponent.Star + training.Quality) ?? 0) ||
-        training.Stage < 0 ||
-        training.Stage > 2 ||
+        training.Stage < UnitStage.Initial ||
+        training.Stage > UnitStage.Awakened ||
         training.Constellation < 0 ||
         training.Constellation > 6
     )

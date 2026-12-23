@@ -1,3 +1,4 @@
+import type {ZoneTargetMode} from '../Enums.ts'
 import {Constants} from '../Constants.ts'
 import type {Position} from '../math/CombatVector3.ts'
 
@@ -27,7 +28,7 @@ export class ZoneInfo {
         readonly radius: number,
         duration: number,
         interval: number,
-        readonly targetMode: number,
+        readonly targetMode: ZoneTargetMode,
         readonly actionId: number,
         readonly skillId: number
     ) {

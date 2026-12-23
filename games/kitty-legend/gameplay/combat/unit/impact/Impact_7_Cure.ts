@@ -1,3 +1,4 @@
+import {CureValueSource} from '../../Enums.ts'
 import {ImpactBase} from './ImpactBase.ts'
 import {BuffEffect_30_CureModify} from '../buff/effect/BuffEffect_30_CureModify.ts'
 import {Constants} from '../../Constants.ts'
@@ -18,16 +19,16 @@ export class Impact_7_Cure extends ImpactBase {
         for (const target of targets) {
             let amount: number
             switch (template.Param1) {
-                case 0:
+                case CureValueSource.TargetAttribute:
                     amount = this.attributeOf(target, template.Param3)
                     break
-                case 1:
+                case CureValueSource.CasterAttribute:
                     amount = this.attributeOf(unit, template.Param3)
                     break
-                case 2:
+                case CureValueSource.TriggerValue:
                     amount = context.trigger.current.value
                     break
-                case 3:
+                case CureValueSource.TargetAttributeTimesTrigger:
                     amount = f(this.attributeOf(target, template.Param3) * context.trigger.current.value)
                     break
                 default:

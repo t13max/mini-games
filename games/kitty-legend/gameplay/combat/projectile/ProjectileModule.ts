@@ -1,3 +1,4 @@
+import {ProjectileType} from '../Enums.ts'
 import {OnProjectileLaunchedEvent} from '../event/Events.ts'
 import {CombatModuleBase} from '../CombatModuleBase.ts'
 import {CombatVector3, type Position} from '../math/CombatVector3.ts'
@@ -58,7 +59,7 @@ export class ProjectileModule extends CombatModuleBase {
         skillId: number,
         origin = this.context.getUnit(generatorId)!.pos
     ): IProjectile {
-        const Type = template.Type === 2 ? TrackingProjectile : LinearProjectile
+        const Type = template.Type === ProjectileType.Tracking ? TrackingProjectile : LinearProjectile
         const projectile = new Type(
             this.context,
             template,

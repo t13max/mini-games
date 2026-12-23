@@ -17,9 +17,9 @@ import {ConditionType} from '../unit/buff/condition/ConditionType.ts'
 import {UnitState} from '../unit/ai/UnitState.ts'
 import {AttrKey} from '../unit/attr/AttrKey.ts'
 import {TipsType} from '../tips/TipsType.ts'
-import {DamageModule, type DamageMode} from './DamageModule.ts'
+import {DamageModule} from './DamageModule.ts'
 import {DamageResult} from './DamageResult.ts'
-import {DamageSource, DamageType, DotType} from './Enums.ts'
+import {DamageMode, DamageSource, DamageType, DotType} from './Enums.ts'
 import {BuffService} from '../unit/buff/BuffService.ts'
 import {type Fighter} from '../scenario/CombatScenario.ts'
 import type {CombatContext} from '../CombatContext.ts'
@@ -52,7 +52,7 @@ export function createDamageSettlement(
         base: number,
         damageType: number,
         dotType: number,
-        mode: DamageMode = 'normal',
+        mode: DamageMode = DamageMode.Normal,
         result = damageModule.calcDamage(unit, enemy, base, damageType, dotType, mode, action.SkillId)
     ) {
         if (result.missed) {
@@ -60,13 +60,13 @@ export function createDamageSettlement(
             return
         }
         const source =
-            mode === 'initial'
+            mode === DamageMode.Initial
                 ? DamageSource.InitialHpDamage
-                : mode === 'reflect'
+                : mode === DamageMode.Reflect
                   ? DamageSource.CounterWound
-                  : mode === 'shared'
+                  : mode === DamageMode.Shared
                     ? DamageSource.Shared
-                    : mode === 'ignite'
+                    : mode === DamageMode.Ignite
                       ? DamageSource.Ignite
                       : dotType
                         ? DamageSource.Dot
@@ -77,7 +77,7 @@ export function createDamageSettlement(
                 new Map([[enemy.id, result]]),
                 source,
                 dotType,
-                dotType === DotType.Poison || mode === 'initial',
+                dotType === DotType.Poison || mode === DamageMode.Initial,
                 mode,
                 action
             )
@@ -96,7 +96,7 @@ export function createDamageSettlement(
                 context.combatEventBus.on(new OnBubbleTipsEvent(enemy.id, TipsType.IgnoreAllDamage, action))
                 return
             }
-            if (mode !== 'shared') {
+            if (mode !== DamageMode.Shared) {
                 damage = buffs.shareDamage(enemy, result, action, (owner, amount) => {
                     dealDamage(
                         enemy,
@@ -105,7 +105,7 @@ export function createDamageSettlement(
                         amount,
                         damageType,
                         0,
-                        'shared',
+                        DamageMode.Shared,
                         new DamageResult(amount, Critical, damageType)
                     )
                 })
@@ -118,7 +118,8 @@ export function createDamageSettlement(
         context.roster.attrs(enemy.id).subHp(damage, action)
         unit.damaged.add(enemy.id)
         // 按单位初始化顺序分发受伤事件. 自身被动早于能量模块注册, 后挂载的种子晚于能量模块.
-        const attack = !dotType && (mode === 'normal' || mode === 'flat' || mode === 'execution')
+        const attack =
+            !dotType && (mode === DamageMode.Normal || mode === DamageMode.Flat || mode === DamageMode.Execution)
         const actualDamage = f(old - enemy.hp)
         context.combatEventBus.on(
             new OnDamageEvent(
@@ -130,7 +131,7 @@ export function createDamageSettlement(
                 dotType,
                 actualDamage,
                 Critical,
-                mode === 'execution',
+                mode === DamageMode.Execution,
                 result.skillType
             )
         )
@@ -192,7 +193,7 @@ export function createDamageSettlement(
                         unit.id
                     )
             }
-            if (mode === 'execution') bus.on(new OnExecuteSuccessEvent(unit.id, enemy.id, action))
+            if (mode === DamageMode.Execution) bus.on(new OnExecuteSuccessEvent(unit.id, enemy.id, action))
         }
     }
 

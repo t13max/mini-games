@@ -1,3 +1,5 @@
+import {DamageSource} from '../damage/Enums.ts'
+import {CombatReportTextDetail} from './CombatReportTextDetail.ts'
 import {getVanillaTables} from '../../template/TemplateManager.ts'
 import {CombatReportEventType} from './CombatReportEventType.ts'
 import {TipsType} from '../tips/TipsType.ts'
@@ -14,21 +16,6 @@ export type CombatResult = ReturnType<typeof runCombat>
  * 完整战报.
  */
 export type CombatReport = CombatResult['Report']
-
-/**
- * 战报文本输出详情.
- */
-export enum CombatReportTextDetail {
-    /**
-     * 可读摘要.
-     */
-    Readable = 'readable',
-
-    /**
-     * 完整明细.
-     */
-    Full = 'full'
-}
 
 /**
  * 按指定详细程度输出战报文本.
@@ -84,13 +71,18 @@ export function write(
         else if (entry.EventType === CombatReportEventType.Tips && entry.TipsType === TipsType.UnitForceDead)
             lines.push(at + target + '  被处决')
         else if (
-            detail === 'full' &&
+            detail === CombatReportTextDetail.Full &&
             entry.EventType === CombatReportEventType.Tips &&
             [TipsType.ShieldBreak, TipsType.ShieldBlock].includes(entry.TipsType)
         ) {
             lines.push(at + target + (entry.TipsType === TipsType.ShieldBreak ? '  破盾' : '  护盾格挡'))
         } else if (entry.EventType === CombatReportEventType.Damage) {
-            const kind = entry.DamageSource === 4 ? '引爆伤害' : entry.DamageSource === 2 ? '分担伤害' : '伤害'
+            const kind =
+                entry.DamageSource === DamageSource.Ignite
+                    ? '引爆伤害'
+                    : entry.DamageSource === DamageSource.Shared
+                      ? '分担伤害'
+                      : '伤害'
             lines.push(
                 at +
                     source +
@@ -104,7 +96,7 @@ export function write(
             )
         } else if (entry.EventType === CombatReportEventType.Heal)
             lines.push(at + source + ' → ' + target + '  治疗 ' + entry.Value.toFixed(2))
-        else if (detail === 'full' && entry.BuffId)
+        else if (detail === CombatReportTextDetail.Full && entry.BuffId)
             lines.push(
                 at +
                     source +
@@ -115,7 +107,7 @@ export function write(
                     ' ' +
                     entry.Message
             )
-        else if (detail === 'full')
+        else if (detail === CombatReportTextDetail.Full)
             lines.push(
                 at +
                     '事件 ' +

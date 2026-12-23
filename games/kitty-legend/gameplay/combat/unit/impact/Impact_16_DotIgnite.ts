@@ -1,3 +1,4 @@
+import {DamageMode} from '../../damage/Enums.ts'
 import {ImpactBase} from './ImpactBase.ts'
 import {Constants} from '../../Constants.ts'
 
@@ -23,7 +24,7 @@ export class Impact_16_DotIgnite extends ImpactBase {
                     f(f(f(target.maxHp * layers) * template.Param1) / Constants.MAX_RATE),
                     template.Param2,
                     0,
-                    'ignite'
+                    DamageMode.Ignite
                 )
         }
     }

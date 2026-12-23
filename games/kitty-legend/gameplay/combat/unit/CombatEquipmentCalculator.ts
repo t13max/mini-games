@@ -1,3 +1,5 @@
+import {ASTERISK} from '../../../framework/defines/Constants.ts'
+import {ConditionType} from './buff/condition/ConditionType.ts'
 import type {BuffEffectTemplate} from '../../template/Templates.ts'
 import {Constants} from '../Constants.ts'
 import type {BuffEffectBase} from './buff/effect/BuffEffectBase.ts'
@@ -83,15 +85,19 @@ export function applyEquipmentAttributes(
     for (const star of stars) ids.push(...star.Effects)
     return ids.map(id => {
         const effect = tables.BuffEffectTemplate.find(row => row.Id === id)
-        if (
-            !effect ||
-            !(
-                effect.ActiveCondition === '0' ||
-                (effect.Effect === BuffEffectType.Attr && /^1\*\d+$/.test(effect.ActiveCondition))
-            ) ||
-            effect.DisposedCondition
-        )
-            throw Error('未支持的装备效果: ' + id)
+        if (!effect || effect.DisposedCondition) throw Error('未支持的装备效果: ' + id)
+        let delay = 0
+        if (effect.ActiveCondition !== String(ConditionType.Direct)) {
+            const parts = effect.ActiveCondition.split(ASTERISK)
+            if (
+                effect.Effect !== BuffEffectType.Attr ||
+                parts.length !== 2 ||
+                parts[0] !== String(ConditionType.Time) ||
+                !/^\d+$/.test(parts[1]!)
+            )
+                throw Error('未支持的装备效果: ' + id)
+            delay = Number(parts[1])
+        }
         const attrs = [BuffEffectType.Attr, BuffEffectType.StackAttribute].includes(effect.Effect)
             ? parseAttrs(effect.Param11)
             : new Map<number, number>()
@@ -119,7 +125,6 @@ export function applyEquipmentAttributes(
             ].includes(effect.Effect)
         )
             throw Error('未支持的套装效果: ' + id)
-        const delay = effect.ActiveCondition === '0' ? 0 : Number(effect.ActiveCondition.slice(2))
         if (effect.Effect === BuffEffectType.StackAttribute) parseAttrs(effect.Param12)
         return {effect, delay}
     })

@@ -219,7 +219,12 @@ export class BattleView {
                 const marker = new Mesh(
                     new RingGeometry(0.47, 0.55, 24),
                     new MeshBasicMaterial({
-                        color: unit.FactionId === 1 ? 0x15985a : unit.FactionId === 2 ? 0xd53225 : 0x9451e8
+                        color:
+                            unit.FactionId === CombatFactionIds.Player
+                                ? 0x15985a
+                                : unit.FactionId === CombatFactionIds.Enemy
+                                  ? 0xd53225
+                                  : 0x9451e8
                     })
                 )
                 marker.rotation.x = -Math.PI / 2

@@ -1,3 +1,4 @@
+import {EnergyValueSource} from '../../Enums.ts'
 import {ImpactBase} from './ImpactBase.ts'
 import {Constants} from '../../Constants.ts'
 
@@ -17,12 +18,12 @@ export class Impact_17_Energy extends ImpactBase {
         for (const target of targets) {
             let value = template.Param1
             switch (template.Param2) {
-                case 0:
+                case EnergyValueSource.Fixed:
                     break
-                case 1:
+                case EnergyValueSource.TriggerValue:
                     value = f(f(context.trigger.current.value * value) / Constants.MAX_RATE)
                     break
-                case 2:
+                case EnergyValueSource.TargetAttribute:
                     value = f(f(this.attributeOf(target, template.Param3) * value) / Constants.MAX_RATE)
                     break
                 default:

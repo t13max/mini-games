@@ -1,5 +1,5 @@
 import {ImpactBase} from './ImpactBase.ts'
-import {DamageSource} from '../../damage/Enums.ts'
+import {DamageMode, DamageSource} from '../../damage/Enums.ts'
 import {Constants} from '../../Constants.ts'
 
 const f = Math.fround
@@ -26,7 +26,15 @@ export class Impact_18_HpDamage extends ImpactBase {
             const base = f(f(f(basis * template.Param2) / Constants.MAX_RATE) * bossRate)
             if (base > 0) {
                 const initial = template.Param4 === DamageSource.InitialHpDamage
-                dealDamage(unit, target, action, base, template.Param3, 0, initial ? 'initial' : 'flat')
+                dealDamage(
+                    unit,
+                    target,
+                    action,
+                    base,
+                    template.Param3,
+                    0,
+                    initial ? DamageMode.Initial : DamageMode.Flat
+                )
             }
         }
     }

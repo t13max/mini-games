@@ -8,6 +8,21 @@ export class Constants {
     static readonly MAX_RATE = 100
 
     /**
+     * 千分比基数.
+     */
+    static readonly PER_MILLE = 1000
+
+    /**
+     * 护甲减伤公式系数.
+     */
+    static readonly ARMOR_CONSTANT = 300
+
+    /**
+     * 闪避率上限.
+     */
+    static readonly MAX_DODGE_RATE = 75
+
+    /**
      * 怒气上限.
      */
     static readonly MAX_ENERGY = 1000

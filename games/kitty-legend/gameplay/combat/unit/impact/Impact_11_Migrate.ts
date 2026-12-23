@@ -1,3 +1,4 @@
+import {MigrateOperation} from '../../Enums.ts'
 import {ImpactBase} from './ImpactBase.ts'
 
 /**
@@ -13,19 +14,19 @@ export class Impact_11_Migrate extends ImpactBase {
         const template = this.template
         const first = targets[0]!
         const operation = template.Param1
-        if (operation === 4) {
+        if (operation === MigrateOperation.CopyToOthers) {
             if (targets.length > 1) buffs.transfer(first, targets.slice(1), action, template, false)
             return
         }
         for (const target of targets) {
             switch (operation) {
-                case 0:
-                case 2:
-                    buffs.transfer(target, [unit], action, template, operation === 0)
+                case MigrateOperation.TransferToCaster:
+                case MigrateOperation.CopyToCaster:
+                    buffs.transfer(target, [unit], action, template, operation === MigrateOperation.TransferToCaster)
                     break
-                case 1:
-                case 3:
-                    buffs.transfer(unit, [target], action, template, operation === 1)
+                case MigrateOperation.TransferToTarget:
+                case MigrateOperation.CopyToTarget:
+                    buffs.transfer(unit, [target], action, template, operation === MigrateOperation.TransferToTarget)
                     break
                 default:
                     throw Error('Buff 转移操作类型无效 ' + operation)

@@ -7,12 +7,12 @@ import type {Buff, BuffService} from '../buff/BuffService.ts'
 import type {ProjectileModule} from '../../projectile/ProjectileModule.ts'
 import type {ZoneModule} from '../../zone/ZoneModule.ts'
 import type {SummonModule} from '../../summon/SummonModule.ts'
-import type {DamageMode, DamageModule} from '../../damage/DamageModule.ts'
+import type {DamageModule} from '../../damage/DamageModule.ts'
 import type {DamageResult} from '../../damage/DamageResult.ts'
 import type {ConditionEvent} from '../buff/condition/ConditionEvent.ts'
 import type {ImpactTemplate} from '../../../template/Templates.ts'
 import type {IImpact} from './IImpact.ts'
-import type {DamageType, DotType} from '../../damage/Enums.ts'
+import type {DamageMode, DamageType, DotType} from '../../damage/Enums.ts'
 
 /**
  * 当前行动可调用的战斗模块和结算方法. 事件嵌套时每次施放独立持有.

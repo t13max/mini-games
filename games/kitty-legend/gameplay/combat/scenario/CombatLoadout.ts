@@ -1,3 +1,4 @@
+import {CombatFactionIds} from '../rule/CombatRuleTypes.ts'
 import type {SaveData, UnitData} from '../../data/Datas.ts'
 
 /**
@@ -25,7 +26,7 @@ export function buildLoadout(save: SaveData, unit: UnitData) {
     return {
         presets,
         hero: {
-            FactionId: 1,
+            FactionId: CombatFactionIds.Player,
             Position: '',
             TemplateId: unit.TemplateId,
             Stage: unit.Stage,

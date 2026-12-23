@@ -1,3 +1,4 @@
+import {DamageMode} from '../../damage/Enums.ts'
 import {OnDamageCappedEvent, OnActionEvent, OnBubbleTipsEvent} from '../../event/Events.ts'
 import {ImpactBase} from './ImpactBase.ts'
 import {TipsType} from '../../tips/TipsType.ts'
@@ -36,7 +37,15 @@ export class Impact_1_Attack extends ImpactBase {
                 rate = f(rate * f(1 + f(bonus / Constants.MAX_RATE)))
             }
             const base = f(f(scaling * rate) / Constants.MAX_RATE)
-            let result = damageModule.calcDamage(unit, target, base, template.Param3, 0, 'normal', action.SkillId)
+            let result = damageModule.calcDamage(
+                unit,
+                target,
+                base,
+                template.Param3,
+                0,
+                DamageMode.Normal,
+                action.SkillId
+            )
             if (result.missed) {
                 dodge(unit, target, action)
                 continue
@@ -52,7 +61,8 @@ export class Impact_1_Attack extends ImpactBase {
         }
         if (hadTarget) {
             for (const {target, result} of pending.sort((a, b) => a.target.id - b.target.id)) {
-                if (target.hp) dealDamage(unit, target, action, result.damage, template.Param3, 0, 'normal', result)
+                if (target.hp)
+                    dealDamage(unit, target, action, result.damage, template.Param3, 0, DamageMode.Normal, result)
             }
             context.combatEventBus.on(new OnActionEvent(unit.id, action))
             if (capped) context.combatEventBus.on(new OnBubbleTipsEvent(unit.id, TipsType.DamageCeiling, action))

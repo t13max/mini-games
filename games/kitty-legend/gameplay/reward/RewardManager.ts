@@ -7,7 +7,7 @@ import {TemplateManager} from '../template/TemplateManager.ts'
 import {DataManager} from '../data/DataManager.ts'
 import {ServiceBase} from '../../framework/service/ServiceBase.ts'
 import {ErrorCode} from '../defines/ErrorCode.ts'
-import {RewardType} from '../defines/Enums.ts'
+import {RewardType, UnitStage} from '../defines/Enums.ts'
 import type {Tables} from '../template/Templates.ts'
 import type {SaveData} from '../data/Datas.ts'
 import {RandomUtils} from '../../framework/random/RandomUtils.ts'
@@ -197,7 +197,7 @@ export class RewardManager extends ServiceBase {
                             Id: 0,
                             TemplateId,
                             Level: 1,
-                            Stage: 0,
+                            Stage: UnitStage.Initial,
                             Quality: 0,
                             Constellation: 0,
                             DuplicateCount: 0,

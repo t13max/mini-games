@@ -1,3 +1,4 @@
+import {UnitCombatStyle} from '../../gameplay/combat/unit/UnitCombatStyle.ts'
 import {
     type Object3D,
     Quaternion,
@@ -174,7 +175,7 @@ export class CharacterActor {
             const side = id === 1018 ? 'r' : hand.side
             const bone = model.getObjectByProperty('name', 'handslot' + side)
             if (!bone) throw Error('缺少挂点 ' + side)
-            if ((style === 10 || id === 1018) && side === 'r') item.rotation.y = Math.PI / 2
+            if ((style === UnitCombatStyle.Rifle || id === 1018) && side === 'r') item.rotation.y = Math.PI / 2
             bone.add(item)
         }
         for (const side of ['l', 'r']) {
@@ -196,22 +197,25 @@ export class CharacterActor {
             if (motion === '攻击') {
                 if (large)
                     name =
-                        style === 4
+                        style === UnitCombatStyle.DualWield
                             ? 'Melee_Dualwield_Slash'
-                            : style === 3
+                            : style === UnitCombatStyle.MeleeTwoHanded
                               ? 'Melee_2H_Attack'
                               : hands.length
                                 ? 'Melee_1H_Slash'
                                 : 'Melee_Unarmed_Punch'
-                else if (style === 3) name = 'Melee_2H_Attack_Slice'
-                else if (style === 4) name = 'Melee_Dualwield_Attack_Stab'
-                else if (style === 7 || style === 10) name = 'Ranged_2H_Shoot'
-                else if (style === 5) name = 'Ranged_Bow_Release'
-                else if (style === 8 || style === 9) name = id === 1035 ? 'Ranged_Magic_Raise' : 'Ranged_Magic_Shoot'
+                else if (style === UnitCombatStyle.MeleeTwoHanded) name = 'Melee_2H_Attack_Slice'
+                else if (style === UnitCombatStyle.DualWield) name = 'Melee_Dualwield_Attack_Stab'
+                else if (style === UnitCombatStyle.CrossbowTwoHanded || style === UnitCombatStyle.Rifle)
+                    name = 'Ranged_2H_Shoot'
+                else if (style === UnitCombatStyle.Bow) name = 'Ranged_Bow_Release'
+                else if (style === UnitCombatStyle.Staff || style === UnitCombatStyle.Wand)
+                    name = id === 1035 ? 'Ranged_Magic_Raise' : 'Ranged_Magic_Shoot'
                 else if (!hands.length) name = 'Melee_Unarmed_Attack_Punch_A'
             }
-            if (motion === '待机' && (style === 10 || style === 7)) name = 'Ranged_2H_Aiming'
-            if (motion === '待机' && style === 5) name = 'Ranged_Bow_Idle'
+            if (motion === '待机' && (style === UnitCombatStyle.Rifle || style === UnitCombatStyle.CrossbowTwoHanded))
+                name = 'Ranged_2H_Aiming'
+            if (motion === '待机' && style === UnitCombatStyle.Bow) name = 'Ranged_Bow_Idle'
             const data = clips.find(clip => clip.name === name)
             if (!data) throw Error('缺少动画 ' + motion)
             const clip = AnimationClip.parse({...data, uuid: MathUtils.generateUUID()} as Parameters<

@@ -1,3 +1,4 @@
+import {DamageMode} from '../damage/Enums.ts'
 import {
     OnAttackEffectEvent,
     OnForceDeadEvent,
@@ -130,7 +131,7 @@ export function createCombatContext(
                 base,
                 type,
                 dot,
-                'normal',
+                DamageMode.Normal,
                 direct ? new DamageResult(base, false, type) : undefined
             )
         },

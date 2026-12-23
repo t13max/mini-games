@@ -1,3 +1,4 @@
+import {DisplacementMode} from '../../Enums.ts'
 import {AttrKey} from '../attr/AttrKey.ts'
 import {CombatVector3, type Position} from '../../math/CombatVector3.ts'
 import type {Fighter} from '../../scenario/CombatScenario.ts'
@@ -79,11 +80,11 @@ export class MovementModule extends UnitModuleBase {
     /**
      * 击退移动目标, 瞬移落在目标身后, 突进最多移动到目标位置.
      */
-    displace(target: MovementModule, mode: number, distance: number) {
+    displace(target: MovementModule, mode: DisplacementMode, distance: number) {
         const offset = CombatVector3.subtract(target.pos, this.pos)
-        if (mode === 3 && offset.magnitude <= distance) return this.setPosition(target.pos)
-        const origin = mode === 3 ? this.pos : target.pos
-        const moved = mode === 1 ? target : this
-        moved.setPosition(offset.normalized.multiply(mode === 2 ? 0.5 : distance).add(origin))
+        if (mode === DisplacementMode.Dash && offset.magnitude <= distance) return this.setPosition(target.pos)
+        const origin = mode === DisplacementMode.Dash ? this.pos : target.pos
+        const moved = mode === DisplacementMode.Knockback ? target : this
+        moved.setPosition(offset.normalized.multiply(mode === DisplacementMode.Teleport ? 0.5 : distance).add(origin))
     }
 }

@@ -1,3 +1,4 @@
+import {UnitStage} from '../defines/Enums.ts'
 import {getVanillaTables, TemplateManager} from '../template/TemplateManager.ts'
 import {
     templateName,
@@ -98,7 +99,7 @@ export class UnitManager extends ServiceBase {
             TemplateId: templateId,
             Level: 1,
             Quality: 0,
-            Stage: 0,
+            Stage: UnitStage.Initial,
             DuplicateCount: 0,
             Constellation: 0,
             EquipIdMap: {},
