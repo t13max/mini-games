@@ -115,6 +115,8 @@ npm run --silent cli -- kitty-legend combat run games/kitty-legend/tools/battles
 
 ## 养成, 召唤与布阵
 
+装备图标在 `assets/equipment/<EquipTemplate.Id>.png`, 饰品图标在 `assets/accessories/<AccessoryTemplate.Id>.png`. 各类模板编号独立, 按类型和模板 Id 取图. 同套六个部位共用配色和徽记, 每件保留独立的透明 PNG. 可在 GM 测试工具切换模板预览图标.
+
 道具图标在 `assets/items/<道具ID>.png`, 每件道具单独一张透明正方形 PNG. 替换时覆盖对应文件, 新增时使用 ItemTemplate 的 Id 命名. 例如金币为 `10001.png`. ItemIcon 按文件名自动匹配, 无需维护图集坐标. 重新构建后生效.
 
 进入存档并领取开局角色后, 在养成页升级, 进化, 觉醒和升星. 重复角色可用于提升命座或转换星辉. 合成会消耗所选角色, 包括开局角色, 自动解除穿戴并从所有队伍移除. 开局奖励仍只能领取一次.

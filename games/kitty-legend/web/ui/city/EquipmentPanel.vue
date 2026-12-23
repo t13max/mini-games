@@ -27,7 +27,7 @@ const accessories = computed(() => props.current.accessories.filter(row => !row.
     <p v-if="!equipment.length && !accessories.length">背包里还没有装备和饰品。</p>
     <div v-for="row in equipment" :key="row.id" class="gear" :class="{ worn: row.owner }">
       <div class="row">
-        <b>#{{ row.id }} {{ row.name }} +{{ row.level }}</b>
+        <b><ItemIcon kind="equipment" :id="row.templateId" :size="44"/>#{{ row.id }} {{ row.name }} +{{ row.level }}</b>
         <button v-if="row.owner" @click="emit('change', () => EquipmentManager.inst().unequip({slot:row.slot, unitId}))">卸下</button>
         <button v-else @click="emit('change', () => EquipmentManager.inst().equip({equipId:row.id, unitId}))">{{ equipment.some(item => item.owner && item.slot === row.slot) ? '替换' : '穿戴' }}</button>
       </div>
@@ -41,7 +41,7 @@ const accessories = computed(() => props.current.accessories.filter(row => !row.
     </div>
     <div v-for="row in accessories" :key="row.id" class="gear" :class="{ worn: row.owner }">
       <div class="row">
-        <b>#{{ row.id }} {{ row.name }}</b>
+        <b><ItemIcon kind="accessories" :id="row.templateId" :size="44"/>#{{ row.id }} {{ row.name }}</b>
         <button @click="emit('change', () => row.owner ? EquipmentManager.inst().takeOffAccessory({accessoryId:row.id, unitId}) : EquipmentManager.inst().wearAccessory({accessoryId:row.id, unitId}))">{{ row.owner ? '卸下饰品' : '佩戴' }}</button>
       </div>
       <p>{{ row.desc }}</p>
@@ -56,5 +56,6 @@ button { flex:none; padding:7px 10px; font-size:13px }
 .row { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin:8px 0 }
 .gear { border:1px solid #bf905f; border-left:5px solid #bf905f; border-radius:10px; padding:0 10px; margin-bottom:8px; background:#fff4d7 }
 .worn { border-left-color:#437959; background:#f3f3ce }
+.gear b { display:flex; align-items:center; gap:4px; flex:1; min-width:0; overflow-wrap:anywhere }
 p,small { font-size:13px; line-height:1.6; margin:6px 0 }
 </style>

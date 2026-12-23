@@ -152,6 +152,7 @@ export class EquipmentManager extends ServiceBase {
                     .join(' · ')
             return {
                 id: row.Id,
+                templateId: row.TemplateId,
                 name: template.Name,
                 slot: template.Slot,
                 level: row.Level,
@@ -173,6 +174,7 @@ export class EquipmentManager extends ServiceBase {
             const template = tables.AccessoryTemplate.find(item => item.Id === row.TemplateId)!
             return {
                 id: row.Id,
+                templateId: row.TemplateId,
                 name: template.Name,
                 desc: template.Desc,
                 owner: units.find(unit => unit.AccessoryIds.includes(row.Id))?.Id

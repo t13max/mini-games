@@ -183,6 +183,20 @@ try {
         await action('创建角色').click()
         await panel.getByText('已创建角色 #2').waitFor()
         await panel.getByText('GM 测试工具').click()
+        async function readIconsAsync(selector: string) {
+            return page.locator(selector).evaluateAll(async images => {
+                const sources = []
+                for (const image of images) {
+                    const icon = image as HTMLImageElement
+                    await icon.decode()
+                    sources.push(icon.currentSrc)
+                }
+                return sources
+            })
+        }
+        const gearIcons = await readIconsAsync('.row img:has(+ select)')
+        assert.equal(gearIcons.length, 2)
+        assert.notEqual(gearIcons[0], gearIcons[1])
         for (const name of ['体力药剂 +1', '预设词条', '发放饰品']) await action(name).click()
         await action('返回预览').click()
         await action('主菜单').click()
@@ -242,12 +256,14 @@ try {
         await page.getByText('胜利', {exact: true}).waitFor({timeout: 30000})
         await action('退出试战').click()
         await action('背包').click()
+        assert.deepEqual(await readIconsAsync('.bag p:has(small) img'), gearIcons)
         await action('使用').click()
         await panel
             .locator('.status')
             .getByText(/体力 180/)
             .waitFor()
         await action('装备').click()
+        assert.deepEqual(await readIconsAsync('.gear b img'), gearIcons)
         await action('穿戴').click()
         await action('强化').click()
         await panel.getByText('强化材料不足').waitFor()

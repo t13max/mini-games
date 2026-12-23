@@ -9,6 +9,7 @@ import {vanillaTables} from '../../../core/template/GameTables.ts'
 import {content} from '../../mod/ModStorage.ts'
 import type {useSaveSelection} from '../menu/useSaveSelection.ts'
 import GmPanel from './GmPanel.vue'
+import ItemIcon from '../components/ItemIcon.vue'
 
 const props = defineProps<{game: ReturnType<typeof useSaveSelection>; current: GameOverview}>()
 const {busy, applyOperationAsync, gmOutput, executeGmAsync} = props.game
@@ -70,16 +71,22 @@ function grantItem(itemId: number, count: number) {
     <details>
       <summary>GM 测试工具</summary>
       <p>以下操作会向当前存档发放测试物品。</p>
+      <div class="row">
+      <ItemIcon v-if="equipId" kind="equipment" :id="equipId" :size="40"/>
       <select v-model="equipId" aria-label="装备模板">
         <option v-for="item in tables.EquipTemplate" :key="item.Id" :value="item.Id">{{ item.Name }} · 槽位 {{ item.Slot }}</option>
       </select>
+      </div>
       <div class="row">
         <button v-if="equipId" @click="createEquip(equipId)">随机词条</button>
         <button v-if="preset" @click="createPreset(preset.Id)">预设词条</button>
       </div>
+      <div class="row">
+      <ItemIcon v-if="accessoryId" kind="accessories" :id="accessoryId" :size="40"/>
       <select v-model="accessoryId" aria-label="饰品模板">
         <option v-for="item in tables.AccessoryTemplate" :key="item.Id" :value="item.Id">{{ item.Name }}</option>
       </select>
+      </div>
       <div class="row">
         <button v-if="accessoryId" @click="createAccessory(accessoryId)">发放饰品</button>
       </div>
@@ -100,4 +107,5 @@ summary { font-weight:bold; cursor:pointer }
 .row,.line { display:flex; gap:6px; margin:8px 0 }
 button { padding:10px; font-size:14px }
 input { max-width:36% }
+.row select { flex:1; min-width:0 }
 </style>
