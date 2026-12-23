@@ -5,20 +5,22 @@ import {EffectCatalog, effectStyle} from '../../render/EffectCatalog.ts'
 import type {CharacterView, Motion} from '../../render/CharacterView.ts'
 import {VfxView} from '../../render/VfxView.ts'
 import {BattleAudio} from '../../render/BattleAudio.ts'
-import {CombatReportEventType} from '../../../gameplay/combat/report/CombatReportEventType.ts'
 
 const props = defineProps<{getView: () => CharacterView | undefined; motion: Motion; ready: boolean}>()
-const audio = new BattleAudio()
+const audio = new BattleAudio(TemplateManager.inst().tables)
 const entries = computed(() => {
     const tables = TemplateManager.inst().tables
-    const styles = new Map<string, ReturnType<typeof effectStyle>>()
-    for (const row of tables.SkillTemplate)
-        if (row.CastEffect) styles.set(row.CastEffect, effectStyle(row.CastEffect, row.CastEffectScale))
-    for (const row of tables.ImpactTemplate)
-        if (row.Effect) styles.set(row.Effect, effectStyle(row.Effect, row.EffectScale))
+    const styles = new Map<string, ReturnType<typeof effectStyle> & {sound: string}>()
+    function add(path: string, scale: number, sound: string) {
+        if (!path) return
+        const key = path + '|' + sound
+        styles.set(key, {...effectStyle(path, scale), sound})
+    }
+    for (const row of tables.SkillTemplate) add(row.CastEffect, row.CastEffectScale, row.CastSound)
+    for (const row of tables.ImpactTemplate) add(row.Effect, row.EffectScale, row.Sound)
     for (const row of tables.ProjectileTemplate) {
-        if (row.Model) styles.set(row.Model, effectStyle(row.Model, row.ModelScale))
-        if (row.ImpactEffect) styles.set(row.ImpactEffect, effectStyle(row.ImpactEffect, row.ImpactEffectScale))
+        add(row.Model, row.ModelScale, row.LaunchSound)
+        add(row.ImpactEffect, row.ImpactEffectScale, row.ImpactSound)
     }
     return [...styles.values()].sort((a, b) => a.name.localeCompare(b.name))
 })
@@ -45,7 +47,7 @@ function play() {
         ...style,
         scale: style.scale * scale.value
     })
-    if (!muted.value) audio.play(CombatReportEventType.SkillCast, true, false, 1)
+    if (!muted.value) audio.play(style.sound)
 }
 function step(delta: number) {
     const count = filtered.value.length
@@ -87,7 +89,7 @@ onUnmounted(() => {
       </select>
     </div>
     <select v-model.number="index" aria-label="选择特效" @change="play">
-      <option v-for="(row,i) in filtered" :key="i" :value="i">{{ i+1 }} · {{ row.name }}</option>
+      <option v-for="(row,i) in filtered" :key="i" :value="i">{{ i+1 }} · {{ row.name }} {{ row.sound }}</option>
     </select>
     <div>
       <button :disabled="!ready||!selected" @click="step(-1)">上一个</button>

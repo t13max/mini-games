@@ -2,6 +2,7 @@ import {CombatFactionIds} from '../../gameplay/combat/rule/CombatRuleTypes.ts'
 import type {CombatTables} from '../../gameplay/combat/scenario/CombatScenario.ts'
 import {EffectCatalog} from './EffectCatalog.ts'
 import {VfxView} from './VfxView.ts'
+import {musicScene} from './Music.ts'
 import {BattleAudio} from './BattleAudio.ts'
 import {RenderClock} from '../settings/SettingsState.ts'
 import {CombatReportEventType} from '../../gameplay/combat/report/CombatReportEventType.ts'
@@ -35,7 +36,7 @@ type Entry = Result['Report']['Entries'][number]
  * 回放独立战报. 位置按相邻采样帧插值, 事件按原始序号消费.
  */
 export class BattleView {
-    private readonly audio = new BattleAudio()
+    private readonly audio: BattleAudio
 
     private readonly effects: EffectCatalog
 
@@ -104,7 +105,7 @@ export class BattleView {
      * 顺序消费剩余战报, 不重新运行战斗或重复结算.
      */
     skip() {
-        this.audio.stop()
+        this.audio.reset()
         this.vfx.reset()
         const {Entries, TickRate} = this.result.Report
         while (this.cursor < Entries.length) this.apply(Entries[this.cursor++]!, true)
@@ -132,8 +133,15 @@ export class BattleView {
         private onHead: (id: number, x: number, y: number) => void
     ) {
         this.effects = new EffectCatalog(tables)
+        this.audio = new BattleAudio(tables)
         this.vfx = new VfxView(this.scene, this.effects)
         this.shots = new ProjectileView(this.scene, result.Report, tracks, this.effects)
+        const hasBoss = result.Report.Units.some(
+            unit =>
+                unit.FactionId === CombatFactionIds.Enemy &&
+                tables.UnitTemplate.some(row => row.Id === unit.UnitTemplateId && row.Boss === 1)
+        )
+        musicScene.value = hasBoss ? 'boss' : 'battle'
         this.renderer = new WebGLRenderer({canvas, alpha: true, antialias: true})
         this.renderer.shadowMap.enabled = true
         this.renderer.setPixelRatio(this.clock.pixelRatio)
@@ -242,7 +250,7 @@ export class BattleView {
      * 从首帧重新播放.
      */
     restart() {
-        this.audio.stop()
+        this.audio.reset()
         this.vfx.reset()
         this.previous = this.elapsed = this.cursor = 0
         this.paused = false
@@ -280,7 +288,7 @@ export class BattleView {
     private apply(event: Entry, silent = false) {
         if (!silent) this.vfx.apply(event)
         if (!silent && event.Tick > 0)
-            this.audio.play(event.EventType, this.ultimates.has(event.SkillId), event.Missed, event.Value)
+            this.audio.apply(event, this.result.PlayerWon && !this.result.Timeout, this.ultimates.has(event.SkillId))
         const actor = this.actors.get(event.SourceUnitId)
         switch (event.EventType) {
             case CombatReportEventType.StateChanged:
@@ -467,6 +475,8 @@ export class BattleView {
      */
     dispose() {
         this.disposed = true
+        musicScene.value = 'town'
+        this.vfx.dispose()
         this.audio.dispose()
         this.environment.dispose()
         this.renderer.setAnimationLoop(null)

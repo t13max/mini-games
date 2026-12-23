@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useMusic} from './render/Music.ts'
 import {GameBootstrap} from '../gameplay/GameBootstrap.ts'
 import {computed, defineAsyncComponent, onMounted, onUnmounted, ref} from 'vue'
 import {framesPerSecond, preferences} from './settings/SettingsState.ts'
@@ -6,6 +7,8 @@ import {content, restoreModsAsync} from './mod/ModStorage.ts'
 import {useSaveSelection} from './ui/menu/useSaveSelection.ts'
 import TipsPanel from './ui/components/TipsPanel.vue'
 import MainMenuScreen from './ui/menu/MainMenuScreen.vue'
+
+useMusic()
 
 const CharacterScreen = defineAsyncComponent(() => import('./ui/components/CharacterScreen.vue'))
 const CityScreen = defineAsyncComponent(() => import('./ui/city/CityScreen.vue'))

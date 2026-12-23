@@ -1,13 +1,13 @@
-﻿[
+[
   {
     "Id": 100111,
     "Key": "",
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -15,8 +15,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害。每次攻击可获得护盾",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 100121,
@@ -24,9 +25,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100121,
     "Param2": 0,
@@ -35,7 +36,8 @@
     "Param5": 0,
     "Desc": "全队获得圣盾和双防.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100122,
@@ -43,9 +45,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 18,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100122,
     "Param2": 0,
@@ -54,7 +56,8 @@
     "Param5": 0,
     "Desc": "除骑士外的队友获得伤害分担和破盾联动.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100131,
@@ -62,9 +65,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100131,
     "Param2": 0,
@@ -73,7 +76,8 @@
     "Param5": 0,
     "Desc": "保存钢铁纪律层数.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100211,
@@ -81,9 +85,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 2.0,
-    "SelectRadius": 2.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 2,
+    "SelectRadius": 2,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -91,8 +95,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "缓慢挥击目标, 造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 100212,
@@ -100,9 +105,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 4,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 150,
@@ -110,8 +115,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "石甲崩裂时对周围3m敌人造成 Attack×150% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/GroundSlam/GroundSlamYellow.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/nova/GroundSlamYellow.json",
+    "EffectScale": 0.65,
+    "Sound": "smash"
   },
   {
     "Id": 100213,
@@ -119,9 +125,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10003,
     "Param2": 0,
@@ -130,7 +136,8 @@
     "Param5": 0,
     "Desc": "石甲崩裂时获得15%最大HP护盾.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100221,
@@ -138,9 +145,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1,
     "Param2": 100,
@@ -149,7 +156,8 @@
     "Param5": 0,
     "Desc": "进入\"不朽\"状态 5s: +40% HP上限(同时恢复等量HP), +30% Armor, 免疫控制。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100222,
@@ -157,9 +165,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100222,
     "Param2": 0,
@@ -168,7 +176,8 @@
     "Param5": 0,
     "Desc": "进入\"不朽\"状态 5s: +40% HP上限(同时恢复等量HP), +30% Armor, 免疫控制。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100223,
@@ -176,9 +185,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100223,
     "Param2": 0,
@@ -187,7 +196,8 @@
     "Param5": 0,
     "Desc": "进入\"不朽\"状态 5s: +40% HP上限(同时恢复等量HP), +30% Armor, 免疫控制。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100231,
@@ -195,9 +205,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100231,
     "Param2": 0,
@@ -206,7 +216,8 @@
     "Param5": 0,
     "Desc": "每秒回复 1.5% 最大HP, 在战斗中也生效。受到的控制效果持续时间 -30%。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100311,
@@ -216,7 +227,7 @@
     "Selector": 0,
     "SelectRange": 1.5,
     "SelectRadius": 1.5,
-    "SelectAngle": 90.0,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -224,8 +235,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "短距离扇形霰弹, 对目标及身后 1.5m 扇形造成 Attack×100% 物理伤害 (可命中多人), 每命中额外目标伤害衰减 30%。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 100321,
@@ -233,9 +245,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100321,
     "Param2": 0,
@@ -244,7 +256,8 @@
     "Param5": 0,
     "Desc": "施加残血强化护盾.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100322,
@@ -252,9 +265,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100322,
     "Param2": 0,
@@ -263,7 +276,8 @@
     "Param5": 0,
     "Desc": "施加团队减伤.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100331,
@@ -271,9 +285,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100331,
     "Param2": 0,
@@ -282,7 +296,8 @@
     "Param5": 0,
     "Desc": "HP 低于 50% 时 +30% Armor +30% Resist。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100411,
@@ -290,9 +305,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 3.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 3,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -300,8 +315,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 100412,
@@ -309,9 +325,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 10,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 1,
     "Param1": 1,
     "Param2": 35,
@@ -320,7 +336,8 @@
     "Param5": 0,
     "Desc": "为生命比例最低的友方回复 Magic×35% HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100422,
@@ -328,9 +345,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1,
     "Param2": 120,
@@ -339,7 +356,8 @@
     "Param5": 0,
     "Desc": "立即为全体友方回复 Magic×120% HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100423,
@@ -347,9 +365,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100423,
     "Param2": 0,
@@ -358,7 +376,8 @@
     "Param5": 0,
     "Desc": "全体友方获得25%伤害减免, 持续6秒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100431,
@@ -366,9 +385,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100431,
     "Param2": 0,
@@ -377,7 +396,8 @@
     "Param5": 0,
     "Desc": "监听圣骑士造成的治疗并施加信仰守护.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100511,
@@ -385,9 +405,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -395,8 +415,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害, 攻速慢但单发伤害高。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 100521,
@@ -404,9 +425,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 4.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 4,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100521,
     "Param2": 0,
@@ -415,7 +436,8 @@
     "Param5": 0,
     "Desc": "在自身周围 4m 展开黑暗领域 6s。领域内敌人 -20% MoveSpeed, 自身获得 25% 吸血。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100522,
@@ -423,9 +445,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100522,
     "Param2": 0,
@@ -434,7 +456,8 @@
     "Param5": 0,
     "Desc": "在自身周围 4m 展开黑暗领域 6s。领域内敌人 -20% MoveSpeed, 自身获得 25% 吸血。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100531,
@@ -442,9 +465,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100531,
     "Param2": 0,
@@ -453,7 +476,8 @@
     "Param5": 0,
     "Desc": "每 14s 将最近的敌方英雄拉到面前, 造成 Attack×150% 物理伤害并嘲讽 1.5s。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100611,
@@ -461,9 +485,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 4.0,
-    "SelectRadius": 4.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 4,
+    "SelectRadius": 4,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -471,8 +495,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 100612,
@@ -480,9 +505,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100612,
     "Param2": 0,
@@ -491,7 +516,8 @@
     "Param5": 0,
     "Desc": "为目标施加可刷新的霜痕.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100613,
@@ -499,9 +525,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 20,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100613,
     "Param2": 0,
@@ -510,7 +536,8 @@
     "Param5": 100612,
     "Desc": "冻结所有带有霜痕的敌人1.5秒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100621,
@@ -518,9 +545,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 4,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 60,
@@ -528,8 +555,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "对周围3m敌人造成 Magic×60% 魔法伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 100622,
@@ -537,9 +565,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100622,
     "Param2": 0,
@@ -548,7 +576,8 @@
     "Param5": 0,
     "Desc": "自身获得35% Armor和35% Resist, 持续6秒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100631,
@@ -556,9 +585,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100631,
     "Param2": 0,
@@ -567,7 +596,8 @@
     "Param5": 0,
     "Desc": "监听自身护盾破裂并冻结周围敌人.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100711,
@@ -575,9 +605,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 5.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 5,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -585,8 +615,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害。每 5 次普攻触发深渊咆哮, 对前方 5m 锥形范围造成 Attack×160% 魔法伤害并恐惧 1.5s。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 100721,
@@ -594,9 +625,9 @@
     "Impact": 14,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 0,
@@ -605,7 +636,8 @@
     "Param5": 0,
     "Desc": "扑咬后若目标生命不高于 50% 则吞噬.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100731,
@@ -613,9 +645,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100731,
     "Param2": 0,
@@ -624,7 +656,8 @@
     "Param5": 0,
     "Desc": "",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100811,
@@ -632,9 +665,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 3.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 3,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -642,8 +675,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Magic×100% 魔法伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 100821,
@@ -651,9 +685,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1008311,
     "Param2": 0,
@@ -662,7 +696,8 @@
     "Param5": 0,
     "Desc": "消耗全部核心.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100831,
@@ -670,9 +705,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100831,
     "Param2": 0,
@@ -681,7 +716,8 @@
     "Param5": 0,
     "Desc": "",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100911,
@@ -689,9 +725,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -699,8 +735,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Holy/HolyExplosion.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/HolyExplosion.json",
+    "EffectScale": 0.65,
+    "Sound": "holy"
   },
   {
     "Id": 100921,
@@ -708,9 +745,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 1.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 1,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100921,
     "Param2": 0,
@@ -719,7 +756,8 @@
     "Param5": 0,
     "Desc": "变身为巨人 8s: +30% HP +25% Attack +20% 攻速, 普攻范围 +1m。变身瞬间解除所有控制, 对周围 2m 敌人击退。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100922,
@@ -727,9 +765,9 @@
     "Impact": 3,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1,
     "Param2": 2,
@@ -738,7 +776,8 @@
     "Param5": 0,
     "Desc": "变身为巨人 8s: +30% HP +25% Attack +20% 攻速, 普攻范围 +1m。变身瞬间解除所有控制, 对周围 2m 敌人击退。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100923,
@@ -746,9 +785,9 @@
     "Impact": 4,
     "Probability": 0,
     "Selector": 4,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1,
     "Param2": 150,
@@ -757,7 +796,8 @@
     "Param5": 0,
     "Desc": "变身为巨人 8s: +30% HP +25% Attack +20% 攻速, 普攻范围 +1m。变身瞬间解除所有控制, 对周围 2m 敌人击退。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100931,
@@ -765,9 +805,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100931,
     "Param2": 0,
@@ -776,7 +816,8 @@
     "Param5": 0,
     "Desc": "每损失 10% HP, +4% Attack +2% 攻速 (HP 20%时最多 +32% Attack +16% 攻速)。HP 低于 40% 时额外获得 15% 吸血。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101011,
@@ -784,9 +825,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -794,8 +835,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101021,
@@ -803,9 +845,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 4,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 250,
@@ -814,7 +856,8 @@
     "Param5": 0,
     "Desc": "对周围 3m 敌人造成 Attack×250% 物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101111,
@@ -822,9 +865,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -832,8 +875,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101121,
@@ -841,9 +885,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 20,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 1,
     "Param1": 40,
     "Param2": 260,
@@ -852,7 +896,8 @@
     "Param5": 101112,
     "Desc": "攻击试炼目标.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101131,
@@ -860,9 +905,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101131,
     "Param2": 0,
@@ -871,7 +916,8 @@
     "Param5": 0,
     "Desc": "",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101211,
@@ -879,9 +925,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -889,8 +935,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "斧头劈砍, Attack×100% 物理伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101221,
@@ -898,9 +945,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101221,
     "Param2": 0,
@@ -909,7 +956,8 @@
     "Param5": 0,
     "Desc": "变身狼人 10s: +20% Attack +30% 攻速 +20% 吸血 +20% MoveSpeed, 普攻附带 2% 目标最大HP 的额外物理伤害(对 Boss 上限 100)。击杀敌方英雄刷新狼形持续时间。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101222,
@@ -917,9 +965,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101222,
     "Param2": 0,
@@ -928,7 +976,8 @@
     "Param5": 0,
     "Desc": "变身狼人 10s: +20% Attack +30% 攻速 +20% 吸血 +20% MoveSpeed, 普攻附带 2% 目标最大HP 的额外物理伤害(对 Boss 上限 100)。击杀敌方英雄刷新狼形持续时间。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101231,
@@ -936,9 +985,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101231,
     "Param2": 0,
@@ -947,7 +996,8 @@
     "Param5": 0,
     "Desc": "吸血,狼形态翻倍",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101311,
@@ -955,9 +1005,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -965,8 +1015,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "近战 Attack×100% 物理伤害。对护盾造成200%伤害",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101321,
@@ -974,9 +1025,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 6,
-    "SelectRange": 5.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 0,
+    "SelectAngle": 90,
     "MaxTargets": 4,
     "Param1": 40,
     "Param2": 120,
@@ -984,8 +1035,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "对前方5m, 90度扇形内最多4个敌人造成Attack×120%物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101331,
@@ -993,9 +1045,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101331,
     "Param2": 0,
@@ -1004,7 +1056,8 @@
     "Param5": 0,
     "Desc": "攻击造成流血(持续受到物理伤害)",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101411,
@@ -1012,9 +1065,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1022,8 +1075,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101421,
@@ -1031,9 +1085,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101421,
     "Param2": 0,
@@ -1042,7 +1096,8 @@
     "Param5": 0,
     "Desc": "全队获得20%穿甲, 持续6s.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101422,
@@ -1050,9 +1105,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101422,
     "Param2": 0,
@@ -1061,7 +1116,8 @@
     "Param5": 0,
     "Desc": "自身获得 Attack+25%, MoveSpeed+20%, 持续6s.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101431,
@@ -1069,9 +1125,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101431,
     "Param2": 0,
@@ -1080,7 +1136,8 @@
     "Param5": 0,
     "Desc": "自身 HP 低于 50% 时立即 +25% Armor +15% 吸血(持续 6s, CD 45s)。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101511,
@@ -1088,9 +1145,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1098,8 +1155,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101521,
@@ -1107,9 +1165,9 @@
     "Impact": 18,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1,
     "Param2": 10,
@@ -1118,7 +1176,8 @@
     "Param5": 0,
     "Desc": "对所有敌人造成最大HP×10%魔法伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101531,
@@ -1126,9 +1185,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101531,
     "Param2": 0,
@@ -1137,7 +1196,8 @@
     "Param5": 0,
     "Desc": "所有吸血效果 +30% 效率。过量治疗(满血后额外的吸血)转化为护盾, 最多 25% 最大HP。护盾存在时 +10% Attack +10% 攻速。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101611,
@@ -1145,9 +1205,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1155,8 +1215,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101621,
@@ -1164,9 +1225,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1175,7 +1236,8 @@
     "Param5": 0,
     "Desc": "对所有敌人造成Attack×100%物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101631,
@@ -1183,9 +1245,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101631,
     "Param2": 0,
@@ -1194,7 +1256,8 @@
     "Param5": 0,
     "Desc": "每次命中敌方英雄 +5% 攻速(持续 4s, 可叠 5 层)。叠满 5 层时普攻附带 15% 护甲削弱(持续 3s, 不叠加)。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101711,
@@ -1202,9 +1265,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1212,8 +1275,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "近战匕首 Attack×100% 物理伤害。目标背后攻击 +30% 伤害 + 必暴击。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101721,
@@ -1221,9 +1285,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 5.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 5,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 350,
@@ -1231,8 +1295,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "瞬移至 5m 内目标背后, 造成 Attack×350% 物理伤害。若目标 HP<20% 直接处决(Boss改为额外 Attack×200%)。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101722,
@@ -1240,9 +1305,9 @@
     "Impact": 14,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 20,
     "Param2": 0,
@@ -1251,7 +1316,8 @@
     "Param5": 0,
     "Desc": "瞬移至 5m 内目标背后, 造成 Attack×350% 物理伤害。若目标 HP<20% 直接处决(Boss改为额外 Attack×200%)。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101723,
@@ -1259,9 +1325,9 @@
     "Impact": 4,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 2,
     "Param2": 0,
@@ -1270,7 +1336,8 @@
     "Param5": 0,
     "Desc": "瞬移至 5m 内目标背后, 造成 Attack×350% 物理伤害。若目标 HP<20% 直接处决(Boss改为额外 Attack×200%)。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101731,
@@ -1278,9 +1345,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101731,
     "Param2": 0,
@@ -1289,7 +1356,8 @@
     "Param5": 0,
     "Desc": "攻击敌人叠加穿甲",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101811,
@@ -1297,9 +1365,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1307,8 +1375,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "远程射击 Attack×100% 物理伤害, 附带中毒: 1% 最大HP/2s (无视护盾),",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101821,
@@ -1316,9 +1385,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 300,
@@ -1326,8 +1395,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×300% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101831,
@@ -1335,9 +1405,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101831,
     "Param2": 0,
@@ -1346,7 +1416,8 @@
     "Param5": 0,
     "Desc": "对中毒的目标伤害+25%",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101911,
@@ -1354,9 +1425,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1364,8 +1435,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101921,
@@ -1373,9 +1445,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 20,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 300,
@@ -1384,7 +1456,8 @@
     "Param5": 101912,
     "Desc": "对所有带影印的敌人造成 Attack×300% 物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101931,
@@ -1392,9 +1465,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101931,
     "Param2": 0,
@@ -1403,7 +1476,8 @@
     "Param5": 0,
     "Desc": "获得空蝉被动.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102011,
@@ -1411,9 +1485,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1421,8 +1495,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害,",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102021,
@@ -1430,9 +1505,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102021,
     "Param2": 0,
@@ -1441,7 +1516,8 @@
     "Param5": 0,
     "Desc": "获得25%全能吸血 攻击被点燃的目标额外造成15%魔法伤害",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102031,
@@ -1449,9 +1525,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102031,
     "Param2": 0,
@@ -1460,7 +1536,8 @@
     "Param5": 0,
     "Desc": "获得炼狱血统被动.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102111,
@@ -1468,9 +1545,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1478,8 +1555,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102121,
@@ -1487,9 +1565,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 6.0,
-    "SelectRadius": 6.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 6,
+    "SelectRadius": 6,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 320,
@@ -1497,8 +1575,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "跳向 6m 内的敌方英雄, 造成 Attack×320% 物理伤害并眩晕 1.5s。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102122,
@@ -1506,9 +1585,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 6.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 6,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102122,
     "Param2": 0,
@@ -1517,7 +1596,8 @@
     "Param5": 0,
     "Desc": "跳向 6m 内的敌方英雄, 造成 Attack×320% 物理伤害并眩晕 1.5s。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102123,
@@ -1525,9 +1605,9 @@
     "Impact": 4,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 600,
@@ -1536,7 +1616,8 @@
     "Param5": 0,
     "Desc": "跳向 6m 内的敌方英雄, 造成 Attack×320% 物理伤害并眩晕 1.5s。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102131,
@@ -1544,9 +1625,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102131,
     "Param2": 0,
@@ -1555,7 +1636,8 @@
     "Param5": 0,
     "Desc": "参与击杀后 +25% 攻速, 持续 5s。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102211,
@@ -1563,9 +1645,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1574,7 +1656,8 @@
     "Param5": 30,
     "Desc": "每米增伤6%, 上限30%.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102221,
@@ -1582,9 +1665,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 7,
-    "SelectRange": 8.0,
-    "SelectRadius": 2.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 8,
+    "SelectRadius": 2,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 180,
@@ -1593,7 +1676,8 @@
     "Param5": 25,
     "Desc": "直线长矛, 每米增伤5%.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102231,
@@ -1601,9 +1685,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102231,
     "Param2": 0,
@@ -1612,7 +1696,8 @@
     "Param5": 0,
     "Desc": "",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102311,
@@ -1620,9 +1705,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1630,8 +1715,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "玩具锤敲击, 造成 Attack×100% 物理伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102321,
@@ -1639,9 +1725,9 @@
     "Impact": 5,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 9001,
     "Param2": 1,
@@ -1650,7 +1736,8 @@
     "Param5": 0,
     "Desc": "召唤分身 分身死亡生成气球 气球爆炸",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102331,
@@ -1658,9 +1745,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102331,
     "Param2": 0,
@@ -1669,7 +1756,8 @@
     "Param5": 0,
     "Desc": "死亡时原地留下 3 个气球。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102411,
@@ -1677,9 +1765,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1687,8 +1775,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "ADC 攻速快",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102421,
@@ -1696,9 +1785,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 20,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 180,
@@ -1707,7 +1796,8 @@
     "Param5": 102412,
     "Desc": "引爆所有带星印的敌人.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102431,
@@ -1715,9 +1805,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102431,
     "Param2": 0,
@@ -1726,7 +1816,8 @@
     "Param5": 0,
     "Desc": "叠加攻速",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102511,
@@ -1734,9 +1825,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1744,8 +1835,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "远程弓箭 Attack×100% 物理伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102521,
@@ -1753,9 +1845,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 220,
@@ -1764,7 +1856,8 @@
     "Param5": 0,
     "Desc": "对主目标造成 Attack×220% 物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102531,
@@ -1772,9 +1865,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102531,
     "Param2": 0,
@@ -1783,7 +1876,8 @@
     "Param5": 0,
     "Desc": "获得专注被动.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102611,
@@ -1791,9 +1885,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1801,8 +1895,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "M4A1",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102621,
@@ -1810,9 +1905,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102621,
     "Param2": 0,
@@ -1821,7 +1916,8 @@
     "Param5": 0,
     "Desc": "切换为全自动模式 6s: 攻速翻倍(+100%), 普攻变为 5 连发各 Attack×22% = 110%,",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102631,
@@ -1829,9 +1925,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102631,
     "Param2": 0,
@@ -1840,7 +1936,8 @@
     "Param5": 0,
     "Desc": "三连发",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102711,
@@ -1848,9 +1945,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 7.0,
-    "SelectRadius": 7.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 7,
+    "SelectRadius": 7,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1858,8 +1955,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "坐在车里远程射击, 造成 Attack×100% 物理伤害, 可边移动边攻击。每 6 次普攻向前冲撞 7m, 对路径上的敌人造成 Attack×180% 物理伤害并击退。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102721,
@@ -1867,9 +1965,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102721,
     "Param2": 0,
@@ -1878,7 +1976,8 @@
     "Param5": 0,
     "Desc": "获得30%暴击率, 持续6s.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102731,
@@ -1886,9 +1985,9 @@
     "Impact": 19,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102731,
     "Param2": 1,
@@ -1897,7 +1996,8 @@
     "Param5": 0,
     "Desc": "每次普攻额外发射一颗子弹.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102811,
@@ -1905,9 +2005,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1915,8 +2015,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "远程高伤慢速, Attack×100% 物理伤害,",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102821,
@@ -1924,9 +2025,9 @@
     "Impact": 14,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 20,
     "Param2": 0,
@@ -1935,7 +2036,8 @@
     "Param5": 0,
     "Desc": "蓄力5秒不被打断则处决半血",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102831,
@@ -1943,9 +2045,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102831,
     "Param2": 0,
@@ -1954,7 +2056,8 @@
     "Param5": 0,
     "Desc": "无法吃到攻速加成 附带穿甲",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102911,
@@ -1962,9 +2065,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -1972,8 +2075,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "刺刀枪射击, 造成 Attack×100% 物理伤害。每 6 次普攻召唤 2 个玩具小兵, 小兵继承 25% 自身属性并持续 8s。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 102921,
@@ -1981,9 +2085,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102921,
     "Param2": 0,
@@ -1992,7 +2096,8 @@
     "Param5": 0,
     "Desc": "召唤 4 个强化玩具小兵, 同时全队 +20% Attack, 持续 6s。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102922,
@@ -2000,9 +2105,9 @@
     "Impact": 5,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 9001,
     "Param2": 4,
@@ -2011,7 +2116,8 @@
     "Param5": 0,
     "Desc": "召唤 4 个强化玩具小兵, 同时全队 +20% Attack, 持续 6s。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102931,
@@ -2019,9 +2125,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102931,
     "Param2": 0,
@@ -2030,7 +2136,8 @@
     "Param5": 0,
     "Desc": "玩具小兵死亡时, 为周围 3m 友方回复 8% 最大HP。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103011,
@@ -2038,9 +2145,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -2048,8 +2155,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "可在近战和远程间切换。近战使用长矛造成 Attack×100% 物理伤害, 远程使用弓箭造成 Attack×100% 物理伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 103021,
@@ -2057,9 +2165,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 4,
-    "SelectRange": 6.0,
-    "SelectRadius": 6.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 6,
+    "SelectRadius": 6,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -2067,8 +2175,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "在周围 6m 生长荆棘 5s, 敌方每秒受到 Attack×100% 物理伤害并减速 30%。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 103031,
@@ -2076,9 +2185,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103031,
     "Param2": 0,
@@ -2087,7 +2196,8 @@
     "Param5": 0,
     "Desc": "每 3s 恢复 2% 最大HP。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103111,
@@ -2095,9 +2205,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -2105,8 +2215,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 103121,
@@ -2114,9 +2225,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 350,
@@ -2124,8 +2235,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "提高闪避 被攻击N次后100%闪避",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 103131,
@@ -2133,9 +2245,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103131,
     "Param2": 0,
@@ -2144,7 +2256,8 @@
     "Param5": 0,
     "Desc": "闪避 闪避充能 成功闪避为下次攻击附带伤害 可叠层",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103211,
@@ -2152,9 +2265,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -2162,8 +2275,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Attack×100% 物理伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 103221,
@@ -2171,9 +2285,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1032311,
     "Param2": 0,
@@ -2182,7 +2296,8 @@
     "Param5": 0,
     "Desc": "消耗全部战利品层数.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103222,
@@ -2190,9 +2305,9 @@
     "Impact": 14,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 0,
@@ -2201,7 +2316,8 @@
     "Param5": 1,
     "Desc": "按消耗层数×3%处决所有敌人.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103231,
@@ -2209,9 +2325,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103231,
     "Param2": 0,
@@ -2220,7 +2336,8 @@
     "Param5": 0,
     "Desc": "战利品达到 10 层时, 普攻获得 30% 溅射伤害。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103311,
@@ -2228,9 +2345,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2238,8 +2355,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "发射魔法飞弹, 造成 Magic×100% 魔法伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 103321,
@@ -2247,9 +2365,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 250,
@@ -2258,7 +2376,8 @@
     "Param5": 0,
     "Desc": "对所有敌人造成 Magic×250% 魔法伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103331,
@@ -2266,9 +2385,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103331,
     "Param2": 0,
@@ -2277,7 +2396,8 @@
     "Param5": 0,
     "Desc": "获得奥术充能被动.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103411,
@@ -2285,9 +2405,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2295,8 +2415,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "发射暗绿色火球, 造成 Magic×100% 魔法伤害,",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 103421,
@@ -2304,9 +2425,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 20,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1034121,
     "Param2": 0,
@@ -2315,7 +2436,8 @@
     "Param5": 103412,
     "Desc": "消耗所有腐蚀.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103431,
@@ -2323,9 +2445,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103431,
     "Param2": 0,
@@ -2334,7 +2456,8 @@
     "Param5": 0,
     "Desc": "攻击附带腐蚀效果",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103511,
@@ -2344,7 +2467,7 @@
     "Selector": 0,
     "SelectRange": 3.5,
     "SelectRadius": 3.5,
-    "SelectAngle": 90.0,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2352,8 +2475,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "镰刀挥击(3.5m 近战范围), 造成 Magic×100% 魔法伤害,",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 103521,
@@ -2361,9 +2485,9 @@
     "Impact": 9,
     "Probability": 0,
     "Selector": 13,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 0,
@@ -2372,7 +2496,8 @@
     "Param5": 0,
     "Desc": "复活一名死亡的队友",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103531,
@@ -2380,9 +2505,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103531,
     "Param2": 0,
@@ -2391,7 +2516,8 @@
     "Param5": 0,
     "Desc": "获得灵魂吞噬被动.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103611,
@@ -2399,9 +2525,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2409,8 +2535,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "投掷魔法药瓶, 造成 Magic×100% 魔法伤害,",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 103621,
@@ -2418,9 +2545,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 200,
@@ -2429,7 +2556,8 @@
     "Param5": 0,
     "Desc": "对目标造成 Magic×200% 魔法伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103631,
@@ -2437,9 +2565,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103631,
     "Param2": 0,
@@ -2448,7 +2576,8 @@
     "Param5": 0,
     "Desc": "获得魔药大师被动.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103711,
@@ -2456,9 +2585,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2466,8 +2595,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "书页化作飞刃, 造成 Magic×100% 魔法伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 103721,
@@ -2475,9 +2605,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103721,
     "Param2": 0,
@@ -2486,7 +2616,8 @@
     "Param5": 0,
     "Desc": "展开全知之书 6s: 全队 +20% Magic +20% Attack,",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103731,
@@ -2494,9 +2625,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103731,
     "Param2": 0,
@@ -2505,7 +2636,8 @@
     "Param5": 0,
     "Desc": "免疫负面buff",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103811,
@@ -2513,9 +2645,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2523,8 +2655,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "发射闪亮星弹, 造成 Magic×100% 魔法伤害,",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 103821,
@@ -2532,9 +2665,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 220,
@@ -2543,7 +2676,8 @@
     "Param5": 0,
     "Desc": "主目标爆发.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103831,
@@ -2551,9 +2685,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103831,
     "Param2": 0,
@@ -2562,7 +2696,8 @@
     "Param5": 0,
     "Desc": "攻击附带溅射效果 溅射到最近的两个人",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103911,
@@ -2570,9 +2705,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2580,8 +2715,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "弹奏琴弦发出音波, 造成 Magic×100% 魔法伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 103921,
@@ -2589,9 +2725,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1039311,
     "Param2": 0,
@@ -2600,7 +2736,8 @@
     "Param5": 0,
     "Desc": "消耗全部音符.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103922,
@@ -2608,9 +2745,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103922,
     "Param2": 0,
@@ -2619,7 +2756,8 @@
     "Param5": 0,
     "Desc": "弹奏激昂乐章 4s: 全队 +25% 攻速 +20% MoveSpeed, 每秒回复 Magic×40% HP。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103931,
@@ -2627,9 +2765,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103931,
     "Param2": 0,
@@ -2638,7 +2776,8 @@
     "Param5": 0,
     "Desc": "",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104011,
@@ -2646,9 +2785,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2656,8 +2795,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Magic×100% 魔法伤害,",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 104021,
@@ -2665,9 +2805,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 130,
@@ -2675,8 +2815,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "在怒姿态和愈姿态间切换。怒姿态的普攻造成 Magic×130% 魔法伤害, 愈姿态的普攻为友方回复 Magic×60% HP。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 104022,
@@ -2684,9 +2825,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1,
     "Param2": 130,
@@ -2695,7 +2836,8 @@
     "Param5": 0,
     "Desc": "在怒姿态和愈姿态间切换。怒姿态的普攻造成 Magic×130% 魔法伤害, 愈姿态的普攻为友方回复 Magic×60% HP。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104031,
@@ -2703,9 +2845,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104031,
     "Param2": 0,
@@ -2714,7 +2856,8 @@
     "Param5": 0,
     "Desc": "怒姿态下 +20% Magic, 愈姿态下 +30% 治疗效果。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104111,
@@ -2722,9 +2865,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 3.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 3,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2732,8 +2875,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "抛出礼物盒, 造成 Magic×100% 魔法伤害。每 6 次普攻放置圣诞餐桌, 周围 3m 友方每秒回复 Magic×30% HP, 持续 8s。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 104121,
@@ -2741,9 +2885,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1041221,
     "Param2": 0,
@@ -2752,7 +2896,8 @@
     "Param5": 0,
     "Desc": "开启全体友方的礼物.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104122,
@@ -2760,9 +2905,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104121,
     "Param2": 0,
@@ -2771,7 +2916,8 @@
     "Param5": 0,
     "Desc": "为全体友方施加8%最大HP护盾.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104211,
@@ -2779,9 +2925,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2789,8 +2935,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "丢出小石头, 造成 Magic×100% 魔法伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 104221,
@@ -2798,9 +2945,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1042311,
     "Param2": 0,
@@ -2809,7 +2956,8 @@
     "Param5": 0,
     "Desc": "消耗补给.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104231,
@@ -2817,9 +2965,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104231,
     "Param2": 0,
@@ -2828,7 +2976,8 @@
     "Param5": 0,
     "Desc": "全体友军暴击率+10%.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104311,
@@ -2836,9 +2985,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2846,8 +2995,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Magic×100% 魔法伤害.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 104321,
@@ -2855,9 +3005,9 @@
     "Impact": 23,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 0,
@@ -2866,7 +3016,8 @@
     "Param5": 0,
     "Desc": "将低于团队平均生命比例的友方治疗到平均值.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104331,
@@ -2874,9 +3025,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104331,
     "Param2": 0,
@@ -2885,7 +3036,8 @@
     "Param5": 0,
     "Desc": "战斗开始时选择最低生命友方赋予改命.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104411,
@@ -2893,9 +3045,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2903,8 +3055,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "造成 Magic×100% 魔法伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 104421,
@@ -2912,9 +3065,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 6.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 6,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1,
     "Param2": 60,
@@ -2923,7 +3076,8 @@
     "Param5": 0,
     "Desc": "在 6m 内召唤圣水池(4m 范围, 持续 8s): 池内友方每秒回复 Magic×60% HP + 免疫控制。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104422,
@@ -2931,9 +3085,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104422,
     "Param2": 0,
@@ -2942,7 +3096,8 @@
     "Param5": 0,
     "Desc": "在 6m 内召唤圣水池(4m 范围, 持续 8s): 池内友方每秒回复 Magic×60% HP + 免疫控制。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104423,
@@ -2950,9 +3105,9 @@
     "Impact": 5,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 9001,
     "Param2": 1,
@@ -2961,7 +3116,8 @@
     "Param5": 0,
     "Desc": "在 6m 内召唤圣水池(4m 范围, 持续 8s): 池内友方每秒回复 Magic×60% HP + 免疫控制。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104431,
@@ -2969,9 +3125,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104431,
     "Param2": 0,
@@ -2980,7 +3136,8 @@
     "Param5": 0,
     "Desc": "治疗效果增加",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104511,
@@ -2988,9 +3145,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -2998,8 +3155,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "发射光箭, 造成 Magic×100% 魔法伤害, 对护盾伤害 +30%。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 104521,
@@ -3007,9 +3165,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104521,
     "Param2": 0,
@@ -3018,7 +3176,8 @@
     "Param5": 0,
     "Desc": "全队获得各自最大HP×25% 的护盾, 护盾存在期间免疫控制, 持续 5s。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104522,
@@ -3026,9 +3185,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104522,
     "Param2": 0,
@@ -3037,7 +3196,8 @@
     "Param5": 0,
     "Desc": "全队获得各自最大HP×25% 的护盾, 护盾存在期间免疫控制, 持续 5s。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104531,
@@ -3045,9 +3205,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104531,
     "Param2": 0,
@@ -3056,7 +3216,8 @@
     "Param5": 0,
     "Desc": "战斗开始后为全队施加英雄守望.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104611,
@@ -3064,9 +3225,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -3074,8 +3235,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "近距离铁拳, 造成 Attack×100% 物理伤害, 附带 Magic×30% 额外绿光魔法伤害。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 104621,
@@ -3083,9 +3245,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104621,
     "Param2": 0,
@@ -3093,8 +3255,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "自身获得最大HP×30%的护盾和20%减伤, 持续6s.",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 104631,
@@ -3102,9 +3265,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104631,
     "Param2": 0,
@@ -3113,7 +3276,8 @@
     "Param5": 0,
     "Desc": "每 10s 为周围 HP 最低的友方施加最大HP×25% 的护盾。护盾被打破时, 周围 3m 敌人减速 30%, 持续 2s。",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104711,
@@ -3121,9 +3285,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 5.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 90.0,
+    "SelectRange": 5,
+    "SelectRadius": 3,
+    "SelectAngle": 90,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 100,
@@ -3131,8 +3295,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "投掷草叉, 造成 Magic×100% 魔法伤害。每 5 次普攻种下 3 个胡萝卜, 友方拾取后恢复 15% 最大HP。",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Explosions/Magic/Arrow/ArrowExplosionBlue.prefab",
-    "EffectScale": 0.65
+    "Effect": "vfx/burst/ArrowExplosionBlue.json",
+    "EffectScale": 0.65,
+    "Sound": "arrow"
   },
   {
     "Id": 104721,
@@ -3140,9 +3305,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1047311,
     "Param2": 0,
@@ -3151,7 +3316,8 @@
     "Param5": 0,
     "Desc": "收获全体友方的生命种子.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104731,
@@ -3159,9 +3325,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104731,
     "Param2": 0,
@@ -3170,7 +3336,8 @@
     "Param5": 0,
     "Desc": "为全体友方添加生命种子容器.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 900111,
@@ -3178,9 +3345,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -3188,8 +3355,9 @@
     "Param4": 0,
     "Param5": 0,
     "Desc": "召唤物普通攻击",
-    "Effect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
-    "EffectScale": 0.45
+    "Effect": "vfx/slash/SlashSmallBlue.json",
+    "EffectScale": 0.45,
+    "Sound": "metal"
   },
   {
     "Id": 101122,
@@ -3197,9 +3365,9 @@
     "Impact": 4,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1,
     "Param2": 150,
@@ -3208,7 +3376,8 @@
     "Param5": 0,
     "Desc": "击退目标 1.5m.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101812,
@@ -3216,9 +3385,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101812,
     "Param2": 0,
@@ -3227,7 +3396,8 @@
     "Param5": 0,
     "Desc": "附加中毒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101822,
@@ -3235,9 +3405,9 @@
     "Impact": 16,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 150,
     "Param2": 3,
@@ -3246,7 +3416,8 @@
     "Param5": 0,
     "Desc": "引爆目标全部中毒层数.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103032,
@@ -3254,9 +3425,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 2,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 1,
     "Param1": 40,
     "Param2": 100,
@@ -3265,7 +3436,8 @@
     "Param5": 0,
     "Desc": "从天而降长矛攻击最近敌人, 造成 Attack×100% 物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104732,
@@ -3273,9 +3445,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1047311,
     "Param2": 1,
@@ -3284,7 +3456,8 @@
     "Param5": 0,
     "Desc": "受伤时让生命种子成长1层.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90004,
@@ -3292,9 +3465,9 @@
     "Impact": 18,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 2,
     "Param2": 10,
@@ -3303,7 +3476,8 @@
     "Param5": 0,
     "Desc": "目标已损失HP×10%的物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90005,
@@ -3311,9 +3485,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 30,
@@ -3322,7 +3496,8 @@
     "Param5": 0,
     "Desc": "Attack×30%物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90006,
@@ -3330,9 +3505,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 15,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 3,
     "Param1": 50,
     "Param2": 150,
@@ -3341,7 +3516,8 @@
     "Param5": 0,
     "Desc": "最多3个最近敌人受到Magic×150%魔法伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90008,
@@ -3349,9 +3525,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 16,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 2,
     "Param1": 40,
     "Param2": 45,
@@ -3360,7 +3536,8 @@
     "Param5": 0,
     "Desc": "原始目标外最近2个敌人受到Attack×45%物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90009,
@@ -3368,9 +3545,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 40,
@@ -3379,7 +3556,8 @@
     "Param5": 0,
     "Desc": "Magic×40%魔法伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90010,
@@ -3387,9 +3565,9 @@
     "Impact": 14,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 6,
     "Param2": 0,
@@ -3398,7 +3576,8 @@
     "Param5": 0,
     "Desc": "处决HP低于6%的非Boss.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90011,
@@ -3406,9 +3585,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 5,
@@ -3417,7 +3596,8 @@
     "Param5": 0,
     "Desc": "处决成功后回复5%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90012,
@@ -3425,9 +3605,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10002,
     "Param2": 0,
@@ -3436,7 +3616,8 @@
     "Param5": 0,
     "Desc": "大招命中后附加Buff 10002.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90014,
@@ -3444,9 +3625,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10005,
     "Param2": 0,
@@ -3455,7 +3636,8 @@
     "Param5": 0,
     "Desc": "生命低于30%时获得Buff 10005.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101433,
@@ -3463,9 +3645,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101432,
     "Param2": 0,
@@ -3474,7 +3656,8 @@
     "Param5": 0,
     "Desc": "生命低于50%时获得Buff 101432.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90047,
@@ -3482,9 +3665,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 5,
@@ -3493,7 +3676,8 @@
     "Param5": 0,
     "Desc": "闪避后回复5%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101333,
@@ -3501,9 +3685,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101332,
     "Param2": 0,
@@ -3512,7 +3696,8 @@
     "Param5": 0,
     "Desc": "命中后附加流血.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90002,
@@ -3520,9 +3705,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10002,
     "Param2": 1,
@@ -3531,7 +3716,8 @@
     "Param5": 0,
     "Desc": "增加1层通用层数.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 90003,
@@ -3539,9 +3725,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10003,
     "Param2": 1,
@@ -3550,7 +3736,8 @@
     "Param5": 0,
     "Desc": "增加1层通用层数.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101032,
@@ -3558,9 +3745,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101032,
     "Param2": 0,
@@ -3569,7 +3756,8 @@
     "Param5": 0,
     "Desc": "获得亡骨重生被动.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101033,
@@ -3577,9 +3765,9 @@
     "Impact": 18,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 10,
@@ -3588,7 +3776,8 @@
     "Param5": 0,
     "Desc": "目标当前HP×10%的物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101132,
@@ -3596,9 +3785,9 @@
     "Impact": 24,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 0,
@@ -3607,7 +3796,8 @@
     "Param5": 0,
     "Desc": "击杀永久增加6 Attack.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101522,
@@ -3615,9 +3805,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 2,
     "Param2": 50,
@@ -3626,7 +3816,8 @@
     "Param5": 0,
     "Desc": "按触发伤害的50%治疗自身.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102732,
@@ -3634,9 +3825,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 50,
@@ -3645,7 +3836,8 @@
     "Param5": 0,
     "Desc": "额外子弹造成Attack×50%物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103232,
@@ -3653,9 +3845,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1032311,
     "Param2": 1,
@@ -3664,7 +3856,8 @@
     "Param5": 0,
     "Desc": "击杀增加1层战利品.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104632,
@@ -3672,9 +3865,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 14,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 2,
     "Param1": 104632,
     "Param2": 0,
@@ -3683,7 +3876,8 @@
     "Param5": 0,
     "Desc": "随机2个队友获得伤害分摊.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 10003,
@@ -3691,9 +3885,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10003,
     "Param2": 0,
@@ -3702,7 +3896,8 @@
     "Param5": 0,
     "Desc": "自身获得15%最大HP护盾.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 10004,
@@ -3710,9 +3905,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 4,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10004,
     "Param2": 0,
@@ -3721,7 +3916,8 @@
     "Param5": 0,
     "Desc": "冻结周围3m敌人1s.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 91007,
@@ -3729,9 +3925,9 @@
     "Impact": 21,
     "Probability": 0,
     "Selector": 5,
-    "SelectRange": 0.0,
-    "SelectRadius": 2.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 2,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 0,
@@ -3740,7 +3936,8 @@
     "Param5": 0,
     "Desc": "原目标周围2m敌人受到触发伤害的50%.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910131,
@@ -3748,9 +3945,9 @@
     "Impact": 22,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 0,
@@ -3759,7 +3956,8 @@
     "Param5": 0,
     "Desc": "死亡保护消耗后设置为40%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910132,
@@ -3767,9 +3965,9 @@
     "Impact": 17,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 500,
     "Param2": 0,
@@ -3778,7 +3976,8 @@
     "Param5": 0,
     "Desc": "死亡保护消耗后恢复500能量.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910161,
@@ -3786,9 +3985,9 @@
     "Impact": 21,
     "Probability": 0,
     "Selector": 17,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 25,
     "Param2": 3,
@@ -3797,7 +3996,8 @@
     "Param5": 0,
     "Desc": "向攻击者反弹实际伤害的25%真实伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910162,
@@ -3805,9 +4005,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 17,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10007,
     "Param2": 0,
@@ -3816,7 +4016,8 @@
     "Param5": 0,
     "Desc": "向攻击者施加重伤.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910171,
@@ -3824,9 +4025,9 @@
     "Impact": 2,
     "Probability": 20,
     "Selector": 17,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10008,
     "Param2": 0,
@@ -3835,7 +4036,8 @@
     "Param5": 0,
     "Desc": "20%概率减速攻击者.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910181,
@@ -3843,9 +4045,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 6,
@@ -3854,7 +4056,8 @@
     "Param5": 0,
     "Desc": "回复6%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910211,
@@ -3862,9 +4065,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 18,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 1,
     "Param1": 910211,
     "Param2": 0,
@@ -3873,7 +4076,8 @@
     "Param5": 0,
     "Desc": "最近友方获得伤害分摊连接.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910221,
@@ -3881,9 +4085,9 @@
     "Impact": 17,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 60,
     "Param2": 2,
@@ -3892,7 +4096,8 @@
     "Param5": 0,
     "Desc": "获得受击回能属性60%的额外能量.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910231,
@@ -3900,9 +4105,9 @@
     "Impact": 17,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 350,
     "Param2": 0,
@@ -3911,7 +4116,8 @@
     "Param5": 0,
     "Desc": "击杀获得350能量.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910232,
@@ -3919,9 +4125,9 @@
     "Impact": 17,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 150,
     "Param2": 0,
@@ -3930,7 +4136,8 @@
     "Param5": 0,
     "Desc": "助攻获得150能量.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910241,
@@ -3938,9 +4145,9 @@
     "Impact": 18,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 8,
@@ -3949,7 +4156,8 @@
     "Param5": 50,
     "Desc": "所有敌人损失8%当前HP, Boss效果减半.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910022,
@@ -3957,9 +4165,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10002,
     "Param2": 0,
@@ -3968,7 +4176,8 @@
     "Param5": 0,
     "Desc": "死亡时清空层数.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910032,
@@ -3976,9 +4185,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10003,
     "Param2": 0,
@@ -3987,7 +4196,8 @@
     "Param5": 0,
     "Desc": "死亡时清空层数.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910172,
@@ -3995,9 +4205,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 19,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 200,
@@ -4006,7 +4216,8 @@
     "Param5": 0,
     "Desc": "Boss承受Attack×200%物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910282,
@@ -4014,9 +4225,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 19,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 200,
@@ -4025,7 +4236,8 @@
     "Param5": 0,
     "Desc": "Boss承受Attack×200%物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101912,
@@ -4033,9 +4245,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101912,
     "Param2": 0,
@@ -4044,7 +4256,8 @@
     "Param5": 0,
     "Desc": "为目标施加影印.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101922,
@@ -4052,9 +4265,9 @@
     "Impact": 3,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 2,
@@ -4063,7 +4276,8 @@
     "Param5": 0,
     "Desc": "清除所有敌人的影印.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101932,
@@ -4071,9 +4285,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 17,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101912,
     "Param2": 0,
@@ -4082,7 +4296,8 @@
     "Param5": 0,
     "Desc": "成功闪避时为攻击者施加影印.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101933,
@@ -4090,9 +4305,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101933,
     "Param2": 0,
@@ -4101,7 +4316,8 @@
     "Param5": 0,
     "Desc": "成功闪避后强化下一次平A.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102512,
@@ -4109,9 +4325,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102512,
     "Param2": 0,
@@ -4120,7 +4336,8 @@
     "Param5": 0,
     "Desc": "为目标施加专注.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102513,
@@ -4128,9 +4345,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1025121,
     "Param2": 1,
@@ -4139,7 +4356,8 @@
     "Param5": 0,
     "Desc": "为目标增加1层专注.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102522,
@@ -4147,9 +4365,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 5,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 100,
@@ -4158,7 +4376,8 @@
     "Param5": 0,
     "Desc": "对主目标周围3米的敌人造成 Attack×100% 物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102523,
@@ -4166,9 +4385,9 @@
     "Impact": 3,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 2,
@@ -4177,7 +4396,8 @@
     "Param5": 0,
     "Desc": "清除所有敌人的专注.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103313,
@@ -4185,9 +4405,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1033311,
     "Param2": 1,
@@ -4196,7 +4416,8 @@
     "Param5": 0,
     "Desc": "获得1层奥术充能.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103322,
@@ -4204,9 +4425,9 @@
     "Impact": 17,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": -120,
     "Param2": 0,
@@ -4215,7 +4436,8 @@
     "Param5": 0,
     "Desc": "使所有敌人失去120能量.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103323,
@@ -4223,9 +4445,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1033311,
     "Param2": 0,
@@ -4234,7 +4456,8 @@
     "Param5": 0,
     "Desc": "消耗全部奥术充能.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103612,
@@ -4242,9 +4465,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103612,
     "Param2": 0,
@@ -4253,7 +4476,8 @@
     "Param5": 0,
     "Desc": "为目标施加魔药诅咒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103622,
@@ -4261,9 +4485,9 @@
     "Impact": 11,
     "Probability": 0,
     "Selector": 21,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 4,
     "Param2": 2,
@@ -4272,7 +4496,8 @@
     "Param5": 1,
     "Desc": "将首目标可驱散的负面 Buff 复制给其他敌人.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103623,
@@ -4280,9 +4505,9 @@
     "Impact": 13,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 2,
@@ -4291,7 +4516,8 @@
     "Param5": 0,
     "Desc": "延长全体敌人负面 Buff 2秒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104123,
@@ -4299,9 +4525,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 6,
@@ -4310,7 +4536,8 @@
     "Param5": 0,
     "Desc": "每层礼物恢复6%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104124,
@@ -4318,9 +4545,9 @@
     "Impact": 13,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 1,
@@ -4329,7 +4556,8 @@
     "Param5": 1,
     "Desc": "每层礼物延长正面 Buff 1秒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104131,
@@ -4337,9 +4565,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104132,
     "Param2": 0,
@@ -4348,7 +4576,8 @@
     "Param5": 0,
     "Desc": "获得节日气氛协调器.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104733,
@@ -4356,9 +4585,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 6,
@@ -4367,7 +4596,8 @@
     "Param5": 0,
     "Desc": "每层生命种子恢复6%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104125,
@@ -4375,9 +4605,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104122,
     "Param2": 0,
@@ -4386,7 +4616,8 @@
     "Param5": 0,
     "Desc": "开启礼物前为全体友方补挂礼物容器.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104722,
@@ -4394,9 +4625,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104731,
     "Param2": 0,
@@ -4405,7 +4636,8 @@
     "Param5": 0,
     "Desc": "收获前为全体友方补挂生命种子容器.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100112,
@@ -4413,9 +4645,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100112,
     "Param2": 0,
@@ -4424,7 +4656,8 @@
     "Param5": 0,
     "Desc": "自身获得最大HP×4%的护盾, 持续3s.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100132,
@@ -4432,9 +4665,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1001312,
     "Param2": 1,
@@ -4443,7 +4676,8 @@
     "Param5": 0,
     "Desc": "钢铁纪律增加1层.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100323,
@@ -4451,9 +4685,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 5,
@@ -4462,7 +4696,8 @@
     "Param5": 0,
     "Desc": "回复5%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101613,
@@ -4470,9 +4705,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1016312,
     "Param2": 1,
@@ -4481,7 +4716,8 @@
     "Param5": 0,
     "Desc": "增加1层热量.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101622,
@@ -4489,9 +4725,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1016312,
     "Param2": 0,
@@ -4500,7 +4736,8 @@
     "Param5": 0,
     "Desc": "消耗全部热量.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101633,
@@ -4508,9 +4745,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 3,
@@ -4519,7 +4756,8 @@
     "Param5": 0,
     "Desc": "每层热量回复3%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102412,
@@ -4527,9 +4765,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102412,
     "Param2": 0,
@@ -4538,7 +4776,8 @@
     "Param5": 0,
     "Desc": "叠加1层星印.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102422,
@@ -4546,9 +4785,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 20,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1024121,
     "Param2": 0,
@@ -4557,7 +4796,8 @@
     "Param5": 102412,
     "Desc": "清除所有星印.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102423,
@@ -4565,9 +4805,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102423,
     "Param2": 0,
@@ -4576,7 +4816,8 @@
     "Param5": 0,
     "Desc": "进入光剑模式6s.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102424,
@@ -4584,9 +4825,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 6,
-    "SelectRange": 3.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 120.0,
+    "SelectRange": 3,
+    "SelectRadius": 0,
+    "SelectAngle": 120,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 130,
@@ -4595,7 +4836,8 @@
     "Param5": 0,
     "Desc": "光剑横扫造成Attack×130%物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104313,
@@ -4603,9 +4845,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 6,
@@ -4614,7 +4856,8 @@
     "Param5": 0,
     "Desc": "回复6%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104322,
@@ -4622,9 +4865,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104321,
     "Param2": 0,
@@ -4633,7 +4876,8 @@
     "Param5": 0,
     "Desc": "全队获得15%减伤.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104332,
@@ -4641,9 +4885,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 10,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104332,
     "Param2": 0,
@@ -4652,7 +4896,8 @@
     "Param5": 0,
     "Desc": "最低生命友方获得改命.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104333,
@@ -4660,9 +4905,9 @@
     "Impact": 22,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 30,
     "Param2": 0,
@@ -4671,7 +4916,8 @@
     "Param5": 0,
     "Desc": "恢复到30%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104334,
@@ -4679,9 +4925,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104312,
     "Param2": 0,
@@ -4690,7 +4936,8 @@
     "Param5": 0,
     "Desc": "获得命运印记.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104532,
@@ -4698,9 +4945,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104532,
     "Param2": 0,
@@ -4709,7 +4956,8 @@
     "Param5": 0,
     "Desc": "全队获得单次大伤保护.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104533,
@@ -4717,9 +4965,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104512,
     "Param2": 0,
@@ -4728,7 +4976,8 @@
     "Param5": 0,
     "Desc": "大伤保护触发时获得救援护盾.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102413,
@@ -4736,9 +4985,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1024121,
     "Param2": 1,
@@ -4747,7 +4996,8 @@
     "Param5": 0,
     "Desc": "星印增加1层.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101112,
@@ -4755,9 +5005,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101112,
     "Param2": 0,
@@ -4766,7 +5016,8 @@
     "Param5": 0,
     "Desc": "施加试炼印记.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 101133,
@@ -4774,9 +5025,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 17,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 101133,
     "Param2": 0,
@@ -4785,7 +5036,8 @@
     "Param5": 0,
     "Desc": "死亡诅咒击杀者.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102212,
@@ -4793,9 +5045,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102212,
     "Param2": 0,
@@ -4804,7 +5056,8 @@
     "Param5": 0,
     "Desc": "施加猎物印记.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102222,
@@ -4812,9 +5065,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 20,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 120,
@@ -4823,7 +5076,8 @@
     "Param5": 102212,
     "Desc": "猎物额外受到伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103812,
@@ -4831,9 +5085,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 16,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 2,
     "Param1": 50,
     "Param2": 60,
@@ -4842,7 +5096,8 @@
     "Param5": 0,
     "Desc": "弹跳到两个额外目标.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103822,
@@ -4850,9 +5105,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103822,
     "Param2": 0,
@@ -4861,7 +5116,8 @@
     "Param5": 0,
     "Desc": "主目标眩晕2秒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103823,
@@ -4869,9 +5125,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 16,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 2,
     "Param1": 50,
     "Param2": 100,
@@ -4880,7 +5136,8 @@
     "Param5": 0,
     "Desc": "弹跳伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103824,
@@ -4888,9 +5145,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 16,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 2,
     "Param1": 103824,
     "Param2": 0,
@@ -4899,7 +5156,8 @@
     "Param5": 0,
     "Desc": "弹跳目标眩晕1秒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104212,
@@ -4907,9 +5165,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1042311,
     "Param2": 1,
@@ -4918,7 +5176,8 @@
     "Param5": 0,
     "Desc": "增加1层补给.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104222,
@@ -4926,9 +5185,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104222,
     "Param2": 0,
@@ -4937,7 +5196,8 @@
     "Param5": 0,
     "Desc": "全队获得移动与充能增益.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104223,
@@ -4945,9 +5205,9 @@
     "Impact": 17,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 35,
     "Param2": 1,
@@ -4956,7 +5216,8 @@
     "Param5": 0,
     "Desc": "每层补给恢复35能量.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104224,
@@ -4964,9 +5225,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 3,
@@ -4975,7 +5236,8 @@
     "Param5": 0,
     "Desc": "每层补给治疗3%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100812,
@@ -4983,9 +5245,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1008311,
     "Param2": 1,
@@ -4994,7 +5256,8 @@
     "Param5": 0,
     "Desc": "核心增加1层.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100823,
@@ -5002,9 +5265,9 @@
     "Impact": 25,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 45,
@@ -5013,7 +5276,8 @@
     "Param5": 0,
     "Desc": "每层对全体敌人造成Magic×45%伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100824,
@@ -5021,9 +5285,9 @@
     "Impact": 17,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 25,
     "Param2": 1,
@@ -5032,7 +5296,8 @@
     "Param5": 0,
     "Desc": "每层为全队恢复25能量.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100832,
@@ -5040,9 +5305,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 18,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100832,
     "Param2": 0,
@@ -5051,7 +5316,8 @@
     "Param5": 0,
     "Desc": "",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100732,
@@ -5059,9 +5325,9 @@
     "Impact": 24,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 30,
     "Param2": 1,
@@ -5070,7 +5336,8 @@
     "Param5": 0,
     "Desc": "吞噬目标5%最大HP提高生命上限.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100733,
@@ -5078,9 +5345,9 @@
     "Impact": 24,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 10,
     "Param2": 1,
@@ -5089,7 +5356,8 @@
     "Param5": 0,
     "Desc": "吞噬目标5%最大HP恢复生命.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103412,
@@ -5097,9 +5365,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103412,
     "Param2": 0,
@@ -5108,7 +5376,8 @@
     "Param5": 0,
     "Desc": "施加腐蚀容器.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103413,
@@ -5116,9 +5385,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1034121,
     "Param2": 1,
@@ -5127,7 +5396,8 @@
     "Param5": 0,
     "Desc": "腐蚀增加1层.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103422,
@@ -5135,9 +5405,9 @@
     "Impact": 25,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 45,
@@ -5146,7 +5416,8 @@
     "Param5": 0,
     "Desc": "每层腐蚀造成Magic×45%伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103912,
@@ -5154,9 +5425,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1039311,
     "Param2": 1,
@@ -5165,7 +5436,8 @@
     "Param5": 0,
     "Desc": "增加1个音符.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103923,
@@ -5173,9 +5445,9 @@
     "Impact": 7,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 3,
@@ -5184,7 +5456,8 @@
     "Param5": 0,
     "Desc": "每个音符治疗3%最大HP.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103924,
@@ -5192,9 +5465,9 @@
     "Impact": 25,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 20,
@@ -5203,7 +5476,8 @@
     "Param5": 0,
     "Desc": "每个音符对敌人造成Magic×20%伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103932,
@@ -5211,9 +5485,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 18,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103932,
     "Param2": 0,
@@ -5222,7 +5496,8 @@
     "Param5": 0,
     "Desc": "",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100722,
@@ -5230,9 +5505,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 40,
     "Param2": 160,
@@ -5241,7 +5516,8 @@
     "Param5": 0,
     "Desc": "吞噬前先造成 Attack×160% 物理伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 910051,
@@ -5249,9 +5525,9 @@
     "Impact": 26,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 0,
     "Param2": 0,
@@ -5260,7 +5536,8 @@
     "Param5": 0,
     "Desc": "额外结算1次攻击特效.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103314,
@@ -5268,9 +5545,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 103314,
     "Param2": 0,
@@ -5279,7 +5556,8 @@
     "Param5": 0,
     "Desc": "施加奥术观察, 目标释放大招耗尽能量时为法师充能.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104133,
@@ -5287,9 +5565,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104122,
     "Param2": 0,
@@ -5298,7 +5576,8 @@
     "Param5": 0,
     "Desc": "开战时为全体友方挂载礼物容器.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104116,
@@ -5306,9 +5585,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1041221,
     "Param2": 1,
@@ -5317,7 +5596,8 @@
     "Param5": 0,
     "Desc": "为全体友方准备1层礼物.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104115,
@@ -5325,9 +5605,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1041221,
     "Param2": 1,
@@ -5336,7 +5616,8 @@
     "Param5": 0,
     "Desc": "护盾破裂时获得1层礼物.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104335,
@@ -5344,9 +5625,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 8,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 104335,
     "Param2": 0,
@@ -5355,7 +5636,8 @@
     "Param5": 0,
     "Desc": "为全体友方挂载首次50%生命阈值救援.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 104336,
@@ -5363,9 +5645,9 @@
     "Impact": 3,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 1,
@@ -5374,7 +5656,8 @@
     "Param5": 0,
     "Desc": "触发后移除一次性生命阈值救援.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100214,
@@ -5382,9 +5665,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 4,
-    "SelectRange": 0.0,
-    "SelectRadius": 3.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 3,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100214,
     "Param2": 0,
@@ -5393,7 +5676,8 @@
     "Param5": 0,
     "Desc": "石甲崩裂时眩晕周围3m敌人0.75秒.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100232,
@@ -5401,9 +5685,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100232,
     "Param2": 0,
@@ -5412,7 +5696,8 @@
     "Param5": 0,
     "Desc": "准备70%生命石甲.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100233,
@@ -5420,9 +5705,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100233,
     "Param2": 0,
@@ -5431,7 +5716,8 @@
     "Param5": 0,
     "Desc": "准备40%生命石甲.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100234,
@@ -5439,9 +5725,9 @@
     "Impact": 3,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 1,
@@ -5450,7 +5736,8 @@
     "Param5": 0,
     "Desc": "移除已经崩裂的70%生命石甲.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100235,
@@ -5458,9 +5745,9 @@
     "Impact": 3,
     "Probability": 0,
     "Selector": 1,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 1,
@@ -5469,7 +5756,8 @@
     "Param5": 0,
     "Desc": "移除已经崩裂的40%生命石甲.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100432,
@@ -5477,9 +5765,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 100432,
     "Param2": 0,
@@ -5488,7 +5776,8 @@
     "Param5": 0,
     "Desc": "为被治疗者施加信仰守护.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 100614,
@@ -5496,9 +5785,9 @@
     "Impact": 3,
     "Probability": 0,
     "Selector": 3,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 3,
     "Param2": 2,
@@ -5507,7 +5796,8 @@
     "Param5": 0,
     "Desc": "清除全体敌人的霜痕.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102032,
@@ -5515,9 +5805,9 @@
     "Impact": 1,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 50,
     "Param2": 15,
@@ -5526,7 +5816,8 @@
     "Param5": 0,
     "Desc": "平A额外造成 Magic×15% 魔法伤害.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 102033,
@@ -5534,9 +5825,9 @@
     "Impact": 2,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 102032,
     "Param2": 0,
@@ -5545,7 +5836,8 @@
     "Param5": 0,
     "Desc": "点燃目标2s, 重复施加刷新持续时间.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   },
   {
     "Id": 103532,
@@ -5553,9 +5845,9 @@
     "Impact": 20,
     "Probability": 0,
     "Selector": 0,
-    "SelectRange": 0.0,
-    "SelectRadius": 0.0,
-    "SelectAngle": 0.0,
+    "SelectRange": 0,
+    "SelectRadius": 0,
+    "SelectAngle": 0,
     "MaxTargets": 0,
     "Param1": 1035311,
     "Param2": 1,
@@ -5564,6 +5856,7 @@
     "Param5": 0,
     "Desc": "灵魂吞噬增加1层.",
     "Effect": "",
-    "EffectScale": 1.0
+    "EffectScale": 1,
+    "Sound": ""
   }
 ]

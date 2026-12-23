@@ -16,6 +16,7 @@
     "Param5": 0,
     "Desc": "机制测试: 设置满能量.",
     "Effect": "",
+    "Sound": "",
     "EffectScale": 1.0
   },
   {
@@ -35,6 +36,7 @@
     "Param5": 0,
     "Desc": "机制测试: 设置10%生命.",
     "Effect": "",
+    "Sound": "",
     "EffectScale": 1.0
   },
   {
@@ -54,6 +56,7 @@
     "Param5": 0,
     "Desc": "机制测试: 增加5层战利品.",
     "Effect": "",
+    "Sound": "",
     "EffectScale": 1.0
   }
 ]

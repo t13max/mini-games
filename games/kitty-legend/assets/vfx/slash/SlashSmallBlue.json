@@ -1,0 +1,11 @@
+{
+  "kind": "slash",
+  "texture": "slash",
+  "color": 4443135,
+  "duration": 0.34,
+  "radius": 1.35,
+  "count": 6,
+  "spin": 3.7,
+  "rise": 0,
+  "trail": 0
+}

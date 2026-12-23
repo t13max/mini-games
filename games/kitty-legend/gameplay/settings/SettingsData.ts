@@ -23,6 +23,11 @@ export class SettingsData {
     sfxVolume = 1
 
     /**
+     * 背景音乐音量.
+     */
+    musicVolume = 0.45
+
+    /**
      * Mod 加载顺序.
      */
     modOrder: string[] = []

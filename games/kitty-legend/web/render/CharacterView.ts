@@ -197,6 +197,7 @@ export class CharacterView {
         this.restoreSkin?.()
         this.restoreSkin = undefined
         this.model.dispose()
+        this.effects?.dispose()
         releaseMeshes(this.scene)
         this.renderer.dispose()
     }

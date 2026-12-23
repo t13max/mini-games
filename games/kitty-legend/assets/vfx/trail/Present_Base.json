@@ -1,0 +1,11 @@
+{
+  "kind": "trail",
+  "texture": "orb",
+  "color": 16761209,
+  "duration": 0.45,
+  "radius": 0.8,
+  "count": 5,
+  "spin": 2,
+  "rise": 0,
+  "trail": 6
+}

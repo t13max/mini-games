@@ -1,0 +1,11 @@
+{
+  "kind": "muzzle",
+  "texture": "flame",
+  "color": 4443135,
+  "duration": 0.23,
+  "radius": 0.65,
+  "count": 5,
+  "spin": 0.3,
+  "rise": 0,
+  "trail": 0
+}

@@ -14,6 +14,7 @@ const controls = [
     {key: 'renderScale', name: '渲染比例', step: 0.05},
     {key: 'mouseSensitivity', name: '旋转灵敏度', step: 0.1},
     {key: 'masterVolume', name: '主音量', step: 0.05},
+    {key: 'musicVolume', name: '背景音乐', step: 0.05},
     {key: 'sfxVolume', name: '战斗音效', step: 0.05}
 ] as const
 

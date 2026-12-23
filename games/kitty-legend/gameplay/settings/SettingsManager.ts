@@ -12,6 +12,7 @@ export const SETTING_RULES = {
     concealment: {min: 0, max: 1},
     targetFrameRate: {isInteger: true},
     masterVolume: {min: 0, max: 1},
+    musicVolume: {min: 0, max: 1},
     sfxVolume: {min: 0, max: 1},
     mouseSensitivity: {min: 0.1, max: 10}
 } satisfies Record<

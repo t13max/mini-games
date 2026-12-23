@@ -1,0 +1,296 @@
+{
+  "sword": {
+    "files": [
+      "sword.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "axe": {
+    "files": [
+      "axe.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "hammer": {
+    "files": [
+      "hammer.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "dagger": {
+    "files": [
+      "dagger.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "gun": {
+    "files": [
+      "gun.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "metal": {
+    "files": [
+      "metal.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "critical": {
+    "files": [
+      "critical.wav"
+    ],
+    "volume": 0.44,
+    "interval": 170,
+    "priority": 1,
+    "pitch": 0.13
+  },
+  "bow": {
+    "files": [
+      "bow.wav",
+      "poly_shoot_arrow.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "shield": {
+    "files": [
+      "shield.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "dodge": {
+    "files": [
+      "dodge.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "ice": {
+    "files": [
+      "ice.wav",
+      "frost.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "zap": {
+    "files": [
+      "zap.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "dark": {
+    "files": [
+      "dark.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "holy": {
+    "files": [
+      "holy.wav"
+    ],
+    "volume": 0.44,
+    "interval": 170,
+    "priority": 1,
+    "pitch": 0.13
+  },
+  "poison": {
+    "files": [
+      "poison.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "heal": {
+    "files": [
+      "heal.wav",
+      "poly_shoot_crystal.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "charge": {
+    "files": [
+      "charge.wav",
+      "power.wav"
+    ],
+    "volume": 0.44,
+    "interval": 170,
+    "priority": 1,
+    "pitch": 0.13
+  },
+  "fire": {
+    "files": [
+      "fire.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "smash": {
+    "files": [
+      "smash.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "leaf": {
+    "files": [
+      "leaf.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "bone": {
+    "files": [
+      "bone.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "arrow": {
+    "files": [
+      "arrow.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "punch": {
+    "files": [
+      "punch.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "star": {
+    "files": [
+      "star.wav",
+      "buff.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "buff": {
+    "files": [
+      "buff.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "death": {
+    "files": [
+      "death.wav"
+    ],
+    "volume": 0.44,
+    "interval": 170,
+    "priority": 1,
+    "pitch": 0.13
+  },
+  "victory": {
+    "files": [
+      "victory.wav"
+    ],
+    "volume": 0.44,
+    "interval": 170,
+    "priority": 1,
+    "pitch": 0
+  },
+  "loss": {
+    "files": [
+      "loss.wav"
+    ],
+    "volume": 0.44,
+    "interval": 170,
+    "priority": 1,
+    "pitch": 0
+  },
+  "laser": {
+    "files": [
+      "laser.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "bounce": {
+    "files": [
+      "bounce.wav"
+    ],
+    "volume": 0.29,
+    "interval": 90,
+    "priority": 0,
+    "pitch": 0.13
+  },
+  "power": {
+    "files": [
+      "power.wav",
+      "poly_explosion_shockwave.wav"
+    ],
+    "volume": 0.44,
+    "interval": 170,
+    "priority": 1,
+    "pitch": 0.13
+  },
+  "blast": {
+    "files": [
+      "poly_explosion_fireball2.wav"
+    ],
+    "volume": 0.44,
+    "interval": 170,
+    "priority": 1,
+    "pitch": 0.13
+  }
+}

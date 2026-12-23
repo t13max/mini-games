@@ -684,6 +684,11 @@ export class ImpactTemplate extends TemplateBase {
      * 效果命中特效缩放.
      */
     EffectScale = 1
+
+    /**
+     * 命中音效资源键.
+     */
+    Sound = ''
 }
 
 /**
@@ -879,6 +884,16 @@ export class ProjectileTemplate extends TemplateBase {
      * 投射物命中特效缩放.
      */
     ImpactEffectScale = 1
+
+    /**
+     * 弹道发射音效资源键.
+     */
+    LaunchSound = ''
+
+    /**
+     * 弹道命中音效资源键.
+     */
+    ImpactSound = ''
 
     /**
      * 描述.
@@ -1104,6 +1119,11 @@ export class SkillTemplate extends TemplateBase {
      * 技能吟唱特效缩放.
      */
     CastEffectScale = 1
+
+    /**
+     * 施法音效资源键.
+     */
+    CastSound = ''
 }
 
 /**

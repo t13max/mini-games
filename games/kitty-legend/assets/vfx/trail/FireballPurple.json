@@ -1,0 +1,11 @@
+{
+  "kind": "trail",
+  "texture": "flame",
+  "color": 11430143,
+  "duration": 0.45,
+  "radius": 0.8,
+  "count": 5,
+  "spin": 2,
+  "rise": 0,
+  "trail": 6
+}

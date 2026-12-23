@@ -1,0 +1,11 @@
+{
+  "kind": "nova",
+  "texture": "rune",
+  "color": 16764739,
+  "duration": 0.84,
+  "radius": 2.2,
+  "count": 14,
+  "spin": 1.2,
+  "rise": 0.72,
+  "trail": 0
+}

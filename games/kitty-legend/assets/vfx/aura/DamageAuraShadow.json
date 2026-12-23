@@ -1,0 +1,11 @@
+{
+  "kind": "aura",
+  "texture": "star",
+  "color": 9526527,
+  "duration": 1.05,
+  "radius": 1.03,
+  "count": 10,
+  "spin": 2.4,
+  "rise": 1.6,
+  "trail": 0
+}

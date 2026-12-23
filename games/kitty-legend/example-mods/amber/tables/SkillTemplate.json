@@ -18,7 +18,8 @@
     "AnimationType": 1,
     "AnimationVariant": 1,
     "RecoveryTime": 1.092527,
-    "CastEffect": "Assets/Art/Polygon Arsenal/Prefabs/Combat/Melee & Sword/Sword Slash/Blue/SlashSmallBlue.prefab",
+    "CastEffect": "vfx/slash/SlashSmallBlue.json",
+    "CastSound": "shield",
     "CastEffectScale": 0.65
   }
 ]

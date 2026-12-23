@@ -1,78 +1,155 @@
+import type {CombatTables} from '../../gameplay/combat/scenario/CombatScenario.ts'
+import type {runCombat} from '../../gameplay/combat/scenario/CombatFactory.ts'
+import {TipsType} from '../../gameplay/combat/tips/TipsType.ts'
+import {CombatReportEventType as EventType} from '../../gameplay/combat/report/CombatReportEventType.ts'
 import {settings} from '../settings/SettingsState.ts'
-import {CombatReportEventType} from '../../gameplay/combat/report/CombatReportEventType.ts'
+import definitions from '../../assets/audio/combat/sounds.json'
 
-const sources = {
-    arrow: new URL('../../assets/audio/combat/poly_shoot_arrow.wav', import.meta.url).href,
-    damage: new URL('../../assets/audio/combat/poly_explosion_fireball2.wav', import.meta.url).href,
-    heal: new URL('../../assets/audio/combat/poly_shoot_crystal.wav', import.meta.url).href,
-    ultimate: new URL('../../assets/audio/combat/poly_explosion_shockwave.wav', import.meta.url).href
-}
-
-type Sound = keyof typeof sources
+type Entry = ReturnType<typeof runCombat>['Report']['Entries'][number]
+const FILES = import.meta.glob<string>('../../assets/audio/combat/*.wav', {
+    eager: true,
+    import: 'default',
+    query: '?url'
+})
+const SOUNDS = new Map(
+    Object.entries(definitions).map(([key, definition]) => [
+        key,
+        {
+            ...definition,
+            urls: definition.files.map(file => {
+                const url = FILES['../../assets/audio/combat/' + file]
+                if (!url) throw Error('音效文件缺失 ' + file)
+                return url
+            })
+        }
+    ])
+)
 
 /**
- * 战报音效. 同一时刻的群体命中只播放一次, 复用音频元素并限制最大并发.
+ * 预先检查模板中的音效键, 战报回放只查表.
  */
 export class BattleAudio {
-    private readonly clips = new Map<Sound, HTMLAudioElement>()
+    private readonly casts = new Map<number, string>()
 
-    private lastTime = -Infinity
+    private readonly impacts = new Map<number, string>()
 
-    /**
-     * 音频只由表现层触发. 浏览器禁止自动播放时战斗继续.
-     */
-    play(type: CombatReportEventType, ultimate: boolean, missed: boolean, value: number) {
-        const volume = settings.values.masterVolume * settings.values.sfxVolume
-        if (!volume || missed) return
-        let sound: Sound
-        switch (type) {
-            case CombatReportEventType.ProjectileLaunched:
-                sound = 'arrow'
-                break
-            case CombatReportEventType.SkillCast:
-                if (!ultimate) return
-                sound = 'ultimate'
-                break
-            case CombatReportEventType.Heal:
-                if (value <= 0) return
-                sound = 'heal'
-                break
-            case CombatReportEventType.Damage:
-                if (value <= 0) return
-                sound = 'damage'
-                break
-            default:
-                return
+    private readonly launches = new Map<number, string>()
+
+    private readonly hits = new Map<number, string>()
+
+    private readonly clips = new Map<string, HTMLAudioElement>()
+
+    private readonly last = new Map<string, number>()
+
+    private readonly priorities = new Map<HTMLAudioElement, number>()
+
+    private readonly shots = new Set<number>()
+
+    constructor(tables: CombatTables) {
+        for (const row of tables.SkillTemplate) this.casts.set(row.Id, row.CastSound)
+        for (const row of tables.ImpactTemplate) this.impacts.set(row.Id, row.Sound)
+        for (const row of tables.ProjectileTemplate) {
+            this.launches.set(row.Id, row.LaunchSound)
+            this.hits.set(row.Id, row.ImpactSound)
         }
-        const now = performance.now()
-        if (now - this.lastTime < 115) return
-        this.lastTime = now
-        let clip = this.clips.get(sound)
-        if (!clip) {
-            clip = new Audio(sources[sound])
-            this.clips.set(sound, clip)
+        for (const catalog of [this.casts, this.impacts, this.launches, this.hits]) {
+            for (const key of catalog.values()) if (key && !SOUNDS.has(key)) throw Error('未知音效 ' + key)
         }
-        clip.volume = volume * (sound === 'ultimate' ? 0.26 : 0.13)
-        clip.currentTime = 0
-        void clip.play().catch(() => {})
     }
 
     /**
-     * 暂停或跳过回放时同步停止声音.
+     * 弹道命中与同一行动的普通命中共用一次声音.
+     */
+    apply(event: Entry, hasWon: boolean, isUltimate = false) {
+        switch (event.EventType) {
+            case EventType.SkillCast:
+                return this.play(this.casts.get(event.SkillId), isUltimate)
+            case EventType.ProjectileLaunched:
+                this.shots.add(event.ActionId)
+                return this.play(this.launches.get(event.ProjectileTemplateId))
+            case EventType.ProjectileHit:
+                return this.play(this.hits.get(event.ProjectileTemplateId))
+            case EventType.Impact:
+                if (!this.shots.has(event.ActionId)) this.play(this.impacts.get(event.ImpactId))
+                break
+            case EventType.Damage:
+                if (event.Missed) this.play('dodge')
+                else if (event.Critical && event.Value > 0) this.play('critical')
+                break
+            case EventType.Tips:
+                if (event.TipsType === TipsType.ShieldBlock) this.play('shield')
+                break
+            case EventType.Heal:
+                if (event.Value > 0) this.play('heal')
+                break
+            case EventType.UnitDied:
+                this.play('death')
+                break
+            case EventType.CombatFinished:
+                this.play(hasWon ? 'victory' : 'loss', true)
+        }
+    }
+
+    /**
+     * 按音效组限频. 变体和音高只影响表现, 不消耗战斗随机数.
+     */
+    play(key: string | undefined, isImportant = false) {
+        const volume = settings.values.masterVolume * settings.values.sfxVolume
+        if (!key || !volume) return
+        const sound = SOUNDS.get(key)!
+        const now = performance.now()
+        if (now - (this.last.get(key) ?? -Infinity) < sound.interval) return
+        const url = sound.urls[Math.floor(Math.random() * sound.urls.length)]!
+        let clip = this.clips.get(url)
+        if (!clip) {
+            clip = new Audio(url)
+            this.clips.set(url, clip)
+        }
+        const priority = isImportant ? 2 : sound.priority
+        const active = [...this.clips.values()].filter(item => !item.paused && item !== clip)
+        if (active.length >= 8) {
+            const target = active.sort((a, b) => this.priorities.get(a)! - this.priorities.get(b)!)[0]!
+            if (this.priorities.get(target)! >= priority) return
+            target.pause()
+        }
+        this.priorities.set(clip, priority)
+        this.last.set(key, now)
+        clip.volume = volume * sound.volume
+        clip.preservesPitch = false
+        clip.playbackRate = 1 + (Math.random() - 0.5) * sound.pitch
+        clip.currentTime = 0
+        void clip.play().catch((error: DOMException) => {
+            if (error.name !== 'AbortError' && error.name !== 'NotAllowedError')
+                console.error('音效播放失败', url, error)
+        })
+    }
+
+    /**
+     * 暂停时保留当前行动的弹道标记.
      */
     stop() {
         for (const clip of this.clips.values()) clip.pause()
+        this.last.clear()
     }
 
     /**
-     * 停止播放并释放音频资源.
+     * 跳转和重播时清空行动记录.
+     */
+    reset() {
+        this.stop()
+        this.shots.clear()
+    }
+
+    /**
+     * 关闭战斗或预览时释放音频.
      */
     dispose() {
-        this.stop()
+        this.reset()
         for (const clip of this.clips.values()) {
             clip.removeAttribute('src')
             clip.load()
         }
         this.clips.clear()
+        this.priorities.clear()
     }
 }
