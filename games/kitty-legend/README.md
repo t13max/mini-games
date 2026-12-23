@@ -15,6 +15,7 @@
 | 扩展 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](cli/mod/ModLoader.ts), [Mod 加载](gameplay/mod). 示例见 [Amber](example-mods/amber). |
 | 配置与资源 | [运行时配置](gameplay/template), [导表工具](tools/tables), [模型工具](tools/models). |
 | 测试与迁移对照 | [验证方法](docs/testing.md), [原工程对应位置](docs/source-map.md). |
+| 后续平台计划 | [微信小游戏开发方案](docs/wechat.md), 尚未实施. |
 
 ## 单独打开游戏目录
 
