@@ -87,7 +87,7 @@ function saveTeam() {
       <button v-for="(hero,i) in row" :key="i" class="hero-tile" :aria-label="'位置 '+(r*2+i)" :aria-pressed="active===r*2+i"
         :draggable="!!hero" @dragstart="dragged=hero?.id" @dragend="dragged=undefined" @dragover.prevent
         @drop.prevent="dragged && place(dragged,r*2+i)" @click="active=r*2+i;panel='选择英雄'">
-        <HeroCard v-if="hero" :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level"/>
+        <HeroCard v-if="hero" is-compact :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level"/>
         <span v-else>＋<small>空位</small></span>
       </button>
     </div>
@@ -111,7 +111,7 @@ function saveTeam() {
     <button v-for="hero in current.units" :key="hero.id" class="hero-tile" :aria-label="'上阵角色 '+hero.id"
       :class="{occupied:!!assigned(hero.id)}" :disabled="!!assigned(hero.id) && (assigned(hero.id)!==teamIndex || positions[active]===hero.id)"
       @click="place(hero.id,active);panel=undefined">
-      <HeroCard :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
+      <HeroCard is-compact :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
         <span>{{ assigned(hero.id) ? '第 '+assigned(hero.id)+' 队' : '可上阵' }}</span>
       </HeroCard>
     </button>

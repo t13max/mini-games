@@ -22,25 +22,24 @@ watch([recipe, () => props.current.units], () => {
     materials.value = []
     active.value = 0
 })
-function reason(unit: GameOverview['units'][number], index: number) {
-    if (materials.value.some((id, i) => i !== index && id === unit.id)) return '已占用'
-    const needs = []
-    if (unit.level < recipe.value!.RequiredLevel) needs.push('等级不足')
-    if (unit.star < recipe.value!.RequiredQuality) needs.push('星级不足')
-    return needs.join(' / ')
+function choice(unit: GameOverview['units'][number], index: number) {
+    if (materials.value.some((id, i) => i !== index && id === unit.id)) return {canSelect: false, label: '已占用'}
+    if (unit.star < recipe.value!.RequiredQuality) return {canSelect: false, label: '星级不足'}
+    if (unit.level < recipe.value!.RequiredLevel) return {canSelect: false, label: ''}
+    return {canSelect: true, label: unit.id === materials.value[index] ? '取消选择' : '选择'}
 }
 const slots = computed(
     () =>
         recipe.value?.CostUnitIds.map((id, index) => {
-            const choices = owned(id)
+            const choices = owned(id).map(unit => ({...unit, ...choice(unit, index)}))
             const hero = choices.find(unit => unit.id === materials.value[index])
             const status = hero
                 ? '已选中'
                 : !choices.length
                   ? '未拥有'
-                  : choices.some(unit => !reason(unit, index))
+                  : choices.some(unit => unit.canSelect)
                     ? '可选择'
-                    : reason(choices[0]!, index)
+                    : (choices.find(unit => !materials.value.includes(unit.id))?.label ?? '已占用')
             const available = choices.filter(unit => !materials.value.includes(unit.id))
             const isLevelShort =
                 available.length > 0 && available.every(unit => unit.level < recipe.value!.RequiredLevel)
@@ -52,7 +51,7 @@ const slots = computed(
 function fill() {
     materials.value = []
     recipe.value!.CostUnitIds.forEach((id, i) => {
-        const hero = owned(id).find(unit => !reason(unit, i))
+        const hero = owned(id).find(unit => choice(unit, i).canSelect)
         if (hero) materials.value[i] = hero.id
     })
     active.value = Math.max(
@@ -86,17 +85,17 @@ function compose() {
       <button v-for="(slot,i) in slots" :key="i" class="hero-tile" :class="{pending:!slot.hero}" :aria-pressed="active===i" :aria-label="'材料 '+(i+1)" @click="active=i">
         <HeroCard is-compact :id="slot.id" :name="template(slot.id).Name" :star="recipe.RequiredQuality" :level="recipe.RequiredLevel"
           :is-level-short="!slot.hero && slot.isLevelShort" :is-star-short="!slot.hero && slot.isStarShort">
-          <span :class="{chosen:slot.hero}">{{ slot.status }}</span>
+          <span v-if="slot.status" :class="{chosen:slot.hero}">{{ slot.status }}</span>
         </HeroCard>
       </button>
     </div>
     <h2>持有英雄</h2>
     <div class="hero-grid" v-if="slots[active]!.choices.length">
-      <button class="hero-tile" v-for="hero in slots[active]!.choices" :key="hero.id" :disabled="!!reason(hero,active)"
+      <button class="hero-tile" v-for="hero in slots[active]!.choices" :key="hero.id" :disabled="!hero.canSelect"
         :aria-pressed="materials[active]===hero.id" @click="materials[active]=materials[active]===hero.id ? 0 : hero.id">
         <HeroCard is-compact :is-level-short="hero.level<recipe.RequiredLevel" :is-star-short="hero.star<recipe.RequiredQuality" :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
           <span>重复 {{ hero.duplicates }}</span>
-          <span>{{ reason(hero,active) || (hero.id===materials[active] ? '取消选择' : '选择') }}</span>
+          <span v-if="hero.label">{{ hero.label }}</span>
         </HeroCard>
       </button>
     </div>

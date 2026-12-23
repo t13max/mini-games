@@ -20,6 +20,15 @@ function countOf(id: number) {
 }
 const PARTS = ['全部部位', '握', '冠', '带', '甲', '靴', '裤', '饰品']
 const ACCESSORY = 7
+const SLOT_PATHS = [
+    'M13 37 5 24Q3 18 9 20L14 25V11a3 3 0 0 1 6 0v9h1V7a3 3 0 0 1 6 0v13h1V10a3 3 0 0 1 6 0v12h1v-7a3 3 0 0 1 6 0v12l-6 10ZM13 39h22v6H13Z',
+    'M7 33 3 11l12 9L24 5l9 15 12-9-4 22ZM8 36h32v6H8Z',
+    'M3 15h9v18H3ZM36 15h9v18h-9ZM14 12h20v24H14ZM19 17v14h10V17ZM22 22h7v4h-7Z',
+    'M16 4Q24 18 32 4l13 7-4 10-6-2 3 23H10l3-23-6 2-4-10ZM16 17l8 10 8-10-8 5Z',
+    'M10 5h26v7H10ZM12 14h22l-2 11 9 6q4 2 3 7H9ZM9 40h35v4H9Z',
+    'M10 5h28v6H10ZM10 13h28l4 29H28l-4-20-4 20H6Z',
+    'M24 4a11 11 0 1 0 .01 0ZM24 8a7 7 0 1 1-.01 0ZM24 19l12 11-12 15-12-15ZM24 25l-6 6 6 7-2-7Z'
+]
 const part = ref(0)
 const suit = ref(0)
 const selected = ref<number>()
@@ -28,12 +37,18 @@ const isPicking = ref(false)
 const suits = [{id: 0, name: '全部套装'}, ...tables.SuitTemplate.map(row => ({id: row.Id, name: row.Name}))]
 const worn = computed(() => props.current.accessories.filter(row => row.owner === unitId.value))
 const slots = computed(() => [
-    ...PARTS.slice(1, ACCESSORY).map((name, index) => ({
-        name,
-        part: index + 1,
-        item: props.current.equipment.find(row => row.owner === unitId.value && row.slot === index + 1)
-    })),
-    ...[0, 1].map(index => ({name: '饰品 ' + (index + 1), part: ACCESSORY, item: worn.value[index]}))
+    ...PARTS.slice(1, ACCESSORY).map((name, index) => {
+        const part = index + 1
+        const item = props.current.equipment.find(row => row.owner === unitId.value && row.slot === part)
+        const quality = item && tables.EquipTemplate.find(row => row.Id === item.templateId)!.Quality
+        return {name, part, item, quality}
+    }),
+    ...[0, 1].map(index => ({
+        name: '饰品 ' + (index + 1),
+        part: ACCESSORY,
+        item: worn.value[index],
+        quality: undefined
+    }))
 ])
 const items = computed(() =>
     [...props.current.equipment, ...props.current.accessories].filter(row => {
@@ -79,13 +94,16 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
       <TrainingButton :key="unitId" :name="current.name" :target="{unitId}"/>
     </div>
     <div v-if="!isBrowsing" class="slots">
-      <button v-for="slot in slots" :key="slot.name" class="hero-tile" :aria-label="slot.name" @click="open(slot)">
-        <small>{{ slot.name }}</small>
+      <button v-for="slot in slots" :key="slot.name" class="hero-tile"
+        :class="slot.quality ? 'rank-'+slot.quality : undefined"
+        :aria-label="slot.name" :title="slot.item?.name" @click="open(slot)">
         <template v-if="slot.item">
           <ItemIcon :kind="slot.part===ACCESSORY?'accessories':'equipment'" :id="slot.item.templateId" :size="44"/>
-          <span>{{ slot.item.name }}{{ 'level' in slot.item ? ' +'+slot.item.level : '' }}</span>
+          <span v-if="'level' in slot.item" class="enhance">+{{ slot.item.level }}</span>
         </template>
-        <span v-else class="empty">+</span>
+        <svg v-else class="empty" viewBox="0 0 48 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+          <path :d="SLOT_PATHS[slot.part-1]"/>
+        </svg>
       </button>
     </div>
     <component v-if="isBrowsing || isPicking" :is="isPicking ? ChoicePanel : 'div'" :title="isPicking ? '选择'+PARTS[part] : undefined" @close="isPicking=false">
@@ -124,7 +142,14 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
 .slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
 .hero-tile { display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 1px; overflow-wrap:anywhere }
 .hero-tile.occupied { filter:grayscale(1); opacity:.62 }
-.empty { color:#b8844e; font-size:24px; line-height:44px }
+.slots .hero-tile { position:relative; justify-self:center; justify-content:center; width:min(100%,72px); aspect-ratio:1; padding:0 }
+.slots .hero-tile :deep(img) { width:84%; height:84%; margin:0 }
+.slots .rank-2 { border-color:#437162 }
+.slots .rank-3 { border-color:#1d639f }
+.slots .rank-4 { border-color:#8744a4 }
+.slots .rank-5,.slots .rank-6 { border-color:#ac5410 }
+.empty { width:64%; color:#817b71; opacity:.62 }
+.enhance { position:absolute; bottom:2px; right:2px; padding:0 4px; border-radius:5px; background:#291907ed; color:#fff; font:bold 11px/15px Arial,sans-serif }
 .filters { display:flex; gap:8px; margin-top:10px }
 .filters :deep(.trigger) { flex:1; min-width:0 }
 .gear { background:#fff7df; border:1px solid #bc8b52; border-radius:12px; padding:10px; min-height:110px }
