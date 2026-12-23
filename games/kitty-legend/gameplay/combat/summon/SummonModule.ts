@@ -3,7 +3,7 @@ import * as UnitFactory from '../unit/UnitFactory.ts'
 import {AttrKey} from '../unit/attr/AttrKey.ts'
 import {UnitState} from '../unit/ai/UnitState.ts'
 import {CombatModuleBase} from '../CombatModuleBase.ts'
-import type {Fighter} from '../CombatScenario.ts'
+import type {Fighter} from '../scenario/CombatScenario.ts'
 import type {Position} from '../math/CombatVector3.ts'
 
 const f = Math.fround

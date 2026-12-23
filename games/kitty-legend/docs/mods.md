@@ -4,7 +4,7 @@
 
 网页在 Mod 面板选择 ZIP 文件并导入. CLI 使用 `npm run cli -- kitty-legend -m <目录或ZIP> mod list`. 省略 -m 时使用原版配置.
 
-[网页](../web/mod/ModDiscovery.ts) 和 [CLI](../cli/ModLoader.ts) 扫描 example-mods 和 trusted-mods 的一级子目录. 每个可信入口由 mod.json 的 entry 指定, 文件名为同名的 *Mod.ts 或 *Mod.js, 类使用同名具名导出. 网页发布前需重新构建. 登记只提供入口, 启用仍需加载对应包. 外部包可直接指定 TS 或 JS 文件, 无需重新构建游戏.
+[网页](../web/mod/ModDiscovery.ts) 和 [CLI](../cli/mod/ModLoader.ts) 扫描 example-mods 和 trusted-mods 的一级子目录. 每个可信入口由 mod.json 的 entry 指定, 文件名为同名的 *Mod.ts 或 *Mod.js, 类使用同名具名导出. 网页发布前需重新构建. 登记只提供入口, 启用仍需加载对应包. 外部包可直接指定 TS 或 JS 文件, 无需重新构建游戏.
 
 使用 `npm run cli -- kitty-legend -m <根目录> mod order <ID...>` 保存下次启动顺序, 根目录可以包含多个文件夹或 ZIP. 使用 `mod list --json` 读取 Mods 数组和每个包的加载状态. 可信代码通过事件类订阅, 例如 GameEventBus.inst().register(OnStarterSelectedEvent, handler), 在 shutdown 时调用返回的释放函数.
 

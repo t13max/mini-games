@@ -1,7 +1,7 @@
 import {AttrKey} from '../attr/AttrKey.ts'
 import {OnSkillCastEvent, OnSkillInterruptedEvent} from '../../event/Events.ts'
 import {SkillBase} from './SkillBase.ts'
-import type {Fighter} from '../../CombatScenario.ts'
+import type {Fighter} from '../../scenario/CombatScenario.ts'
 import {Constants} from '../../Constants.ts'
 import {SkillType} from './SkillType.ts'
 import {SkillState} from './SkillState.ts'

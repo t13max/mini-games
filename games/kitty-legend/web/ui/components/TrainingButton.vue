@@ -2,7 +2,7 @@
 import {UnitManager} from '../../../gameplay/unit/UnitManager.ts'
 import TipsPanel from './TipsPanel.vue'
 import {defineAsyncComponent, ref, shallowRef} from 'vue'
-import type {prepareTraining} from '../../../gameplay/combat/CombatScenario.ts'
+import type {prepareTraining} from '../../../gameplay/combat/scenario/CombatScenario.ts'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
 
 const props = defineProps<{

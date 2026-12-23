@@ -1,6 +1,6 @@
 import type {SurvivalStageTemplate, SurvivalWaveTemplate} from '../../template/Templates.ts'
 import type {CombatRuleModule} from './CombatRuleModule.ts'
-import type {Fighter} from '../CombatScenario.ts'
+import type {Fighter} from '../scenario/CombatScenario.ts'
 import {
     CombatFactionIds,
     CombatFinishReason,

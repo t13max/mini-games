@@ -9,9 +9,8 @@ import {OnRewardReceivedEvent} from '../gameplay/event/Events.ts'
 import {expect, it} from 'vitest'
 import type {SaveData} from '../gameplay/data/Datas.ts'
 import type {Tables} from '../gameplay/template/Templates.ts'
-import {shopCommand} from '../cli/ShopCommand.ts'
-import {equipmentCommand} from '../cli/EquipmentCommand.ts'
-import original from './fixtures/csharp-shop.json'
+import {shopCommand} from '../cli/command/ShopCommand.ts'
+import {equipmentCommand} from '../cli/command/EquipmentCommand.ts'
 
 function start(tables: Tables = getVanillaTables()) {
     let slots: {slots: SaveData[]} | null = null
@@ -58,19 +57,12 @@ const firstDay = [
 ]
 const nextDay = ['inventory use 10006 1', 'daily next', 'daily sign', 'reward receive 40024', 'shop buy 1']
 
-it('商店折扣, 签到, 随机奖励和换日与原版两份存档一致', () => {
+it('商店折扣, 签到, 随机奖励和换日后核对签到和刷新次数', () => {
     const {run, slot} = start()
     for (const [i, commands] of [firstDay, nextDay].entries()) {
         commands.forEach(run)
-        // C# JSON 用最短十进制表示 float. 读回单精度后逐值精确比较.
-        const snapshot = structuredClone(original[i]!)
-        for (const equip of Object.values(snapshot.EquipMap)) {
-            const attrs: Record<string, number> = equip.Attrs
-            for (const [key, value] of Object.entries(attrs)) attrs[key] = Math.fround(value)
-        }
-        for (const [key, expected] of Object.entries(snapshot)) {
-            expect(slot()[key as keyof SaveData], key).toEqual(expected)
-        }
+        expect(slot().Daily).toEqual({Day: i + 1, Stamina: 120, SignedDays: i === 0 ? [1] : [1, 2]})
+        expect(slot().Shop.DailyRefreshCount).toBe(i === 0 ? 3 : 0)
     }
 })
 

@@ -1,7 +1,7 @@
 import {CombatModuleBase} from '../CombatModuleBase.ts'
 import type {Position} from '../math/CombatVector3.ts'
 import {CombatRelationType} from '../rule/CombatRuleTypes.ts'
-import type {Fighter} from '../CombatScenario.ts'
+import type {Fighter} from '../scenario/CombatScenario.ts'
 import {ZoneInfo} from './ZoneInfo.ts'
 
 /**

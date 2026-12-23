@@ -1,5 +1,5 @@
 import type {CombatContext} from '../../CombatContext.ts'
-import type {Fighter} from '../../CombatScenario.ts'
+import type {Fighter} from '../../scenario/CombatScenario.ts'
 import {SkillType} from './SkillType.ts'
 import type {IUnitSkill} from './IUnitSkill.ts'
 import {PassiveSkill} from './PassiveSkill.ts'

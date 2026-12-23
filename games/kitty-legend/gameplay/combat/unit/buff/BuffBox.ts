@@ -7,7 +7,7 @@ import {Event_27_OutOfCombatInterval} from './condition/Event_27_OutOfCombatInte
 import {OngoingCondition} from './condition/OngoingCondition.ts'
 import {ConditionType} from './condition/ConditionType.ts'
 import type {ConditionEvent} from './condition/ConditionEvent.ts'
-import {TriggerContext} from '../../CombatTriggerContext.ts'
+import {TriggerContext} from '../../context/CombatTriggerContext.ts'
 import {OnBuffActiveEvent, TryActiveBuffEvent} from '../../event/Events.ts'
 import type {BuffPurpose} from './BuffPurpose.ts'
 import type {ReplaceRule} from './ReplaceRule.ts'

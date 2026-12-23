@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref, onMounted} from 'vue'
 import {useCombatPlayback} from './useCombatPlayback.ts'
-import type {prepareTraining} from '../../../gameplay/combat/CombatScenario.ts'
+import type {prepareTraining} from '../../../gameplay/combat/scenario/CombatScenario.ts'
 import {Constants} from '../../../gameplay/combat/Constants.ts'
 import {CombatFactionIds} from '../../../gameplay/combat/rule/CombatRuleTypes.ts'
 import {framesPerSecond, preferences} from '../../settings/SettingsState.ts'

@@ -12,7 +12,7 @@ import type {
 import {ErrorCode} from '../defines/ErrorCode.ts'
 import {fail} from '../defines/Result.ts'
 import {TowerNodeType} from '../defines/Enums.ts'
-import type {CombatTables} from '../combat/CombatScenario.ts'
+import type {CombatTables} from '../combat/scenario/CombatScenario.ts'
 import {RandomUtils} from '../../framework/random/RandomUtils.ts'
 import type {BattleSeriesResp, SettlementInfo, DungeonChallengeResp} from '../contracts/DungeonContracts.ts'
 import {RewardManager} from '../reward/RewardManager.ts'

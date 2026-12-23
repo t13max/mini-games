@@ -1,8 +1,11 @@
 {
   "name": "@mini-games/kitty-legend",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "version:bump": "node --import tsx tools/version/main.ts",
+    "version:install": "bash tools/version/install.sh",
     "format": "node tools/format.mjs --write",
     "format:check": "node tools/format.mjs",
     "cli": "node --import tsx cli/standalone.ts",

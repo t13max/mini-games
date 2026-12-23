@@ -1,6 +1,6 @@
 import {BuffEffectBase} from './BuffEffectBase.ts'
 import {Constants} from '../../../Constants.ts'
-import type {Fighter} from '../../../CombatScenario.ts'
+import type {Fighter} from '../../../scenario/CombatScenario.ts'
 
 /**
  * 限制单次伤害上限.

@@ -1,4 +1,4 @@
-import type {Fighter} from '../../../CombatScenario.ts'
+import type {Fighter} from '../../../scenario/CombatScenario.ts'
 import {Constants} from '../../../Constants.ts'
 
 /**

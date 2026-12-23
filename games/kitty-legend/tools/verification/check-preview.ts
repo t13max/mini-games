@@ -1,3 +1,4 @@
+import {version} from '../../package.json'
 import {getVanillaTables} from '../../gameplay/template/TemplateManager.ts'
 import {strToU8, zipSync} from 'fflate'
 import {createTestArchive, TEST_MOD_SOURCE} from '../../tests/modFixture.ts'
@@ -26,6 +27,15 @@ try {
         const action = (name: string) => page.getByRole('button', {name, exact: true})
         const idle = () => page.waitForSelector('nav button:first-child:enabled[aria-pressed=true]')
         await action('新的冒险').waitFor()
+        const versionLabel = page.getByText('v' + version, {exact: true})
+        for (const width of [375, 1280]) {
+            await page.setViewportSize({width, height: 800})
+            const box = await versionLabel.boundingBox()
+            assert(
+                box && box.x > width / 2 && box.y > 400 && box.x + box.width <= width && box.y + box.height <= 800,
+                '主菜单版本号超出可视区域'
+            )
+        }
         assert.equal(await page.locator('canvas').count(), 0)
         {
             const archive = zipSync({

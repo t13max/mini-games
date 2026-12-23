@@ -1,9 +1,9 @@
 import {AttrKey} from '../attr/AttrKey.ts'
-import type {UnitsModule} from '../../units/UnitsModule.ts'
+import type {CombatRosterModule} from '../../roster/CombatRosterModule.ts'
 import {CombatVector3} from '../../math/CombatVector3.ts'
 import type {IBtContext} from '../../../../framework/bt/IBtContext.ts'
 import {BtStatus} from '../../../../framework/bt/BtStatus.ts'
-import type {Fighter} from '../../CombatScenario.ts'
+import type {Fighter} from '../../scenario/CombatScenario.ts'
 
 /**
  * 移动和行为树共用的 XZ 平面攻击判距, 按单精度计算.
@@ -28,7 +28,7 @@ export class CombatBtContext implements IBtContext {
      */
     requested = false
 
-    constructor(readonly owner: Fighter, private readonly units: UnitsModule) {}
+    constructor(readonly owner: Fighter, private readonly units: CombatRosterModule) {}
 
     /**
      * 当前锁定的目标. 尚未选敌时为空.

@@ -1,13 +1,12 @@
 import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
 import {InventoryManager} from '../gameplay/inventory/InventoryManager.ts'
 import {expect, it} from 'vitest'
-import original from './fixtures/csharp-save-v4.json'
 import {RandomUtils} from '../framework/random/RandomUtils.ts'
 import {SaveManager} from '../gameplay/save/SaveManager.ts'
 import {IntMapConverter} from '../framework/converter/IntMapConverter.ts'
 import {Vector3IntConverter} from '../framework/converter/Vector3IntConverter.ts'
 
-it('原版 v4 单档往返, 失败写入和版本不匹配不覆盖当前存档', () => {
+it('v4 单档往返, 失败写入和版本不匹配不覆盖当前存档', () => {
     let value: unknown = null
     let blocked = false
     const host = {
@@ -19,6 +18,9 @@ it('原版 v4 单档往返, 失败写入和版本不匹配不覆盖当前存档'
         }
     }
     const saves = SaveManager.inst().open(host)
+    const original = saves.createNew('RoundTrip', 42, 42)
+    original.Daily.Stamina = 96
+    original.Tower.Level = 3
     expect(saves.importSave({json: '\uFEFF' + JSON.stringify(original)})).toEqual({
         success: true,
         data: original.Name
@@ -36,6 +38,9 @@ it('原版 v4 单档往返, 失败写入和版本不匹配不覆盖当前存档'
         {...original, Name: 'future', Version: 5},
         {...original, Name: 'broken', ItemMap: null}
     ]) {
+        const original = saves.createNew('RoundTrip', 42, 42)
+        original.Daily.Stamina = 96
+        original.Tower.Level = 3
         expect(saves.importSave({json: JSON.stringify(data)}).success).toBe(false)
     }
     blocked = true

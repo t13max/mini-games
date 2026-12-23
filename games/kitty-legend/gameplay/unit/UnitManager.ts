@@ -7,7 +7,7 @@ import {
     SkillTemplate
 } from '../template/Templates.ts'
 import type {GetTeamLoadoutReq} from '../contracts/FormationContracts.ts'
-import {buildLoadout} from '../combat/CombatLoadout.ts'
+import {buildLoadout} from '../combat/scenario/CombatLoadout.ts'
 import {SaveManager} from '../save/SaveManager.ts'
 import {EquipmentManager} from '../equipment/EquipmentManager.ts'
 import {ServiceBase} from '../../framework/service/ServiceBase.ts'

@@ -53,13 +53,14 @@ it('完整工作簿支持导出, 对照, 拒绝无效卡池且保护原目录', 
     const target = join(dir, 'tables')
     try {
         await mkdir(target)
-        expect(await replaceOutputAsync(dir, tables, true)).toHaveLength(35)
+        expect(await replaceOutputAsync(dir, tables, true)).toHaveLength(36)
         expect(await replaceOutputAsync(dir, tables, false)).toEqual([])
         const file = join(target, 'UnitTemplate.json')
         const before = await readFile(file, 'utf8')
         await writeFile(join(target, 'keep.txt'), 'keep')
         await expect(replaceOutputAsync(dir, tables, true)).rejects.toThrow('未识别')
         expect(await readFile(file, 'utf8')).toEqual(before)
+        expect(() => validateCrossTableRules({...tables, TrainingTemplate: []})).toThrow('TrainingTemplate')
         const entries = tables.DrawEntryTemplate.map((row, i) => (i ? row : {...row, Weight: row.Weight + 1}))
         expect(() => validateCrossTableRules({...tables, DrawEntryTemplate: entries})).toThrow('权重总和')
     } finally {

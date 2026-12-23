@@ -39,6 +39,7 @@ import ShopRuleTemplateRows from '../../mods/vanilla/tables/ShopRuleTemplate.jso
 import SignInTemplateRows from '../../mods/vanilla/tables/SignInTemplate.json'
 import SkillTemplateRows from '../../mods/vanilla/tables/SkillTemplate.json'
 import StarterUnitTemplateRows from '../../mods/vanilla/tables/StarterUnitTemplate.json'
+import TrainingTemplateRows from '../../mods/vanilla/tables/TrainingTemplate.json'
 import SuitTemplateRows from '../../mods/vanilla/tables/SuitTemplate.json'
 import SurvivalStageTemplateRows from '../../mods/vanilla/tables/SurvivalStageTemplate.json'
 import SurvivalWaveTemplateRows from '../../mods/vanilla/tables/SurvivalWaveTemplate.json'
@@ -76,6 +77,7 @@ const VANILLA_ROWS = {
     SignInTemplate: SignInTemplateRows,
     SkillTemplate: SkillTemplateRows,
     StarterUnitTemplate: StarterUnitTemplateRows,
+    TrainingTemplate: TrainingTemplateRows,
     SuitTemplate: SuitTemplateRows,
     SurvivalStageTemplate: SurvivalStageTemplateRows,
     SurvivalWaveTemplate: SurvivalWaveTemplateRows,

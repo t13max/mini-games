@@ -236,4 +236,11 @@
 - 优先直接调用业务方法. 业务失败使用 ErrorCode. CLI 输出枚举名, 不改变协议值. 日志, 文案和命令解析保留原文. 核心事件以事件类订阅, 传递实例派发, 禁止手写事件名字符串. 代码 Mod 直接订阅事件类, shutdown 时解除监听.
 - 在游戏目录使用 npm run lint 检查 TS 和 Vue 脚本. npm run check 串行执行 ESLint, 类型检查和 Vitest.
 - 游戏与战斗事件分别放 gameplay/event/Events.ts 和 gameplay/combat/event/Events.ts. 具体事件用 Try 或 On 开头, 分别通过 try 和 on 派发. 总线只负责派发, 业务方负责构造事件.
-- 可信 Mod 由 web/mod/ModDiscovery.ts 和 cli/ModLoader.ts 从项目目录发现. 外部 ZIP 和 CLI 目录通过清单 entry 加载可信 TS 或 JS 入口. 通用注册表不导入具体 Mod. 任何扩展都必须保留加载和卸载边界.
+- 可信 Mod 由 web/mod/ModDiscovery.ts 和 cli/mod/ModLoader.ts 从项目目录发现. 外部 ZIP 和 CLI 目录通过清单 entry 加载可信 TS 或 JS 入口. 通用注册表不导入具体 Mod. 任何扩展都必须保留加载和卸载边界.
+
+## 游戏版本
+
+- 游戏版本以本目录 package.json 的 version 为准. 不改大厅, 存档协议和 Mod 版本.
+- 首次版本为 0.1.0. 提交本游戏改动前执行 npm run version:bump, 普通提交末位加 1. 用户明确说更新版本时执行 npm run version:bump -- minor, 中间位加 1 且末位归零. 用户明确发布正式版时执行 npm run version:bump -- release, 版本设为 1.0.0.
+- 同一提交以 HEAD 为基准, 重试时保留已准备的目标版本. 核对本目录 package.json 和仓库根 package-lock.json 的差异并随本次提交纳入. 仅构建, 推送和重复部署不升版本.
+- 新工作区可在 Git Bash 安装本游戏的提交钩子, 命令见 README.md. 已安装时普通提交自动执行上述版本步骤. 不覆盖其他钩子.

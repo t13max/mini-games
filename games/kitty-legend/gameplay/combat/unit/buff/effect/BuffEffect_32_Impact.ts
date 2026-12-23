@@ -1,6 +1,6 @@
 import {OnStackChangedEvent} from '../../../event/Events.ts'
 import type {CombatAction} from '../../../event/Events.ts'
-import type {TriggerContext} from '../../../CombatTriggerContext.ts'
+import type {TriggerContext} from '../../../context/CombatTriggerContext.ts'
 import {ConditionType} from '../condition/ConditionType.ts'
 import {Event_23_StackChanged} from '../condition/Event_23_StackChanged.ts'
 import type {BuffEffectTemplate} from '../../../../template/Templates.ts'
@@ -8,7 +8,7 @@ import {BuffEffectBase, type BuffEffectHost} from './BuffEffectBase.ts'
 import * as ConditionFactory from '../condition/ConditionFactory.ts'
 import {Event_0_Direct} from '../condition/Event_0_Direct.ts'
 import {BuffStatus} from '../BuffStatus.ts'
-import type {Fighter} from '../../../CombatScenario.ts'
+import type {Fighter} from '../../../scenario/CombatScenario.ts'
 import type {EventCondition} from '../condition/EventCondition.ts'
 
 /**

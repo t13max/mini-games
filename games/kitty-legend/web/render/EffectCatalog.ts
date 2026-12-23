@@ -1,4 +1,4 @@
-import type {CombatTables} from '../../gameplay/combat/CombatScenario.ts'
+import type {CombatTables} from '../../gameplay/combat/scenario/CombatScenario.ts'
 import {BuffEffectType} from '../../gameplay/combat/unit/buff/effect/BuffEffectType.ts'
 
 const palettes: [RegExp, number][] = [

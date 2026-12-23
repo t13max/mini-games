@@ -4,13 +4,12 @@ import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
 import {InventoryManager} from '../gameplay/inventory/InventoryManager.ts'
 import {DrawManager} from '../gameplay/draw/DrawManager.ts'
 import {expect, it} from 'vitest'
-import {createCombatContext} from '../gameplay/combat/CombatFactory.ts'
+import {createCombatContext} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {DamageSource, DamageType, DotType} from '../gameplay/combat/damage/Enums.ts'
 import {CombatReportEventType} from '../gameplay/combat/report/CombatReportEventType.ts'
 import {BuffEffect_4_Dot} from '../gameplay/combat/unit/buff/effect/BuffEffect_4_Dot.ts'
 import {BuffEffect_11_Shield} from '../gameplay/combat/unit/buff/effect/BuffEffect_11_Shield.ts'
 import duel from '../tools/battles/duel.json'
-import dot from './fixtures/csharp-dot.json'
 
 it('原版全部怪物的等级上限和主线第 29 层难度', () => {
     const stars = new Map(getVanillaTables().UnitTemplate.map(row => [row.Id, row.Star]))
@@ -88,6 +87,46 @@ for (const [Seed, id, type, damage] of [
     [41004, 900003, DotType.Poison, DamageType.True]
 ] as const) {
     it('原版护盾吸收规则 ' + DotType[type], () => {
+        const effectId = id * 10 + 1
+        const dot = {
+            BuffTemplate: [
+                {
+                    Id: id,
+                    Key: '',
+                    Effects: [effectId],
+                    Purpose: 2,
+                    DisposedRule: 1,
+                    Priority: 0,
+                    BubbleTipsId: 0,
+                    MaxStack: 1,
+                    Visible: 1,
+                    CanBreak: 0,
+                    ReplaceRule: 4,
+                    Mutes: [],
+                    Desc: '持续伤害'
+                }
+            ],
+            BuffEffectTemplate: [
+                {
+                    Id: effectId,
+                    Key: '',
+                    Effect: 4,
+                    ActiveCondition: '0',
+                    DisposedCondition: '',
+                    Param1: 25,
+                    Param2: type,
+                    Param3: 100,
+                    Param4: 1,
+                    Param5: 3,
+                    Param6: 0,
+                    Param7: damage,
+                    Param11: '',
+                    Param12: '',
+                    Param13: '',
+                    Desc: '持续伤害'
+                }
+            ]
+        }
         const context = createCombatContext(
             {...duel, Seed, Units: duel.Units.map((unit, i) => ({...unit, TemplateId: 1001 + i}))},
             {

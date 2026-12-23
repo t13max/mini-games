@@ -1,0 +1,20 @@
+[
+  {
+    "Id": 1,
+    "Key": "",
+    "DungeonId": 10001,
+    "Seed": 12345,
+    "FormationType": 1,
+    "MaxDuration": 60,
+    "ModeType": 1,
+    "FactionId": 2,
+    "TemplateId": 9001,
+    "Level": 1,
+    "Quality": 2,
+    "Constellation": 0,
+    "Stage": 0,
+    "EquipPresetIds": [],
+    "AccessoryTemplateIds": [],
+    "Position": ""
+  }
+]

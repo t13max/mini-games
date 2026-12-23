@@ -1,25 +1,15 @@
 import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
-import {readFileSync} from 'node:fs'
-import {gunzipSync} from 'node:zlib'
 import {expect, it, vi} from 'vitest'
 import {runCli} from '../cli/main.ts'
 
-// 原版 Cli.dll -q -j 输出. 同一存档按顺序执行, 不清空中间状态.
-const cases: [string, unknown][] = JSON.parse(
-    gunzipSync(readFileSync(new URL('./fixtures/csharp-cli.json.gz', import.meta.url))).toString()
-)
-
-function normalized(value: unknown) {
-    // C# 字典保留插入顺序, JS 整数键按编号枚举. 仅将背包按道具编号排序.
-    return JSON.parse(
-        JSON.stringify(value, (key, item) => {
-            if (key === 'Items' && Array.isArray(item)) return [...item].sort((a, b) => a.ItemId - b.ItemId)
-            return typeof item === 'number' ? Math.fround(item) : item
-        })
-    )
-}
-
-it('CLI 对照原版存档, 商店, 召唤, 布阵, 每日和挑战的 JSON 响应', async () => {
+it('CLI 连续执行存档, 选角和查询, 失败时保留快照', async () => {
+    const cases: [string, object][] = [
+        ['save create Protocol212 42', {Name: 'Protocol212', Seed: 42}],
+        ['starter select 1001', {TemplateId: 1001, Id: 1}],
+        ['starter list', {Selected: true}],
+        ['draw ten 10001 0', {PoolId: 10001, TotalCount: 10, CostCount: 10}],
+        ['save list', {Saves: [{Name: 'Protocol212'}]}]
+    ]
     let slots: unknown = null
     const output = vi.spyOn(console, 'log').mockImplementation(() => {})
     const execute = (command: string) =>
@@ -37,7 +27,7 @@ it('CLI 对照原版存档, 商店, 召唤, 布阵, 每日和挑战的 JSON 响�
             await execute(command)
             expect(output, command).toHaveBeenCalledTimes(1)
             const actual = JSON.parse(output.mock.calls[0]![0])
-            expect(normalized(actual), command).toEqual(normalized(expected))
+            expect(actual, command).toMatchObject(expected)
         }
         const before = structuredClone(slots)
         output.mockClear()

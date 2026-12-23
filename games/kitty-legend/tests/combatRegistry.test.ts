@@ -1,11 +1,11 @@
 import {ImpactTemplate} from '../gameplay/template/Templates.ts'
 import {BtModule} from '../gameplay/combat/unit/ai/BtModule.ts'
 import {ContentIndex, ContentRegistry} from '../framework/registry/ContentRegistry.ts'
-import {UnitsModule} from '../gameplay/combat/units/UnitsModule.ts'
+import {CombatRosterModule} from '../gameplay/combat/roster/CombatRosterModule.ts'
 import {MovementModule} from '../gameplay/combat/unit/movement/MovementModule.ts'
 import {OnUnitDeadEvent} from '../gameplay/combat/event/Events.ts'
 import {expect, it} from 'vitest'
-import {createCombatContext, runCombat} from '../gameplay/combat/CombatFactory.ts'
+import {createCombatContext, runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {Impact_1_Attack} from '../gameplay/combat/unit/impact/Impact_1_Attack.ts'
 import {BuffEffect_11_Shield} from '../gameplay/combat/unit/buff/effect/BuffEffect_11_Shield.ts'
 import {ModBase} from '../framework/mod/ModBase.ts'
@@ -120,7 +120,7 @@ it('单位暂停与复活保留模块, 战报只记录首次入场, 永久离场
     const context = createCombatContext(ranged)
     try {
         context.prepare()
-        expect(context.hasModule(UnitsModule)).toBe(true)
+        expect(context.hasModule(CombatRosterModule)).toBe(true)
         const roster = context.roster
         const fighter = context.units[0]!
         const unit = roster.getUnit(fighter.id)!

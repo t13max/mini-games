@@ -3,7 +3,7 @@ import {ImpactBase} from './ImpactBase.ts'
 import {TipsType} from '../../tips/TipsType.ts'
 import {DamageResult} from '../../damage/DamageResult.ts'
 import {Constants} from '../../Constants.ts'
-import type {Fighter} from '../../CombatScenario.ts'
+import type {Fighter} from '../../scenario/CombatScenario.ts'
 
 const f = Math.fround
 

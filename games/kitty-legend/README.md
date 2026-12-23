@@ -11,8 +11,8 @@
 | 启动与框架 | [GameBootstrap](gameplay/GameBootstrap.ts) 按依赖顺序启动服务, 退出时反序关闭. [framework](framework) 提供通用能力, [gameplay](gameplay) 定义具体玩法和配置. |
 | 角色, 背包, 商店, 副本与爬塔 | Web 和 CLI 通过 [ServiceBase](framework/service/ServiceBase.ts) 提供的 inst() 直接调用各玩法管理器. [SaveManager](gameplay/save/SaveManager.ts) 负责切档, 保存和失败回滚. |
 | 战斗与结算 | [战斗逻辑](gameplay/combat). [事件定义](gameplay/combat/event/Events.ts) 与 [游戏事件](gameplay/event/Events.ts) 分开. |
-| 业务参数与对外格式 | [各业务协议](gameplay/contracts) 使用小驼峰字段. [命令输出](cli/CommandOutput.ts) 保留 CLI JSON 的原版字段. |
-| 扩展 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](cli/ModLoader.ts), [Mod 加载](gameplay/mod). 示例见 [Amber](example-mods/amber). |
+| 业务参数与对外格式 | [各业务协议](gameplay/contracts) 使用小驼峰字段. [命令输出](cli/core/CommandOutput.ts) 保留 CLI JSON 的原版字段. |
+| 扩展 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](cli/mod/ModLoader.ts), [Mod 加载](gameplay/mod). 示例见 [Amber](example-mods/amber). |
 | 配置与资源 | [运行时配置](gameplay/template), [导表工具](tools/tables), [模型工具](tools/models). |
 | 测试与迁移对照 | [验证方法](docs/testing.md), [原工程对应位置](docs/source-map.md). |
 
@@ -253,3 +253,21 @@ npm run format:check -- gameplay/combat/unit/skill
 ```
 
 在仓库根目录使用 `npm run kitty:format` 和 `npm run kitty:format:check`. 默认检查 framework, gameplay, presentation, example-mods, cli, web, tools, tests 和构建配置. 无参数写入会跳过手工排版的 framework/bt. 单行 JSDoc 会展开为多行, 字符串中的示例保持原样. `npm run kitty:check` 会先执行默认范围的格式检查, 再检查类型和运行测试.
+
+## 游戏版本
+
+主菜单右下角和 `npm run cli -- --version` 读取本游戏 package.json 的版本号. 在本目录的 Git Bash 执行 `bash tools/version/install.sh` 安装本地提交钩子. 如果已有 pre-commit, 在其中调用 `sh games/kitty-legend/tools/version/pre-commit.sh` 并保留失败退出码.
+
+| 场景 | 提交前命令 | 示例 |
+| --- | --- | --- |
+| 普通提交 | 已安装钩子时自动执行, 否则运行 `npm run version:bump` | 0.1.0 -> 0.1.1 |
+| 明确更新版本 | `npm run version:bump -- minor` | 0.1.1 -> 0.2.0 |
+| 发布正式版 | `npm run version:bump -- release` | 0.2.0 -> 1.0.0 |
+
+手动升版后将游戏 package.json 和根目录 package-lock.json 一起暂存. 钩子仅在本游戏有暂存改动时运行. 版本以 HEAD 为基准, 重试提交不会重复加一. 重新构建和部署同一提交沿用原版本.
+
+## 模块位置
+
+- gameplay/combat/unit 保存单个单位的属性, 技能和生命周期. roster 管理整场的单位集合, 阵营查询和目标选择. scenario 负责准备场景和组装战斗.
+- 练习对手和战斗参数维护在 tables/GameTemplate.xlsx 的 TrainingTemplate 工作表. 使用 `npm run tables:export` 导出.
+- cli/main.ts 负责启动和关闭. cli/core 处理解析, 分发, 脚本及协议输出. cli/command 按业务组织命令. cli/mod 和 cli/storage 分别提供扩展加载和目录读取.

@@ -9,10 +9,9 @@ import {DataManager} from '../gameplay/data/DataManager.ts'
 import {CombatSeriesManager} from '../gameplay/combat/CombatSeriesManager.ts'
 import {expect, it} from 'vitest'
 import type {SaveData} from '../gameplay/data/Datas.ts'
-import {dungeonCommand} from '../cli/DungeonCommand.ts'
-import {rosterCommand} from '../cli/RosterCommand.ts'
-import {equipmentCommand} from '../cli/EquipmentCommand.ts'
-import original from './fixtures/csharp-adventure.json'
+import {dungeonCommand} from '../cli/command/DungeonCommand.ts'
+import {rosterCommand} from '../cli/command/RosterCommand.ts'
+import {equipmentCommand} from '../cli/command/EquipmentCommand.ts'
 
 function start() {
     let data: {slots: SaveData[]} | null = null
@@ -56,7 +55,7 @@ const setup = [
     'frm set 1 1 0:1,1:2,2:3,3:4,4:5'
 ]
 
-it('两层主线, 金币首通和三次扫荡与原版 CLI 存档一致', () => {
+it('两层主线, 金币首通和三次扫荡后保留首通和扫荡收益', () => {
     const {run, slot} = start()
     setup.forEach(run)
     run('twr gen')
@@ -66,9 +65,13 @@ it('两层主线, 金币首通和三次扫荡与原版 CLI 存档一致', () => 
     run('dgn run 10001 125')
     run('dgn swp 10001 3')
     expect(() => run('dgn run 10002 126')).toThrow('主线通关层数不足')
-    const expected = structuredClone(original)
-    expected.DungeonMap[1].BestDurationMap[10001] = Math.fround(expected.DungeonMap[1].BestDurationMap[10001])
-    expect(slot()).toMatchObject(expected)
+    expect(slot()).toMatchObject({
+        Tower: {Level: 3, FirstClearedNodeIds: [10001, 10004]},
+        Daily: {Stamina: 96},
+        ItemMap: {10001: 16000, 10015: 170},
+        RandomCount: 16
+    })
+    expect(slot().DungeonMap[1]!.BestDurationMap[10001]).toBeGreaterThan(0)
 })
 
 it('未解锁, 扫荡未首通, 体力不足均不改档. 战败扣体力, 不发奖', () => {

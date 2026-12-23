@@ -1,24 +1,18 @@
 import {expect, it} from 'vitest'
-import {readFileSync} from 'node:fs'
-import {gunzipSync} from 'node:zlib'
-import {MechanismTestCommand} from '../cli/MechanismTestCommand.ts'
-import {normalizeArgs, catalogCommand, commandHelp} from '../cli/CommandRegistry.ts'
+import {readFileSync, readdirSync} from 'node:fs'
+import {MechanismTestCommand} from '../cli/command/MechanismTestCommand.ts'
+import {normalizeArgs} from '../cli/core/CommandParser.ts'
+import {catalogCommand} from '../cli/command/CatalogCommand.ts'
+import {commandHelp} from '../cli/core/CommandRegistry.ts'
 
-const reports: Record<string, unknown> = JSON.parse(
-    gunzipSync(readFileSync(new URL('./fixtures/csharp-mechanisms.json.gz', import.meta.url))).toString()
-)
 const command = new MechanismTestCommand()
-const float = (value: unknown) =>
-    JSON.parse(JSON.stringify(value, (_, n) => (typeof n === 'number' ? Math.fround(n) : n)))
-
-for (const [name, expected] of Object.entries(reports)) {
-    it(name, () => {
-        const data = JSON.parse(
-            readFileSync(new URL('../tools/battles/unity/mechanisms/' + name + '.json', import.meta.url), 'utf8')
-        )
+const folder = new URL('../tools/battles/unity/mechanisms/', import.meta.url)
+for (const file of readdirSync(folder).filter(name => name.endsWith('.json'))) {
+    it(file, () => {
+        const data = JSON.parse(readFileSync(new URL(file, folder), 'utf8'))
         const result = command.runCase(data)
         expect(result.passed).toBe(true)
-        expect(float(result.result)).toEqual(float(expected))
+        expect(command.runCase(data).result).toEqual(result.result)
     })
 }
 

@@ -21,7 +21,7 @@ import {DamageModule, type DamageMode} from './DamageModule.ts'
 import {DamageResult} from './DamageResult.ts'
 import {DamageSource, DamageType, DotType} from './Enums.ts'
 import {BuffService} from '../unit/buff/BuffService.ts'
-import {type Fighter} from '../CombatScenario.ts'
+import {type Fighter} from '../scenario/CombatScenario.ts'
 import type {CombatContext} from '../CombatContext.ts'
 import type {CombatTriggerHandler} from '../event/CombatTriggerDispatcher.ts'
 const f = Math.fround

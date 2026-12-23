@@ -1,6 +1,6 @@
 import type {ITick} from '../../../../framework/tick/TickManager.ts'
 import type {CombatContext} from '../../CombatContext.ts'
-import type {Fighter} from '../../CombatScenario.ts'
+import type {Fighter} from '../../scenario/CombatScenario.ts'
 import type {SkillInterruptReason} from './SkillInterruptReason.ts'
 import type {SkillState} from './SkillState.ts'
 

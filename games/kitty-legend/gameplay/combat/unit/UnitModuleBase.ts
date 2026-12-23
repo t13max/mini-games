@@ -1,5 +1,5 @@
 import type {ITick} from '../../../framework/tick/TickManager.ts'
-import type {Fighter} from '../CombatScenario.ts'
+import type {Fighter} from '../scenario/CombatScenario.ts'
 import type {CombatContext} from '../CombatContext.ts'
 
 /**

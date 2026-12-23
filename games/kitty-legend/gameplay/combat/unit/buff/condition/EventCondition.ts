@@ -1,4 +1,4 @@
-import type {TriggerContext} from '../../../CombatTriggerContext.ts'
+import type {TriggerContext} from '../../../context/CombatTriggerContext.ts'
 import type {ConditionEvent} from './ConditionEvent.ts'
 import {ConditionBase, type ICondition} from './ConditionBase.ts'
 import type {ConditionType} from './ConditionType.ts'

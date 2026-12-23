@@ -19,7 +19,7 @@ import {ConditionType} from '../unit/buff/condition/ConditionType.ts'
 import {UnitState} from '../unit/ai/UnitState.ts'
 import {DamageResult} from '../damage/DamageResult.ts'
 import {BuffService} from '../unit/buff/BuffService.ts'
-import {type Fighter} from '../CombatScenario.ts'
+import {type Fighter} from '../scenario/CombatScenario.ts'
 import type {CombatContext} from '../CombatContext.ts'
 import type {CombatTriggerHandler} from './CombatTriggerDispatcher.ts'
 const f = Math.fround

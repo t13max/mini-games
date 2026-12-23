@@ -4,8 +4,8 @@
 
 - **建档与养成**. [网页存档选择](../web/ui/menu/useSaveSelection.ts) 和 [CLI](../cli/main.ts) 都直接调用玩法管理器. 以角色升级为例, 直接由 PromotionManager.inst().levelUp 校验消耗和修改角色. SaveManager.mutate 直接修改当前存档, 写入失败时恢复数据, 成功后发布奖励通知. 界面从 PlayerManager 重新获取摘要.
 - **副本与塔**. DungeonManager 负责副本挑战和扫荡, TowerManager 负责爬塔. 两者通过 CombatSeriesManager 组织战斗, 通过 RewardManager 发奖. 网页读取已完成的战报回放, 不再次发奖.
-- **战斗帧**. [CombatFactory](../gameplay/combat/CombatFactory.ts) 装配单场战斗, CombatContext 管理准备, 开始, 帧推进和停止. UnitsModule 在帧开始固定行动顺序. [CombatUnit](../gameplay/combat/unit/CombatUnit.ts) 按移动, 增益, 行为树, 生命恢复, 技能及状态机的顺序处理本单位. BtModule 持有每个单位自己的 CombatBtContext.
-- **伤害与复活**. DamageSettlement 处理分摊, 吸收和扣血. UnitsModule 收到 OnUnitDeadEvent 后保留阵亡单位. Impact_9_Respawn 恢复原有模块和生命, CombatReport.registerUnit 按实例编号去重. 战报的首次入场快照与后续复活事件分别记录.
+- **战斗帧**. [CombatFactory](../gameplay/combat/scenario/CombatFactory.ts) 装配单场战斗, CombatContext 管理准备, 开始, 帧推进和停止. CombatRosterModule 在帧开始固定行动顺序. [CombatUnit](../gameplay/combat/unit/CombatUnit.ts) 按移动, 增益, 行为树, 生命恢复, 技能及状态机的顺序处理本单位. BtModule 持有每个单位自己的 CombatBtContext.
+- **伤害与复活**. DamageSettlement 处理分摊, 吸收和扣血. CombatRosterModule 收到 OnUnitDeadEvent 后保留阵亡单位. Impact_9_Respawn 恢复原有模块和生命, CombatReport.registerUnit 按实例编号去重. 战报的首次入场快照与后续复活事件分别记录.
 - **增益**. BuffService 协调跨单位效果, BuffModule 管理一个单位的增益容器. BuffFactory 创建独立实例, BuffBox 按配置挂载条件. 同类效果通过 BuffEffectBase.onAddon 叠加, 状态迁移通过 migrateTo 和 onMigrate 处理.
 - **扩展配置**. TemplateManager 按加载顺序合并表, ContentRegistry 区分历史自动编号与当前可查询的配置. CLI 和 IndexedDB 分别持久化编号. 卸载后保留编号, 重新启用时复用.
 
@@ -23,21 +23,21 @@
 | Core/Converter | IntListConverter, IntMapConverter, Vector3IntConverter | framework/converter, 表工具复用整数列表解析 |
 | Core/Data | DataManager | gameplay/data/DataManager.ts 维护当前存档, gameplay/save/SaveManager.ts 负责槽位与写入 |
 | Core/Event | EventManager, IEvent | framework/event/EventManager.ts 与 IEvent.ts, 可取消事件基类 |
-| Core/IO | FolderFileProvider, IFileProvider, ZipFileProvider | framework/io 与 cli/FolderFileProvider.ts, 浏览器仅加载 ZIP |
+| Core/IO | FolderFileProvider, IFileProvider, ZipFileProvider | framework/io 与 cli/storage/FolderFileProvider.ts, 浏览器仅加载 ZIP |
 | Core/Logging | Log | framework/logging/Log, Node 日志与标准输出分离 |
 | Core/Mod | IMod, ModInfo, ModManager, ModManifest | 协议见 gameplay/contracts/ModContracts.ts. gameplay/mod/ModManager, framework/mod 下的 IMod, ModBase 与 gameplay/mod 下的 ModLoader, ModApi |
 | Core | MonoSingleton, ServiceBase | ServiceBase.inst() 按具体类型创建单例, GameBootstrap 和 Vue 挂载与卸载钩子接管 MonoSingleton 生命周期 |
 | Core/Random | RandomUtils | framework/random/RandomUtils.ts, 每个存档快照共用随机源, 按种子与随机计数恢复 |
-| Core/Template | TemplateBase, TemplateManager | framework/template/TemplateBase, 35 张表各自对应模板类, TemplateManager 统一加载, TableValidator 校验配置 |
+| Core/Template | TemplateBase, TemplateManager | framework/template/TemplateBase, 36 张表各自对应模板类, TemplateManager 统一加载, TableValidator 校验配置 |
 | Core/Tick | Interfaces, TickManager | framework/tick/TickManager.ts, 含 ITick 和 ITickRegistry |
-| Core/Utils | MathUtils, Param, PathUtils, UuidUtils | gameplay/data/DataManager 和 cli/PathUtils, 装备, 单位与正式战斗共用存档实例序列 |
+| Core/Utils | MathUtils, Param, PathUtils, UuidUtils | gameplay/data/DataManager 和 cli/utils/PathUtils, 装备, 单位与正式战斗共用存档实例序列 |
 | Defines | Constants, Datas, Events, Templates | framework/defines/Constants, data/Datas, event/GameEventBus 和 template/Templates |
 | Gameplay/Combat | CombatActionContext, CombatContext, CombatManager, CombatModuleBase, CombatSeriesManager, CombatTriggerContext | CombatContext 管理战斗状态与帧循环. CombatFactory 装配战斗, DamageSettlement 处理伤害, CombatEventBindings 和 CombatTriggerDispatcher 处理事件和条件. 支持存档单位启动, 连战和嵌套触发 |
 | Gameplay/Combat | Constants, Interfaces | Constants, CombatModuleBase 和 unit/UnitModuleBase. 通用帧率见 TickManager |
 | Gameplay/Combat/Damage | DamageModule, DamageResult, Enums | damage/DamageModule, DamageResult, Enums. 闪避, 暴击, 防御, 分摊和护盾已接入 |
 | Gameplay/Combat/Event | CombatEventBus, Events, Interfaces | event/CombatEventBus, Events 和 report/CombatReportModule, 含伤害, 增益, 护盾和免死事件 |
 | Gameplay/Combat/Math | CombatVector3 | math/CombatVector3, 供移动, AI 和弹道使用 |
-| Gameplay/Combat/Projectile | Enums, Interfaces, LinearProjectile, ProjectileBase, ProjectileModule, TrackingProjectile | ProjectileModule 与 projectile/IProjectile, ProjectileBase, LinearProjectile, TrackingProjectile. 直线多次命中见 csharp-modules |
+| Gameplay/Combat/Projectile | Enums, Interfaces, LinearProjectile, ProjectileBase, ProjectileModule, TrackingProjectile | ProjectileModule 与 projectile/IProjectile, ProjectileBase, LinearProjectile, TrackingProjectile. 直线多次命中见 tests/combat.test.ts |
 | Gameplay/Combat/Report | CombatReport, CombatReportModule, CombatReportTextWriter, CombatReportTypes | 战报协议见 gameplay/contracts/CombatReportContracts.ts. report/CombatReport 和 report/CombatReportModule 共同生成战报. report/CombatReportTextWriter 负责命令行和旧战报文本转换 |
 | Gameplay/Combat/Rule | CombatModeFactory, CombatRuleModule, CombatRuleTypes, CombatRules | gameplay/combat/rule, 四种规则组合已接入, 见三份原版模式战报 |
 | Gameplay/Combat/Summon | SummonModule | summon/SummonModule 负责创建, 属性继承和到期移除 |
@@ -69,8 +69,8 @@
 | Gameplay/Combat/Unit/Movement | CombatNavigation, MovementModule | unit/movement 下的 ICombatNavigation, DirectCombatNavigation 和 MovementModule. 直线导航与位移已接入 |
 | Gameplay/Combat/Unit/Skill | ActiveSkill, Enums, Interfaces, PassiveSkill, SkillBase, SkillFactory | unit/skill 下的 IUnitSkill, SkillBase, ActiveSkill, PassiveSkill, SkillFactory, SkillModule 已接入. TargetSelector 覆盖 23 种规则, 效果执行由 CombatFactory 装配 |
 | Gameplay/Combat/Unit/Skill | SkillModule, TargetSelector | unit/skill 下的 IUnitSkill, SkillBase, ActiveSkill, PassiveSkill, SkillFactory, SkillModule 已接入. TargetSelector 覆盖 23 种规则, 效果执行由 CombatFactory 装配 |
-| Gameplay/Combat/Units | UnitsModule | units/UnitsModule 管理入场, 阵亡, 复活, 永久离场, 帧更新和范围查询 |
-| Gameplay/Combat/Zone | ZoneInfo, ZoneModule | zone/ZoneInfo 与 ZoneModule 已接入, 领域周期效果见 csharp-modules |
+| Gameplay/Combat/Units | UnitsModule | roster/CombatRosterModule 管理入场, 阵亡, 复活, 永久离场, 帧更新和范围查询 |
+| Gameplay/Combat/Zone | ZoneInfo, ZoneModule | zone/ZoneInfo 与 ZoneModule 已接入, 领域周期效果见 tests/combat.test.ts |
 | Gameplay/Contracts | AssetContracts, CombatContracts, DailyContracts, FeatureContracts, GameFlowContracts, PlayerContracts | gameplay/contracts 按玩法拆分请求和响应. CLI 输出保留原字段大小写 |
 | Gameplay/Daily | DailyManager | gameplay/daily/DailyManager.ts, 体力操作继承自 StaminaManager.ts |
 | Gameplay/Draw | DrawManager, Enums | gameplay/draw/DrawManager.ts, 配合 gameplay/defines/Enums.ts |
@@ -115,8 +115,8 @@
 
 | 原目录 | 当前入口 | 实现与验证 |
 | --- | --- | --- |
-| Tools/Cli | cli/main.ts, cli/ScriptRunner.ts, tools/cli/examples | cli/MechanismTestCommand, cli/CommandRegistry 和 cli/CombatCommand 对应机制验证, 命令别名和战报 |
-| Tools/Battles | tools/battles/unity, tests/fixtures | 输入样本已保留, 生成的旧报告留在原项目 |
+| Tools/Cli | cli/main.ts, cli/core/ScriptRunner.ts, tools/cli/examples | cli/command/MechanismTestCommand, cli/core/CommandRegistry 和 cli/command/ReportCommand 对应机制验证, 命令别名和战报 |
+| Tools/Battles | tools/battles/unity, tests/mechanism.test.ts | 输入样本已保留, 生成的旧报告留在原项目 |
 | Tools/TableTool | tools/tables/main.ts, TableCompiler.ts, Workbook.ts, TableOutput.ts | npm run tables:check 与 npm run tables:export. 可视化编辑器见 TODO.md |
 | Tools/Tests | tests | 游戏目录 npm run check. balance.test.ts 覆盖原版等级预算, 3620 抽分布和持续伤害 |
 | Tools/ComfyUI | tools/comfyui | 生产清单和两套离线 dry-run 已验证. 实际生成需要外部 ComfyUI |

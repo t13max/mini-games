@@ -1,0 +1,105 @@
+import {registerModEntry, prepareModsAsync} from '../../gameplay/mod/ModManager.ts'
+import {pathToFileURL} from 'node:url'
+
+import {FolderFileProvider} from '../storage/FolderFileProvider.ts'
+import {readFileSync, readdirSync, existsSync, mkdirSync, renameSync, writeFileSync} from 'node:fs'
+import {join} from 'node:path'
+import * as PathUtils from '../utils/PathUtils.ts'
+import type {ModInfo} from '../../framework/mod/ModInfo.ts'
+import {readContent, parseZip} from '../../gameplay/mod/ModLoader.ts'
+
+// 仅从项目源码中的可信目录发现入口. -m 提供的目录和 ZIP 通过清单指定独立的代码入口.
+async function discoverEntriesAsync() {
+    for (const root of ['example-mods', 'trusted-mods']) {
+        const folder = join(PathUtils.projectRootPath(), root)
+        if (!existsSync(folder)) continue
+        for (const child of readdirSync(folder, {withFileTypes: true})) {
+            if (!child.isDirectory()) continue
+            const dir = join(folder, child.name)
+            const path = join(dir, 'mod.json')
+            if (!existsSync(path)) continue
+            const {id, entry} = json(path)
+            if (!entry || /\.[jt]s$/i.test(entry)) continue
+            if (typeof entry !== 'string' || !/^\w+Mod$/.test(entry)) throw Error('可信入口名无效 ' + path)
+            const source = join(dir, entry + (existsSync(join(dir, entry + '.ts')) ? '.ts' : '.js'))
+            const module = await import(pathToFileURL(source).href)
+            if (typeof module[entry] !== 'function') throw Error('未找到可信入口 ' + source)
+            registerModEntry(id, entry, module[entry])
+        }
+    }
+}
+await discoverEntriesAsync()
+
+function json(path: URL | string) {
+    return JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''))
+}
+
+function readFolder(folder: string) {
+    return readContent(new FolderFileProvider(folder))
+}
+
+/**
+ * 支持原版 -m 目录, 单个 Mod 文件夹和单个 ZIP.
+ * 按路径排序作为同优先级的稳定顺序, order.json 可显式指定优先项.
+ */
+function scanMods(path: string) {
+    const packs: ModInfo[] = []
+    let order: string[] = []
+    if (/\.zip$/i.test(path)) packs.push(parseZip(readFileSync(path), path))
+    else if (existsSync(join(path, 'mod.json'))) packs.push(readFolder(path))
+    else {
+        const children = readdirSync(path, {withFileTypes: true})
+        children.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+        for (const child of children) {
+            const file = join(path, child.name)
+            if (child.isDirectory() && existsSync(join(file, 'mod.json'))) packs.push(readFolder(file))
+            if (child.isFile() && /\.zip$/i.test(child.name)) packs.push(parseZip(readFileSync(file), file))
+            if (child.isFile() && child.name === 'order.json') {
+                const ids = json(file)?.Ids
+                if (!Array.isArray(ids) || !ids.every(id => typeof id === 'string'))
+                    throw Error('order.json 需要 Ids 字符串数组')
+                order = ids
+            }
+        }
+    }
+    if (!packs.length) throw Error('未找到 Mod, 请检查目录或 ZIP 根目录的 mod.json')
+    return {packs, order}
+}
+
+/**
+ * Mod 进度与原版分开. 已验证的稳定 ID 索引及各组合存档使用同一文件原子替换.
+ */
+export async function openModsAsync(path: string) {
+    const {packs, order} = scanMods(path)
+    const dir = PathUtils.gameRootPath()
+    const file = join(dir, 'kitty-legend-mods.json')
+    const stored = existsSync(file) ? json(file) : {entries: {}, profiles: {}}
+    if (!stored?.profiles || typeof stored.profiles !== 'object' || Array.isArray(stored.profiles))
+        throw Error('Mod 存档容器无效')
+    const content = await prepareModsAsync(packs, stored.entries, order)
+    const {profile} = content
+    function publish(profiles: Record<string, unknown>) {
+        const entries = content.index.snapshot()
+        mkdirSync(dir, {recursive: true})
+        writeFileSync(file + '.tmp', JSON.stringify({entries, profiles}, null, 2))
+        renameSync(file + '.tmp', file)
+        stored.profiles = profiles
+    }
+    const active = stored.profiles[profile]
+    if (active === null) throw Error('Mod 存档内容无效')
+    const publishRegistry = () => {
+        if (JSON.stringify(content.index.snapshot()) !== JSON.stringify(stored.entries)) publish(stored.profiles)
+    }
+    return {
+        ...content,
+        publishRegistry,
+        saveOrder(ids: string[]) {
+            if (/\.zip$/i.test(path) || existsSync(join(path, 'mod.json'))) throw Error('请指定包含多个 Mod 的根目录')
+            const orderFile = join(path, 'order.json')
+            writeFileSync(orderFile + '.tmp', JSON.stringify({Ids: ids}, null, 2) + '\n')
+            renameSync(orderFile + '.tmp', orderFile)
+        },
+        load: () => stored.profiles[profile] ?? null,
+        save: (value: unknown) => publish({...stored.profiles, [profile]: value})
+    }
+}

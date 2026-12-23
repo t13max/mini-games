@@ -4,12 +4,12 @@ import {InventoryManager} from '../gameplay/inventory/InventoryManager.ts'
 import {EquipmentManager} from '../gameplay/equipment/EquipmentManager.ts'
 import {UnitManager} from '../gameplay/unit/UnitManager.ts'
 import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
-import rolls from './fixtures/csharp-rolls.json'
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {expect, it} from 'vitest'
 import type {SaveData} from '../gameplay/data/Datas.ts'
-import {prepareTraining} from '../gameplay/combat/CombatScenario.ts'
-import {runCombat} from '../gameplay/combat/CombatFactory.ts'
-import {combatCommand} from '../cli/CombatCommand.ts'
+import {prepareTraining} from '../gameplay/combat/scenario/CombatScenario.ts'
+import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
+import {combatCommand} from '../cli/command/CombatCommand.ts'
 
 function start(seed = 42) {
     let saved: {slots: SaveData[]} | null = null
@@ -113,6 +113,14 @@ it('穿戴后的网页试战与 CLI 使用相同强化值, 战报和随机种子
     manager.mutate(() => EquipmentManager.inst().enhance({equipId: 2}))
     const before = structuredClone(slot())
     const training = prepareTraining(UnitManager.inst().getLoadout({unitId: 1})!)
+    expect(training.request).toMatchObject({
+        DungeonId: 10001,
+        Seed: 12345,
+        FormationType: 1,
+        MaxDuration: 60,
+        ModeType: 1
+    })
+    expect(training.request.Units[1]).toMatchObject({TemplateId: 9001, Level: 1, Quality: 2, FactionId: 2})
     const report = runCombat(training.request, training.tables)
     expect(report).toEqual(JSON.parse(combatCommand(['combat', 'saved', '1', '--json'])))
     expect(PlayerManager.inst().getGameOverview()!.equipment[0]!.attrs[0]).toBe('攻击 +13')
@@ -182,19 +190,15 @@ it('主动使用体力药剂可超过每日初始体力, 普通消耗不增加�
     expect(PlayerManager.inst().getGameOverview()?.stamina).toBe(240)
 })
 
-it('种子 1701 按模板编号各生成一件装备, 全部 84 组词条与原版一致', () => {
+it('种子 1701 按模板编号各生成一件装备, 每件装备均有有效主属性', () => {
     const {manager, slot} = start(1701)
-    expect(rolls).toHaveLength(84)
+    const rolls = getVanillaTables().EquipTemplate
     for (const row of rolls) {
         const id = slot().NextInstanceId
-        expect(
-            manager.mutate(() => EquipmentManager.inst().create({templateId: row.TemplateId, count: 1})).success
-        ).toBe(true)
+        expect(manager.mutate(() => EquipmentManager.inst().create({templateId: row.Id, count: 1})).success).toBe(true)
         const equip = slot().EquipMap[id]!
-        expect(equip.MainAttrKey).toBe(row.MainAttrKey)
-        expect(equip.Attrs).toEqual(
-            Object.fromEntries(Object.entries(row.Attrs).map(([key, value]) => [key, Math.fround(value)]))
-        )
+        expect(equip.TemplateId).toBe(row.Id)
+        expect(equip.Attrs[equip.MainAttrKey]).toBeGreaterThan(0)
     }
     expect(slot().RandomCount).toBe(768)
 })

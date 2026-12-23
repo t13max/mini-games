@@ -166,32 +166,15 @@ Web 修改先运行 npm run build, 复查 PC 和手机布局. 对无法自动验
 
 Web 表现不能作为业务结果正确性的唯一证据.
 
-## 原版对照和历史验收样本
+## 回归测试
 
-以下为迁移期间的固定输入和观测结果. 当前版本的通过情况以本次执行为准. 原工程文件归属见 [源码对照](source-map.md).
+- tests/combat.test.ts 使用 tools/battles 中的战斗输入, 校验同步执行与逐帧回放的一致性, 以及弹道, 领域和技能释放.
+- tests/mechanism.test.ts 逐个读取 tools/battles/unity/mechanisms 下的用例, 核对机制断言和重复运行结果.
+- tests/equipment.test.ts 校验练习战斗使用 TrainingTemplate, Web 与 CLI 共享配装和种子, 不推进存档状态.
+- tests/protocol.test.ts 使用内存存档连续执行命令, 校验 JSON 响应及失败回滚.
+- tests/dungeon.test.ts 按配置逐关检查敌阵, 验证重复预览和配置失效时存档不被覆盖.
+
+## 迁移期间的表现验收记录
 
 - 47 个模型复用图鉴渲染器. 375 和 1280 宽度各连续往返切换 6 轮并播放特效, 回到首角色后均为 18 个几何体和 5 张纹理. 这是 Chrome 软件渲染器计数, 实体手机性能验收见 TODO.md.
-- tests/fixtures/csharp-duels.json.gz 包含原版 CLI 的请求与完整输出. 近战两组, 默认追击, 反向败局, 2 秒超时, 不同等级和双骑士共七组. tests/combat.test.ts 按原版单精度逐字段比较, 包括事件顺序和位置采样.
-- tests/fixtures/csharp-teams.json.gz 收录 14 组原版多人战报, 覆盖人数不对称, 同距离, 交错阵营, 不同等级, 集火, 超时与 5v5. idle-retarget 在第 60 帧为待机单位 5 重新选敌, 第 61 帧才追击.
-- 新增 16 个近战模板的初始普攻, 按技能效果选择物理, 魔法或真实伤害. 后摇结束后可在普攻冷却期间追击. tests/fixtures/csharp-melee.json.gz 保存 16 组单挑和 2 组混编原版战报. melee 示例在第 445 帧结束.
-- 16 个初始普攻模板的单次命中追踪弹道. 单位更新后推进弹道, 按单位 ID 做 XZ 平面碰撞检测. tests/fixtures/csharp-ranged.json.gz 含 22 组原版战报. intercept 样本中弹道 5 在第 14 帧瞄准单位 3, 第 23 帧击中单位 4.
-- tests/fixtures/csharp-buffs.json.gz 和 csharp-periodic.json.gz 共 22 组原版战报. 初始 83 组样本覆盖 48 个模板在 Stage 0 的初始普攻释放. 未进阶时没有消耗能量的大招, 奥术观察只挂载与刷新, 进阶技能的消耗联动见后续战报.
-- 保留原版实际结算. hero1024 样本星印只在初次挂载增加一层. hero1025 样本专注满层后属性 290 为 +30. hero1038 样本中弹道直接将碰撞单位传给两个伤害效果, 未重新选择弹跳目标. 后续数值打磨见 TODO.md.
-- tests/fixtures/csharp-ultimate.json.gz 新增 35 组原版对照, 含 8 组不同等级的 5v5. mass1 和 mass7 覆盖行动状态中目标死亡后切回追击, 次帧才移动.
-- csharp-guards.json.gz 增加 15 组对照. 包括生命上限, 击退, 突进, 减益抵抗, 按优先级驱散, 护盾吸收和控制打断. chain 第 258 帧同时出现前摇打断和后摇受控. freeze 第 213 帧按距离选择弹跳目标, 伤害按单位加入顺序结算.
-- csharp-execute.json.gz 增加 10 组对照. 包括处决, 瞬移, 星印和腐蚀消耗. sword 第 253 帧挂载光剑模式, 第 266 帧仍发射弹道, 第 274 帧命中并施加星印. 终极狙击以 Impact 102821 的 Param1=20 为准.
-- csharp-revive.json.gz 增加 18 组对照. 包括按生命比例伤害, 生命平衡, 持续伤害引爆, 奥术观察, 固定能量扣减和复活. grave 第 359 帧复活编号 2, 第 371 帧继续执行阵亡前起手的大招.
-- csharp-stage-one.json.gz 增加 19 组对照. 包括召唤物属性继承与到期, 护盾分担, 残血增盾, 破盾治疗, 礼物与生命种子, 过量治疗转盾, 暴击, 减益复制和延时. 减益命中率为 100% 时仍取随机数, 确保后续暴击序列一致.
-- csharp-mixed.json.gz 增加 11 组对照. cross0 至 cross9 使用不同等级和种子, cross2 覆盖同优先级驱散顺序, cross3 覆盖复活后继续追击, cross8 覆盖分担暴击, vow 展示骑士圣盾.
-- 二阶被动覆盖全部 47 名英雄. csharp-passive.json.gz 新增 50 组原版对照, 累计 241 组完整战报. 覆盖开场光环, 每目标冷却, 闪避, 层数消耗, 低血量触发, 免死, 击杀和助攻. squad2 验证目标免死回血后吸血仍按命中时的实际伤害结算. 网页新增 power2 和 formation2, CLI 另有 choir.
-- 原版 CombatManager 的独立战斗进阶上限为 2. csharp-equipment.json.gz 新增 80 组战报, 累计 321 组. 样本含星座 0 至 6 级, 84 个装备预设, 13 套套装及 24 个饰品. armory 验证套装属性和减伤, thorns 验证反伤, 免死和回能的先后顺序, aegis 验证护盾增幅和双饰品. 网页与 CLI 共用配装摘要.
-- TargetSelector 补回周围友方, 随机敌人, 最远敌人和持有指定 Buff 的友方. 自定义 C# 对照见 tests/fixtures/csharp-selectors.json.gz.
-- 持续条件 1 至 5 已迁移. BuffBox 和 BuffFactory 已接入 36 个独立效果类. 超额暴击转闪避及替换回收与原版完整战报对照见 tests/fixtures/csharp-attributes.json.gz.
-- 装备属性和层数与技能共用效果工厂. 技能抵消冷却由各自实例维护. 直接施放的普攻与大招支持按容器顺序追加或替换 Impact, 弹道命中仍使用弹道模板. 追加模式对照见 tests/fixtures/csharp-modifier.json.gz.
-- 自定义原版 CLI 样本 tests/fixtures/csharp-modules.json.gz. 使用 ranged 阵容运行 6 秒, 将普攻 10011 改为周期领域, 直线弹道命中上限 2. 283 条事件及位置采样逐项对照, 配置差异见 tests/combat.test.ts.
-- 副本进度查询与固定敌阵预览, 网页按需加载副本配置. tests/dungeon.test.ts 对照原版 CLI 种子 42 生成的 csharp-dungeon.json.gz, 包含 100 个资源副本和 60 条主线路线的全部敌阵, 全局随机计数保持为 12.
-- CombatModeFactory 创建塔防, 多阵营竞技, 限时生存和歼灭规则. 重新运行原版三份 battle-mode 请求, 2068 条事件和 2814 条位置采样按单精度一致, 完整战报见 tests/fixtures/csharp-modes.json.gz.
-- CLI 支持单次命令, 简写, 交互, GM, 脚本, 文本和 JSON 战报. tests/protocol.test.ts 对照原版连续 24 条命令, 仅将背包按物品 ID 排序. 另跑通 CLI 开局到主线挑战.
 - 大厅 Web 和 CLI 入口均已启用. Chrome 桌面和触控模拟覆盖 375x812, 812x375 和 1280x800. tools/verification/check-interoperability.ts 在 CLI 和网页读取相同 v4 存档并挑战路线 10002, 11.70 秒胜利, 随机次数 15, 下一实例 60. 除写入时间外导出数据一致, 原 C# CLI 也已读回相同字段的单档.
-
-这些样本未覆盖 Unity 原生渲染, 真机帧率, 真实支付或联机服务. 后续验证见 [优化清单](../TODO.md).

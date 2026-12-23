@@ -20,7 +20,7 @@ import {BuffAffectType} from './BuffAffectType.ts'
 import * as BuffUtils from './BuffUtils.ts'
 import {TipsType} from '../../tips/TipsType.ts'
 import type {DamageResult} from '../../damage/DamageResult.ts'
-import type {CombatTables, Fighter} from '../../CombatScenario.ts'
+import type {CombatTables, Fighter} from '../../scenario/CombatScenario.ts'
 
 /**
  * 解析限时属性和通用层数. 未接入的触发条件不能按普通属性处理.

@@ -4,7 +4,7 @@ import type {BuffEffectBase} from './buff/effect/BuffEffectBase.ts'
 import {BuffEffectType} from './buff/effect/BuffEffectType.ts'
 import {parseAttrs, getFinalAttrs} from '../../equipment/EquipmentAttributeCalculator.ts'
 import {buildPresetData} from '../../equipment/EquipmentFactory.ts'
-import type {CombatTables} from '../CombatScenario.ts'
+import type {CombatTables} from '../scenario/CombatScenario.ts'
 
 const f = Math.fround
 

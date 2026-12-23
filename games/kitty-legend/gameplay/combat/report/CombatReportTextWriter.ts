@@ -3,8 +3,8 @@ import {CombatReportEventType} from './CombatReportEventType.ts'
 import {TipsType} from '../tips/TipsType.ts'
 import {SkillState} from '../unit/skill/SkillState.ts'
 import {SkillType} from '../unit/skill/SkillType.ts'
-import type {runCombat} from '../CombatFactory.ts'
-import type {CombatTables} from '../CombatScenario.ts'
+import type {runCombat} from '../scenario/CombatFactory.ts'
+import type {CombatTables} from '../scenario/CombatScenario.ts'
 
 /**
  * 单场战斗结果.

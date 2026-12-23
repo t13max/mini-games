@@ -1,6 +1,6 @@
 import {AttrKey} from '../attr/AttrKey.ts'
 import {CombatVector3, type Position} from '../../math/CombatVector3.ts'
-import type {Fighter} from '../../CombatScenario.ts'
+import type {Fighter} from '../../scenario/CombatScenario.ts'
 import {UnitModuleBase} from '../UnitModuleBase.ts'
 
 const f = Math.fround

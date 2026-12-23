@@ -6,8 +6,8 @@ import {UnitState} from './ai/UnitState.ts'
 import {SkillType} from './skill/SkillType.ts'
 import {UnitAiType} from '../rule/CombatRuleTypes.ts'
 import {applyEquipmentAttributes} from './CombatEquipmentCalculator.ts'
-import type {CombatTables, Fighter} from '../CombatScenario.ts'
-import {isObject, isInt32} from '../ValidationUtils.ts'
+import type {CombatTables, Fighter} from '../scenario/CombatScenario.ts'
+import {isObject, isInt32} from '../utils/ValidationUtils.ts'
 import {AttrModule} from './attr/AttrModule.ts'
 const f = Math.fround
 function position(text: string) {

@@ -1,3 +1,4 @@
+import {CombatModeType} from '../combat/rule/CombatRuleTypes.ts'
 import type {BuffEffectTemplate, Tables} from './Templates.ts'
 import {BuffEffectType} from '../combat/unit/buff/effect/BuffEffectType.ts'
 
@@ -62,6 +63,29 @@ export function validateCrossTableRules(t: Tables) {
         if (!units.has(row.UnitId) || !rewards.has(row.RewardId))
             throw Error('StarterUnitTemplate 单位或奖励不存在 ' + row.Id)
     }
+    const [training] = t.TrainingTemplate
+    if (t.TrainingTemplate.length !== 1 || !training) throw Error('TrainingTemplate 必须配置一行练习规则')
+    const opponent = units.get(training.TemplateId)
+    if (
+        !opponent ||
+        training.Quality < 0 ||
+        training.Level < 1 ||
+        training.Level > (levels.get(opponent.Star + training.Quality) ?? 0) ||
+        training.Stage < 0 ||
+        training.Stage > 2 ||
+        training.Constellation < 0 ||
+        training.Constellation > 6
+    )
+        throw Error('TrainingTemplate 对手模板, 等级或养成参数无效')
+    if (
+        !CombatModeType[training.ModeType] ||
+        training.ModeType === CombatModeType.Survival ||
+        !t.FormationTemplate.some(row => row.Type === training.FormationType) ||
+        training.FactionId <= 1 ||
+        training.MaxDuration <= 0 ||
+        training.MaxDuration > 1800
+    )
+        throw Error('TrainingTemplate 玩法, 阵型, 阵营或战斗时长无效')
     const [shop] = t.ShopRuleTemplate
     if (
         !shop ||

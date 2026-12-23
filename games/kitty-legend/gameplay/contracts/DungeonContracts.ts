@@ -1,8 +1,8 @@
 import type {RunCombatResp} from './CombatContracts.ts'
 import type {DailyResp} from './DailyContracts.ts'
 import type {RewardResp, RewardInfo} from './RewardContracts.ts'
-import type {runCombat} from '../combat/CombatFactory.ts'
-import type {ProjectileTracks} from '../combat/ProjectileModule.ts'
+import type {runCombat} from '../combat/scenario/CombatFactory.ts'
+import type {ProjectileTracks} from '../combat/projectile/ProjectileModule.ts'
 
 /**
  * 查询副本进度请求.

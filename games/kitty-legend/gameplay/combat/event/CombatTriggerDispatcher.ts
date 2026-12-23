@@ -4,8 +4,8 @@ import {Event_19_HpRate} from '../unit/buff/condition/Event_19_HpRate.ts'
 import {ConditionType} from '../unit/buff/condition/ConditionType.ts'
 import {SkillType} from '../unit/skill/SkillType.ts'
 import {AttrKey} from '../unit/attr/AttrKey.ts'
-import {TriggerContext} from '../CombatTriggerContext.ts'
-import {type Fighter} from '../CombatScenario.ts'
+import {TriggerContext} from '../context/CombatTriggerContext.ts'
+import {type Fighter} from '../scenario/CombatScenario.ts'
 import type {CombatContext} from '../CombatContext.ts'
 const f = Math.fround
 

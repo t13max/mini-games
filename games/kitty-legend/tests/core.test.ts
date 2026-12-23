@@ -7,7 +7,7 @@ import starters from '../mods/vanilla/tables/StarterUnitTemplate.json'
 it('原版配置表可解析且各表 Id 唯一', () => {
     const dir = new URL('../mods/vanilla/tables/', import.meta.url)
     const files = readdirSync(dir).filter(name => name.endsWith('Template.json'))
-    expect(files).toHaveLength(35)
+    expect(files).toHaveLength(36)
     for (const file of files) {
         const rows: {Id: number}[] = JSON.parse(readFileSync(new URL(file, dir), 'utf8').replace(/^\uFEFF/, ''))
         expect(

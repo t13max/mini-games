@@ -4,7 +4,7 @@ import {BuffEffect_50_SkillBlock} from '../unit/buff/effect/BuffEffect_50_SkillB
 import {BuffEffect_57_CommonDamageReduction} from '../unit/buff/effect/BuffEffect_57_CommonDamageReduction.ts'
 import {BuffEffect_58_SkillDamageReduction} from '../unit/buff/effect/BuffEffect_58_SkillDamageReduction.ts'
 import {CombatModuleBase} from '../CombatModuleBase.ts'
-import type {Fighter} from '../CombatScenario.ts'
+import type {Fighter} from '../scenario/CombatScenario.ts'
 import {AttrKey} from '../unit/attr/AttrKey.ts'
 import {SkillType} from '../unit/skill/SkillType.ts'
 import {DamageResult} from './DamageResult.ts'

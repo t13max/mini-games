@@ -1,6 +1,6 @@
 import type {MonsterTemplate} from '../../template/Templates.ts'
 import type {CombatRuleModule} from './CombatRuleModule.ts'
-import type {Fighter, CombatTables} from '../CombatScenario.ts'
+import type {Fighter, CombatTables} from '../scenario/CombatScenario.ts'
 import type {RandomUtils} from '../../../framework/random/RandomUtils.ts'
 
 /**

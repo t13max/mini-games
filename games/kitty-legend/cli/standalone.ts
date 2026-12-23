@@ -1,7 +1,7 @@
 import {existsSync, mkdirSync, readFileSync, writeFileSync, renameSync} from 'node:fs'
 import {createInterface} from 'node:readline'
 import {join} from 'node:path'
-import * as PathUtils from './PathUtils.ts'
+import * as PathUtils from './utils/PathUtils.ts'
 import {runCli} from './main.ts'
 
 const rl = createInterface({

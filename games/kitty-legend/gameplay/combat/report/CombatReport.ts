@@ -9,7 +9,7 @@ import type {RunCombatResp} from '../../contracts/CombatContracts.ts'
 import {NavMode} from '../unit/NavMode.ts'
 import {CombatReportEventType} from './CombatReportEventType.ts'
 import {CombatFinishReason, type CombatModeType, type CombatResultData} from '../rule/CombatRuleTypes.ts'
-import type {Fighter} from '../CombatScenario.ts'
+import type {Fighter} from '../scenario/CombatScenario.ts'
 
 const origin = {X: 0, Y: 0, Z: 0}
 const empty = {

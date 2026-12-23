@@ -6,7 +6,7 @@ import type {Result} from '../defines/Result.ts'
 import type {UnitData, DungeonEncounterData} from '../data/Datas.ts'
 import type {DungeonTables} from '../dungeon/DungeonManager.ts'
 import {RandomUtils} from '../../framework/random/RandomUtils.ts'
-import {type CombatTables} from './CombatScenario.ts'
+import {type CombatTables} from './scenario/CombatScenario.ts'
 import {CombatManager} from './CombatManager.ts'
 import type {BattleInfo, BattleSeriesResp, CombatSeriesResp} from '../contracts/DungeonContracts.ts'
 

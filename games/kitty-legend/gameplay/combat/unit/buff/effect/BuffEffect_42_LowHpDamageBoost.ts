@@ -1,5 +1,5 @@
 import * as BuffEffectCombatUtils from './BuffEffectCombatUtils.ts'
-import type {Fighter} from '../../../CombatScenario.ts'
+import type {Fighter} from '../../../scenario/CombatScenario.ts'
 import {Constants} from '../../../Constants.ts'
 import {BuffEffectBase} from './BuffEffectBase.ts'
 const f = Math.fround

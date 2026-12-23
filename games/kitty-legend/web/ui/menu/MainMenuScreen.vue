@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {version} from '../../../package.json'
 import UnitPortrait from '../components/UnitPortrait.vue'
 defineProps<{recent: string; busy: boolean}>()
 defineEmits<{resume: []; create: []; load: []; preview: []}>()
@@ -6,6 +7,7 @@ defineEmits<{resume: []; create: []; load: []; preview: []}>()
 
 <template>
   <div class="centered">
+    <small class="version">v{{ version }}</small>
     <div class="landing">
       <div class="heroes">
         <UnitPortrait v-for="id in [1002,1001,1009]" :key="id" :id="id" :size="76"/>
@@ -22,6 +24,7 @@ defineEmits<{resume: []; create: []; load: []; preview: []}>()
 </template>
 
 <style scoped>
+.version { position:fixed; right:max(14px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom)); color:#fff2bd; text-shadow:0 1px 3px #371c12; pointer-events:none }
 .landing { text-align:center; width:min(420px,100%) }
 .heroes { display:flex; align-items:center; justify-content:center; margin-bottom:20px }
 .heroes span { transform:rotate(-12deg); box-shadow:0 6px 0 #51281c; border-width:4px }

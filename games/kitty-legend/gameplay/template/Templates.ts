@@ -1107,6 +1107,81 @@ export class SkillTemplate extends TemplateBase {
 }
 
 /**
+ * 练习战斗的场景与对手配置.
+ */
+export class TrainingTemplate extends TemplateBase {
+    /**
+     * 副本编号.
+     */
+    DungeonId = 0
+
+    /**
+     * 战斗种子.
+     */
+    Seed = 0
+
+    /**
+     * 默认阵型.
+     */
+    FormationType = 0
+
+    /**
+     * 最大时长(秒).
+     */
+    MaxDuration = 0
+
+    /**
+     * 玩法类型.
+     */
+    ModeType = 0
+
+    /**
+     * 对手阵营.
+     */
+    FactionId = 0
+
+    /**
+     * 对手单位模板编号.
+     */
+    TemplateId = 0
+
+    /**
+     * 等级.
+     */
+    Level = 0
+
+    /**
+     * 品质.
+     */
+    Quality = 0
+
+    /**
+     * 命座.
+     */
+    Constellation = 0
+
+    /**
+     * 进阶.
+     */
+    Stage = 0
+
+    /**
+     * 装备预设编号列表.
+     */
+    EquipPresetIds: number[] = []
+
+    /**
+     * 饰品模板编号列表.
+     */
+    AccessoryTemplateIds: number[] = []
+
+    /**
+     * 出生位置.
+     */
+    Position = ''
+}
+
+/**
  * 开局自选角色模板.
  */
 export class StarterUnitTemplate extends TemplateBase {
@@ -1455,6 +1530,7 @@ export const templateTypes = {
     ConstellationTemplate,
     SignInTemplate,
     StarterUnitTemplate,
+    TrainingTemplate,
     EquipPresetTemplate,
     RewardTemplate,
     UnitStageTemplate,

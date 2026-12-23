@@ -15,16 +15,16 @@ import {CombatEventBus} from './event/CombatEventBus.ts'
 import {CombatReportModule} from './report/CombatReportModule.ts'
 import {AttrKey} from './unit/attr/AttrKey.ts'
 import {DamageModule} from './damage/DamageModule.ts'
-import {CombatActionContext} from './CombatActionContext.ts'
-import {CombatTriggerContext} from './CombatTriggerContext.ts'
+import {CombatActionContext} from './context/CombatActionContext.ts'
+import {CombatTriggerContext} from './context/CombatTriggerContext.ts'
 import {CombatRuleModule} from './rule/CombatRuleModule.ts'
 import {RandomUtils} from '../../framework/random/RandomUtils.ts'
 import {BuffService} from './unit/buff/BuffService.ts'
-import {type CombatTables, type Fighter} from './CombatScenario.ts'
-import {ProjectileModule} from './ProjectileModule.ts'
+import {type CombatTables, type Fighter} from './scenario/CombatScenario.ts'
+import {ProjectileModule} from './projectile/ProjectileModule.ts'
 import type {CombatReport} from './report/CombatReport.ts'
 import {type ICombatModule} from './CombatModuleBase.ts'
-import {UnitsModule} from './units/UnitsModule.ts'
+import {CombatRosterModule} from './roster/CombatRosterModule.ts'
 import {DirectCombatNavigation} from './unit/movement/CombatNavigation.ts'
 import {SummonModule} from './summon/SummonModule.ts'
 import {ZoneModule} from './zone/ZoneModule.ts'
@@ -90,7 +90,7 @@ export class CombatContext implements CombatRuleContext, ITick {
     /**
      * 管理本场单位及其模块.
      */
-    readonly roster = new UnitsModule()
+    readonly roster = new CombatRosterModule()
 
     /**
      * 当前战斗使用的导航实现.

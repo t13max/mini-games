@@ -1,5 +1,5 @@
 import {CombatFactionIds} from '../../gameplay/combat/rule/CombatRuleTypes.ts'
-import type {CombatTables} from '../../gameplay/combat/CombatScenario.ts'
+import type {CombatTables} from '../../gameplay/combat/scenario/CombatScenario.ts'
 import {EffectCatalog} from './EffectCatalog.ts'
 import {VfxView} from './VfxView.ts'
 import {BattleAudio} from './BattleAudio.ts'
@@ -23,9 +23,9 @@ import {
     Vector3,
     WebGLRenderer
 } from 'three'
-import type {ProjectileTracks} from '../../gameplay/combat/ProjectileModule.ts'
+import type {ProjectileTracks} from '../../gameplay/combat/projectile/ProjectileModule.ts'
 import {ProjectileView} from './ProjectileView.ts'
-import type {runCombat} from '../../gameplay/combat/CombatFactory.ts'
+import type {runCombat} from '../../gameplay/combat/scenario/CombatFactory.ts'
 import {CharacterActor, hasModel, releaseMeshes, type UnitId} from './CharacterActor.ts'
 
 type Result = ReturnType<typeof runCombat>
