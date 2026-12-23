@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import {SETTING_RULES} from '../../../gameplay/settings/SettingsManager.ts'
 import TipsPanel from '../components/TipsPanel.vue'
-import {onMounted, ref} from 'vue'
+import {onMounted, onUnmounted, ref} from 'vue'
 import {isMonochrome, preferences, resetSettings, settings, toggleMonochrome} from '../../settings/SettingsState.ts'
 
 defineEmits<{close: []}>()
 const panel = ref<HTMLDialogElement>()
 const error = ref('')
+const canFullscreen = document.fullscreenEnabled
+const isFullscreen = ref(Boolean(document.fullscreenElement))
+const isSwitchingFullscreen = ref(false)
 const controls = [
     {key: 'renderScale', name: '渲染比例', step: 0.05},
     {key: 'mouseSensitivity', name: '旋转灵敏度', step: 0.1},
@@ -23,7 +26,33 @@ function update(apply: () => void) {
     }
 }
 
-onMounted(() => panel.value?.showModal())
+function syncFullscreen() {
+    isFullscreen.value = Boolean(document.fullscreenElement)
+}
+
+async function toggleFullscreenAsync() {
+    error.value = ''
+    isSwitchingFullscreen.value = true
+    try {
+        if (document.fullscreenElement) {
+            await document.exitFullscreen()
+        } else {
+            await document.documentElement.requestFullscreen({navigationUI: 'hide'})
+        }
+    } catch (cause) {
+        error.value = cause instanceof Error ? `切换全屏失败: ${cause.message}` : '切换全屏失败'
+    } finally {
+        syncFullscreen()
+        isSwitchingFullscreen.value = false
+    }
+}
+
+onMounted(() => {
+    panel.value?.showModal()
+    document.addEventListener('fullscreenchange', syncFullscreen)
+})
+
+onUnmounted(() => document.removeEventListener('fullscreenchange', syncFullscreen))
 </script>
 
 <template>
@@ -40,6 +69,7 @@ onMounted(() => panel.value?.showModal())
         <option v-for="fps in [30,60,90,120]" :key="fps" :value="fps">{{ fps }} FPS</option>
       </select>
     </label>
+    <label v-if="canFullscreen">全屏模式<input type="checkbox" :checked="isFullscreen" :disabled="isSwitchingFullscreen" @click.prevent="toggleFullscreenAsync"></label>
     <label>显示帧率<input type="checkbox" :checked="preferences.showFps" @change="update(() => settings.update({showFps: !preferences.showFps}))"></label>
     <label>黑白模式<input type="checkbox" :checked="isMonochrome" @change="update(toggleMonochrome)"></label>
     <label>隐蔽强度
