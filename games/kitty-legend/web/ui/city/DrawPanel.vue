@@ -7,7 +7,7 @@ import {ItemUseType, DrawType} from '../../../gameplay/defines/Enums.ts'
 import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import type {DrawResp} from '../../../gameplay/contracts/DrawContracts.ts'
 import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
-import ItemIcon from '../components/ItemIcon.vue'
+import DetailIcon from '../components/DetailIcon.vue'
 import HeroCard from '../components/HeroCard.vue'
 
 const props = defineProps<{current: GameOverview; draw?: DrawResp; busy: boolean}>()
@@ -72,7 +72,7 @@ function summon(count: DrawType) {
   <OptionPanel v-model="poolId" title="召唤卡池" :options="current.pools" @update:model-value="special=0"/>
   <div class="wallet">
     <b v-for="id in [special || pool.CostItemId,pool.AlternativeCostItemId].filter(Boolean)" :key="id">
-      <ItemIcon :id="id" :size="30"/>{{ nameOf(id) }} × {{ countOf(id) }}
+      <DetailIcon :id="id" :size="30" :count="countOf(id)"/>
     </b>
   </div>
   <h2>累计 {{ progress.total }}</h2>
@@ -81,28 +81,33 @@ function summon(count: DrawType) {
   <p>{{ pool.Desc }}</p>
   <OptionPanel v-model="special" title="召唤券类型" :options="[0,...tickets.map(ticket=>ticket.Id)].map(id=>({id,name:nameOf(id||pool.CostItemId)+' × '+countOf(id||pool.CostItemId)}))"/>
   <div class="offers">
-    <button v-for="offer in offers" :key="offer.count" :disabled="busy || !offer.canBuy" :aria-label="offer.count===1 ? '单抽' : '十连召唤'" @click="summon(offer.count)">
-      {{ offer.count===1 ? '单抽' : '十连召唤' }}
-      <small><ItemIcon :id="offer.id"/>{{ nameOf(offer.id) }} × {{ offer.total }}{{ offer.canBuy ? '' : ' (不足)' }}</small>
-    </button>
+    <div v-for="offer in offers" :key="offer.count" class="offer">
+      <DetailIcon :id="offer.id" :count="countOf(offer.id)" :required="offer.total"/>
+      <button :disabled="busy || !offer.canBuy" :aria-label="offer.count===1 ? '单抽' : '十连召唤'" @click="summon(offer.count)">
+        {{ offer.count===1 ? '单抽' : '十连召唤' }}
+      </button>
+    </div>
   </div>
   <dialog ref="result" aria-label="召唤结果" @cancel="emit('dismiss')">
     <template v-if="draw">
       <h2>召唤结果</h2>
       <div class="results">
         <div v-for="(card,index) in cards" :key="index" class="hero-tile">
-          <HeroCard :id="card.id" :name="card.unit.Name" :star="card.unit.Star">
+          <DetailIcon :id="card.id" kind="units">
+          <template #icon><HeroCard :id="card.id" :name="card.unit.Name" :star="card.unit.Star">
             <strong v-if="!card.duplicates">NEW</strong>
             <span v-else>重复 +1 · 共 {{ card.duplicates }}</span>
-          </HeroCard>
+          </HeroCard></template>
+          </DetailIcon>
         </div>
       </div>
-      <p><ItemIcon :id="draw.CostItemId"/>消耗 {{ nameOf(draw.CostItemId) }} × {{ draw.CostCount }} · 剩余 {{ countOf(draw.CostItemId) }}</p>
+      <p>消耗 <DetailIcon :id="draw.CostItemId"/> × {{ draw.CostCount }} · 剩余 {{ countOf(draw.CostItemId) }}</p>
       <div class="offers">
         <button @click="result?.close();emit('dismiss')">收下</button>
-        <button :disabled="busy || !price(lastCount).canBuy" @click="summon(lastCount)">再抽 {{ lastCount }} 次
-          <small><ItemIcon :id="price(lastCount).id"/>{{ nameOf(price(lastCount).id) }} × {{ price(lastCount).total }}</small>
-        </button>
+        <div class="offer">
+          <DetailIcon :id="price(lastCount).id" :count="countOf(price(lastCount).id)" :required="price(lastCount).total"/>
+          <button :disabled="busy || !price(lastCount).canBuy" @click="summon(lastCount)">再抽 {{ lastCount }} 次</button>
+        </div>
       </div>
     </template>
   </dialog>
@@ -113,7 +118,10 @@ function summon(count: DrawType) {
 .wallet { flex-wrap:wrap; background:#57331e; color:#ffefbd; padding:12px; border-radius:12px; justify-content:space-around }
 progress { min-width:0; flex:1; accent-color:#9651b5 }
 label+label progress { accent-color:#e19518 }
-small { display:block; margin-top:5px; font-size:13px }
+.offer { flex:1; display:grid; justify-items:center; gap:6px; font-size:13px }
+.offer>button:last-child { width:100% }
+.offers { align-items:end; flex-wrap:wrap }
+.results :deep(.inspect) { white-space:normal; width:100%; padding:0 }
 dialog { background:radial-gradient(#fff6db,#f5d69b); color:#57341c; width:min(610px,94vw); border:5px solid #763a1e; border-radius:20px; text-align:center; padding:14px }
 dialog::backdrop { background:#182424d9 }
 .results { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; max-height:52svh; overflow:auto; padding:4px }

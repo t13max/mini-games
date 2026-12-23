@@ -109,7 +109,7 @@ function saveTeam() {
   <button v-if="positions[active]" @click="place(0,active);panel=undefined">下阵</button>
   <div class="hero-grid">
     <button v-for="hero in current.units" :key="hero.id" class="hero-tile" :aria-label="'上阵角色 '+hero.id"
-      :disabled="!!assigned(hero.id) && (assigned(hero.id)!==teamIndex || positions[active]===hero.id)"
+      :class="{occupied:!!assigned(hero.id)}" :disabled="!!assigned(hero.id) && (assigned(hero.id)!==teamIndex || positions[active]===hero.id)"
       @click="place(hero.id,active);panel=undefined">
       <HeroCard :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
         <span>{{ assigned(hero.id) ? '第 '+assigned(hero.id)+' 队' : '可上阵' }}</span>
@@ -126,8 +126,10 @@ function saveTeam() {
 .board { text-align:center; background:linear-gradient(#173e39ed,#40694ee8),url('../../cover.svg') center/cover; padding:12px 5px; border:3px solid #694021; border-radius:16px; color:#ffe7aa }
 .rank { position:relative; padding-inline:19px }
 .rank>small { position:absolute; left:2px; writing-mode:vertical-rl; letter-spacing:3px }
-.rank button { max-width:105px; min-height:102px; padding:6px 1px }
+.rank button { flex:0 0 min(105px,calc((100% - 12px) / 3)); height:106px; padding:6px 1px }
 .rank button>span:not(.hero) { font-size:24px; display:grid }
 .rank button small { font-size:12px }
+.hero-grid button.occupied { filter:grayscale(1); opacity:.58 }
+.rank :deep(.hero b) { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 p { font-size:13px; margin-bottom:4px }
 </style>

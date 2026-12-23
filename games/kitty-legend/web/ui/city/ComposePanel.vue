@@ -95,7 +95,7 @@ function compose() {
       <button class="hero-tile" v-for="hero in slots[active]!.choices" :key="hero.id" :disabled="!!reason(hero,active)"
         :aria-pressed="materials[active]===hero.id" @click="materials[active]=materials[active]===hero.id ? 0 : hero.id">
         <HeroCard :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
-          <span>#{{ hero.id }} · 重复 {{ hero.duplicates }}</span>
+          <span>重复 {{ hero.duplicates }}</span>
           <span>{{ reason(hero,active) || (hero.id===materials[active] ? '取消选择' : '选择') }}</span>
         </HeroCard>
       </button>

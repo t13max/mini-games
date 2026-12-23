@@ -12,7 +12,7 @@ import {computed, defineAsyncComponent, ref, shallowRef, watch} from 'vue'
 import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 import RewardLabel from '../components/RewardLabel.vue'
 import TipsPanel from '../components/TipsPanel.vue'
-import ItemIcon from '../components/ItemIcon.vue'
+import DetailIcon from '../components/DetailIcon.vue'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
 
 const props = defineProps<{current: GameOverview}>()
@@ -233,11 +233,11 @@ async function previewAsync() {
           </div>
         </template>
       </template>
-      <TipsPanel :message="error"/>
+      <TipsPanel is-single-line :message="error"/>
     </template>
     <div v-else-if="!replay" class="enemy" role="status">
       <h2 v-if="settlement">{{ settlement.title }} · {{ result.won ? '胜利' : '落败' }}</h2>
-      <div v-for="item in settlement?.reward.Items" :key="item.ItemId"><ItemIcon :id="item.ItemId"/>{{ item.Count }}</div>
+      <div v-for="item in settlement?.reward.Items" :key="item.ItemId"><DetailIcon :id="item.ItemId"><template #label>×{{ item.Count }}</template></DetailIcon></div>
       <b>{{ result.message }}</b>
       <button v-for="(battle, i) in result.battles" :key="i" @click="replay = battle">
         回放第 {{ i + 1 }} 场 · {{ battle.result.Timeout ? '超时' : battle.result.PlayerWon ? '胜利' : '落败' }} · {{ battle.result.Duration.toFixed(2) }} 秒

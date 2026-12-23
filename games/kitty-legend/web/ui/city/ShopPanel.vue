@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import {RechargeManager} from '../../../gameplay/shop/RechargeManager.ts'
 import {GiftPackManager} from '../../../gameplay/shop/GiftPackManager.ts'
-import ItemIcon from '../components/ItemIcon.vue'
+import DetailIcon from '../components/DetailIcon.vue'
+import {formatAmount} from '../components/formatAmount.ts'
 import RewardLabel from '../components/RewardLabel.vue'
 import {ref} from 'vue'
 import {ShopManager} from '../../../gameplay/shop/ShopManager.ts'
@@ -29,7 +30,7 @@ const orders = ref<HTMLDialogElement>()
   </div>
   <div v-if="tab === '日常'" role="region" aria-label="每日商店">
     <div class="balance">
-      <b><ItemIcon :id="current.currencyId"/>{{ current.currency }} {{ current.balance }}</b>
+      <b><DetailIcon :id="current.currencyId" :count="current.balance"/></b>
       <span>已刷新 {{ current.refreshCount }}/{{ current.refreshLimit }}</span>
     </div>
     <div class="product" v-for="p in current.products" :key="p.slot">
@@ -39,15 +40,19 @@ const orders = ref<HTMLDialogElement>()
         <small><RewardLabel :id="p.rewardId"/></small>
         <small>库存 {{ p.count }} · 今日已购 {{ p.bought }}/{{ p.limit }}</small>
       </div>
-      <button :aria-label="'购买槽位 ' + p.slot + ' ' + p.name" :disabled="p.locked || !p.count || p.bought >= p.limit"
-        @click="emit('change', () => ShopManager.inst().buy({index:p.slot}))">
-        <ItemIcon v-if="!p.locked && p.count && p.bought < p.limit" :id="p.currencyId"/>
-        {{ p.locked ? '未解锁' : !p.count ? '已售罄' : p.bought >= p.limit ? '已达限购' : p.cost + ' ' + p.currency }}
-      </button>
+      <div class="price">
+        <DetailIcon v-if="!p.locked && p.count && p.bought < p.limit" :id="p.currencyId"><template #label>{{ formatAmount(p.cost) }}</template>价格 {{ p.cost }}</DetailIcon>
+        <button :aria-label="'购买槽位 ' + p.slot + ' ' + p.name" :disabled="p.locked || !p.count || p.bought >= p.limit"
+          @click="emit('change', () => ShopManager.inst().buy({index:p.slot}))">
+          {{ p.locked ? '未解锁' : !p.count ? '已售罄' : p.bought >= p.limit ? '已达限购' : '购买' }}
+        </button>
+      </div>
     </div>
     <footer>
-      <button :disabled="current.refreshCost === undefined" @click="emit('change', () => ShopManager.inst().refresh())">
-        {{ current.refreshCost === undefined ? '今日刷新已用完' : '刷新 · ' + current.refreshCost + ' ' + current.currency }}
+      <DetailIcon v-if="current.refreshCost!==undefined" :id="current.currencyId"><template #label>{{ formatAmount(current.refreshCost) }}</template>刷新消耗 {{ current.refreshCost }}</DetailIcon>
+      <button :aria-label="current.refreshCost===undefined ? '今日刷新已用完' : '刷新 · ' + current.refreshCost + ' ' + current.currency" :disabled="current.refreshCost === undefined" @click="emit('change', () => ShopManager.inst().refresh())">
+        <template v-if="current.refreshCost===undefined">今日刷新已用完</template>
+        <template v-else>刷新</template>
       </button>
     </footer>
   </div>
@@ -57,9 +62,12 @@ const orders = ref<HTMLDialogElement>()
         <b>{{ row.name }}</b>
         <small><RewardLabel :id="row.rewardId"/></small>
       </div>
-      <button :aria-label="'购买' + row.name" @click="emit('change', now => GiftPackManager.inst().purchase({giftPackId:row.id}, now))">
-        <ItemIcon :id="row.itemId"/>{{ row.cost }} {{ row.currency }}
-      </button>
+      <div class="price">
+        <DetailIcon :id="row.itemId"><template #label>{{ formatAmount(row.cost) }}</template>价格 {{ row.cost }}</DetailIcon>
+        <button :aria-label="'购买' + row.name" @click="emit('change', now => GiftPackManager.inst().purchase({giftPackId:row.id}, now))">
+          购买
+        </button>
+      </div>
     </div>
   </div>
   <div v-else-if="tab === '模拟充值'" role="region" aria-label="本地模拟充值">
@@ -87,6 +95,7 @@ const orders = ref<HTMLDialogElement>()
 .pages { display:flex; gap:5px; margin:12px 0 }
 .pages button { flex:auto; padding:7px 2px; font-size:13px }
 .product { overflow-wrap:anywhere }
+.price { display:grid; flex:none; gap:3px; font-size:13px }
 .product,.balance,footer { display:flex; justify-content:space-between; align-items:center; gap:6px }
 dialog { background:#fff0c9; color:#502b19; border:4px solid #713f24; border-radius:18px; width:min(450px,94vw) }
 dialog::backdrop { background:#27160ccc }

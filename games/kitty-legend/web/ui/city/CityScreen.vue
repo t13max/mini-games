@@ -5,6 +5,9 @@ import {DailyManager} from '../../../gameplay/daily/DailyManager.ts'
 import {defineAsyncComponent, ref} from 'vue'
 import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import type {useSaveSelection} from '../menu/useSaveSelection.ts'
+import DetailIcon from '../components/DetailIcon.vue'
+import {formatAmount} from '../components/formatAmount.ts'
+import GmPanel from '../debug/GmPanel.vue'
 import HeroCard from '../components/HeroCard.vue'
 import RewardLabel from '../components/RewardLabel.vue'
 import ItemIcon from '../components/ItemIcon.vue'
@@ -18,6 +21,9 @@ const tabs = ['养成', '装备', '召唤', '布阵', '合成', '商店', '背�
 const tab = ref<(typeof tabs)[number] | '主城'>('主城')
 const battleDungeon = ref<DungeonTemplate>()
 
+const resourceClicks = ref(0)
+const isGmOpen = ref(false)
+const {gmOutput, executeGmAsync} = props.game
 const rewardId = ref<number>()
 async function signInAsync() {
     const id = props.current.signRewardId
@@ -54,16 +60,21 @@ function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
 
 <template>
   <div class="city" :aria-busy="busy">
-    <div class="status">
+    <button class="status" aria-label="资源栏" @click="resourceClicks++">
       <strong>{{ current.name }}</strong>
       <span>第 {{ current.day }} 天</span>
       <span>体力 {{ current.stamina }}</span>
       <span>战力 {{ current.power }}</span>
-      <span v-for="id in [10001,10015]" :key="id" :aria-label="id === 10001 ? '金币' : '钻石'"><ItemIcon :id="id"/>{{ current.items.find(row=>row.id===id)?.count ?? 0 }}</span>
+      <span v-for="id in [10001,10015]" :key="id" :aria-label="id === 10001 ? '金币' : '钻石'"><ItemIcon :id="id"/>{{ formatAmount(current.items.find(row=>row.id===id)?.count ?? 0) }}</span>
       <small>{{ busy ? '保存中...' : '自动保存' }}</small>
-    </div>
+    </button>
+    <ChoicePanel v-if="isGmOpen" title="Gm" @close="isGmOpen=false">
+      <GmPanel is-expanded :busy="busy" :output="gmOutput" @execute="executeGmAsync"/>
+      <p v-if="message" role="alert">{{ message }}</p>
+    </ChoicePanel>
       <div class="daily">
         <div><b>第 {{ current.day }} 天</b><br><RewardLabel v-if="current.signRewardId" :id="current.signRewardId"/><small v-else>今日无签到奖励</small></div>
+        <button v-if="resourceClicks>=5" :disabled="busy" @click="clear();isGmOpen=true">Gm</button>
         <button :disabled="busy || current.signed || !current.signReward" @click="signInAsync">{{ current.signed ? '已签到' : '领取签到' }}</button>
         <button :disabled="busy" @click="advanceDay">下一天</button>
       </div>
@@ -72,7 +83,10 @@ function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
       <h1>主城</h1>
       <h2>冒险队 · {{ current.unitCount }} 人</h2>
       <div class="portraits">
-        <HeroCard v-for="hero in current.units.slice(0,5)" :key="hero.id" :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level"/>
+        <DetailIcon v-for="hero in current.units.slice(0,5)" :key="hero.id" kind="units" :id="hero.templateId">
+          <template #icon><HeroCard is-compact :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level"/></template>
+          Lv.{{ hero.level }} · {{ hero.star }}★ · 战力 {{ hero.power }}
+        </DetailIcon>
       </div>
 
       <p>主线第 {{ current.tower.Level }} 层</p>
@@ -105,7 +119,8 @@ function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
 .daily button { flex:none; padding:8px; font-size:13px }
 .city { width:min(680px,95%); margin:24px auto 40px }
 .status,.heading,.portraits { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px }
-.status { background:#17322ded; color:#ffefc9; border-radius:16px; padding:14px; margin-bottom:6px; border:2px solid #e1b770; font-size:15px; overflow-wrap:anywhere }
+.status span { display:inline-flex; align-items:center; white-space:nowrap }
+.status { width:100%; touch-action:manipulation; box-shadow:none; text-shadow:none; font-weight:normal; background:#17322ded; color:#ffefc9; border-radius:16px; padding:14px; margin-bottom:6px; border:2px solid #e1b770; font-size:15px; overflow-wrap:anywhere }
 .status strong { color:#ffdc70 }
 .status small { color:#b4eabc }
 .home { margin:clamp(20px,4vh,60px) auto 0; max-width:510px; text-align:center }

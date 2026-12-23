@@ -128,8 +128,8 @@ time { font-variant-numeric:tabular-nums }
 .loading { white-space:nowrap; font-size:clamp(16px,5vw,24px) }
 .energy { position:absolute; top:calc(100% + 1px); width:100%; height:3px; background:#142444; border-radius:4px; overflow:hidden }
 .energy i { display:block; height:100%; background:#48cfff }
-.effects { position:absolute; bottom:9px; width:150%; left:-25%; text-align:center; font-size:11px; text-shadow:0 1px 2px black }
-.effects em { background:#241c17bf; font-style:normal }
+.effects { position:absolute; bottom:9px; width:max-content; left:50%; translate:-50% 0; white-space:nowrap; text-align:center; font-size:11px; text-shadow:0 1px 2px black }
+.effects em { display:inline-block; padding:1px 3px; background:#241c17bf; font-style:normal }
 .casting { color:#ffdc70 }
 .field { position:relative; overflow:hidden }
 .arena { position:relative; background:url('../../cover.svg') center/cover }
@@ -144,9 +144,10 @@ select { font:inherit; font-weight:bold; color:#fff2c8; background:#502d22; bord
 .meter span { left:50%; bottom:7px; translate:-50% 0; color:white; font-size:clamp(13px,3vw,18px); white-space:nowrap; text-shadow:0 2px 4px #5c1801; animation:hit .85s both }
 .meter span.heal { color:#a8ff88 }
 @keyframes hit { to { transform:translateY(-26px); opacity:0 } }
-output { top:30%; left:50%; transform:translateX(-50%); background:#351e1ad9; color:#ffda75; border-radius:30px; padding:8px 28px }
+output { white-space:nowrap; max-width:98%; overflow-x:auto; top:30%; left:50%; transform:translateX(-50%); background:#351e1ad9; color:#ffda75; border-radius:30px; padding:8px 28px }
 @media(max-width:450px) {
-  .bar { font-size:13px }
+  .bar { font-size:13px; flex-wrap:wrap }
+  .bar small { white-space:nowrap }
   button { padding:7px 8px }
   canvas { height:36svh }
 }

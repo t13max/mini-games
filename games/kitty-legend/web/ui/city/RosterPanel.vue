@@ -5,7 +5,7 @@ import ChoicePanel from '../components/ChoicePanel.vue'
 import SkillIcon from '../components/SkillIcon.vue'
 import {UnitManager} from '../../../gameplay/unit/UnitManager.ts'
 import HeroCard from '../components/HeroCard.vue'
-import ItemIcon from '../components/ItemIcon.vue'
+import DetailIcon from '../components/DetailIcon.vue'
 import DrawPanel from './DrawPanel.vue'
 import ComposePanel from './ComposePanel.vue'
 import FormationPanel from './FormationPanel.vue'
@@ -64,8 +64,10 @@ const isChoosing = ref(false)
 const stage = computed(() =>
     tables.UnitStageTemplate.find(row => row.UnitId === unit.value?.templateId && row.FromStage === unit.value?.stage)
 )
-function itemName(id: number) {
-    return tables.ItemTemplate.find(row => row.Id === id)!.Name
+const quality = computed(() => tables.QualityRuleTemplate.find(row => row.Quality === (unit.value?.star ?? 0) + 1))
+
+function countOf(id: number) {
+    return props.current.items.find(row => row.id === id)?.count ?? 0
 }
 
 function levelUp(unitId: number, targetLevel: number) {
@@ -93,7 +95,7 @@ function convertDuplicate(unitId: number, convertCount: number) {
         <ChoicePanel v-if="isChoosing" title="选择角色" @close="isChoosing=false">
         <div class="hero-grid">
           <button v-for="hero in current.units" :key="hero.id" class="hero-tile" :aria-pressed="hero.id===selected" @click="selected=hero.id;isChoosing=false">
-            <HeroCard :id="hero.templateId" :name="hero.name" :level="hero.level" :star="hero.star">#{{ hero.id }}</HeroCard>
+            <HeroCard :id="hero.templateId" :name="hero.name" :level="hero.level" :star="hero.star"/>
           </button>
         </div>
       </ChoicePanel>
@@ -114,19 +116,20 @@ function convertDuplicate(unitId: number, convertCount: number) {
         <div v-if="unit.level < unit.maxLevel" class="line">
           <label>升至 <input v-model.number="targetLevel" aria-label="目标等级" type="number" :min="unit.level + 1" :max="unit.maxLevel"> / {{ unit.maxLevel }}</label>
           <button :disabled="!cost" @click="levelUp(unit.id, targetLevel)">升级</button>
-          <small v-if="cost"><span v-for="[id,count] in cost" :key="id" :title="itemName(id)" :aria-label="itemName(id)+' × '+count"><ItemIcon :id="id"/>×{{ count }}</span></small><small v-else>等级无效</small>
+          <small v-if="cost"><DetailIcon v-for="[id,count] in cost" :key="id" :id="id" :count="countOf(id)" :required="count"/></small><small v-else>等级无效</small>
         </div>
         <p v-else>当前星级已满级</p>
         <div v-if="unit.stageCost" class="line">
-          <small v-if="stage"><span v-for="(id,i) in stage.CostItemIds" :key="id" :title="itemName(id)" :aria-label="itemName(id)+' × '+stage.CostCounts[i]"><ItemIcon :id="id"/>×{{ stage.CostCounts[i] }}</span></small>
+          <small v-if="stage"><DetailIcon v-for="(id,i) in stage.CostItemIds" :key="id" :id="id" :count="countOf(id)" :required="stage.CostCounts[i]"/></small>
           <button @click="advanceStage(unit.id)">{{ unit.stage ? '觉醒' : '进化' }}</button>
         </div>
-        <div v-if="unit.qualityCost" class="line">
-          <small><ItemIcon :id="tables.QualityRuleTemplate.find(row=>row.Quality===unit!.star+1)!.UpgradeCostItemId"/>{{ unit.qualityCost }}</small>
+        <div v-if="quality" class="line">
+          <small><DetailIcon :id="quality.UpgradeCostItemId" :count="countOf(quality.UpgradeCostItemId)" :required="quality.UpgradeCostCount"/></small>
           <button @click="upgradeQuality(unit.id)">升星</button>
         </div>
         <div class="line">
-          <small>{{ unit.constellation >= 6 ? '命座已满' : '消耗 1 个重复角色' }}</small>
+          <small v-if="unit.constellation>=6">命座已满</small>
+          <DetailIcon v-else kind="units" :id="unit.templateId" :count="unit.duplicates" :required="1">重复角色</DetailIcon>
           <button :disabled="!unit.duplicates || unit.constellation >= 6" @click="upgradeConstellation(unit.id)">提升命座</button>
         </div>
         <div v-if="unit.duplicates" class="line">
@@ -148,11 +151,11 @@ fieldset { padding:0; border:0; min-width:0; margin:0 }
 .stats,.line { display:flex; align-items:center; justify-content:space-between; gap:6px }
 button { padding:9px 5px; font-size:14px }
 button:disabled { opacity:.55; cursor:default }
-.line { padding:8px 0; border-bottom:1px solid #d5b17c; white-space:nowrap; font-size:13px; overflow-x:auto }
+.line { padding:8px 0; border-bottom:1px solid #d5b17c; white-space:nowrap; font-size:13px; flex-wrap:wrap }
 .line button { flex:none; padding:8px 12px }
 input[type=number] { width:52px; padding:6px 2px; color:inherit; background:#fff9e6; border:1px solid #bc8b52; border-radius:8px; font-size:14px }
 .stats { border-radius:10px; background:#613821; color:#ffe1a1; font-size:13px; margin:8px 0; padding:11px }
-small { display:flex; gap:6px; line-height:1.6 }
+small { display:flex; flex-wrap:wrap; gap:6px; font-size:13px; line-height:1.6 }
 p { line-height:1.6; font-size:14px }
 .switcher { width:100%; display:flex; align-items:center; justify-content:center; gap:12px; text-shadow:none }
 summary,.switcher { cursor:pointer; text-align:center; color:#683d1b; font-size:14px; border-radius:12px; padding:10px; background:#fff4d6 }

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import {ref} from 'vue'
-defineProps<{busy: boolean; output: string}>()
+defineProps<{busy: boolean; output: string; isExpanded?: boolean}>()
 const emit = defineEmits<{execute: [command: string]}>()
 const gmCommand = ref('help')
 </script>
 <template>
-        <details class="gm">
+        <details class="gm" :open="isExpanded">
           <summary>GM 命令</summary>
           <p>命令会直接修改当前存档。输入 help 查看用法。</p>
           <form @submit.prevent="emit('execute',gmCommand.trim())">

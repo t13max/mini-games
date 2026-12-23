@@ -36,7 +36,7 @@ async function trainAsync() {
 
 <template>
   <button :disabled="disabled || loading" @click="trainAsync">{{ 'unitId' in target ? '配装试战' : '队伍试战' }}</button>
-  <TipsPanel :message="report"/>
+  <TipsPanel is-single-line :message="report"/>
   <CombatScreen v-if="loadout" :loadout="loadout" @close="loadout = undefined" />
 </template>
 

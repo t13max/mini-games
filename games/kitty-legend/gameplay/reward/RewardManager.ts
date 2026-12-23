@@ -46,9 +46,9 @@ export function getRewardLabels(tables: Tables, rewardId: number) {
     if (!reward) return undefined
     const names = reward.Guaranteed.map(spec => {
         const [type, id, count] = spec.split('*').map(Number)
-        return {type, id, text: rewardName(tables, type!, id!) + ' × ' + count}
+        return {type, id, count, text: rewardName(tables, type!, id!) + ' × ' + count}
     })
-    if (reward.Random.length) names.push({type: undefined, id: undefined, text: '随机奖励 × 1'})
+    if (reward.Random.length) names.push({type: undefined, id: undefined, count: 1, text: '随机奖励 × 1'})
     return names
 }
 

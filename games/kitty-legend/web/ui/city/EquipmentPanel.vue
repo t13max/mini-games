@@ -6,6 +6,7 @@ import OptionPanel from '../components/OptionPanel.vue'
 import {computed, ref, toRef} from 'vue'
 import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
+import DetailIcon from '../components/DetailIcon.vue'
 import ItemIcon from '../components/ItemIcon.vue'
 import TrainingButton from '../components/TrainingButton.vue'
 
@@ -14,6 +15,9 @@ const emit = defineEmits<{change: [req: GameOperation]}>()
 const unitId = toRef(props, 'unitId')
 const tables = TemplateManager.inst().tables
 const enhanceCost = (level: number) => tables.EquipEnhanceTemplate.find(row => row.Level === level + 1)!
+function countOf(id: number) {
+    return props.current.items.find(row => row.id === id)?.count ?? 0
+}
 const PARTS = ['全部部位', '握', '冠', '带', '甲', '靴', '裤', '饰品']
 const ACCESSORY = 7
 const part = ref(0)
@@ -33,7 +37,6 @@ const slots = computed(() => [
 ])
 const items = computed(() =>
     [...props.current.equipment, ...props.current.accessories].filter(row => {
-        if (isPicking.value && row.owner && row.owner !== unitId.value) return false
         if (!('slot' in row)) return !suit.value && (!part.value || part.value === ACCESSORY)
         return (
             (!part.value || part.value === row.slot) &&
@@ -87,7 +90,7 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
     </div>
     <component v-if="isBrowsing || isPicking" :is="isPicking ? ChoicePanel : 'div'" :title="isPicking ? '选择'+PARTS[part] : undefined" @close="isPicking=false">
       <div v-if="preview" class="gear">
-        <b><ItemIcon :kind="'slot' in preview?'equipment':'accessories'" :id="preview.templateId" :size="42"/>{{ preview.name }} #{{ preview.id }}</b>
+        <b><ItemIcon :kind="'slot' in preview?'equipment':'accessories'" :id="preview.templateId" :size="42"/>{{ preview.name }}</b>
         <p>{{ 'attrs' in preview ? preview.attrs.join(' · ') : preview.desc }}</p>
         <p v-if="preview.owner && preview.owner!==unitId">{{ current.units.find(hero=>hero.id===preview?.owner)?.name }} 已穿戴</p>
         <div v-else-if="'slot' in preview" class="row">
@@ -95,8 +98,8 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
           <button v-else @click="wear(preview.id)">{{ slots[preview.slot-1]?.item ? '替换' : '穿戴' }}</button>
           <small>+{{ preview.level }}</small>
           <template v-if="preview.cost">
-            <small><ItemIcon :id="enhanceCost(preview.level).CoinItemId"/>{{ enhanceCost(preview.level).CoinCount }}
-            <ItemIcon :id="enhanceCost(preview.level).MaterialItemId"/>{{ enhanceCost(preview.level).MaterialCount }}</small>
+            <small><DetailIcon :id="enhanceCost(preview.level).CoinItemId" :required="enhanceCost(preview.level).CoinCount" :count="countOf(enhanceCost(preview.level).CoinItemId)"/>
+            <DetailIcon :id="enhanceCost(preview.level).MaterialItemId" :required="enhanceCost(preview.level).MaterialCount" :count="countOf(enhanceCost(preview.level).MaterialItemId)"/></small>
             <button @click="enhance(preview.id)">强化</button>
           </template>
           <small v-else>已满级</small>
@@ -108,9 +111,9 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
         <OptionPanel v-if="part!==ACCESSORY" v-model="suit" title="按套装筛选" :options="suits"/>
       </div>
       <div class="hero-grid" v-if="items.length">
-        <button v-for="row in items" :key="row.id" class="hero-tile" :aria-pressed="preview?.id===row.id" @click="selected=row.id">
+        <button v-for="row in items" :key="row.id" class="hero-tile" :class="{occupied:row.owner}" :aria-label="row.name" :aria-pressed="preview?.id===row.id" @click="selected=row.id">
           <ItemIcon :kind="'slot' in row?'equipment':'accessories'" :id="row.templateId" :size="46"/>
-          <span>{{ row.name }}</span><small>#{{ row.id }} {{ 'level' in row ? '+'+row.level : '' }} {{ row.owner?'已穿戴':'' }}</small>
+          <small>{{ 'level' in row ? '+'+row.level : '' }} {{ row.owner?'已穿戴':'' }}</small>
         </button>
       </div>
       <p v-else>暂无符合条件的装备或饰品</p>
@@ -120,6 +123,7 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
 <style scoped>
 .slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
 .hero-tile { display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 1px; overflow-wrap:anywhere }
+.hero-tile.occupied { filter:grayscale(1); opacity:.62 }
 .empty { color:#b8844e; font-size:24px; line-height:44px }
 .filters { display:flex; gap:8px; margin-top:10px }
 .filters :deep(.trigger) { flex:1; min-width:0 }
