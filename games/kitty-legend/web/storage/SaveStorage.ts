@@ -1,6 +1,6 @@
 import {transactionAsync} from './IndexedDbStorage.ts'
 import {content} from '../mod/ModStorage.ts'
-import {SaveManager} from '../../core/gameplay/save/SaveManager.ts'
+import {SaveManager} from '../../gameplay/save/SaveManager.ts'
 
 /**
  * 在同一 IndexedDB 事务中读取最新存档和提交变更. 每种 Mod 顺序与版本使用独立槽位.

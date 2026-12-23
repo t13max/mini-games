@@ -1,15 +1,12 @@
-import {loadTemplate} from '../core/template/TemplateLoader.ts'
-import {UnitTemplate} from '../core/template/Templates.ts'
-import {vanillaTables} from '../core/template/GameTables.ts'
-import {combatTables} from '../core/template/BattleTables.ts'
-import {catalogTables} from '../core/template/CatalogTables.ts'
+import {getVanillaTables, loadTemplate} from '../gameplay/template/TemplateManager.ts'
+import {UnitTemplate, templateTypes} from '../gameplay/template/Templates.ts'
 import {expect, it} from 'vitest'
 import {mkdtemp, mkdir, readFile, rm, writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {compileSheet, compileWorkbookAsync} from '../tools/tables/TableCompiler.ts'
 import {replaceOutputAsync} from '../tools/tables/TableOutput.ts'
-import {validateCrossTableRules} from '../core/template/TableValidator.ts'
+import {validateCrossTableRules} from '../gameplay/template/TableValidator.ts'
 
 it('跳过说明, 注释列和空 Id 行, 兼容无类型行, 拒绝重复和非法值', () => {
     const rows = new Map([
@@ -70,15 +67,17 @@ it('完整工作簿支持导出, 对照, 拒绝无效卡池且保护原目录', 
     }
 }, 20000)
 
-it('图鉴, 玩法与战斗共享已实例化的原版模板', () => {
-    expect(vanillaTables.UnitTemplate).toBe(catalogTables.UnitTemplate)
-    expect(combatTables.UnitTemplate).toBe(vanillaTables.UnitTemplate)
-    expect(combatTables.UnitTemplate[0]).toBeInstanceOf(UnitTemplate)
-    expect(combatTables.EquipTemplate).toBe(vanillaTables.EquipTemplate)
+it('原版配置只加载一次, 全部模板按声明类型实例化', () => {
+    const tables = getVanillaTables()
+    expect(getVanillaTables()).toBe(tables)
+    for (const [name, type] of Object.entries(templateTypes)) {
+        const rows = tables[name as keyof typeof tables]
+        for (const row of rows) expect(row).toBeInstanceOf(type)
+    }
 })
 
 it('原版和 Mod 采用同一套字段校验, 只有 Mod 允许按 Key 分配编号', () => {
-    const row = vanillaTables.UnitTemplate[0]!
+    const row = getVanillaTables().UnitTemplate[0]!
     for (const isMod of [false, true]) {
         expect(() => loadTemplate(UnitTemplate, [{...row, Hp: 'wrong'}], isMod)).toThrow('Hp')
         expect(() => loadTemplate(UnitTemplate, [row, row], isMod)).toThrow('重复 Id')

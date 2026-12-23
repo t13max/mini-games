@@ -1,20 +1,19 @@
 <script setup lang="ts">
-import {ShopManager} from '../../../core/gameplay/shop/ShopManager.ts'
-import {RechargeManager} from '../../../core/gameplay/shop/RechargeManager.ts'
-import {GiftPackManager} from '../../../core/gameplay/shop/GiftPackManager.ts'
+import {RechargeManager} from '../../../gameplay/shop/RechargeManager.ts'
+import {GiftPackManager} from '../../../gameplay/shop/GiftPackManager.ts'
 import ItemIcon from '../components/ItemIcon.vue'
 import RewardLabel from '../components/RewardLabel.vue'
 import {ref} from 'vue'
-import {getPurchaseCatalog} from '../../../core/gameplay/shop/PurchaseQuery.ts'
-import {content} from '../../mod/ModStorage.ts'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
+import {ShopManager} from '../../../gameplay/shop/ShopManager.ts'
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
+import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 
 defineProps<{current: GameOverview}>()
 const emit = defineEmits<{clear: []; change: [req: GameOperation]}>()
 
 const tab = ref('日常')
-const catalog = getPurchaseCatalog(content.value?.tables)
+const catalog = ShopManager.inst().getPurchaseCatalog(TemplateManager.inst().tables)
 
 function orderName(type: 'gift' | 'recharge', id: number) {
     const rows = type === 'gift' ? catalog.gifts : catalog.recharges

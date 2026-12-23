@@ -1,19 +1,18 @@
 <script setup lang="ts">
-import type {DungeonTemplate} from '../../../core/template/Templates.ts'
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
 import OptionPanel from '../components/OptionPanel.vue'
-import {FormationManager} from '../../../core/gameplay/formation/FormationManager.ts'
+import {FormationManager} from '../../../gameplay/formation/FormationManager.ts'
 import {computed, ref, watch} from 'vue'
-import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import {vanillaTables} from '../../../core/template/GameTables.ts'
-import {content} from '../../mod/ModStorage.ts'
+import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
+import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import HeroCard from '../components/HeroCard.vue'
 import TrainingButton from '../components/TrainingButton.vue'
 
 const props = defineProps<{current: GameOverview; busy: boolean; battleDungeon?: DungeonTemplate}>()
 const emit = defineEmits<{roster: [req: GameOperation]}>()
-const tables = content.value?.tables ?? vanillaTables
+const tables = TemplateManager.inst().tables
 const type = ref(props.battleDungeon?.Type ?? tables.FormationTemplate[0]!.Type)
 const teamIndex = ref(1)
 const positions = ref<number[]>([])

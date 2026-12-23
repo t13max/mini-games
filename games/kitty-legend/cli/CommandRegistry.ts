@@ -1,8 +1,8 @@
 import {join} from 'node:path'
 import {readFileSync} from 'node:fs'
 import * as PathUtils from './PathUtils.ts'
-import {loadTemplate} from '../core/template/TemplateLoader.ts'
-import {templateTypes, templateName, type TemplateType, type Tables} from '../core/template/TemplateRegistry.ts'
+import {loadTemplate} from '../gameplay/template/TemplateManager.ts'
+import {templateTypes, templateName, type TemplateType, type Tables} from '../gameplay/template/Templates.ts'
 
 const aliases: Record<string, string> = {
     h: 'help',

@@ -1,13 +1,11 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {getChallenge, getProgress, adventure} from '../core/gameplay/dungeon/AdventureSettlement.ts'
-import {getChallengePreview} from '../core/gameplay/dungeon/DungeonChallenge.ts'
-import type {FailureCode} from '../core/defines/ErrorCode.ts'
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {AdventureText} from '../presentation/AdventureText.ts'
+import {TowerManager} from '../gameplay/tower/TowerManager.ts'
+import {DungeonManager, type DungeonTables} from '../gameplay/dungeon/DungeonManager.ts'
+import type {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
 import {compactReport} from './CombatCommand.ts'
-import type {CombatTables} from '../core/combat/CombatScenario.ts'
-import type {AdventureReq} from '../core/contracts/DungeonContracts.ts'
-import type {DungeonTables} from '../core/gameplay/dungeon/DungeonChallenge.ts'
-import {dungeonTables} from '../core/template/BattleTables.ts'
+import type {CombatTables} from '../gameplay/combat/CombatScenario.ts'
 
 /**
  * 副本进度和固定敌阵预览. 预览可以查看尚未解锁的关卡.
@@ -15,8 +13,8 @@ import {dungeonTables} from '../core/template/BattleTables.ts'
 export function dungeonCommand(
     command: string,
 
-    reject: (message: string, errorCode?: FailureCode) => string,
-    tables: DungeonTables = dungeonTables,
+    reject: (message: string, errorCode?: ErrorCode) => string,
+    tables: DungeonTables = getVanillaTables(),
     combat?: CombatTables,
     format: 'text' | 'json' | 'compact' = 'text'
 ) {
@@ -25,14 +23,14 @@ export function dungeonCommand(
             row => row.Id + '  玩法 ' + row.Type + '  ' + row.Desc + '  ' + row.BattleCount + ' 场'
         ).join('\n')
     }
-    function execute(req: AdventureReq) {
-        const result = adventure(req, tables, combat)
+    const dungeon = DungeonManager.inst()
+    const towerManager = TowerManager.inst()
+    function battle(result: ReturnType<DungeonManager['run'] | TowerManager['runCurrent']>, towerLevel?: number) {
         if (!result.success) return reject(result.message, result.errorCode)
-        const {battles, message} = result.data
+        const {data: response, battles} = result
         if (format !== 'text') {
-            const {response} = result.data
-            if (format === 'compact' && 'Series' in response) {
-                const name = getGameOverview()!.name
+            if (format === 'compact') {
+                const name = PlayerManager.inst().getGameOverview()!.name
                 const Combats = battles.map(({result}) => compactReport(result, name))
                 return JSON.stringify({
                     ...response,
@@ -53,11 +51,11 @@ export function dungeonCommand(
                     result.Duration.toFixed(2) +
                     ' 秒'
             ),
-            message
+            AdventureText.battle(result, response.Series.PlayerWon, towerLevel)
         ].join('\n')
     }
     if (/^(tower|twr)( show| sh)?$/.test(command)) {
-        const tower = getGameOverview()?.tower
+        const tower = PlayerManager.inst().getGameOverview()?.tower
         if (!tower) return reject('请先创建或加载存档')
         return (
             '主线第 ' +
@@ -68,34 +66,47 @@ export function dungeonCommand(
             (tower.SelectedNodeIds.join('、') || '无')
         )
     }
-    if (/^(tower|twr) (gen|generate)$/.test(command)) return execute({generateRoute: true})
+    if (/^(tower|twr) (gen|generate)$/.test(command)) {
+        const result = towerManager.generateLevel({}, tables)
+        if (!result.success) return reject(result.message, result.errorCode)
+        return format === 'text'
+            ? '第 ' + result.data.Level + ' 层路线 ' + result.data.NodeIds.join('、')
+            : JSON.stringify(result.data)
+    }
     const run = /^(tower|twr|dungeon|dgn) (run|sweep|swp) (\d+)(?: (-?\d+))?$/.exec(command)
     if (run) {
         const id = Number(run[3])
         const tower = run[1] === 'tower' || run[1] === 'twr'
         if (run[2] === 'run') {
             const seed = Number(run[4] ?? 0)
-            return execute(tower ? {nodeId: id, seed} : {dungeonId: id, seed})
+            if (!tower) return battle(dungeon.run({dungeonId: id, seed}, tables, combat))
+            const result = towerManager.runCurrent({nodeId: id, seed}, tables, combat)
+            if (!result.success) return reject(result.message, result.errorCode)
+            return battle(result, result.data.Tower.Level - 1)
         }
-        if (!tower) return execute({dungeonId: id, count: Number(run[4] ?? 1)})
+        if (!tower) {
+            const result = dungeon.sweep({dungeonId: id, count: Number(run[4] ?? 1)}, tables)
+            if (!result.success) return reject(result.message, result.errorCode)
+            return format === 'text' ? AdventureText.sweep(result.data, result.rewards) : JSON.stringify(result.data)
+        }
     }
     const preview = /^(?:tower|twr) (?:preview|pre) (\d+)$/.exec(command)
     const match = preview ? ['', 'pre', preview[1]] : /^(?:dungeon|dgn) (preview|pre|progress|prg) (\d+)$/.exec(command)
     if (!match) return
     const id = Number(match[2])
     if (match[1] === 'progress' || match[1] === 'prg') {
-        const result = getProgress({type: id})
+        const result = dungeon.getProgress({type: id})
         return result.success
             ? '玩法 ' + id + '  解锁至第 ' + result.data.UnlockedLevel + ' 层  已通关 ' + result.data.ClearedIds.length
             : reject(result.message, result.errorCode)
     }
-    const result = getChallenge(preview ? {nodeId: id} : {dungeonId: id}, tables)
+    const result = preview
+        ? towerManager.getChallenge({nodeId: id}, tables)
+        : dungeon.getChallenge({dungeonId: id}, tables)
     if (!result.success) return reject(result.message, result.errorCode)
-    if (format !== 'text') {
-        const dungeonId = preview ? tables.TowerNodeTemplate.find(row => row.Id === id)!.DungeonId : id
-        return JSON.stringify(getChallengePreview(SaveManager.inst().getSnapshot()!.DungeonBattleMap[dungeonId]!))
-    }
-    return result.data
+    if (format !== 'text') return JSON.stringify(result.data)
+    return dungeon
+        .describeChallenge(result.data, tables)
         .map(
             row =>
                 '第 ' +

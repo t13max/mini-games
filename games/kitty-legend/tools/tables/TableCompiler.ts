@@ -1,8 +1,8 @@
-import {IntListConverter} from '../../core/converter/IntListConverter.ts'
-import {loadTemplate} from '../../core/template/TemplateLoader.ts'
-import {tableSchema, templateTypes, type Tables} from '../../core/template/TemplateRegistry.ts'
+import {IntListConverter} from '../../framework/converter/IntListConverter.ts'
+import {loadTemplate} from '../../gameplay/template/TemplateManager.ts'
+import {tableSchema, templateTypes, type Tables} from '../../gameplay/template/Templates.ts'
 import {readWorkbookAsync} from './Workbook.ts'
-import {validateCrossTableRules} from '../../core/template/TableValidator.ts'
+import {validateCrossTableRules} from '../../gameplay/template/TableValidator.ts'
 
 const intList = new IntListConverter()
 type Schema = typeof tableSchema

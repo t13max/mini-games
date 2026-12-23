@@ -8,11 +8,12 @@
 
 | 需要修改的内容 | 入口 |
 | --- | --- |
-| 角色, 背包, 商店, 副本与爬塔 | Web 和 CLI 通过 [ServiceBase](core/service/ServiceBase.ts) 提供的 inst() 直接调用各玩法管理器. [SaveManager](core/gameplay/save/SaveManager.ts) 负责切档, 保存和失败回滚. |
-| 战斗与结算 | [战斗逻辑](core/combat). [事件定义](core/combat/event/Events.ts) 与 [游戏事件](core/event/Events.ts) 分开. |
-| 业务参数与对外格式 | [各业务协议](core/contracts) 使用小驼峰字段. [命令输出](cli/CommandOutput.ts) 保留 CLI JSON 的原版字段. |
-| 扩展 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](cli/ModLoader.ts), [Mod 加载](core/mod). 示例见 [Amber](example-mods/amber). |
-| 配置与资源 | [运行时配置](core/template), [导表工具](tools/tables), [模型工具](tools/models). |
+| 启动与框架 | [GameBootstrap](gameplay/GameBootstrap.ts) 按依赖顺序启动服务, 退出时反序关闭. [framework](framework) 提供通用能力, [gameplay](gameplay) 定义具体玩法和配置. |
+| 角色, 背包, 商店, 副本与爬塔 | Web 和 CLI 通过 [ServiceBase](framework/service/ServiceBase.ts) 提供的 inst() 直接调用各玩法管理器. [SaveManager](gameplay/save/SaveManager.ts) 负责切档, 保存和失败回滚. |
+| 战斗与结算 | [战斗逻辑](gameplay/combat). [事件定义](gameplay/combat/event/Events.ts) 与 [游戏事件](gameplay/event/Events.ts) 分开. |
+| 业务参数与对外格式 | [各业务协议](gameplay/contracts) 使用小驼峰字段. [命令输出](cli/CommandOutput.ts) 保留 CLI JSON 的原版字段. |
+| 扩展 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](cli/ModLoader.ts), [Mod 加载](gameplay/mod). 示例见 [Amber](example-mods/amber). |
+| 配置与资源 | [运行时配置](gameplay/template), [导表工具](tools/tables), [模型工具](tools/models). |
 | 测试与迁移对照 | [验证方法](docs/testing.md), [原工程对应位置](docs/source-map.md). |
 
 ## 单独打开游戏目录
@@ -214,7 +215,7 @@ npm run cli -- kitty-legend -s Gear combat saved 1
 
 在仓库根目录运行 `npm run kitty:tables:check` 只读检查原版配置. 它校验 tables/GameTemplate.xlsx 的表头, 类型, 行和跨表规则, 再逐表比较 mods/vanilla/tables 下的 JSON. 数据不一致时返回非零退出码.
 
-调整数值先改 Excel, 不直接改 JSON. 修改列结构时同步维护 core/template 下的模板类. 浮点数和字符串数组在 TemplateRegistry.ts 中额外声明. 使用 `npm run kitty:tables:export` 校验并导出, 再运行检查和 `npm run kitty:check`. 导出时保留未变化文件的格式, 发现额外文件会停止. 工具读取公式缓存值, 不计算公式. 若进程在目录替换时被强制中断, 先核对 mods/vanilla 下的 .tables-stage-*-backup 和 tables 再继续.
+调整数值先改 Excel, 不直接改 JSON. 修改列结构时同步维护 gameplay/template 下的模板类. 浮点数和字符串数组在 Templates.ts 中额外声明. 使用 `npm run kitty:tables:export` 校验并导出, 再运行检查和 `npm run kitty:check`. 导出时保留未变化文件的格式, 发现额外文件会停止. 工具读取公式缓存值, 不计算公式. 若进程在目录替换时被强制中断, 先核对 mods/vanilla 下的 .tables-stage-*-backup 和 tables 再继续.
 
 ## 角色预览
 
@@ -241,14 +242,14 @@ npm run models:prepare -- "../../../素材/The Complete KayKit Collection v6"
 
 ## 代码格式
 
-以 core/bt 的手工排版为样例. IDEA 读取本目录的 .editorconfig. 项目脚本还会按 TypeScript 语法树分隔成员和注释, 保留简短构造器以及短枚举排版. Vue 文件只处理脚本部分.
+以 framework/bt 的手工排版为样例. IDEA 读取本目录的 .editorconfig. 项目脚本还会按 TypeScript 语法树分隔成员和注释, 保留简短构造器以及短枚举排版. Vue 文件只处理脚本部分.
 
 在游戏目录内执行下列命令, 可传多个相对路径.
 
 ```sh
 npm run lint
-npm run format -- core/combat/unit/skill
-npm run format:check -- core/combat/unit/skill
+npm run format -- gameplay/combat/unit/skill
+npm run format:check -- gameplay/combat/unit/skill
 ```
 
-在仓库根目录使用 `npm run kitty:format` 和 `npm run kitty:format:check`. 默认检查 core, example-mods, cli, web, tools, tests 和构建配置. 无参数写入会跳过手工排版的 core/bt. 单行 JSDoc 会展开为多行, 字符串中的示例保持原样. `npm run kitty:check` 会先执行默认范围的格式检查, 再检查类型和运行测试.
+在仓库根目录使用 `npm run kitty:format` 和 `npm run kitty:format:check`. 默认检查 framework, gameplay, presentation, example-mods, cli, web, tools, tests 和构建配置. 无参数写入会跳过手工排版的 framework/bt. 单行 JSDoc 会展开为多行, 字符串中的示例保持原样. `npm run kitty:check` 会先执行默认范围的格式检查, 再检查类型和运行测试.

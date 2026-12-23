@@ -1,12 +1,11 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {InventoryManager} from '../core/gameplay/inventory/InventoryManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {InventoryManager} from '../gameplay/inventory/InventoryManager.ts'
 import {expect, it} from 'vitest'
 import original from './fixtures/csharp-save-v4.json'
-import {RandomUtils} from '../core/random/RandomUtils.ts'
-import {createNew} from '../core/gameplay/save/SaveCodec.ts'
-import {IntMapConverter} from '../core/converter/IntMapConverter.ts'
-import {Vector3IntConverter} from '../core/converter/Vector3IntConverter.ts'
+import {RandomUtils} from '../framework/random/RandomUtils.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {IntMapConverter} from '../framework/converter/IntMapConverter.ts'
+import {Vector3IntConverter} from '../framework/converter/Vector3IntConverter.ts'
 
 it('原版 v4 单档往返, 失败写入和版本不匹配不覆盖当前存档', () => {
     let value: unknown = null
@@ -41,17 +40,17 @@ it('原版 v4 单档往返, 失败写入和版本不匹配不覆盖当前存档'
     }
     blocked = true
     expect(() => saves.delete({name: original.Name})).toThrow('写入失败')
-    expect(getGameOverview()).toMatchObject({name: original.Name, stamina: 96, towerLevel: 3})
+    expect(PlayerManager.inst().getGameOverview()).toMatchObject({name: original.Name, stamina: 96, towerLevel: 3})
     expect(value).toEqual(before)
     blocked = false
     expect(saves.writeCurrent().success).toBe(true)
     expect(saves.delete({name: original.Name}).success).toBe(true)
-    expect(getGameOverview()).toBeUndefined()
+    expect(PlayerManager.inst().getGameOverview()).toBeUndefined()
     expect(SaveManager.inst().open(host).getAll()).toEqual([])
 })
 
 it('同一快照共享随机序列, 隔离副本和修改种子后各自恢复', () => {
-    const save = createNew('A', 42, 1)
+    const save = SaveManager.inst().createNew('A', 42, 1)
     const copy = structuredClone(save)
     const source = RandomUtils.forSave(save)
     const baseline = new RandomUtils(save.Seed, save.RandomCount)

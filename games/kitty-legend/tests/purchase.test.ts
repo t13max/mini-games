@@ -1,14 +1,13 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
-import {TemplateManager} from '../core/template/TemplateManager.ts'
+import {getVanillaTables, TemplateManager} from '../gameplay/template/TemplateManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
 import {expect, it} from 'vitest'
-import type {SaveData} from '../core/data/Datas.ts'
-import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
+import type {SaveData} from '../gameplay/data/Datas.ts'
+import type {Tables} from '../gameplay/template/Templates.ts'
 import {shopCommand} from '../cli/ShopCommand.ts'
 import original from './fixtures/csharp-purchases.json'
 
-function start(tables: GameTables = vanillaTables) {
+function start(tables: Tables = getVanillaTables()) {
     let data: {slots: SaveData[]} | null = null
     const host = {
         now: () => original.PlayerProgress.RechargeOrders[0]!.CreateAt,
@@ -52,13 +51,17 @@ it('六档模拟充值和三种礼包交错购买, 重复购买和换日后与�
     for (const command of commands) expect(run(command)).toBeTruthy()
     expect(slot()).toMatchObject(original)
     load()
-    expect(getGameOverview()?.orders.map(row => row.orderId)).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1])
+    expect(
+        PlayerManager.inst()
+            .getGameOverview()
+            ?.orders.map(row => row.orderId)
+    ).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1])
     expect(run('orders')).toContain('#10  礼包 10001')
     expect(run('ply sh')).toContain('#1')
 })
 
 it('余额不足, 无效价格和发奖失败均不会扣钻石或占用订单号', () => {
-    const tables = structuredClone(vanillaTables) as GameTables
+    const tables = structuredClone(getVanillaTables()) as Tables
     const {run, slot} = start(tables)
     expect(() => run('gift buy 10001')).toThrow('钻石不足')
     expect(() => run('rcg buy 9999')).toThrow('配置不存在')

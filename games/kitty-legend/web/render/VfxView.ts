@@ -10,8 +10,8 @@ import {
 } from 'three'
 import type {CharacterActor} from './CharacterActor.ts'
 import type {EffectCatalog, EffectStyle} from './EffectCatalog.ts'
-import {CombatReportEventType} from '../../core/combat/report/CombatReportEventType.ts'
-import type {runCombat} from '../../core/combat/CombatFactory.ts'
+import {CombatReportEventType} from '../../gameplay/combat/report/CombatReportEventType.ts'
+import type {runCombat} from '../../gameplay/combat/CombatFactory.ts'
 
 type Entry = ReturnType<typeof runCombat>['Report']['Entries'][number]
 

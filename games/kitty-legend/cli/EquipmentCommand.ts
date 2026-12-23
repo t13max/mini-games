@@ -1,10 +1,10 @@
-import {InventoryManager} from '../core/gameplay/inventory/InventoryManager.ts'
-import {EquipmentManager} from '../core/gameplay/equipment/EquipmentManager.ts'
-import {TemplateManager} from '../core/template/TemplateManager.ts'
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import type {FailureCode} from '../core/defines/ErrorCode.ts'
-import type {GameOperation} from '../core/contracts/SaveContracts.ts'
+import {InventoryManager} from '../gameplay/inventory/InventoryManager.ts'
+import {EquipmentManager} from '../gameplay/equipment/EquipmentManager.ts'
+import {TemplateManager} from '../gameplay/template/TemplateManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import type {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
+import type {GameOperation} from '../gameplay/contracts/SaveContracts.ts'
 
 /**
  * 解析原版装备, 饰品和背包命令, 简写与完整命令共用存档入口.
@@ -12,7 +12,7 @@ import type {GameOperation} from '../core/contracts/SaveContracts.ts'
 export function equipmentCommand(
     command: string,
 
-    reject: (message: string, errorCode?: FailureCode) => string
+    reject: (message: string, errorCode?: ErrorCode) => string
 ) {
     const [group, verb, ...args] = command.split(' ')
     const accessory = group === 'accessory' || group === 'acc'
@@ -20,7 +20,7 @@ export function equipmentCommand(
     if (!accessory && !item && group !== 'equip' && group !== 'eq') return
     if (item && (verb === 'list' || verb === 'ls')) return
     if ((verb === 'list' || verb === 'ls') && !args.length) {
-        const current = getGameOverview()
+        const current = PlayerManager.inst().getGameOverview()
         if (!current) return reject('请先创建或加载存档')
         const rows = accessory ? current.accessories : current.equipment
         return (

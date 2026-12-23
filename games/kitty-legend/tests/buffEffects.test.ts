@@ -1,8 +1,8 @@
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {expect, it} from 'vitest'
-import {runCombat} from '../core/combat/CombatFactory.ts'
-import {defaults} from '../core/combat/CombatScenario.ts'
+import {runCombat} from '../gameplay/combat/CombatFactory.ts'
 import ranged from '../tools/battles/ranged.json'
 
 it('超额暴击转换为闪避, 增益替换时回收旧加成, 完整战报与原版一致', () => {
@@ -12,11 +12,11 @@ it('超额暴击转换为闪避, 增益替换时回收旧加成, 完整战报与
     const result = runCombat(
         {...ranged, MaxDuration: 6},
         {
-            ...defaults,
-            BuffEffectTemplate: defaults.BuffEffectTemplate.map(row =>
+            ...getVanillaTables(),
+            BuffEffectTemplate: getVanillaTables().BuffEffectTemplate.map(row =>
                 row.Id === 1027211 ? {...row, Param11: '110*130'} : row
             ),
-            SkillTemplate: defaults.SkillTemplate.map(row =>
+            SkillTemplate: getVanillaTables().SkillTemplate.map(row =>
                 row.Id === 10011 ? {...row, Impacts: [102721, 100111, 100112]} : row
             )
         }
@@ -33,11 +33,11 @@ it('技能效果追加从下一次普攻开始生效, 刷新时不重复叠加, 
     const result = runCombat(
         {...ranged, MaxDuration: 6},
         {
-            ...defaults,
-            BuffEffectTemplate: defaults.BuffEffectTemplate.map(row =>
+            ...getVanillaTables(),
+            BuffEffectTemplate: getVanillaTables().BuffEffectTemplate.map(row =>
                 row.Id === 1024231 ? {...row, Param2: 0, Param11: '100111'} : row
             ),
-            SkillTemplate: defaults.SkillTemplate.map(row =>
+            SkillTemplate: getVanillaTables().SkillTemplate.map(row =>
                 row.Id === 10011 ? {...row, Impacts: [102423, 100111, 100112]} : row
             )
         }

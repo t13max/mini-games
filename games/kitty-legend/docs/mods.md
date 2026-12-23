@@ -4,11 +4,11 @@
 
 网页在 Mod 面板选择 ZIP 文件并导入. CLI 使用 `npm run cli -- kitty-legend -m <目录或ZIP> mod list`. 省略 -m 时使用原版配置.
 
-[网页](../web/mod/ModDiscovery.ts) 和 [CLI](../cli/ModLoader.ts) 扫描 example-mods 和 trusted-mods 的一级子目录. 每个可信入口由 mod.json 的 entry 指定, 文件名为同名的 *Mod.ts 或 *Mod.js, 类使用同名具名导出. 网页发布前需重新构建. 登记只提供入口, 启用仍需加载对应包. CLI 的 -m 目录和网页上传的 ZIP 不会被当作可信代码目录.
+[网页](../web/mod/ModDiscovery.ts) 和 [CLI](../cli/ModLoader.ts) 扫描 example-mods 和 trusted-mods 的一级子目录. 每个可信入口由 mod.json 的 entry 指定, 文件名为同名的 *Mod.ts 或 *Mod.js, 类使用同名具名导出. 网页发布前需重新构建. 登记只提供入口, 启用仍需加载对应包. 外部包可直接指定 TS 或 JS 文件, 无需重新构建游戏.
 
-使用 `npm run cli -- kitty-legend -m <根目录> mod order <ID...>` 保存下次启动顺序, 根目录可以包含多个文件夹或 ZIP. 使用 `mod list --json` 读取 Mods 数组和每个包的加载状态. 可信代码通过事件类订阅, 例如 context.events.register(OnStarterSelectedEvent, handler), 在 shutdown 时调用返回的释放函数. 外部脚本名见 [ScriptHooks.ts](../core/mod/ScriptHooks.ts).
+使用 `npm run cli -- kitty-legend -m <根目录> mod order <ID...>` 保存下次启动顺序, 根目录可以包含多个文件夹或 ZIP. 使用 `mod list --json` 读取 Mods 数组和每个包的加载状态. 可信代码通过事件类订阅, 例如 GameEventBus.inst().register(OnStarterSelectedEvent, handler), 在 shutdown 时调用返回的释放函数.
 
- [ModRegistry.ts](../core/mod/ModRegistry.ts) 只根据清单查找实现, 不直接引用示例. 事件类型见 [Events.ts](../core/event/Events.ts). IMod 的 initialize 和 shutdown 分别负责初始化与释放. CLI 每次运行和网页每次存档事务使用独立实例. 外部包可用下方的受限脚本接口, 不能直接执行任意 JavaScript 或 DLL.
+[ModManager.ts](../gameplay/mod/ModManager.ts) 只根据清单查找实现, 不直接引用示例. 事件类型见 [Events.ts](../gameplay/event/Events.ts). IMod 的 initialize 和 shutdown 分别负责初始化与释放. 同一启动周期复用入口实例, 退出游戏或切换扩展组合时按依赖反序关闭.
 
 ## 琥珀骑士
 
@@ -22,42 +22,48 @@ npm run cli -- kitty-legend -m games/kitty-legend/example-mods/amber catalog sho
 
 ## 数据包
 
-根目录放置 mod.json. 表文件保存在 tables 文件夹. 压缩时直接选择 mod.json 和 tables, 根目录不能再套一层外壳. 受限脚本与 mod.json 同级. 声明 assembly, script 或未注册的 entry 会拒绝加载.
+根目录放置 mod.json. 表文件保存在 tables 文件夹. 压缩时直接选择 mod.json 和 tables, 根目录不能再套一层外壳. 纯数据包省略 entry. 带逻辑时将入口文件一同放到压缩包根目录.
 
 - id 必须唯一, 推荐小写短横线. namespace 缺省使用 id. dependencies 是依赖包 ID 数组, 原版为 vanilla. 缺少依赖, 循环依赖和重复 ID 都会停止加载.
 - 原版优先. 外部包默认按 loadOrder 升序, 相同优先级按路径或 ZIP 文件名排列. CLI 目录的 order.json 可用 `{"Ids":["amber"]}` 提前指定部分包. 依赖始终先于使用者.
 - 网页支持一次选择多个 ZIP. 每次成功导入会替换已安装组合. 切回原版会保留最后一次导入的组合. 单个 ZIP 的配置解压上限为 16 MiB.
-- JSON 文件名对应 [配置表结构](../core/template/TemplateRegistry.ts), 内容是完整行数组. 同表同 Id 后加载的行覆盖整行. 不支持只写需要修改的几个字段.
+- JSON 文件名对应 [配置表结构](../gameplay/template/Templates.ts), 内容是完整行数组. 同表同 Id 后加载的行覆盖整行. 不支持只写需要修改的几个字段.
 - 新行使用 Id 0 和非空 Key. 不带冒号的 Key 自动添加命名空间. 表名与完整 Key 一起用于持久化分配, 查询时忽略大小写. 不假设 ID 连续或跨设备一致.
 - 图鉴, 开局, 养成, 商店, 副本和战斗读取当前组合. 改动涉及数值或引用时先在新档验证.
 
 ## 逻辑扩展
 
-宿主可在编译时登记继承 ModBase 的 TypeScript 入口, 参考 amber. 入口的静态 combat 属性使用 CombatAssembly, 分别在 buffEffects, impacts 和 conditions 中提供工厂. 短键自动使用当前包命名空间, 完整键支持覆盖. 每场战斗结束清理工厂.
+**只启用可信来源的代码包.** 外部代码与游戏在同一环境执行, 没有沙箱或事件白名单. 网页代码能访问同源存储, CLI 代码可使用当前进程的文件权限. 启用的包可在下次启动时再次运行. 停用无法撤销已写入的文件和存档.
 
-外部 ZIP 或 CLI 目录在 mod.json 中指定受限脚本.
+在 ZIP 或 CLI 目录的根目录放置 `mod.json` 和 `logic.ts`. 使用 JS 时将入口和文件名一起改成 `logic.js`, 去掉类型注解.
 
-~~~json
-{"id":"trial","name":"试用扩展","sdk":"logic.js"}
-~~~
+```json
+{"id":"trial","name":"试用扩展","entry":"logic.ts"}
+```
 
-根目录的 logic.js 示例会打印加载日志, 注册 trial.hi 指令并阻止选择 1001. 可在独立测试存档输入 GM 指令 trial.hi kitten 验证.
+下面的入口阻止选择编号 1001 的初始角色. 示例的类型路径相对于游戏目录下的 `example-mods/trial/`, 只在编辑时用于类型提示.
 
-~~~js
-mod.log('扩展已启动')
-mod.command('hi', args => 'hello ' + args[0])
-mod.on('trySelectStarter', event => event.templateId !== 1001)
-~~~
+```ts
+export default function createMod(api: typeof import('../../gameplay/mod/ModApi.ts')) {
+    return class extends api.ModBase {
+        private off?: () => void
 
-脚本最多 16384 个字符和 32 次注册调用. 使用单参数箭头表达式, 允许标量, 严格相等与不等, 加法, 逻辑非和条件表达式. 指令参数支持 length 和下标 0 至 15. 不开放全局对象, 文件, 网络, 循环或嵌套方法调用. trySelectStarter 返回 false 可取消选角. 其余通知的返回值打印到日志.
+        initialize() {
+            this.off = api.GameEventBus.inst().register(api.TrySelectStarterEvent, event => {
+                if (event.templateId === 1001) event.cancel()
+            })
+        }
 
-| 事件 | 只读字段 |
-| --- | --- |
-| trySelectStarter | templateId |
-| onStarterSelected | templateId, unitId |
-| onSaveDataChanged | name |
-| onRewardReceived | rewardId |
+        shutdown() {
+            this.off?.()
+        }
+    }
+}
+```
 
+入口是单文件 ES 模块. 默认导出的函数接收 [ModApi](../gameplay/mod/ModApi.ts) 并返回入口类. 游戏传入清单创建实例. 模块顶层只做声明, 在 initialize 里注册监听, 在 shutdown 里解除监听并释放资源. 可直接使用[玩法事件](../gameplay/event/Events.ts)和 `api.CombatEvents` 下的[战斗事件](../gameplay/combat/event/Events.ts).
+
+[加载器](../gameplay/mod/ModLoader.ts) 读取入口源码. [ModManager](../gameplay/mod/ModManager.ts) 按需加载 TypeScript 编译器并转译 TS, 不执行完整类型检查. 多文件工程请先把运行时依赖打包到一个入口文件中. 旧 sdk 字段需要改成 entry, 原脚本需改写为上述模块.
 
 ## 存档
 

@@ -1,4 +1,4 @@
-import {ErrorCode} from '../core/defines/ErrorCode.ts'
+import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {expect, it, vi} from 'vitest'

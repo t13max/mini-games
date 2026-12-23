@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import type {DungeonTemplate} from '../../../core/template/Templates.ts'
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
 import OptionPanel from '../components/OptionPanel.vue'
-import {getGameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import {getChallenge, adventure} from '../../../core/gameplay/dungeon/AdventureSettlement.ts'
-import type {RewardResp} from '../../../core/contracts/RewardContracts.ts'
+import {PlayerManager, type GameOverview} from '../../../gameplay/player/PlayerManager.ts'
+import {DungeonManager} from '../../../gameplay/dungeon/DungeonManager.ts'
+import {TowerManager} from '../../../gameplay/tower/TowerManager.ts'
+import {AdventureText} from '../../../presentation/AdventureText.ts'
+import type {Result} from '../../../gameplay/defines/Result.ts'
+import type {RewardResp} from '../../../gameplay/contracts/RewardContracts.ts'
 import {computed, defineAsyncComponent, ref, shallowRef, watch} from 'vue'
-import type {AdventureReq, AdventureResp} from '../../../core/contracts/DungeonContracts.ts'
-import type {BattleInfo} from '../../../core/contracts/DungeonContracts.ts'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import {dungeonTables} from '../../../core/template/BattleTables.ts'
+import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 import RewardLabel from '../components/RewardLabel.vue'
 import TipsPanel from '../components/TipsPanel.vue'
 import ItemIcon from '../components/ItemIcon.vue'
-import {content} from '../../mod/ModStorage.ts'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
 
 const props = defineProps<{current: GameOverview}>()
@@ -22,7 +22,7 @@ const emit = defineEmits<{
     formation: [dungeon: DungeonTemplate]
 }>()
 const CombatScreen = defineAsyncComponent(() => import('../combat/CombatScreen.vue'))
-const tables = content.value?.tables ?? dungeonTables
+const tables = TemplateManager.inst().tables
 const settlement = shallowRef<{title: string; reward: RewardResp}>()
 const battleIndex = ref<number>()
 function finishBattle() {
@@ -59,9 +59,9 @@ const finished = computed(() => !tables.TowerTemplate.some(row => row.Level === 
 const selected = computed(() => node.value && tower.value.NodeIds.includes(node.value.Id))
 const best = computed(() => progress.value?.BestDurationMap[id.value!])
 const count = ref(1)
-const result = shallowRef<AdventureResp>()
+const result = shallowRef<{won: boolean; battles: BattleInfo[]; message: string}>()
 const replay = shallowRef<BattleInfo>()
-const challenge = shallowRef<ReturnType<typeof getChallenge>>()
+const challenge = shallowRef<ReturnType<DungeonManager['describeChallenge']>>()
 const error = ref('')
 const loading = ref(false)
 const labels: Record<string, string> = {coin: '金币', exp: '经验', material: '材料', equip: '装备', accessory: '饰品'}
@@ -103,42 +103,67 @@ watch(id, () => {
     count.value = 1
 })
 
-async function runAsync(req: AdventureReq) {
+async function runAsync<T extends Result<unknown>>(execute: () => T, show: (action: T) => void) {
     if (loading.value) return
     loading.value = true
     settlement.value = undefined
     error.value = ''
     result.value = undefined
     try {
-        const response = await withSaveAsync(props.current.name, () => {
-            const action = adventure(req, tables, content.value?.tables)
-            return {action, summary: getGameOverview()}
+        const {action, summary} = await withSaveAsync(props.current.name, () => {
+            const action = execute()
+            return {action, summary: PlayerManager.inst().getGameOverview()}
         })
-        if (!response.action.success) {
-            error.value = response.action.message
+        if (!action.success) {
+            error.value = action.message
             return
         }
-        const summary = response.summary!
-        emit('sync', summary)
-        if ('generateRoute' in req) {
-            id.value = tables.TowerNodeTemplate.find(row => row.Id === summary.tower.NodeIds[0])?.DungeonId
-        } else {
-            const data = response.action.data
-            if (!('count' in req) && 'Reward' in data.response) {
-                const title = 'dungeonId' in req ? '副本结算' : data.battles.length ? '塔战斗结算' : '塔节点奖励'
-                settlement.value = {title, reward: data.response.Reward}
-            }
-            result.value = response.action.data
-            if (result.value.battles.length) {
-                battleIndex.value = 0
-                replay.value = result.value.battles[0]
-            }
-        }
+        emit('sync', summary!)
+        show(action)
     } catch (cause) {
         error.value = cause instanceof Error ? cause.message : '无法完成挑战'
     } finally {
         loading.value = false
     }
+}
+
+async function generateAsync() {
+    await runAsync(
+        () => TowerManager.inst().generateLevel(),
+        action => {
+            if (action.success)
+                id.value = tables.TowerNodeTemplate.find(row => row.Id === action.data.NodeIds[0])?.DungeonId
+        }
+    )
+}
+
+async function sweepAsync(dungeonId: number) {
+    await runAsync(
+        () => DungeonManager.inst().sweep({dungeonId, count: count.value}),
+        action => {
+            if (action.success)
+                result.value = {battles: [], won: true, message: AdventureText.sweep(action.data, action.rewards)}
+        }
+    )
+}
+
+async function fightAsync(dungeonId: number, nodeId?: number) {
+    const level = nodeId === undefined ? undefined : tower.value.Level
+    await runAsync(
+        () =>
+            nodeId === undefined ? DungeonManager.inst().run({dungeonId}) : TowerManager.inst().runCurrent({nodeId}),
+        action => {
+            if (!action.success) return
+            const title = nodeId === undefined ? '副本结算' : action.battles.length ? '塔战斗结算' : '塔节点奖励'
+            settlement.value = {title, reward: action.data.Reward}
+            const won = action.data.Series.PlayerWon
+            result.value = {won, battles: action.battles, message: AdventureText.battle(action, won, level)}
+            if (action.battles.length) {
+                battleIndex.value = 0
+                replay.value = action.battles[0]
+            }
+        }
+    )
 }
 
 async function previewAsync() {
@@ -147,10 +172,13 @@ async function previewAsync() {
     loading.value = true
     error.value = ''
     try {
-        challenge.value = await withSaveAsync(props.current.name, () =>
-            getChallenge(node.value ? {nodeId: node.value.Id} : {dungeonId}, tables)
+        const preview = await withSaveAsync(props.current.name, () =>
+            node.value
+                ? TowerManager.inst().getChallenge({nodeId: node.value.Id})
+                : DungeonManager.inst().getChallenge({dungeonId})
         )
-        if (!challenge.value.success) error.value = challenge.value.message
+        if (!preview.success) error.value = preview.message
+        else challenge.value = DungeonManager.inst().describeChallenge(preview.data, tables)
     } catch (cause) {
         error.value = cause instanceof Error ? cause.message : '无法读取敌阵'
     } finally {
@@ -165,7 +193,7 @@ async function previewAsync() {
       <OptionPanel v-model="type" title="副本玩法" :disabled="loading" :options="types.map(id=>({id,name:typeName(id)+' · 玩法 '+id}))"/>
       <div v-if="type === 100" class="routes">
         <b>{{ finished ? '主线已通关' : '主线第 ' + tower.Level + ' 层' }}</b>
-        <button v-if="!finished && !tower.NodeIds.length" class="gold" :disabled="loading" @click="runAsync({ generateRoute:true })">生成当前路线</button>
+        <button v-if="!finished && !tower.NodeIds.length" class="gold" :disabled="loading" @click="generateAsync()">生成当前路线</button>
         <button v-for="(route, i) in tower.NodeIds" :key="route" :disabled="loading" :aria-pressed="node?.Id === route"
           @click="id = tables.TowerNodeTemplate.find(row => row.Id === route)?.DungeonId">路线 {{ i + 1 }}</button>
       </div>
@@ -184,19 +212,19 @@ async function previewAsync() {
         </div>
         <button :disabled="loading" @click="emit('formation', dungeon)">战前布阵</button>
         <div class="routes">
-          <button v-if="node" class="gold" :disabled="loading" @click="runAsync({ nodeId: node.Id })">挑战主线</button>
+          <button v-if="node" class="gold" :disabled="loading" @click="fightAsync(dungeon.Id, node.Id)">挑战主线</button>
           <button v-else :disabled="loading || !!lockReason"
-            @click="runAsync({ dungeonId: dungeon.Id })">挑战副本</button>
+            @click="fightAsync(dungeon.Id)">挑战副本</button>
           <strong v-if="lockReason">{{ lockReason }}</strong>
           <template v-if="best !== undefined && !node">
             <input v-model.number="count" type="number" min="1" aria-label="扫荡次数">
-            <button :disabled="loading || !Number.isInteger(count) || count < 1" @click="runAsync({ dungeonId: dungeon.Id, count })">扫荡 · {{ count * dungeon.StaminaCost }} 体力</button>
+            <button :disabled="loading || !Number.isInteger(count) || count < 1" @click="sweepAsync(dungeon.Id)">扫荡 · {{ count * dungeon.StaminaCost }} 体力</button>
           </template>
         </div>
         <button :disabled="loading || (!!node && !selected)" @click="previewAsync">预览固定敌阵</button>
         <small>首次预览会保存敌阵，不消耗体力。</small>
-        <template v-if="challenge?.success">
-          <div v-for="row in challenge.data" :key="row.index" class="enemy">
+        <template v-if="challenge">
+          <div v-for="row in challenge" :key="row.index" class="enemy">
             <b>第 {{ row.index }} 场 · {{ row.theme }}</b>
             <small>编组 #{{ row.groupId }} · 等级 {{ row.rate }}%</small>
             <div class="monster" v-for="(monster, index) in row.monsters" :key="index">

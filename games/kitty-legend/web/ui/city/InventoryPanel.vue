@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import {InventoryManager} from '../../../core/gameplay/inventory/InventoryManager.ts'
+import {InventoryManager} from '../../../gameplay/inventory/InventoryManager.ts'
 import ItemIcon from '../components/ItemIcon.vue'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
+import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
+import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 defineProps<{current: GameOverview; busy: boolean}>()
 const emit = defineEmits<{change: [req: GameOperation]}>()
 </script>

@@ -1,13 +1,14 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
-import {FormationManager} from '../core/gameplay/formation/FormationManager.ts'
-import {getTeamLoadout} from '../core/gameplay/unit/LoadoutQuery.ts'
+import {PromotionManager} from '../gameplay/promotion/PromotionManager.ts'
+import {DataManager} from '../gameplay/data/DataManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {FormationManager} from '../gameplay/formation/FormationManager.ts'
+import {UnitManager} from '../gameplay/unit/UnitManager.ts'
 import {combatCommand} from '../cli/CombatCommand.ts'
-import {prepareTraining} from '../core/combat/CombatScenario.ts'
-import {runCombat} from '../core/combat/CombatFactory.ts'
+import {prepareTraining} from '../gameplay/combat/CombatScenario.ts'
+import {runCombat} from '../gameplay/combat/CombatFactory.ts'
 import {expect, it} from 'vitest'
-import type {SaveData} from '../core/data/Datas.ts'
+import type {SaveData} from '../gameplay/data/Datas.ts'
 import {rosterCommand} from '../cli/RosterCommand.ts'
 import {equipmentCommand} from '../cli/EquipmentCommand.ts'
 import original from './fixtures/csharp-roster.json'
@@ -105,6 +106,16 @@ it.each(['121 抽与卡池切换', '升星进化觉醒与命座', '消耗开局�
     }
 )
 
+it('直接进阶时后续材料不足不会提前扣除第一种材料', () => {
+    const {run, load} = start()
+    run('inv add 10007 25')
+    load()
+    const save = DataManager.inst().save
+    const before = {...save.ItemMap}
+    expect(PromotionManager.inst().advanceStage({unitId: 1}).success).toBe(false)
+    expect(save.ItemMap).toEqual(before)
+})
+
 it('多材料不足, 重复布阵, 非法合成和抽卡失败保持原快照', () => {
     const {run, slot} = start()
     run('inv add 10007 25')
@@ -142,11 +153,11 @@ it('重复角色按初始星级转换, 六命后拒绝升命座, 移除最后一
     expect(() => run('pro con 1')).toThrow('上限')
     run('u rm 1')
     load()
-    expect(getGameOverview()?.units).toEqual([])
+    expect(PlayerManager.inst().getGameOverview()?.units).toEqual([])
     run('u new 1002 2')
     run('frm set 1 1 0:2,4:3')
     load()
-    expect(getGameOverview()?.units).toHaveLength(2)
+    expect(PlayerManager.inst().getGameOverview()?.units).toHaveLength(2)
 })
 
 it('队伍试战保留空位和各自配装, 不改变库存或随机进度', () => {
@@ -158,7 +169,7 @@ it('队伍试战保留空位和各自配装, 不改变库存或随机进度', ()
     run('frm set 1 1 0:2,3:1')
     const before = structuredClone(slot())
     load()
-    const team = getTeamLoadout({type: 1, teamIndex: 1})!
+    const team = UnitManager.inst().getTeamLoadout({type: 1, teamIndex: 1})!
     const {request, tables} = prepareTraining(team)
     expect(request.Units).toHaveLength(4)
     expect(request.Units[0]).toMatchObject({TemplateId: 1002, Position: '1|0|-4.5', EquipPresetIds: [-4]})
@@ -172,15 +183,33 @@ it('拒绝队内和跨队重复布阵, 并按主城相同口径显示队员战�
     const {load, run} = start()
     run('u new 1002')
     const game = load()
-    const before = getGameOverview()!
+    const before = PlayerManager.inst().getGameOverview()!
     expect(before.units.reduce((sum, unit) => sum + unit.power, 0)).toBe(before.power)
     const change = (teamIndex: number, positions: Record<number, number>) =>
         game.mutate(() => FormationManager.inst().set({type: 1, teamIndex, positions}))
     expect(change(1, {0: 1, 1: 1}).success).toBe(false)
     expect(change(2, {0: 1}).success).toBe(false)
     load()
-    expect(getGameOverview()!.teams).toEqual(before.teams)
+    expect(PlayerManager.inst().getGameOverview()!.teams).toEqual(before.teams)
     expect(change(1, {0: 2, 1: 1}).success).toBe(true)
     load()
-    expect(getGameOverview()!.teams.find(row => row.type === 1 && row.index === 1)?.positions).toEqual({0: 2, 1: 1})
+    expect(
+        PlayerManager.inst()
+            .getGameOverview()!
+            .teams.find(row => row.type === 1 && row.index === 1)?.positions
+    ).toEqual({0: 2, 1: 1})
+})
+
+it('布阵查询返回指定队伍的协议快照, 修改位置不影响存档', () => {
+    const {run, load} = start()
+    run('u new 1002')
+    load()
+    const manager = FormationManager.inst()
+    expect(manager.set({type: 1, teamIndex: 2, positions: {0: 2}}).success).toBe(true)
+    const result = manager.get({type: 1, teamIndex: 2})
+    if (!result.success) throw Error(result.message)
+    expect(result.data.PositionUnitMap).toEqual({0: 2})
+    result.data.PositionUnitMap[0] = 99
+    result.data.Teams[0]!.PositionUnitMap[0] = 99
+    expect(manager.getData(1)!.Teams.map(team => team.UnitIdMap[0])).toEqual([1, 2])
 })

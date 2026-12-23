@@ -1,15 +1,15 @@
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {expect, it} from 'vitest'
-import {runCombat} from '../core/combat/CombatFactory.ts'
-import {defaults} from '../core/combat/CombatScenario.ts'
-import {TargetSelectorType} from '../core/combat/unit/skill/TargetSelectorType.ts'
+import {runCombat} from '../gameplay/combat/CombatFactory.ts'
+import {TargetSelectorType} from '../gameplay/combat/unit/skill/TargetSelectorType.ts'
 import ranged from '../tools/battles/ranged.json'
 
 it('周围友方, 随机敌人, 最远敌人和持有指定增益的友方与原版完整战报一致', () => {
     const file = new URL('./fixtures/csharp-selectors.json.gz', import.meta.url)
     const expected = JSON.parse(gunzipSync(readFileSync(file)).toString())
-    const attack = defaults.ImpactTemplate.find(row => row.Id === 100111)!
+    const attack = getVanillaTables().ImpactTemplate.find(row => row.Id === 100111)!
     const selectors = [
         TargetSelectorType.AlliesAroundSelf,
         TargetSelectorType.RandomEnemy,
@@ -29,9 +29,9 @@ it('周围友方, 随机敌人, 最远敌人和持有指定增益的友方与原
     const result = runCombat(
         {...ranged, MaxDuration: 6},
         {
-            ...defaults,
-            ImpactTemplate: [...defaults.ImpactTemplate, ...effects],
-            SkillTemplate: defaults.SkillTemplate.map(row =>
+            ...getVanillaTables(),
+            ImpactTemplate: [...getVanillaTables().ImpactTemplate, ...effects],
+            SkillTemplate: getVanillaTables().SkillTemplate.map(row =>
                 row.Id === 10011 ? {...row, Impacts: [100112, ...effects.map(effect => effect.Id)]} : row
             )
         }

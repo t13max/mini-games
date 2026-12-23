@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {GameBootstrap} from '../core/GameBootstrap.ts'
+import {GameBootstrap} from '../gameplay/GameBootstrap.ts'
 import {computed, defineAsyncComponent, onMounted, onUnmounted, ref} from 'vue'
 import {framesPerSecond, preferences} from './settings/SettingsState.ts'
 import {content, restoreModsAsync} from './mod/ModStorage.ts'

@@ -4,7 +4,7 @@
 
 ## 语言 & 格式
 
-- TS 和 JS 以用户手工整理的 core/bt/BtNode.ts 和 core/bt/Parallel.ts 为排版样例. 使用 4 空格缩进, 单引号, 无行尾分号. 具名导入花括号内不加空格. 非空方法体展开为多行.
+- TS 和 JS 以用户手工整理的 framework/bt/BtNode.ts 和 framework/bt/Parallel.ts 为排版样例. 使用 4 空格缩进, 单引号, 无行尾分号. 具名导入花括号内不加空格. 非空方法体展开为多行.
 - 类的字段, 构造器, 重载, 方法和接口成员之间保留一个空行. 说明注释紧贴所属成员, 空行放在注释前. 不把多条独立语句挤在一行. 保留逻辑分段的空行.
 - 新增或修改 TS, JS 或 Vue 脚本后, 在本目录执行 `npm run format -- <本次修改的文件或目录>` 和 `npm run format:check -- <相同路径>`. 路径相对游戏目录. 不批量覆盖用户手调的文件. 默认检查范围见 tools/format.mjs.
 - 原版存在枚举的业务编号必须沿用对应成员和原值. 表格, 存档, 战报与 MOD 协议维持原始数值或序列化字符串. 不将模板 ID, 公式系数或百分比基数机械转换为枚举.
@@ -63,7 +63,7 @@
 ### ES 模块
 
 - 小猫猫传奇工作区包名 @mini-games/kitty-legend. 使用 ES 模块, 不创建全局命名空间.
-- 路径和导出与模块职责一致. core, cli, web 和 tools 按运行环境分层.
+- 路径和导出与模块职责一致. framework, gameplay, cli, web 和 tools 按运行环境分层.
 - 迁移时移除旧引擎命名空间, 禁止用全局对象模拟程序集或复制历史别名.
 
 ### 事件命名
@@ -86,7 +86,7 @@
 ### Manager 单例
 
 - 纯逻辑 Manager 继承 ServiceBase, 统一使用 XxxManager.inst() 获取单例. 切档只更换当前存档, 不缓存上一个存档的可变状态.
-- 依赖渲染的服务由 Web 入口装配, 仅在对应场景存活期间持有. 不向 core 注入表现对象.
+- 依赖渲染的服务由 Web 入口装配, 仅在对应场景存活期间持有. 不向 framework 或 gameplay 注入表现对象.
 - 禁止各个 Manager 自行实现单例模式.
 - `initialize` 和 `shutdown` 方法禁止传入参数
 - `initialize` 必须可重复调用, 重复调用不得重复注册事件, Tick 或创建重复状态
@@ -168,7 +168,7 @@
 
 ### 配置表
 
-- 各表的模板类集中定义在 core/template/Templates.ts. 原版和 Mod 共用 TemplateLoader, 业务层使用类型化配置快照或按模板类查询.
+- 各表的模板类集中定义在 gameplay/template/Templates.ts. 原版和 Mod 共用 TemplateManager.ts 的 loadTemplate, 业务层使用类型化配置快照或按模板类查询.
 
 - Sheet 名与 TS 配置结构名相同, 如 UnitTemplate.
 - 首个有效表头行对应外部配置属性名, 跳过首列为空或以 # 开头的说明行. 在加载边界映射为 camelCase. 可选类型行必须与字段类型兼容.
@@ -204,7 +204,7 @@
 ### Mod
 
 - 保留配置, 资源和逻辑扩展, 支持文件夹或 ZIP. 解析依赖, 版本, 加载顺序和注册冲突. 记录存档和战报所用的 Mod 版本.
-- 外部脚本通过受限 SDK 执行, 不直接导入宿主. 代码 Mod 成对初始化和关闭, 注册失败时回滚, 卸载时清理订阅与注册. 共用确定性时钟和随机源.
+- 外部 TS 和 JS 入口按可信代码执行, 与游戏共用运行环境. 代码 Mod 成对初始化和关闭, 注册失败时回滚, 卸载时清理订阅与注册. 共用确定性时钟和随机源.
 
 ---
 
@@ -229,11 +229,11 @@
 - GameBootstrap 负责启动和关闭. SaveManager 负责存档槽位和写入回滚. 玩法通过 DataManager.inst() 读取当前存档, 通过 TemplateManager.inst() 查询生效配置.
 - web 根目录保留入口和 App.vue. 页面和组件放 web/ui/<功能>, 组合式函数命名为 useXxx.ts. 渲染, 存储, Mod 和设置分别放在 web/render, storage, mod 和 settings, 避免反向引用页面组件.
 
-- core 根目录放启动, 生命周期和流程编排. 玩法放 core/gameplay/<领域>, 每个 Manager 独立成同名文件. 无状态计算使用具名函数, 按职责命名文件, 通用工具才使用 Utils 后缀.
-- core 文件使用 PascalCase, 子目录使用小写. Web, CLI 和 tools 的入口与脚本按用途命名. 工具按任务归入子目录, core 不依赖工具, 展示层或示例 Mod.
-- 所有 XxxReq 和 XxxResp 统一定义在 core/contracts, 以业务名加 Contracts 命名. 玩法直接返回所需结果, 仅在输出边界整理协议字段. CLI 命令模块使用 PascalCase 和 Command 后缀, index.js, main.ts, standalone.ts 保留入口名. Manager 使用具名请求, 内部字段用 camelCase. CLI JSON, 战报和存档按外部协议序列化, 在输入输出边界转换. 禁止为同一请求再定义 Input 别名.
-- 对象结构和行为契约使用 interface, 联合类型, 元组, 函数签名和派生类型使用 type. 状态和业务变更归属 Manager. 纯计算使用具名函数, 不再添加只转发参数的包装.
-- 优先直接调用业务方法. 业务失败使用 ErrorCode. CLI 输出枚举名, 不改变协议值. 日志, 文案和命令解析保留原文. 核心事件以事件类订阅, 传递实例派发, 禁止手写事件名字符串. 外部脚本事件名与可读字段统一登记在 core/mod/ScriptHooks.ts.
+- framework 放通用框架, 不引用 gameplay. gameplay 根目录放启动和生命周期编排. 玩法放 gameplay/<领域>, 每个 Manager 独立成同名文件. 领域辅助方法优先归属对应 Manager, 通用工具才使用 Utils 后缀. Web 和 CLI 共享的展示文案放 presentation.
+- framework 和 gameplay 文件使用 PascalCase, 子目录使用小写. Web, CLI 和 tools 的入口与脚本按用途命名. 工具按任务归入子目录, 两层均不依赖工具, 展示层或示例 Mod.
+- 所有 XxxReq 和 XxxResp 统一定义在 gameplay/contracts, 以业务名加 Contracts 命名. 玩法直接返回所需结果, 仅在输出边界整理协议字段. CLI 命令模块使用 PascalCase 和 Command 后缀, index.js, main.ts, standalone.ts 保留入口名. Manager 使用具名请求, 内部字段用 camelCase. CLI JSON, 战报和存档按外部协议序列化, 在输入输出边界转换. 禁止为同一请求再定义 Input 别名.
+- 对象结构和行为契约使用 interface, 联合类型, 元组, 函数签名和派生类型使用 type. 状态和业务变更归属 Manager. 独立的纯计算可使用具名函数, 不再添加只转发参数的包装.
+- 优先直接调用业务方法. 业务失败使用 ErrorCode. CLI 输出枚举名, 不改变协议值. 日志, 文案和命令解析保留原文. 核心事件以事件类订阅, 传递实例派发, 禁止手写事件名字符串. 代码 Mod 直接订阅事件类, shutdown 时解除监听.
 - 在游戏目录使用 npm run lint 检查 TS 和 Vue 脚本. npm run check 串行执行 ESLint, 类型检查和 Vitest.
-- 游戏与战斗事件分别放 core/event/Events.ts 和 core/combat/event/Events.ts. 具体事件用 Try 或 On 开头. 总线只负责派发, 业务方负责构造事件.
-- 可信 Mod 由 web/mod/ModDiscovery.ts 和 cli/ModLoader.ts 从项目目录发现. 通用注册表不导入具体 Mod. 任何扩展都必须保留加载和卸载边界.
+- 游戏与战斗事件分别放 gameplay/event/Events.ts 和 gameplay/combat/event/Events.ts. 具体事件用 Try 或 On 开头, 分别通过 try 和 on 派发. 总线只负责派发, 业务方负责构造事件.
+- 可信 Mod 由 web/mod/ModDiscovery.ts 和 cli/ModLoader.ts 从项目目录发现. 外部 ZIP 和 CLI 目录通过清单 entry 加载可信 TS 或 JS 入口. 通用注册表不导入具体 Mod. 任何扩展都必须保留加载和卸载边界.

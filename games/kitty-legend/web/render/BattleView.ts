@@ -1,12 +1,12 @@
-import {CombatFactionIds} from '../../core/combat/rule/CombatRuleTypes.ts'
-import type {CombatTables} from '../../core/combat/CombatScenario.ts'
+import {CombatFactionIds} from '../../gameplay/combat/rule/CombatRuleTypes.ts'
+import type {CombatTables} from '../../gameplay/combat/CombatScenario.ts'
 import {EffectCatalog} from './EffectCatalog.ts'
 import {VfxView} from './VfxView.ts'
 import {BattleAudio} from './BattleAudio.ts'
 import {RenderClock} from '../settings/SettingsState.ts'
-import {CombatReportEventType} from '../../core/combat/report/CombatReportEventType.ts'
-import {TipsType} from '../../core/combat/tips/TipsType.ts'
-import {UnitState} from '../../core/combat/unit/ai/UnitState.ts'
+import {CombatReportEventType} from '../../gameplay/combat/report/CombatReportEventType.ts'
+import {TipsType} from '../../gameplay/combat/tips/TipsType.ts'
+import {UnitState} from '../../gameplay/combat/unit/ai/UnitState.ts'
 import {BattleEnvironment} from './BattleEnvironment.ts'
 import {
     CylinderGeometry,
@@ -23,9 +23,9 @@ import {
     Vector3,
     WebGLRenderer
 } from 'three'
-import type {ProjectileTracks} from '../../core/combat/ProjectileModule.ts'
+import type {ProjectileTracks} from '../../gameplay/combat/ProjectileModule.ts'
 import {ProjectileView} from './ProjectileView.ts'
-import type {runCombat} from '../../core/combat/CombatFactory.ts'
+import type {runCombat} from '../../gameplay/combat/CombatFactory.ts'
 import {CharacterActor, hasModel, releaseMeshes, type UnitId} from './CharacterActor.ts'
 
 type Result = ReturnType<typeof runCombat>

@@ -1,11 +1,11 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {UnitManager} from '../core/gameplay/unit/UnitManager.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {PromotionManager} from '../core/gameplay/promotion/PromotionManager.ts'
-import {FormationManager} from '../core/gameplay/formation/FormationManager.ts'
-import {DrawManager} from '../core/gameplay/draw/DrawManager.ts'
-import type {FailureCode} from '../core/defines/ErrorCode.ts'
-import type {GameOperation} from '../core/contracts/SaveContracts.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {UnitManager} from '../gameplay/unit/UnitManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {PromotionManager} from '../gameplay/promotion/PromotionManager.ts'
+import {FormationManager} from '../gameplay/formation/FormationManager.ts'
+import {DrawManager} from '../gameplay/draw/DrawManager.ts'
+import type {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
+import type {GameOperation} from '../gameplay/contracts/SaveContracts.ts'
 
 /**
  * 解析角色, 养成, 卡池和阵容的完整命令与简写.
@@ -13,13 +13,13 @@ import type {GameOperation} from '../core/contracts/SaveContracts.ts'
 export function rosterCommand(
     command: string,
 
-    reject: (message: string, errorCode?: FailureCode) => string,
+    reject: (message: string, errorCode?: ErrorCode) => string,
     json = false
 ) {
     const [group, verb, ...args] = command.split(' ')
     if (!group || !verb || !['unit', 'u', 'promote', 'pro', 'formation', 'frm', 'gm', 'draw', 'drw'].includes(group))
         return
-    const current = getGameOverview()
+    const current = PlayerManager.inst().getGameOverview()
     if (!current) return reject('请先创建或加载存档')
     const invalid = () => reject('参数无效, 输入 help 查看用法')
     const numeric = (value: string) => /^\d+$/.test(value)

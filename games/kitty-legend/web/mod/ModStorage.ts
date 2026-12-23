@@ -1,11 +1,11 @@
 import {transactionAsync} from '../storage/IndexedDbStorage.ts'
 import {ref, shallowRef} from 'vue'
-import type {buildContent} from '../../core/template/TemplateManager.ts'
+import type {PreparedMods} from '../../gameplay/mod/ModManager.ts'
 
 /**
- * 当前启用的只读配置快照. 验证与事务均完成后才替换.
+ * 当前启用的扩展组合. 验证与事务均完成后才替换.
  */
-export const content = shallowRef<ReturnType<typeof buildContent>>()
+export const content = shallowRef<PreparedMods>()
 /**
  * 本浏览器中是否有可恢复的扩展包.
  */
@@ -49,9 +49,8 @@ export async function restoreModsAsync() {
     hasInstalled.value = saved.archives.length > 0
     enabled.value = saved.enabled
     if (saved.enabled) {
-        const {prepareModsAsync} = await import('./ModLoader.ts')
-        const prepare = await prepareModsAsync(saved.archives)
-        content.value = prepare(saved.entries)
+        const {prepareArchivesAsync} = await import('./ModLoader.ts')
+        content.value = await prepareArchivesAsync(saved.archives, saved.entries)
     }
 }
 
@@ -68,10 +67,15 @@ export async function changeModsAsync(mode: 'install' | 'enable' | 'disable', fi
     let next
     if (mode !== 'disable') {
         if (!archives.length) throw Error('请选择 ZIP')
-        const {prepareModsAsync} = await import('./ModLoader.ts')
-        next = (await prepareModsAsync(archives))(saved.entries)
+        const {prepareArchivesAsync} = await import('./ModLoader.ts')
+        next = await prepareArchivesAsync(archives, saved.entries)
     }
-    const nextState = {enabled: !!next, entries: next?.entries ?? saved.entries, archives, revision: revision + 1}
+    const nextState = {
+        enabled: !!next,
+        entries: next?.index.snapshot() ?? saved.entries,
+        archives,
+        revision: revision + 1
+    }
     await transactionAsync('mods', (value, put) => {
         if (state(value).revision !== saved.revision) throw Error('其他页面已修改 Mod, 请刷新')
         put(nextState)

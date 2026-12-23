@@ -1,19 +1,18 @@
 <script setup lang="ts">
-import {InventoryManager} from '../../../core/gameplay/inventory/InventoryManager.ts'
-import {EquipmentManager} from '../../../core/gameplay/equipment/EquipmentManager.ts'
-import {UnitManager} from '../../../core/gameplay/unit/UnitManager.ts'
-import {PromotionManager} from '../../../core/gameplay/promotion/PromotionManager.ts'
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import {InventoryManager} from '../../../gameplay/inventory/InventoryManager.ts'
+import {EquipmentManager} from '../../../gameplay/equipment/EquipmentManager.ts'
+import {UnitManager} from '../../../gameplay/unit/UnitManager.ts'
+import {PromotionManager} from '../../../gameplay/promotion/PromotionManager.ts'
 import {computed, ref} from 'vue'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import {vanillaTables} from '../../../core/template/GameTables.ts'
-import {content} from '../../mod/ModStorage.ts'
+import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import type {useSaveSelection} from '../menu/useSaveSelection.ts'
 import GmPanel from './GmPanel.vue'
 import ItemIcon from '../components/ItemIcon.vue'
 
 const props = defineProps<{game: ReturnType<typeof useSaveSelection>; current: GameOverview}>()
 const {busy, applyOperationAsync, gmOutput, executeGmAsync} = props.game
-const tables = content.value?.tables ?? vanillaTables
+const tables = TemplateManager.inst().tables
 const selected = ref(props.current.units[0]?.id)
 const unit = computed(() => props.current.units.find(row => row.id === selected.value))
 const itemId = ref(10003)

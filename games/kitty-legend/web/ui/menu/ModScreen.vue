@@ -42,7 +42,8 @@ onMounted(() => panel.value?.showModal())
       {{ enabled ? '切回原版' : '启用已安装的 Mod' }}
     </button>
     <hr>
-    <p>选择一组 ZIP 数据包，根目录应包含 mod.json，配置表放在 tables 文件夹。支持受限的 logic.js 指令和事件。导入成功后替换当前组合，原版存档单独保留。</p>
+    <p>选择 ZIP 包, 根目录放 mod.json, 配置表放在 tables 目录. 导入后替换当前组合, 原版存档单独保留.</p>
+    <p><strong>只安装可信来源的 Mod.</strong> TS 或 JS 入口会在游戏页面运行, 可读写本站存档并访问网络. 启用后下次启动会自动加载.</p>
     <input type="file" accept=".zip" multiple aria-label="选择 ZIP" :disabled="busy" @change="choose">
     <TipsPanel :message="error"/>
     <button :disabled="busy || !files.length" @click="applyAsync('install')">{{ busy ? '处理中…' : '导入并启用' }}</button>

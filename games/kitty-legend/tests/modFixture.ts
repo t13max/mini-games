@@ -13,3 +13,16 @@ export function createTestArchive() {
         'tables/SkillTemplate.json': strToU8(JSON.stringify(skills))
     })
 }
+
+/**
+ * 通过日志验证实际构建产物能加载包内的 TS 入口.
+ */
+export const TEST_MOD_SOURCE = `
+export default function({ModBase}) {
+    const label: string = '入口验证'
+    return class extends ModBase {
+        initialize() { this.log(label + '启动') }
+        shutdown() { this.log(label + '关闭') }
+    }
+}
+`

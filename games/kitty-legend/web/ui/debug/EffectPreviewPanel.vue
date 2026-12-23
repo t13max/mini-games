@@ -1,17 +1,16 @@
 <script setup lang="ts">
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import {computed, onMounted, onUnmounted, ref, watch} from 'vue'
 import {EffectCatalog, effectStyle} from '../../render/EffectCatalog.ts'
 import type {CharacterView, Motion} from '../../render/CharacterView.ts'
 import {VfxView} from '../../render/VfxView.ts'
 import {BattleAudio} from '../../render/BattleAudio.ts'
-import {CombatReportEventType} from '../../../core/combat/report/CombatReportEventType.ts'
-import {defaults} from '../../../core/combat/CombatScenario.ts'
-import {content} from '../../mod/ModStorage.ts'
+import {CombatReportEventType} from '../../../gameplay/combat/report/CombatReportEventType.ts'
 
 const props = defineProps<{getView: () => CharacterView | undefined; motion: Motion; ready: boolean}>()
 const audio = new BattleAudio()
 const entries = computed(() => {
-    const tables = content.value?.tables ?? defaults
+    const tables = TemplateManager.inst().tables
     const styles = new Map<string, ReturnType<typeof effectStyle>>()
     for (const row of tables.SkillTemplate)
         if (row.CastEffect) styles.set(row.CastEffect, effectStyle(row.CastEffect, row.CastEffectScale))
@@ -42,7 +41,7 @@ function play() {
     const style = selected.value
     if (!style || !props.ready) return
     const view = props.getView()
-    view?.previewEffect(scene => new VfxView(scene, new EffectCatalog(content.value?.tables ?? defaults)), {
+    view?.previewEffect(scene => new VfxView(scene, new EffectCatalog(TemplateManager.inst().tables)), {
         ...style,
         scale: style.scale * scale.value
     })

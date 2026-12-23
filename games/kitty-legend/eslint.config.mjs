@@ -20,11 +20,18 @@ export default [
         languageOptions: {parser: vueParser, parserOptions: {parser: tseslint.parser}}
     },
     {
-        files: ['core/**/*.ts', 'web/**/*.ts', 'web/**/*.vue', 'cli/**/*.ts'],
+        files: [
+            'framework/**/*.ts',
+            'gameplay/**/*.ts',
+            'presentation/**/*.ts',
+            'web/**/*.ts',
+            'web/**/*.vue',
+            'cli/**/*.ts'
+        ],
         rules: {'@typescript-eslint/consistent-type-definitions': ['error', 'interface']}
     },
     {
-        files: ['core/gameplay/**/*.ts', 'cli/**/*.ts', 'web/**/*.ts', 'web/**/*.vue'],
+        files: ['gameplay/**/*.ts', 'cli/**/*.ts', 'web/**/*.ts', 'web/**/*.vue'],
         rules: {
             'no-restricted-syntax': [
                 'error',

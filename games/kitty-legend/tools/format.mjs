@@ -9,7 +9,9 @@ const args = process.argv.slice(2)
 const write = args.includes('--write')
 const paths = args.filter(arg => !arg.startsWith('--'))
 const defaults = [
-    'core',
+    'framework',
+    'gameplay',
+    'presentation',
     'example-mods',
     'cli',
     'web',
@@ -134,7 +136,7 @@ async function formatSource(source, file) {
 
 async function processPath(file) {
     const name = relative(root, file)
-    if (write && !paths.length && file === resolve(root, 'core/bt')) return
+    if (write && !paths.length && file === resolve(root, 'framework/bt')) return
     if (name.startsWith('..') || /(^|[\\/])(node_modules|dist|\.git)([\\/]|$)/.test(name))
         throw Error('路径不属于游戏源码 ' + name)
     if ((await stat(file)).isDirectory()) {

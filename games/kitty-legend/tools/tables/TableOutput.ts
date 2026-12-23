@@ -1,7 +1,7 @@
 import {mkdtemp, readFile, readdir, rename, rm, writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
-import type {Tables} from '../../core/template/TemplateRegistry.ts'
+import type {Tables} from '../../gameplay/template/Templates.ts'
 
 /**
  * 比较解析后的完整数据. 保留未变更表的格式, 仅在所有文件写好后切换目录.

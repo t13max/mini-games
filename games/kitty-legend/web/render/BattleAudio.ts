@@ -1,5 +1,5 @@
 import {settings} from '../settings/SettingsState.ts'
-import {CombatReportEventType} from '../../core/combat/report/CombatReportEventType.ts'
+import {CombatReportEventType} from '../../gameplay/combat/report/CombatReportEventType.ts'
 
 const sources = {
     arrow: new URL('../../assets/audio/combat/poly_shoot_arrow.wav', import.meta.url).href,

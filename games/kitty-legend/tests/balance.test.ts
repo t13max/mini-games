@@ -1,24 +1,22 @@
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
-import {InventoryManager} from '../core/gameplay/inventory/InventoryManager.ts'
-import {DrawManager} from '../core/gameplay/draw/DrawManager.ts'
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {InventoryManager} from '../gameplay/inventory/InventoryManager.ts'
+import {DrawManager} from '../gameplay/draw/DrawManager.ts'
 import {expect, it} from 'vitest'
-import {vanillaTables} from '../core/template/GameTables.ts'
-import {dungeonTables} from '../core/template/BattleTables.ts'
-import {createCombatContext} from '../core/combat/CombatFactory.ts'
-import {defaults} from '../core/combat/CombatScenario.ts'
-import {DamageSource, DamageType, DotType} from '../core/combat/damage/Enums.ts'
-import {CombatReportEventType} from '../core/combat/report/CombatReportEventType.ts'
-import {BuffEffect_4_Dot} from '../core/combat/unit/buff/effect/BuffEffect_4_Dot.ts'
-import {BuffEffect_11_Shield} from '../core/combat/unit/buff/effect/BuffEffect_11_Shield.ts'
+import {createCombatContext} from '../gameplay/combat/CombatFactory.ts'
+import {DamageSource, DamageType, DotType} from '../gameplay/combat/damage/Enums.ts'
+import {CombatReportEventType} from '../gameplay/combat/report/CombatReportEventType.ts'
+import {BuffEffect_4_Dot} from '../gameplay/combat/unit/buff/effect/BuffEffect_4_Dot.ts'
+import {BuffEffect_11_Shield} from '../gameplay/combat/unit/buff/effect/BuffEffect_11_Shield.ts'
 import duel from '../tools/battles/duel.json'
 import dot from './fixtures/csharp-dot.json'
 
 it('原版全部怪物的等级上限和主线第 29 层难度', () => {
-    const stars = new Map(vanillaTables.UnitTemplate.map(row => [row.Id, row.Star]))
-    const caps = new Map(vanillaTables.QualityRuleTemplate.map(row => [row.Quality, row.MaxLevel]))
+    const stars = new Map(getVanillaTables().UnitTemplate.map(row => [row.Id, row.Star]))
+    const caps = new Map(getVanillaTables().QualityRuleTemplate.map(row => [row.Quality, row.MaxLevel]))
     const levels = new Map<number, number>()
-    for (const monster of dungeonTables.MonsterTemplate) {
+    for (const monster of getVanillaTables().MonsterTemplate) {
         const star = stars.get(monster.UnitId)! + monster.Quality
         if (!(monster.Quality >= 0 && star <= 6 && monster.Level <= caps.get(star)!))
             throw Error('怪物等级超出预算 ' + monster.Id)
@@ -28,15 +26,17 @@ it('原版全部怪物的等级上限和主线第 29 层难度', () => {
         for (let i = 0; i < 5; i++) expect(levels.get(start + i)).toBe([306276, 306316].includes(start) ? 54 : 56)
     }
     for (const id of [10157, 10158])
-        expect(dungeonTables.DungeonTemplate.find(row => row.Id === id)).toMatchObject({
+        expect(getVanillaTables().DungeonTemplate.find(row => row.Id === id)).toMatchObject({
             BattleCount: 3,
             EnemyLevelRates: [100, 92, 82]
         })
 })
 
 it('原版首通 20 组种子各抽 181 次, 核对骷髅占比, 重复星辉和角色广度', () => {
-    const stars = new Map(vanillaTables.UnitTemplate.map(row => [row.Id, row.Star]))
-    const amounts = new Map(vanillaTables.QualityRuleTemplate.map(row => [row.Quality, row.DuplicateStarshineCount]))
+    const stars = new Map(getVanillaTables().UnitTemplate.map(row => [row.Id, row.Star]))
+    const amounts = new Map(
+        getVanillaTables().QualityRuleTemplate.map(row => [row.Quality, row.DuplicateStarshineCount])
+    )
     let skeletons = 0,
         starshine = 0
     for (let sample = 0; sample < 20; sample++) {
@@ -91,9 +91,9 @@ for (const [Seed, id, type, damage] of [
         const context = createCombatContext(
             {...duel, Seed, Units: duel.Units.map((unit, i) => ({...unit, TemplateId: 1001 + i}))},
             {
-                ...defaults,
-                BuffTemplate: [...defaults.BuffTemplate, ...dot.BuffTemplate],
-                BuffEffectTemplate: [...defaults.BuffEffectTemplate, ...dot.BuffEffectTemplate]
+                ...getVanillaTables(),
+                BuffTemplate: [...getVanillaTables().BuffTemplate, ...dot.BuffTemplate],
+                BuffEffectTemplate: [...getVanillaTables().BuffEffectTemplate, ...dot.BuffEffectTemplate]
             },
             undefined,
             undefined,

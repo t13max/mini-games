@@ -3,8 +3,8 @@ import SkillIcon from './SkillIcon.vue'
 import UnitPortrait from '../components/UnitPortrait.vue'
 import {preferences} from '../../settings/SettingsState.ts'
 import {onMounted, onUnmounted, ref, watch, computed, defineAsyncComponent} from 'vue'
-import {content} from '../../mod/ModStorage.ts'
-import {createCatalog} from '../../../core/gameplay/unit/UnitCatalogBuilder.ts'
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import {UnitManager} from '../../../gameplay/unit/UnitManager.ts'
 import {actions, ids as modelIds, CharacterView, type Motion} from '../../render/CharacterView.ts'
 
 const props = defineProps<{isStarter: boolean; busy: boolean; isPaused: boolean}>()
@@ -17,8 +17,8 @@ watch([showBattle, () => props.isPaused], ([battle, paused]) => {
     if (view) view.paused = battle || paused
 })
 const catalog = computed(() => {
-    const t = content.value?.tables
-    return createCatalog(t?.UnitTemplate, t?.SkillTemplate, t?.StarterUnitTemplate)
+    const t = TemplateManager.inst().tables
+    return UnitManager.inst().createCatalog(t.UnitTemplate, t.SkillTemplate, t.StarterUnitTemplate)
 })
 const ids = props.isStarter ? catalog.value.starters.map(unit => unit.id) : modelIds
 const roles: Record<string, string> = {

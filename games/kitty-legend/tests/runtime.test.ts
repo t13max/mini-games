@@ -1,17 +1,16 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
-import {GameEventBus} from '../core/event/GameEventBus.ts'
-import {ErrorCode} from '../core/defines/ErrorCode.ts'
-import {ModBase} from '../core/mod/ModBase.ts'
-import {configureMods, registerModEntry} from '../core/mod/ModRegistry.ts'
-import {parseContent} from '../core/mod/ContentMod.ts'
+import {DataManager} from '../gameplay/data/DataManager.ts'
+import {InventoryManager} from '../gameplay/inventory/InventoryManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {GameEventBus} from '../gameplay/event/GameEventBus.ts'
+import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
+import {ModBase} from '../framework/mod/ModBase.ts'
+import {registerModEntry, ModManager} from '../gameplay/mod/ModManager.ts'
+import {parseContent} from '../gameplay/mod/ModLoader.ts'
 import {expect, it} from 'vitest'
-import {TrySelectStarterEvent, OnStarterSelectedEvent} from '../core/event/Events.ts'
-import {EventManager} from '../core/event/EventManager.ts'
-import {TickManager} from '../core/service/TickManager.ts'
-import {ModManager, type Mod} from '../core/mod/ModManager.ts'
-import {createNew, readSlots} from '../core/gameplay/save/SaveCodec.ts'
+import {TrySelectStarterEvent, OnStarterSelectedEvent} from '../gameplay/event/Events.ts'
+import {EventManager} from '../framework/event/EventManager.ts'
+import {TickManager} from '../framework/tick/TickManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
 import vanilla from '../mods/vanilla/mod.json'
 
 it('优先级降序, 同级先进先出, 分发期间注销不影响本次快照', () => {
@@ -28,14 +27,13 @@ it('优先级降序, 同级先进先出, 分发期间注销不影响本次快照
         2
     )
     events.register(TrySelectStarterEvent, () => log.push('second'), 2)
-    expect(events.fireTry(new TrySelectStarterEvent(1001))).toBe(false)
-    events.fireTry(new TrySelectStarterEvent(1001))
+    expect(events.try(new TrySelectStarterEvent(1001))).toBe(false)
+    events.try(new TrySelectStarterEvent(1001))
     expect(log).toEqual(['first', 'second', 'last', 'first', 'second'])
 })
 
 it('深度限制与异常退出后能继续分发', () => {
     class OnTestEvent {
-        readonly phase = 'on'
 
         constructor(readonly value: number) {}
     }
@@ -106,20 +104,48 @@ it('多存档开局, 奖励和 12 支阵容只落盘一次, 重启读档一致',
     const snapshot = host.load()
     expect(PlayerManager.inst().selectStarterUnit({templateId: 1002}).success).toBe(false)
     expect(host.load()).toEqual(snapshot)
-    const slot = readSlots(snapshot)[0]!
+    const slot = SaveManager.inst().readSlots(snapshot)[0]!
     expect(slot.ItemMap).toEqual({10002: 10, 10003: 100})
     expect(slot.NextInstanceId).toBe(2)
     expect(Object.keys(slot.FormationMap)).toHaveLength(12)
     for (const row of Object.values(slot.FormationMap)) expect(row.Teams[0]?.UnitIdMap).toEqual({0: 1})
-    expect(getGameOverview()?.products).toHaveLength(6)
+    expect(PlayerManager.inst().getGameOverview()?.products).toHaveLength(6)
     game.create({name: 'B', seed: 42})
-    expect(getGameOverview()?.selected).toBe(false)
-    const products = getGameOverview()?.products
+    expect(PlayerManager.inst().getGameOverview()?.selected).toBe(false)
+    const products = PlayerManager.inst().getGameOverview()?.products
     const restored = SaveManager.inst().open(host)
-    expect(getGameOverview()?.products).toEqual(products)
-    expect(getGameOverview()?.selected).toBe(true)
+    expect(PlayerManager.inst().getGameOverview()?.products).toEqual(products)
+    expect(PlayerManager.inst().getGameOverview()?.selected).toBe(true)
     expect(restored.load({name: 'B'}).success).toBe(true)
-    expect(getGameOverview()?.items).toEqual([])
+    expect(PlayerManager.inst().getGameOverview()?.items).toEqual([])
+})
+
+it('业务直接修改当前对象, 余额不足不会扣款或写盘', () => {
+    const host = storage()
+    const saves = SaveManager.inst().open(host)
+    saves.create({name: 'Cli', seed: 42})
+    const current = DataManager.inst().save
+    const inventory = InventoryManager.inst()
+    let writes = 0
+    const save = host.save
+    host.save = value => {
+        writes++
+        save(value)
+    }
+    const itemId = 10001
+    const count = inventory.getCount(itemId)
+    const result = saves.mutate(() => {
+        expect(DataManager.inst().save).toBe(current)
+        const response = inventory.consume({itemId, count: count + 1})
+        expect(inventory.getCount(itemId)).toBe(count)
+        return response
+    })
+    expect(result).toMatchObject({errorCode: ErrorCode.ResourceNotEnough})
+    expect(writes).toBe(0)
+    expect(saves.mutate(() => inventory.add({itemId, count: 1})).success).toBe(true)
+    expect(DataManager.inst().save).toBe(current)
+    expect(current.ItemMap[itemId]).toBe(count + 1)
+    expect(writes).toBe(1)
 })
 
 it('监听取消或写盘失败不提交, 不通知, 可重新尝试', () => {
@@ -140,14 +166,14 @@ it('监听取消或写盘失败不提交, 不通知, 可重新尝试', () => {
     expect(select).toThrow('写入失败')
     expect(host.load()).toEqual(before)
     expect(count).toBe(0)
-    expect(getGameOverview()?.selected).toBe(false)
+    expect(PlayerManager.inst().getGameOverview()?.selected).toBe(false)
     host.save = save
     expect(select().success).toBe(true)
     expect(count).toBe(1)
 })
 
 it('拒绝旧版本和损坏档, 不写入任何数据', () => {
-    const slot = createNew('Cli', -1, 0)
+    const slot = SaveManager.inst().createNew('Cli', -1, 0)
     for (const invalid of [
         {...slot, Version: 3},
         {...slot, ItemMap: null},
@@ -160,22 +186,22 @@ it('拒绝旧版本和损坏档, 不写入任何数据', () => {
     }
 })
 
-it('Mod 依赖优先, 初始化幂等, 逆序回滚和卸载', () => {
+it('Mod 依赖优先, 初始化幂等, 逆序回滚和卸载', ({onTestFinished}) => {
     const log: string[] = []
-    function mod(id: string, dependencies: string[] = []): Mod {
-        return {
-            manifest: {...vanilla, id, dependencies},
-            instance: {
-                id,
-                name: id,
-                initialize() {
-                    log.push(id)
-                },
-                shutdown() {
-                    log.push('-' + id)
-                }
-            }
+    let shouldFail = false
+    class TestMod extends ModBase {
+        override initialize() {
+            if (shouldFail && this.id === 'a') throw Error('入口异常')
+            log.push(this.id)
         }
+
+        override shutdown() {
+            log.push('-' + this.id)
+        }
+    }
+    for (const id of ['a', 'b']) onTestFinished(registerModEntry(id, 'TestMod', TestMod))
+    function mod(id: string, dependencies: string[] = []) {
+        return {...vanilla, id, dependencies, entry: 'TestMod'}
     }
     const a = mod('a', ['b'])
     const b = mod('b')
@@ -198,9 +224,7 @@ it('Mod 依赖优先, 初始化幂等, 逆序回滚和卸载', () => {
             .initialize()
     ).toThrow('重复')
     mods.configure([a, b], ['a'])
-    a.instance!.initialize = () => {
-        throw Error('入口异常')
-    }
+    shouldFail = true
     expect(() => mods.initialize()).toThrow('入口异常')
     expect(log.slice(-3)).toEqual(['b', '-a', '-b'])
     expect(mods.getAll().Mods.every(mod => !mod.IsLoaded)).toBe(true)
@@ -225,7 +249,7 @@ it('逻辑 Mod 按 ID 和类型定位同一实例, 取消选择不落盘, 卸载
     game.create({name: 'Cli', seed: 42})
     const before = host.load()
     const {manifest} = parseContent(new Map([['mod.json', JSON.stringify(guard)]]))
-    const mods = configureMods([manifest])
+    const mods = ModManager.inst().configure([manifest])
     mods.initialize()
     expect(mods.getMod(TestMod)).toBeInstanceOf(TestMod)
     expect(mods.getMod(guard.id)).toBe(mods.getMod(TestMod))
@@ -237,12 +261,8 @@ it('逻辑 Mod 按 ID 和类型定位同一实例, 取消选择不落盘, 卸载
 })
 
 it('同名且字段相同的事件按构造函数区分, 取消订阅只影响指定事件', () => {
-    const First = class OnTestEvent {
-        readonly phase = 'on'
-    }
-    const Second = class OnTestEvent {
-        readonly phase = 'on'
-    }
+    const First = class OnTestEvent {}
+    const Second = class OnTestEvent {}
     const events = new EventManager<InstanceType<typeof First | typeof Second>>()
     let count = 0
     const handler = () => count++

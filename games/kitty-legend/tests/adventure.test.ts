@@ -1,14 +1,14 @@
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
-import {FormationManager} from '../core/gameplay/formation/FormationManager.ts'
-import {adventure} from '../core/gameplay/dungeon/AdventureSettlement.ts'
-import {ErrorCode} from '../core/defines/ErrorCode.ts'
-import {DataManager} from '../core/data/DataManager.ts'
-import {CombatSeriesManager} from '../core/combat/CombatSeriesManager.ts'
-import {vanillaTables} from '../core/template/GameTables.ts'
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {FormationManager} from '../gameplay/formation/FormationManager.ts'
+import {DungeonManager} from '../gameplay/dungeon/DungeonManager.ts'
+import {TowerManager} from '../gameplay/tower/TowerManager.ts'
+import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
+import {DataManager} from '../gameplay/data/DataManager.ts'
+import {CombatSeriesManager} from '../gameplay/combat/CombatSeriesManager.ts'
 import {expect, it} from 'vitest'
-import type {SaveData} from '../core/data/Datas.ts'
-import {dungeonTables} from '../core/template/BattleTables.ts'
+import type {SaveData} from '../gameplay/data/Datas.ts'
 import {dungeonCommand} from '../cli/DungeonCommand.ts'
 import {rosterCommand} from '../cli/RosterCommand.ts'
 import {equipmentCommand} from '../cli/EquipmentCommand.ts'
@@ -79,23 +79,23 @@ it('未解锁, 扫荡未首通, 体力不足均不改档. 战败扣体力, 不�
     expect(() => run('tower run 10005')).toThrow('不在当前路线')
     expect(slot()).toEqual(before)
     load()
-    const result = adventure({nodeId: 10001, seed: 123}, dungeonTables)
-    expect(result).toMatchObject({success: true, data: {won: false}})
+    const result = TowerManager.inst().runCurrent({nodeId: 10001, seed: 123}, getVanillaTables())
+    expect(result).toMatchObject({success: true, data: {Series: {PlayerWon: false}}})
     expect(slot().Tower.Level).toBe(1)
     expect(slot().Tower.NodeIds).toHaveLength(2)
     expect(slot().Daily.Stamina).toBe(120)
-    const tables = structuredClone(dungeonTables)
+    const tables = structuredClone(getVanillaTables())
     tables.DungeonTemplate[0] = {...tables.DungeonTemplate[0]!, RequiredTowerLevel: 0}
     load()
-    const fight = adventure({dungeonId: 10001}, tables)
-    expect(fight).toMatchObject({success: true, data: {won: false}})
+    const fight = DungeonManager.inst().run({dungeonId: 10001}, tables)
+    expect(fight).toMatchObject({success: true, data: {Series: {PlayerWon: false}}})
     expect(slot().ItemMap).toEqual(before.ItemMap)
     expect(slot().Daily.Stamina).toBe(114)
     expect(slot().RandomCount).toBe(15)
     const after = structuredClone(slot())
     tables.DungeonTemplate[0] = {...tables.DungeonTemplate[0]!, StaminaCost: 115}
     load()
-    expect(adventure({dungeonId: 10001}, tables)).toMatchObject({
+    expect(DungeonManager.inst().run({dungeonId: 10001}, tables)).toMatchObject({
         success: false,
         message: '体力不足'
     })
@@ -118,25 +118,25 @@ it('三场连续战斗与原版 CLI 的子种子, 战斗编号, 帧数, 击杀�
         for (let k = 1; k <= 5; k++) {
             const unit = save.UnitMap[k]!
             const id = i * 5 + k
-            const template = vanillaTables.UnitTemplate.find(row => row.Id === unit.TemplateId)!
+            const template = getVanillaTables().UnitTemplate.find(row => row.Id === unit.TemplateId)!
             save.UnitMap[id] = {...structuredClone(unit), Id: id, Level: 60, Stage: 2, Quality: 6 - template.Star}
             positions[k - 1] = id
         }
         teams.push({TeamIndex: i + 1, UnitIdMap: positions})
     }
     load()
-    const result = adventure({dungeonId: 10005, seed: 987}, dungeonTables)
+    const result = DungeonManager.inst().run({dungeonId: 10005, seed: 987}, getVanillaTables())
     if (!result.success) throw Error(result.message)
-    expect(result.data.battles.map(({result: r}) => [r.CombatId, r.Seed, r.TickCount, r.KillCount])).toEqual([
+    expect(result.battles.map(({result: r}) => [r.CombatId, r.Seed, r.TickCount, r.KillCount])).toEqual([
         [124, 1655105663, 680, 5],
         [301, 532832388, 578, 5],
         [437, 1953079473, 1286, 6]
     ])
-    const report = result.data.battles[2]!.result.Report
+    const report = result.battles[2]!.result.Report
     expect(report.Entries).toHaveLength(4178)
     expect(report.PositionFrames).toHaveLength(3616)
     expect(report.Entries[493]).toMatchObject({Tick: 170, SourceUnitId: 440, ImpactId: 100212})
-    expect(result.data.duration).toBe(Math.fround(84.799736))
+    expect(result.data.Series.TotalDuration).toBe(Math.fround(84.799736))
     expect(slot()).toMatchObject({
         NextInstanceId: 756,
         RandomCount: 16,
@@ -147,7 +147,7 @@ it('三场连续战斗与原版 CLI 的子种子, 战斗编号, 帧数, 击杀�
 
 it('跨队限制和连战失败中止, 失败不发首通奖励', () => {
     const {slot, load, run} = start()
-    const tables = structuredClone(dungeonTables)
+    const tables = structuredClone(getVanillaTables())
     tables.DungeonTemplate[0] = {
         ...tables.DungeonTemplate[0]!,
         BattleCount: 2,
@@ -156,7 +156,7 @@ it('跨队限制和连战失败中止, 失败不发首通奖励', () => {
     }
     const fight = () => {
         load()
-        return adventure({dungeonId: 10001, seed: 35}, tables)
+        return DungeonManager.inst().run({dungeonId: 10001, seed: 35}, tables)
     }
     const before = structuredClone(slot())
     expect(fight()).toMatchObject({success: false, message: '第 2 队尚未完成布阵'})
@@ -165,8 +165,8 @@ it('跨队限制和连战失败中止, 失败不发首通奖励', () => {
     run('frm set 1 2 0:2')
     const result = fight()
     if (!result.success) throw Error(result.message)
-    expect(result.data.won).toBe(false)
-    expect(result.data.battles).toHaveLength(1)
+    expect(result.data.Series.PlayerWon).toBe(false)
+    expect(result.battles).toHaveLength(1)
     expect(slot().Daily.Stamina).toBe(114)
     expect(slot().DungeonMap[1]?.ClearedIds).toEqual([])
 })
@@ -177,13 +177,13 @@ it('快速扫荡包含临界值, 只重复普通奖励, 不改最快时间', () 
     run('twr run 10001 123')
     run('twr run 10004 124')
     run('dgn run 10001 125')
-    const tables = structuredClone(dungeonTables)
+    const tables = structuredClone(getVanillaTables())
     const best = slot().DungeonMap[1]!.BestDurationMap[10001]!
     tables.DungeonTemplate[0] = {...tables.DungeonTemplate[0]!, SweepFastDuration: best, SweepFastBonusCount: 2}
     const before = structuredClone(slot())
     const sweep = (count: number) => {
         load()
-        return adventure({dungeonId: 10001, count}, tables)
+        return DungeonManager.inst().sweep({dungeonId: 10001, count}, tables)
     }
     expect(sweep(0).success).toBe(false)
     expect(sweep(20).success).toBe(false)
@@ -202,7 +202,7 @@ it('三支满级满命队伍从第一层连续挑战至第三十层, 最后一�
         run('frm set 100 ' + (i + 2) + ' ' + [0, 1, 2, 3, 4].map(k => k + ':' + (6 + i * 5 + k)).join(','))
     }
     for (const unit of Object.values(slot().UnitMap)) {
-        const template = vanillaTables.UnitTemplate.find(row => row.Id === unit.TemplateId)!
+        const template = getVanillaTables().UnitTemplate.find(row => row.Id === unit.TemplateId)!
         Object.assign(unit, {Level: 60, Quality: 6 - template.Star, Stage: 2, Constellation: 6})
     }
     for (const preset of [10001, 10002, 10003, 10004, 10005, 10006]) {
@@ -216,10 +216,10 @@ it('三支满级满命队伍从第一层连续挑战至第三十层, 最后一�
         expect(ids).toHaveLength(2)
         for (const id of ids) {
             load()
-            const battle = adventure({nodeId: id, seed: 123}, dungeonTables)
+            const battle = TowerManager.inst().runCurrent({nodeId: id, seed: 123}, getVanillaTables())
             if (!battle.success) throw Error(battle.message)
-            if (battle.data.won) {
-                expect(battle.data.battles).toHaveLength(Math.ceil(level / 10))
+            if (battle.data.Series.PlayerWon) {
+                expect(battle.battles).toHaveLength(Math.ceil(level / 10))
                 break
             }
         }
@@ -244,7 +244,7 @@ it('连续战斗拒绝非法队伍数和空敌阵, 不消耗随机序列', () =>
         })
     }
     const series = CombatSeriesManager.inst()
-    expect(series.runData(10001, [], [], 0, dungeonTables)).toMatchObject({
+    expect(series.runData(10001, [], [], 0, getVanillaTables())).toMatchObject({
         success: false,
         errorCode: ErrorCode.InvalidArgument
     })

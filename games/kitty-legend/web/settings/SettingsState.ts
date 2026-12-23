@@ -1,5 +1,5 @@
 import {shallowRef, ref} from 'vue'
-import {SettingsManager} from '../../core/settings/SettingsManager.ts'
+import {SettingsManager} from '../../gameplay/settings/SettingsManager.ts'
 
 const key = 'mini-games:kitty-legend:settings'
 /**

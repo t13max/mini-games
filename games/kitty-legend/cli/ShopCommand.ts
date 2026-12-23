@@ -1,17 +1,17 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {ShopManager} from '../core/gameplay/shop/ShopManager.ts'
-import {RechargeManager} from '../core/gameplay/shop/RechargeManager.ts'
-import {GiftPackManager} from '../core/gameplay/shop/GiftPackManager.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {RewardManager} from '../core/gameplay/reward/RewardManager.ts'
-import {DailyManager} from '../core/gameplay/daily/DailyManager.ts'
-import type {SignInResp} from '../core/contracts/DailyContracts.ts'
-import type {PurchaseGiftPackResp, RechargeResp} from '../core/contracts/PurchaseContracts.ts'
-import type {RewardResp} from '../core/contracts/RewardContracts.ts'
-import type {FailureCode} from '../core/defines/ErrorCode.ts'
-import type {Result} from '../core/defines/Result.ts'
-import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
-import {getPurchaseCatalog} from '../core/gameplay/shop/PurchaseQuery.ts'
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {RechargeManager} from '../gameplay/shop/RechargeManager.ts'
+import {GiftPackManager} from '../gameplay/shop/GiftPackManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {RewardManager} from '../gameplay/reward/RewardManager.ts'
+import {DailyManager} from '../gameplay/daily/DailyManager.ts'
+import type {SignInResp} from '../gameplay/contracts/DailyContracts.ts'
+import type {PurchaseGiftPackResp, RechargeResp} from '../gameplay/contracts/PurchaseContracts.ts'
+import type {RewardResp} from '../gameplay/contracts/RewardContracts.ts'
+import type {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
+import type {Result} from '../gameplay/defines/Result.ts'
+import type {Tables} from '../gameplay/template/Templates.ts'
+import {ShopManager} from '../gameplay/shop/ShopManager.ts'
 
 /**
  * 商店, 签到及奖励命令. 简写沿用原版 CLI.
@@ -19,13 +19,13 @@ import {getPurchaseCatalog} from '../core/gameplay/shop/PurchaseQuery.ts'
 export function shopCommand(
     command: string,
 
-    reject: (message: string, errorCode?: FailureCode) => string,
-    tables: GameTables = vanillaTables,
+    reject: (message: string, errorCode?: ErrorCode) => string,
+    tables: Tables = getVanillaTables(),
     json = false
 ) {
     const [group, verb = 'show', arg, ...extra] = command.split(' ')
     if (/^(catalog|cat) (gift|gft|recharge|rcg)$/.test(command)) {
-        const catalog = getPurchaseCatalog(tables)
+        const catalog = ShopManager.inst().getPurchaseCatalog(tables)
         const rows =
             verb === 'gift' || verb === 'gft'
                 ? catalog.gifts.map(
@@ -53,7 +53,7 @@ export function shopCommand(
         ].includes(group)
     )
         return
-    const current = getGameOverview()
+    const current = PlayerManager.inst().getGameOverview()
     if (!current) return reject('请先创建或加载存档')
     const invalid = () => reject('参数无效, 输入 help 查看用法')
     if (extra.length || (arg !== undefined && !/^\d+$/.test(arg))) return invalid()

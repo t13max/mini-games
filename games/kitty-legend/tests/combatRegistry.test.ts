@@ -1,23 +1,22 @@
-import {ImpactTemplate} from '../core/template/Templates.ts'
-import {BtModule} from '../core/combat/unit/ai/BtModule.ts'
-import {ContentRegistry} from '../core/registry/ContentRegistry.ts'
-import {UnitsModule} from '../core/combat/units/UnitsModule.ts'
-import {MovementModule} from '../core/combat/unit/movement/MovementModule.ts'
-import {OnUnitDeadEvent} from '../core/combat/event/Events.ts'
-import {readFileSync} from 'node:fs'
+import {ImpactTemplate} from '../gameplay/template/Templates.ts'
+import {BtModule} from '../gameplay/combat/unit/ai/BtModule.ts'
+import {ContentIndex, ContentRegistry} from '../framework/registry/ContentRegistry.ts'
+import {UnitsModule} from '../gameplay/combat/units/UnitsModule.ts'
+import {MovementModule} from '../gameplay/combat/unit/movement/MovementModule.ts'
+import {OnUnitDeadEvent} from '../gameplay/combat/event/Events.ts'
 import {expect, it} from 'vitest'
-import {createCombatContext, runCombat} from '../core/combat/CombatFactory.ts'
-import {Impact_1_Attack} from '../core/combat/unit/impact/Impact_1_Attack.ts'
-import {BuffEffect_11_Shield} from '../core/combat/unit/buff/effect/BuffEffect_11_Shield.ts'
-import {ModBase} from '../core/mod/ModBase.ts'
-import {registerModEntry} from '../core/mod/ModRegistry.ts'
-import {parseContent} from '../core/mod/ContentMod.ts'
-import {buildContent, TemplateManager} from '../core/template/TemplateManager.ts'
-import {tableSchema, type Tables} from '../core/template/TemplateRegistry.ts'
-import type {CombatAssembly} from '../core/registry/RegistryAttributes.ts'
+import {createCombatContext, runCombat} from '../gameplay/combat/CombatFactory.ts'
+import {Impact_1_Attack} from '../gameplay/combat/unit/impact/Impact_1_Attack.ts'
+import {BuffEffect_11_Shield} from '../gameplay/combat/unit/buff/effect/BuffEffect_11_Shield.ts'
+import {ModBase} from '../framework/mod/ModBase.ts'
+import {registerModEntry, prepareModsAsync} from '../gameplay/mod/ModManager.ts'
+import {parseContent} from '../gameplay/mod/ModLoader.ts'
+import {GameBootstrap} from '../gameplay/GameBootstrap.ts'
+import {getVanillaTables, TemplateManager} from '../gameplay/template/TemplateManager.ts'
+import type {CombatAssembly} from '../gameplay/registry/RegistryAttributes.ts'
 import ranged from '../tools/battles/ranged.json'
 
-it('代码入口按命名空间注册效果, 后加载覆盖同名键且不会污染原版战斗', ({onTestFinished}) => {
+it('代码入口按命名空间注册效果, 后加载覆盖同名键且不会污染原版战斗', async ({onTestFinished}) => {
     const counters = {attack: 0, shield: 0}
     class TestMod extends ModBase {
         static readonly combat: CombatAssembly = {
@@ -54,7 +53,7 @@ it('代码入口按命名空间注册效果, 后加载覆盖同名键且不会�
     }
     onTestFinished(registerModEntry('kit', 'TestMod', TestMod))
     onTestFinished(registerModEntry('patch', 'OverrideMod', OverrideMod))
-    const base = loadTables()
+    const base = getVanillaTables()
     const attack = base.ImpactTemplate.find(row => row.Id === 100111)!
     const shield = base.BuffEffectTemplate.find(row => row.Id === 1001121)!
     const kit = parseContent(
@@ -68,52 +67,52 @@ it('代码入口按命名空间注册效果, 后加载覆盖同名键且不会�
         new Map([['mod.json', JSON.stringify({id: 'patch', entry: 'OverrideMod', dependencies: ['kit']})]])
     )
     const templates = TemplateManager.inst()
-    const {tables, keys} = buildContent(base, [patch, kit], {})
-    templates.setTables(tables, keys)
+    const content = await prepareModsAsync([patch, kit], {})
+    const game = GameBootstrap.inst()
+    onTestFinished(() => game.shutdown())
+    game.start(content)
+    const tables = templates.tables
     const loaded = templates.get(ImpactTemplate, attack.Id)
     expect(loaded).toBeInstanceOf(ImpactTemplate)
     expect(templates.getByKey(ImpactTemplate, 'kit:strike')).toBe(loaded)
     expect(templates.has(ImpactTemplate, attack.Id)).toBe(true)
     expect(templates.getAll(ImpactTemplate)).toContain(loaded)
     const request = {...ranged, MaxDuration: 5}
+    const first = createCombatContext(request, tables)
+    first.stop()
+    const second = createCombatContext(request, {...tables})
+    try {
+        expect(second.registry).toBe(first.registry)
+    } finally {
+        second.stop()
+    }
     const actual = runCombat(request, {...tables})
     expect(counters.attack).toBeGreaterThan(0)
     expect(counters.shield).toBeGreaterThan(0)
     const before = {...counters}
-    templates.shutdown()
+    game.shutdown()
+    expect(() => createCombatContext(request, tables)).toThrow('已卸载')
     expect(runCombat(request)).toEqual(actual)
     expect(counters).toEqual(before)
 })
 
-function loadTables() {
-    return Object.fromEntries(
-        Object.keys(tableSchema).map(name => [
-            name,
-            JSON.parse(
-                readFileSync(new URL('../mods/vanilla/tables/' + name + '.json', import.meta.url), 'utf8').replace(
-                    /^\uFEFF/,
-                    ''
-                )
-            )
-        ])
-    ) as Tables
-}
-
 it('恢复历史编号时区分当前生效的内容和暂时卸载的内容', () => {
-    const registry = new ContentRegistry(loadTables(), {})
-    registry.initialize()
+    const service = ContentRegistry.inst()
+    service.initialize()
+    const registry = service.index
     registry.registerBuiltin('itemtemplate:game:gold', 1)
     const id = registry.getOrCreate('itemtemplate:kit:medal')
     expect(registry.find('ITEMTEMPLATE:KIT:MEDAL')).toBe(id)
-    const restored = new ContentRegistry(loadTables(), registry.snapshot())
-    restored.initialize()
-    expect(restored.getActiveMappings().size).toBe(0)
+    const restored = new ContentIndex(getVanillaTables(), registry.snapshot())
+    service.activate(restored)
+    expect(service.find('itemtemplate:kit:medal')).toBeUndefined()
     expect(restored.getOrCreate('itemtemplate:kit:medal')).toBe(id)
     expect(() => restored.applyServerMappings({A: 1, a: 2})).toThrow('冲突')
     expect(restored.find('itemtemplate:kit:medal')).toBe(id)
     restored.applyServerMappings({'itemtemplate:game:gold': 1})
     expect(restored.find('itemtemplate:kit:medal')).toBe(-1)
     restored.shutdown()
+    service.shutdown()
     expect(restored.getAllMappings().size).toBe(0)
 })
 

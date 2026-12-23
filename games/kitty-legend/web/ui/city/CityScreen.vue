@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type {DungeonTemplate} from '../../../core/template/Templates.ts'
+import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
-import {DailyManager} from '../../../core/gameplay/daily/DailyManager.ts'
+import {DailyManager} from '../../../gameplay/daily/DailyManager.ts'
 import {defineAsyncComponent, ref} from 'vue'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
+import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import type {useSaveSelection} from '../menu/useSaveSelection.ts'
 import HeroCard from '../components/HeroCard.vue'
 import RewardLabel from '../components/RewardLabel.vue'

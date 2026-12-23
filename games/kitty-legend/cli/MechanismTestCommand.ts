@@ -1,12 +1,13 @@
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {basename, join} from 'node:path'
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
 import * as PathUtils from './PathUtils.ts'
-import {defaults, type CombatTables} from '../core/combat/CombatScenario.ts'
-import {runCombat, type SetupBuff} from '../core/combat/CombatFactory.ts'
-import {CombatReportEventType} from '../core/combat/report/CombatReportEventType.ts'
-import {write, CombatReportTextDetail, type CombatReport} from '../core/combat/report/CombatReportTextWriter.ts'
-import {DamageSource, DamageType} from '../core/combat/damage/Enums.ts'
-import {AttrKey} from '../core/combat/unit/attr/AttrKey.ts'
+import {type CombatTables} from '../gameplay/combat/CombatScenario.ts'
+import {runCombat, type SetupBuff} from '../gameplay/combat/CombatFactory.ts'
+import {CombatReportEventType} from '../gameplay/combat/report/CombatReportEventType.ts'
+import {write, CombatReportTextDetail, type CombatReport} from '../gameplay/combat/report/CombatReportTextWriter.ts'
+import {DamageSource, DamageType} from '../gameplay/combat/damage/Enums.ts'
+import {AttrKey} from '../gameplay/combat/unit/attr/AttrKey.ts'
 import buffs from '../tools/battles/unity/fixtures/tables/BuffTemplate.json'
 import effects from '../tools/battles/unity/fixtures/tables/BuffEffectTemplate.json'
 import impacts from '../tools/battles/unity/fixtures/tables/ImpactTemplate.json'
@@ -68,7 +69,7 @@ function enumValue(values: Record<string, string | number>, name?: string) {
 export class MechanismTestCommand {
     private readonly tables: CombatTables
 
-    constructor(tables: CombatTables = defaults) {
+    constructor(tables: CombatTables = getVanillaTables()) {
         this.tables = {
             ...tables,
             BuffTemplate: [...tables.BuffTemplate, ...buffs],

@@ -1,19 +1,18 @@
 <script setup lang="ts">
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
-import {EquipmentManager} from '../../../core/gameplay/equipment/EquipmentManager.ts'
+import {EquipmentManager} from '../../../gameplay/equipment/EquipmentManager.ts'
 import OptionPanel from '../components/OptionPanel.vue'
 import {computed, ref, toRef} from 'vue'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
+import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
+import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 import ItemIcon from '../components/ItemIcon.vue'
-import {vanillaTables} from '../../../core/template/GameTables.ts'
-import {content} from '../../mod/ModStorage.ts'
 import TrainingButton from '../components/TrainingButton.vue'
 
 const props = defineProps<{current: GameOverview; busy: boolean; unitId: number}>()
 const emit = defineEmits<{change: [req: GameOperation]}>()
 const unitId = toRef(props, 'unitId')
-const tables = content.value?.tables ?? vanillaTables
+const tables = TemplateManager.inst().tables
 const enhanceCost = (level: number) => tables.EquipEnhanceTemplate.find(row => row.Level === level + 1)!
 const PARTS = ['全部部位', '握', '冠', '带', '甲', '靴', '裤', '饰品']
 const ACCESSORY = 7

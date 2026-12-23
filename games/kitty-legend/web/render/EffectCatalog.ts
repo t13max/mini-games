@@ -1,5 +1,5 @@
-import type {CombatTables} from '../../core/combat/CombatScenario.ts'
-import {BuffEffectType} from '../../core/combat/unit/buff/effect/BuffEffectType.ts'
+import type {CombatTables} from '../../gameplay/combat/CombatScenario.ts'
+import {BuffEffectType} from '../../gameplay/combat/unit/buff/effect/BuffEffectType.ts'
 
 const palettes: [RegExp, number][] = [
     [/Blue|Frost|Laserbeam/, 0x40baff],

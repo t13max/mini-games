@@ -1,12 +1,12 @@
 import {expect, it} from 'vitest'
-import {BtNode} from '../core/bt/BtNode.ts'
-import {BtStatus} from '../core/bt/BtStatus.ts'
-import {CooldownTick} from '../core/bt/CooldownTick.ts'
-import {Inverter} from '../core/bt/Inverter.ts'
-import {Parallel, ParallelPolicy} from '../core/bt/Parallel.ts'
-import {Repeater} from '../core/bt/Repeater.ts'
-import {Sequence} from '../core/bt/Sequence.ts'
-import {Selector} from '../core/bt/Selector.ts'
+import {BtNode} from '../framework/bt/BtNode.ts'
+import {BtStatus} from '../framework/bt/BtStatus.ts'
+import {CooldownTick} from '../framework/bt/CooldownTick.ts'
+import {Inverter} from '../framework/bt/Inverter.ts'
+import {Parallel, ParallelPolicy} from '../framework/bt/Parallel.ts'
+import {Repeater} from '../framework/bt/Repeater.ts'
+import {Sequence} from '../framework/bt/Sequence.ts'
+import {Selector} from '../framework/bt/Selector.ts'
 
 const {Success, Failure, Running} = BtStatus
 const running = BtNode.act(() => Running)

@@ -1,16 +1,14 @@
-import {registerModEntry} from '../core/mod/ModRegistry.ts'
+import {registerModEntry, prepareModsAsync} from '../gameplay/mod/ModManager.ts'
 import {pathToFileURL} from 'node:url'
 
 import {FolderFileProvider} from './FolderFileProvider.ts'
 import {readFileSync, readdirSync, existsSync, mkdirSync, renameSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import * as PathUtils from './PathUtils.ts'
-import {readContent, parseZip, type ContentMod} from '../core/mod/ContentMod.ts'
-import {buildContent} from '../core/template/TemplateManager.ts'
-import {tableSchema} from '../core/template/TemplateRegistry.ts'
-import type {Tables} from '../core/template/TemplateRegistry.ts'
+import type {ModInfo} from '../framework/mod/ModInfo.ts'
+import {readContent, parseZip} from '../gameplay/mod/ModLoader.ts'
 
-// 仅从项目源码中的可信目录发现入口. -m 提供的目录和 ZIP 只供数据与受限脚本解析.
+// 仅从项目源码中的可信目录发现入口. -m 提供的目录和 ZIP 通过清单指定独立的代码入口.
 async function discoverEntriesAsync() {
     for (const root of ['example-mods', 'trusted-mods']) {
         const folder = join(PathUtils.projectRootPath(), root)
@@ -21,7 +19,7 @@ async function discoverEntriesAsync() {
             const path = join(dir, 'mod.json')
             if (!existsSync(path)) continue
             const {id, entry} = json(path)
-            if (!entry) continue
+            if (!entry || /\.[jt]s$/i.test(entry)) continue
             if (typeof entry !== 'string' || !/^\w+Mod$/.test(entry)) throw Error('可信入口名无效 ' + path)
             const source = join(dir, entry + (existsSync(join(dir, entry + '.ts')) ? '.ts' : '.js'))
             const module = await import(pathToFileURL(source).href)
@@ -45,7 +43,7 @@ function readFolder(folder: string) {
  * 按路径排序作为同优先级的稳定顺序, order.json 可显式指定优先项.
  */
 function scanMods(path: string) {
-    const packs: ContentMod[] = []
+    const packs: ModInfo[] = []
     let order: string[] = []
     if (/\.zip$/i.test(path)) packs.push(parseZip(readFileSync(path), path))
     else if (existsSync(join(path, 'mod.json'))) packs.push(readFolder(path))
@@ -71,19 +69,17 @@ function scanMods(path: string) {
 /**
  * Mod 进度与原版分开. 已验证的稳定 ID 索引及各组合存档使用同一文件原子替换.
  */
-export function openMods(path: string) {
+export async function openModsAsync(path: string) {
     const {packs, order} = scanMods(path)
-    const base = Object.fromEntries(
-        Object.keys(tableSchema).map(name => [name, json(join(PathUtils.vanillaModPath(), 'tables', name + '.json'))])
-    ) as Tables
     const dir = PathUtils.gameRootPath()
     const file = join(dir, 'kitty-legend-mods.json')
     const stored = existsSync(file) ? json(file) : {entries: {}, profiles: {}}
     if (!stored?.profiles || typeof stored.profiles !== 'object' || Array.isArray(stored.profiles))
         throw Error('Mod 存档容器无效')
-    const content = buildContent(base, packs, stored.entries, order)
-    const {profile, entries} = content
+    const content = await prepareModsAsync(packs, stored.entries, order)
+    const {profile} = content
     function publish(profiles: Record<string, unknown>) {
+        const entries = content.index.snapshot()
         mkdirSync(dir, {recursive: true})
         writeFileSync(file + '.tmp', JSON.stringify({entries, profiles}, null, 2))
         renameSync(file + '.tmp', file)
@@ -92,7 +88,7 @@ export function openMods(path: string) {
     const active = stored.profiles[profile]
     if (active === null) throw Error('Mod 存档内容无效')
     const publishRegistry = () => {
-        if (JSON.stringify(entries) !== JSON.stringify(stored.entries)) publish(stored.profiles)
+        if (JSON.stringify(content.index.snapshot()) !== JSON.stringify(stored.entries)) publish(stored.profiles)
     }
     return {
         ...content,

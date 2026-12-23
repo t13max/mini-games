@@ -1,6 +1,6 @@
 import '../web/mod/ModDiscovery.ts'
 import {existsSync} from 'node:fs'
-import {createTestArchive} from './modFixture.ts'
+import {createTestArchive, TEST_MOD_SOURCE} from './modFixture.ts'
 import {expect, it} from 'vitest'
 import {spawnSync} from 'node:child_process'
 import {mkdtemp, readFile, writeFile, rm, mkdir, copyFile} from 'node:fs/promises'
@@ -8,7 +8,7 @@ import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {fileURLToPath} from 'node:url'
 import {zipSync, strToU8} from 'fflate'
-import {parseZip} from '../core/mod/ContentMod.ts'
+import {parseZip} from '../gameplay/mod/ModLoader.ts'
 import itemRows from '../example-mods/amber/tables/ItemTemplate.json'
 
 const game = fileURLToPath(new URL('../', import.meta.url))
@@ -36,7 +36,7 @@ function pack(id: string, items: unknown, extra = {}) {
     })
 }
 
-it('仅允许登记的逻辑 Mod, 不执行外部程序集或 JS 入口', () => {
+it('拒绝未知的预编译入口, 不支持的程序集和缺失的 JS 文件', () => {
     expect(() => parseZip(pack('a', [], {entry: 'UnknownMod'}))).toThrow('代码入口')
     expect(() => parseZip(pack('a', [], {assembly: 'a.dll'}))).toThrow('代码入口')
     expect(() => parseZip(pack('a', [], {entry: 'a.js'}))).toThrow('代码入口')
@@ -118,3 +118,18 @@ it('CLI 脚本共享进度, 失败时报告行号并保留执行前的存档', a
         await rm(home, {recursive: true, force: true})
     }
 }, 45000)
+
+it('命令行从外部目录编译并运行 TS 入口, 退出时释放实例', async () => {
+    const home = await mkdtemp(join(tmpdir(), 'kitty-entry-'))
+    try {
+        await writeFile(join(home, 'mod.json'), JSON.stringify({id: 'trial', entry: 'logic.ts'}))
+        await writeFile(join(home, 'logic.ts'), TEST_MOD_SOURCE)
+        const result = run(home, ['-m', home, 'mod', 'list', '--json'])
+        expect(result.status, result.stderr).toBe(0)
+        expect(JSON.parse(result.stdout).Mods[1]).toMatchObject({Id: 'trial', IsLoaded: true})
+        expect(result.stderr).toContain('[trial] 入口验证启动')
+        expect(result.stderr).toContain('[trial] 入口验证关闭')
+    } finally {
+        await rm(home, {recursive: true, force: true})
+    }
+}, 20000)

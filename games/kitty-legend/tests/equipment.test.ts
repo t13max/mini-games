@@ -1,15 +1,14 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
-import {InventoryManager} from '../core/gameplay/inventory/InventoryManager.ts'
-import {EquipmentManager} from '../core/gameplay/equipment/EquipmentManager.ts'
-import {getLoadout} from '../core/gameplay/unit/LoadoutQuery.ts'
-import {ErrorCode} from '../core/defines/ErrorCode.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {InventoryManager} from '../gameplay/inventory/InventoryManager.ts'
+import {EquipmentManager} from '../gameplay/equipment/EquipmentManager.ts'
+import {UnitManager} from '../gameplay/unit/UnitManager.ts'
+import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
 import rolls from './fixtures/csharp-rolls.json'
 import {expect, it} from 'vitest'
-import type {SaveData} from '../core/data/Datas.ts'
-import {prepareTraining} from '../core/combat/CombatScenario.ts'
-import {runCombat} from '../core/combat/CombatFactory.ts'
+import type {SaveData} from '../gameplay/data/Datas.ts'
+import {prepareTraining} from '../gameplay/combat/CombatScenario.ts'
+import {runCombat} from '../gameplay/combat/CombatFactory.ts'
 import {combatCommand} from '../cli/CombatCommand.ts'
 
 function start(seed = 42) {
@@ -88,7 +87,7 @@ it('同槽替换, 饰品排重, 穿戴中不可删除, 卸下后可以删除', (
     expect(manager.mutate(() => EquipmentManager.inst().wearAccessory({unitId: 1, accessoryId: 7})).success).toBe(false)
     expect(manager.mutate(() => EquipmentManager.inst().removeAccessory({accessoryId: 4})).success).toBe(false)
     reload()
-    expect(getLoadout({unitId: 1})?.hero).toMatchObject({
+    expect(UnitManager.inst().getLoadout({unitId: 1})?.hero).toMatchObject({
         EquipPresetIds: [-3],
         AccessoryTemplateIds: [10001, 10002]
     })
@@ -113,10 +112,10 @@ it('穿戴后的网页试战与 CLI 使用相同强化值, 战报和随机种子
     manager.mutate(() => EquipmentManager.inst().enhance({equipId: 2}))
     manager.mutate(() => EquipmentManager.inst().enhance({equipId: 2}))
     const before = structuredClone(slot())
-    const training = prepareTraining(getLoadout({unitId: 1})!)
+    const training = prepareTraining(UnitManager.inst().getLoadout({unitId: 1})!)
     const report = runCombat(training.request, training.tables)
     expect(report).toEqual(JSON.parse(combatCommand(['combat', 'saved', '1', '--json'])))
-    expect(getGameOverview()!.equipment[0]!.attrs[0]).toBe('攻击 +13')
+    expect(PlayerManager.inst().getGameOverview()!.equipment[0]!.attrs[0]).toBe('攻击 +13')
     expect(slot()).toEqual(before)
 })
 
@@ -127,7 +126,7 @@ it('写入失败不消耗随机数和实例编号, 损坏的槽位关系拒绝�
     expect(() => manager.mutate(() => EquipmentManager.inst().create({templateId: 10001, count: 2}))).toThrow(
         '写入失败'
     )
-    expect(getGameOverview()!.equipment).toEqual([])
+    expect(PlayerManager.inst().getGameOverview()!.equipment).toEqual([])
     expect(slot()).toEqual(before)
     slot().UnitMap[1]!.EquipIdMap[1] = 99
     expect(reload).toThrow('槽位')
@@ -169,7 +168,7 @@ it('主动使用体力药剂可超过每日初始体力, 普通消耗不增加�
         ).success
     ).toBe(true)
     reload()
-    expect(getGameOverview()?.stamina).toBe(240)
+    expect(PlayerManager.inst().getGameOverview()?.stamina).toBe(240)
     expect(
         manager.mutate(() =>
             InventoryManager.inst().describeChange(10006, () =>
@@ -180,7 +179,7 @@ it('主动使用体力药剂可超过每日初始体力, 普通消耗不增加�
     expect(slot().ItemMap[10006]).toBeUndefined()
     expect(slot().RandomCount).toBe(12)
     reload()
-    expect(getGameOverview()?.stamina).toBe(240)
+    expect(PlayerManager.inst().getGameOverview()?.stamina).toBe(240)
 })
 
 it('种子 1701 按模板编号各生成一件装备, 全部 84 组词条与原版一致', () => {

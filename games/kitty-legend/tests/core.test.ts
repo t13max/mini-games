@@ -1,7 +1,7 @@
 import {expect, it} from 'vitest'
 import {readdirSync, readFileSync} from 'node:fs'
-import {createCatalog} from '../core/gameplay/unit/UnitCatalogBuilder.ts'
-import {RandomUtils} from '../core/random/RandomUtils.ts'
+import {UnitManager} from '../gameplay/unit/UnitManager.ts'
+import {RandomUtils} from '../framework/random/RandomUtils.ts'
 import starters from '../mods/vanilla/tables/StarterUnitTemplate.json'
 
 it('原版配置表可解析且各表 Id 唯一', () => {
@@ -19,7 +19,7 @@ it('原版配置表可解析且各表 Id 唯一', () => {
 })
 
 it('原版开局候选顺序, 单位和技能对应正确', () => {
-    const catalog = createCatalog()
+    const catalog = UnitManager.inst().createCatalog()
     expect(catalog.units).toHaveLength(48)
     expect(catalog.starters.map(unit => unit.id)).toEqual([
         1001, 1002, 1009, 1010, 1017, 1018, 1025, 1033, 1034, 1035, 1040
@@ -28,10 +28,10 @@ it('原版开局候选顺序, 单位和技能对应正确', () => {
 })
 
 it('拒绝重复配置和失效引用', () => {
-    expect(() => createCatalog(undefined, [], starters)).toThrow('技能 10011')
-    expect(() => createCatalog(undefined, undefined, [...starters, ...starters])).toThrow('重复')
+    expect(() => UnitManager.inst().createCatalog(undefined, [], starters)).toThrow('技能 10011')
+    expect(() => UnitManager.inst().createCatalog(undefined, undefined, [...starters, ...starters])).toThrow('重复')
     expect(() =>
-        createCatalog(
+        UnitManager.inst().createCatalog(
             undefined,
             undefined,
             starters.map(row => ({...row, UnitId: -1}))

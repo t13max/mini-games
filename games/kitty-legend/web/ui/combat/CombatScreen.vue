@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import {ref, onMounted} from 'vue'
 import {useCombatPlayback} from './useCombatPlayback.ts'
-import type {prepareTraining} from '../../../core/combat/CombatScenario.ts'
-import {Constants} from '../../../core/combat/Constants.ts'
-import {CombatFactionIds} from '../../../core/combat/rule/CombatRuleTypes.ts'
+import type {prepareTraining} from '../../../gameplay/combat/CombatScenario.ts'
+import {Constants} from '../../../gameplay/combat/Constants.ts'
+import {CombatFactionIds} from '../../../gameplay/combat/rule/CombatRuleTypes.ts'
 import {framesPerSecond, preferences} from '../../settings/SettingsState.ts'
-import type {BattleInfo} from '../../../core/contracts/DungeonContracts.ts'
+import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 const props = defineProps<{
     battle?: BattleInfo
     stage?: number

@@ -1,15 +1,14 @@
-import {catalogTables} from '../../../core/template/CatalogTables.ts'
-import {CombatReportEventType} from '../../../core/combat/report/CombatReportEventType.ts'
-import {AttrKey} from '../../../core/combat/unit/attr/AttrKey.ts'
-import {SkillType} from '../../../core/combat/unit/skill/SkillType.ts'
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import {CombatReportEventType} from '../../../gameplay/combat/report/CombatReportEventType.ts'
+import {AttrKey} from '../../../gameplay/combat/unit/attr/AttrKey.ts'
+import {SkillType} from '../../../gameplay/combat/unit/skill/SkillType.ts'
 import {type Ref, computed, onUnmounted, ref} from 'vue'
-import type {BattleInfo} from '../../../core/contracts/DungeonContracts.ts'
+import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 import {hasModel} from '../../render/CharacterActor.ts'
-import type {ProjectileTracks} from '../../../core/combat/ProjectileModule.ts'
-import {defaults, describeEquipment, prepareTraining} from '../../../core/combat/CombatScenario.ts'
-import {CombatManager} from '../../../core/combat/CombatManager.ts'
+import type {ProjectileTracks} from '../../../gameplay/combat/ProjectileModule.ts'
+import {describeEquipment, prepareTraining} from '../../../gameplay/combat/CombatScenario.ts'
+import {CombatManager} from '../../../gameplay/combat/CombatManager.ts'
 import {battles} from '../../../tools/battles/index.ts'
-import {content} from '../../mod/ModStorage.ts'
 import {BattleView} from '../../render/BattleView.ts'
 
 /**
@@ -125,13 +124,13 @@ export function useCombatPlayback(
             const tracks: ProjectileTracks = props.battle?.tracks ?? new Map()
             const stacks = props.battle?.stacks ?? new Map<number, {buffId: number; count: number}>()
             const ultimates = new Map(
-                (content.value?.tables.SkillTemplate ?? catalogTables.SkillTemplate)
-                    .filter(s => s.Type === SkillType.Ultimate)
+                TemplateManager.inst()
+                    .tables.SkillTemplate.filter(s => s.Type === SkillType.Ultimate)
                     .map(s => [s.Id, s.Name])
             )
-            const training = props.loadout && prepareTraining(props.loadout, content.value?.tables)
+            const training = props.loadout && prepareTraining(props.loadout, TemplateManager.inst().tables)
             const request = training?.request ?? battles[selected.value]
-            const tables = training?.tables ?? content.value?.tables
+            const tables = training?.tables ?? TemplateManager.inst().tables
             const result =
                 props.battle?.result ?? CombatManager.inst().runScenarioToEnd(request, tables, tracks, stacks)
             equipment.value = props.battle?.equipment ?? describeEquipment(request, tables)
@@ -165,7 +164,7 @@ export function useCombatPlayback(
                 canvas.value!,
                 result,
                 tracks,
-                tables ?? defaults,
+                tables,
                 ultimates,
                 event => {
                     if (event.EventType === CombatReportEventType.SkillCast && ultimates.has(event.SkillId)) {
@@ -236,11 +235,7 @@ export function useCombatPlayback(
                 }
             )
             view.speed = speed.value
-            await view.loadAsync(
-                new Map(
-                    (content.value?.tables.UnitTemplate ?? catalogTables.UnitTemplate).map(row => [row.Id, row.Role])
-                )
-            )
+            await view.loadAsync(new Map(TemplateManager.inst().tables.UnitTemplate.map(row => [row.Id, row.Role])))
             ready.value = true
         } catch (cause) {
             view?.dispose()

@@ -4,8 +4,12 @@ import {fileURLToPath} from 'node:url'
 import ts from 'typescript'
 import {expect, it} from 'vitest'
 
-const core = fileURLToPath(new URL('../core/', import.meta.url))
-const sources = readdirSync(core, {recursive: true, encoding: 'utf8'}).filter(file => file.endsWith('.ts'))
+const core = fileURLToPath(new URL('../', import.meta.url))
+const sources = ['framework', 'gameplay'].flatMap(dir =>
+    readdirSync(join(core, dir), {recursive: true, encoding: 'utf8'})
+        .filter(file => file.endsWith('.ts'))
+        .map(file => join(dir, file))
+)
 
 it('核心逻辑只引用核心模块和运行时数据, 不依赖宿主或工具', () => {
     const invalid: string[] = []
@@ -17,12 +21,15 @@ it('核心逻辑只引用核心模块和运行时数据, 不依赖宿主或工�
             const target = relative(core, resolve(dirname(full), fileName))
                 .split(sep)
                 .join('/')
+            if (target.startsWith('framework/')) continue
             if (
-                target.startsWith('../') &&
-                target !== '../mods/vanilla/mod.json' &&
-                !/^\.\.\/(mods\/vanilla\/tables|assets)\/.+\.json$/.test(target)
+                file.startsWith('gameplay' + sep) &&
+                (target.startsWith('gameplay/') ||
+                    target === 'mods/vanilla/mod.json' ||
+                    /^(mods\/vanilla\/tables|assets)\/.+\.json$/.test(target))
             )
-                invalid.push(file + ' -> ' + target)
+                continue
+            invalid.push(file + ' -> ' + target)
         }
     }
     expect(invalid).toEqual([])
@@ -31,7 +38,7 @@ it('核心逻辑只引用核心模块和运行时数据, 不依赖宿主或工�
 it('请求和响应类型集中定义在 contracts', () => {
     const misplaced: string[] = []
     for (const file of sources) {
-        if (file.startsWith('contracts' + sep)) continue
+        if (file.startsWith(join('gameplay', 'contracts') + sep)) continue
         const code = readFileSync(join(core, file), 'utf8')
         if (!/(Req|Resp)\b/.test(code)) continue
         const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest)
@@ -74,7 +81,7 @@ it('玩法管理器独立成文件, 具体游戏事件使用 Try 或 On 前缀',
 })
 
 it('协议目录只定义类型, CLI 命令模块使用统一的文件名', () => {
-    for (const file of sources.filter(file => file.startsWith('contracts' + sep))) {
+    for (const file of sources.filter(file => file.startsWith(join('gameplay', 'contracts') + sep))) {
         expect(basename(file)).toMatch(/^[A-Z]\w*Contracts\.ts$/)
         const source = ts.createSourceFile(file, readFileSync(join(core, file), 'utf8'), ts.ScriptTarget.Latest)
         for (const node of source.statements) {
@@ -86,14 +93,14 @@ it('协议目录只定义类型, CLI 命令模块使用统一的文件名', () =
             ).toBe(true)
         }
     }
-    for (const file of readdirSync(join(core, '../cli'))) {
+    for (const file of readdirSync(join(core, 'cli'))) {
         if (!file.endsWith('.ts') || file === 'main.ts' || file === 'standalone.ts') continue
         expect(file).toMatch(/^[A-Z]\w+\.ts$/)
     }
 })
 
 it('网页子组件按功能放入 ui, 存储和渲染层不导入页面组件', () => {
-    const web = join(core, '../web')
+    const web = join(core, 'web')
     const entries = readdirSync(web, {recursive: true, encoding: 'utf8'})
     for (const entry of entries) {
         const file = entry.split(sep).join('/')

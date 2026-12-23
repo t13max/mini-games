@@ -1,4 +1,4 @@
-import {ModBase} from '../../core/mod/ModBase.ts'
+import {ModBase} from '../../framework/mod/ModBase.ts'
 
 /**
  * 琥珀骑士的逻辑入口. 技能和道具配置由同目录的 tables 提供.

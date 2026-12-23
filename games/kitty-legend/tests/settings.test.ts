@@ -1,5 +1,5 @@
 import {expect, it} from 'vitest'
-import {SettingsManager} from '../core/settings/SettingsManager.ts'
+import {SettingsManager} from '../gameplay/settings/SettingsManager.ts'
 
 it('设置按原版默认值加载, 限制范围, 写入失败时回退', () => {
     let json = '{"renderScale":2,"masterVolume":-1}'
@@ -17,7 +17,7 @@ it('设置按原版默认值加载, 限制范围, 写入失败时回退', () => 
         targetFrameRate: 60,
         mouseSensitivity: 2,
         masterVolume: 0,
-        autoJump: true
+        showFps: false
     })
     settings.update({renderScale: 0.1})
     expect(JSON.parse(json).renderScale).toBe(0.3)
@@ -30,7 +30,7 @@ it('设置按原版默认值加载, 限制范围, 写入失败时回退', () => 
 })
 
 it('忽略历史设置中的未知字段并保留 Mod 顺序', () => {
-    let json = JSON.stringify({texturePacks: ['old'], modOrder: ['amber'], targetFrameRate: 30})
+    let json = JSON.stringify({autoJump: true, modOrder: ['amber'], targetFrameRate: 30})
     const settings = SettingsManager.inst().setStorage({
         read: () => json,
         write: value => {
@@ -40,7 +40,7 @@ it('忽略历史设置中的未知字段并保留 Mod 顺序', () => {
     settings.initialize()
     settings.update({renderScale: 0.8})
     expect(JSON.parse(json)).toMatchObject({modOrder: ['amber'], targetFrameRate: 30})
-    expect(JSON.parse(json)).not.toHaveProperty('texturePacks')
+    expect(JSON.parse(json)).not.toHaveProperty('autoJump')
 })
 
 it('批量设置统一限制范围, 一项校验失败时不保存其他改动', () => {
@@ -52,8 +52,8 @@ it('批量设置统一限制范围, 一项校验失败时不保存其他改动',
         }
     })
     settings.initialize()
-    settings.update({renderDistance: 42, masterVolume: -1, mouseSensitivity: 20})
-    expect(settings.values).toMatchObject({renderDistance: 18, masterVolume: 0, mouseSensitivity: 10})
+    settings.update({masterVolume: -1, mouseSensitivity: 20})
+    expect(settings.values).toMatchObject({masterVolume: 0, mouseSensitivity: 10})
     const saved = text
     expect(() => settings.update({renderScale: 0.5, targetFrameRate: 30.1})).toThrow('数值无效')
     expect(settings.values.renderScale).toBe(1)

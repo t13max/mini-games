@@ -2,9 +2,9 @@
 
 ## 从入口跟到结算
 
-- **建档与养成**. [网页存档选择](../web/ui/menu/useSaveSelection.ts) 和 [CLI](../cli/main.ts) 都直接调用玩法管理器. 以角色升级为例, 直接由 PromotionManager.inst().levelUp 校验消耗和修改角色. SaveManager.mutate 在副本中执行变更, 写入成功后发布奖励通知. 界面从 GameOverviewQuery 重新获取摘要.
-- **副本与塔**. AdventureSettlement 组织挑战或扫荡, DungeonManager 和 TowerManager 决定关卡规则. AdventureSettlement 返回结算结果. 网页读取已完成的战报回放, 不再次发奖.
-- **战斗帧**. [CombatFactory](../core/combat/CombatFactory.ts) 装配单场战斗, CombatContext 管理准备, 开始, 帧推进和停止. UnitsModule 在帧开始固定行动顺序. [CombatUnit](../core/combat/unit/CombatUnit.ts) 按移动, 增益, 行为树, 生命恢复, 技能及状态机的顺序处理本单位. BtModule 持有每个单位自己的 CombatBtContext.
+- **建档与养成**. [网页存档选择](../web/ui/menu/useSaveSelection.ts) 和 [CLI](../cli/main.ts) 都直接调用玩法管理器. 以角色升级为例, 直接由 PromotionManager.inst().levelUp 校验消耗和修改角色. SaveManager.mutate 直接修改当前存档, 写入失败时恢复数据, 成功后发布奖励通知. 界面从 PlayerManager 重新获取摘要.
+- **副本与塔**. DungeonManager 负责副本挑战和扫荡, TowerManager 负责爬塔. 两者通过 CombatSeriesManager 组织战斗, 通过 RewardManager 发奖. 网页读取已完成的战报回放, 不再次发奖.
+- **战斗帧**. [CombatFactory](../gameplay/combat/CombatFactory.ts) 装配单场战斗, CombatContext 管理准备, 开始, 帧推进和停止. UnitsModule 在帧开始固定行动顺序. [CombatUnit](../gameplay/combat/unit/CombatUnit.ts) 按移动, 增益, 行为树, 生命恢复, 技能及状态机的顺序处理本单位. BtModule 持有每个单位自己的 CombatBtContext.
 - **伤害与复活**. DamageSettlement 处理分摊, 吸收和扣血. UnitsModule 收到 OnUnitDeadEvent 后保留阵亡单位. Impact_9_Respawn 恢复原有模块和生命, CombatReport.registerUnit 按实例编号去重. 战报的首次入场快照与后续复活事件分别记录.
 - **增益**. BuffService 协调跨单位效果, BuffModule 管理一个单位的增益容器. BuffFactory 创建独立实例, BuffBox 按配置挂载条件. 同类效果通过 BuffEffectBase.onAddon 叠加, 状态迁移通过 migrateTo 和 onMigrate 处理.
 - **扩展配置**. TemplateManager 按加载顺序合并表, ContentRegistry 区分历史自动编号与当前可查询的配置. CLI 和 IndexedDB 分别持久化编号. 卸载后保留编号, 重新启用时复用.
@@ -17,29 +17,29 @@
 
 | 原目录 | 原文件 | TS 位置与职责 |
 | --- | --- | --- |
-| Core/Bt | BtAction, BtCondition, BtNode, BtStatus, CooldownTick, IBtContext | core/bt, 两种叶节点和静态工厂在 BtNode.ts |
-| Core/Bt | Inverter, Parallel, Repeater, Selector, Sequence | core/bt, 两种叶节点和静态工厂在 BtNode.ts |
-| Core/Content | ContentRegistry | core/registry/ContentRegistry.ts, 稳定 ID 与命名空间 |
-| Core/Converter | IntListConverter, IntMapConverter, Vector3IntConverter | core/converter, 表工具复用整数列表解析 |
-| Core/Data | DataManager | DataManager 和 SaveManager, 隔离执行与写入 |
-| Core/Event | EventManager, IEvent | core/event/EventManager.ts 与 IEvent.ts, 可取消事件基类 |
-| Core/IO | FolderFileProvider, IFileProvider, ZipFileProvider | core/io 与 cli/FolderFileProvider.ts, 浏览器仅加载 ZIP |
-| Core/Logging | Log | core/logging/Log, Node 日志与标准输出分离 |
-| Core/Mod | IMod, ModInfo, ModManager, ModManifest | 协议见 core/contracts/ModContracts.ts. core/mod/ModManager, core/mod 下的 IMod, ModBase, ScriptMod 和 ScriptCompiler |
+| Core/Bt | BtAction, BtCondition, BtNode, BtStatus, CooldownTick, IBtContext | framework/bt, 两种叶节点和静态工厂在 BtNode.ts |
+| Core/Bt | Inverter, Parallel, Repeater, Selector, Sequence | framework/bt, 两种叶节点和静态工厂在 BtNode.ts |
+| Core/Content | ContentRegistry | framework/registry/ContentRegistry.ts, 稳定 ID 与命名空间 |
+| Core/Converter | IntListConverter, IntMapConverter, Vector3IntConverter | framework/converter, 表工具复用整数列表解析 |
+| Core/Data | DataManager | gameplay/data/DataManager.ts 维护当前存档, gameplay/save/SaveManager.ts 负责槽位与写入 |
+| Core/Event | EventManager, IEvent | framework/event/EventManager.ts 与 IEvent.ts, 可取消事件基类 |
+| Core/IO | FolderFileProvider, IFileProvider, ZipFileProvider | framework/io 与 cli/FolderFileProvider.ts, 浏览器仅加载 ZIP |
+| Core/Logging | Log | framework/logging/Log, Node 日志与标准输出分离 |
+| Core/Mod | IMod, ModInfo, ModManager, ModManifest | 协议见 gameplay/contracts/ModContracts.ts. gameplay/mod/ModManager, framework/mod 下的 IMod, ModBase 与 gameplay/mod 下的 ModLoader, ModApi |
 | Core | MonoSingleton, ServiceBase | ServiceBase.inst() 按具体类型创建单例, GameBootstrap 和 Vue 挂载与卸载钩子接管 MonoSingleton 生命周期 |
-| Core/Random | RandomUtils | core/random/RandomUtils.ts, 每个存档快照共用随机源, 按种子与随机计数恢复 |
-| Core/Template | TemplateBase, TemplateManager | template/TemplateBase, 35 张表各自对应模板类, TemplateLoader 统一加载, TableValidator 校验配置 |
-| Core/Tick | Interfaces, TickManager | core/service/TickManager.ts, 含 ITick 和 ITickRegistry |
-| Core/Utils | MathUtils, Param, PathUtils, UuidUtils | core/gameplay/save/InstanceId 和 cli/PathUtils, 装备, 单位与正式战斗共用存档实例序列 |
-| Defines | Constants, Datas, Events, Templates | core/defines/Constants, data/Datas, event/GameEventBus 和 template/TemplateRegistry |
+| Core/Random | RandomUtils | framework/random/RandomUtils.ts, 每个存档快照共用随机源, 按种子与随机计数恢复 |
+| Core/Template | TemplateBase, TemplateManager | framework/template/TemplateBase, 35 张表各自对应模板类, TemplateManager 统一加载, TableValidator 校验配置 |
+| Core/Tick | Interfaces, TickManager | framework/tick/TickManager.ts, 含 ITick 和 ITickRegistry |
+| Core/Utils | MathUtils, Param, PathUtils, UuidUtils | gameplay/data/DataManager 和 cli/PathUtils, 装备, 单位与正式战斗共用存档实例序列 |
+| Defines | Constants, Datas, Events, Templates | framework/defines/Constants, data/Datas, event/GameEventBus 和 template/Templates |
 | Gameplay/Combat | CombatActionContext, CombatContext, CombatManager, CombatModuleBase, CombatSeriesManager, CombatTriggerContext | CombatContext 管理战斗状态与帧循环. CombatFactory 装配战斗, DamageSettlement 处理伤害, CombatEventBindings 和 CombatTriggerDispatcher 处理事件和条件. 支持存档单位启动, 连战和嵌套触发 |
 | Gameplay/Combat | Constants, Interfaces | Constants, CombatModuleBase 和 unit/UnitModuleBase. 通用帧率见 TickManager |
 | Gameplay/Combat/Damage | DamageModule, DamageResult, Enums | damage/DamageModule, DamageResult, Enums. 闪避, 暴击, 防御, 分摊和护盾已接入 |
 | Gameplay/Combat/Event | CombatEventBus, Events, Interfaces | event/CombatEventBus, Events 和 report/CombatReportModule, 含伤害, 增益, 护盾和免死事件 |
 | Gameplay/Combat/Math | CombatVector3 | math/CombatVector3, 供移动, AI 和弹道使用 |
 | Gameplay/Combat/Projectile | Enums, Interfaces, LinearProjectile, ProjectileBase, ProjectileModule, TrackingProjectile | ProjectileModule 与 projectile/IProjectile, ProjectileBase, LinearProjectile, TrackingProjectile. 直线多次命中见 csharp-modules |
-| Gameplay/Combat/Report | CombatReport, CombatReportModule, CombatReportTextWriter, CombatReportTypes | 战报协议见 core/contracts/CombatReportContracts.ts. report/CombatReport 和 report/CombatReportModule 共同生成战报. report/CombatReportTextWriter 负责命令行和旧战报文本转换 |
-| Gameplay/Combat/Rule | CombatModeFactory, CombatRuleModule, CombatRuleTypes, CombatRules | core/combat/rule, 四种规则组合已接入, 见三份原版模式战报 |
+| Gameplay/Combat/Report | CombatReport, CombatReportModule, CombatReportTextWriter, CombatReportTypes | 战报协议见 gameplay/contracts/CombatReportContracts.ts. report/CombatReport 和 report/CombatReportModule 共同生成战报. report/CombatReportTextWriter 负责命令行和旧战报文本转换 |
+| Gameplay/Combat/Rule | CombatModeFactory, CombatRuleModule, CombatRuleTypes, CombatRules | gameplay/combat/rule, 四种规则组合已接入, 见三份原版模式战报 |
 | Gameplay/Combat/Summon | SummonModule | summon/SummonModule 负责创建, 属性继承和到期移除 |
 | Gameplay/Combat/Tips | Enums | tips/TipsType 与原版编号一致 |
 | Gameplay/Combat/Unit/AI | BtFactory, BtModule, Enums, Interfaces, StateMachineModule | unit/ai 下的 BtFactory, BtModule, CombatBtContext, IUnitState, StateMachineModule 与 UnitStates 中的 7 个状态类 |
@@ -71,27 +71,27 @@
 | Gameplay/Combat/Unit/Skill | SkillModule, TargetSelector | unit/skill 下的 IUnitSkill, SkillBase, ActiveSkill, PassiveSkill, SkillFactory, SkillModule 已接入. TargetSelector 覆盖 23 种规则, 效果执行由 CombatFactory 装配 |
 | Gameplay/Combat/Units | UnitsModule | units/UnitsModule 管理入场, 阵亡, 复活, 永久离场, 帧更新和范围查询 |
 | Gameplay/Combat/Zone | ZoneInfo, ZoneModule | zone/ZoneInfo 与 ZoneModule 已接入, 领域周期效果见 csharp-modules |
-| Gameplay/Contracts | AssetContracts, CombatContracts, DailyContracts, FeatureContracts, GameFlowContracts, PlayerContracts | core/contracts 按玩法拆分请求和响应. CLI 输出保留原字段大小写 |
-| Gameplay/Daily | DailyManager | core/gameplay/daily/DailyManager.ts, 体力操作继承自 StaminaManager.ts |
-| Gameplay/Draw | DrawManager, Enums | core/gameplay/draw/DrawManager.ts, 配合 core/defines/GameplayEnums.ts |
-| Gameplay/Dungeon | DungeonManager | core/gameplay/dungeon/DungeonManager.ts, 挑战生成见 DungeonChallenge.ts, 结算见 AdventureSettlement.ts |
-| Gameplay/Equip | EquipmentManager | core/gameplay/equipment/EquipmentManager.ts, 战斗属性见 core/combat/unit/CombatEquipmentCalculator.ts |
-| Gameplay/Event | GameEventBus | core/event/GameEventBus.ts, 事件定义见 core/event/Events.ts. |
-| Gameplay/Formation | FormationManager | core/gameplay/formation/FormationManager.ts, FormationManager 负责布阵读写, 跨队校验与队员查询 |
-| Gameplay | GameBootstrap, GameLifecycleManager, Result | GameBootstrap 管理启动与关闭, 结果使用 core/defines/Result |
-| Gameplay/Gift | GiftPackManager | core/gameplay/shop/GiftPackManager.ts |
-| Gameplay/Gm | GmManager | core/gameplay/gm/GmManager.ts, GmManager, 22 条内置命令和扩展注册. 文案及部分命令的展示格式面向本地 CLI 和网页 |
-| Gameplay/Item | Enums, InventoryManager | core/gameplay/inventory/InventoryManager.ts |
-| Gameplay/Player | PlayerManager | core/gameplay/player/PlayerManager.ts, PlayerManager, 开局与玩家概览 |
-| Gameplay/Promote | PromotionManager | core/gameplay/promotion/PromotionManager.ts, 消耗计算与角色详情见 PromotionRules.ts |
-| Gameplay/Recharge | RechargeManager | core/gameplay/shop/RechargeManager.ts |
-| Gameplay/Registry | RegistryAttributes, RegistryManager | registry/CombatRegistry 与 RegistryAttributes. 预编译入口显式声明工厂, 按清单命名空间和依赖顺序注册 |
-| Gameplay/Reward | Enums, RewardManager | core/gameplay/reward/RewardManager.ts |
-| Gameplay/Save | SaveManager | core/gameplay/save 下的 SaveManager 负责槽位和事务, SaveCodec 负责建档和解析. 玩家摘要在 gameplay/player/GameOverviewQuery 中构建 |
-| Gameplay/Settings | SettingsManager | core/settings, web/settings/SettingsState 和 SettingsScreen |
-| Gameplay/Shop | ShopManager | core/gameplay/shop/ShopManager.ts |
-| Gameplay/Tower | Enums, TowerManager | core/gameplay/tower/TowerManager.ts, 与副本共用结算逻辑 |
-| Gameplay/Unit | UnitManager | core/gameplay/unit/UnitManager.ts |
+| Gameplay/Contracts | AssetContracts, CombatContracts, DailyContracts, FeatureContracts, GameFlowContracts, PlayerContracts | gameplay/contracts 按玩法拆分请求和响应. CLI 输出保留原字段大小写 |
+| Gameplay/Daily | DailyManager | gameplay/daily/DailyManager.ts, 体力操作继承自 StaminaManager.ts |
+| Gameplay/Draw | DrawManager, Enums | gameplay/draw/DrawManager.ts, 配合 gameplay/defines/Enums.ts |
+| Gameplay/Dungeon | DungeonManager | gameplay/dungeon/DungeonManager.ts, 负责生成挑战和结算 |
+| Gameplay/Equip | EquipmentManager | gameplay/equipment/EquipmentManager.ts, 战斗属性见 gameplay/combat/unit/CombatEquipmentCalculator.ts |
+| Gameplay/Event | GameEventBus | gameplay/event/GameEventBus.ts, 事件定义见 gameplay/event/Events.ts. |
+| Gameplay/Formation | FormationManager | gameplay/formation/FormationManager.ts, FormationManager 负责布阵读写, 跨队校验与队员查询 |
+| Gameplay | GameBootstrap, GameLifecycleManager, Result | GameBootstrap 管理启动与关闭, 结果使用 gameplay/defines/Result |
+| Gameplay/Gift | GiftPackManager | gameplay/shop/GiftPackManager.ts |
+| Gameplay/Gm | GmManager | gameplay/gm/GmManager.ts, GmManager, 22 条内置命令和扩展注册. 文案及部分命令的展示格式面向本地 CLI 和网页 |
+| Gameplay/Item | Enums, InventoryManager | gameplay/inventory/InventoryManager.ts |
+| Gameplay/Player | PlayerManager | gameplay/player/PlayerManager.ts, PlayerManager, 开局与玩家概览 |
+| Gameplay/Promote | PromotionManager | gameplay/promotion/PromotionManager.ts, 负责消耗计算与角色详情 |
+| Gameplay/Recharge | RechargeManager | gameplay/shop/RechargeManager.ts |
+| Gameplay/Registry | RegistryAttributes, RegistryManager | registry/RegistryManager 与 RegistryAttributes. 预编译入口显式声明工厂, 按清单命名空间和依赖顺序注册 |
+| Gameplay/Reward | Enums, RewardManager | gameplay/reward/RewardManager.ts |
+| Gameplay/Save | SaveManager | gameplay/save 下的 SaveManager 负责建档, 解析, 槽位和写入回滚. 玩家摘要在 gameplay/player/PlayerManager 中构建 |
+| Gameplay/Settings | SettingsManager | gameplay/settings, web/settings/SettingsState 和 SettingsScreen |
+| Gameplay/Shop | ShopManager | gameplay/shop/ShopManager.ts |
+| Gameplay/Tower | Enums, TowerManager | gameplay/tower/TowerManager.ts, 与副本共用结算逻辑 |
+| Gameplay/Unit | UnitManager | gameplay/unit/UnitManager.ts |
 | Mono/Combat | AnimationCatalog, CombatDebugMono, CombatDebugView, CombatFloatingTextMono, CombatFloatingTextView, CombatHudMono | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 tools/battles/debug.json |
 | Mono/Combat | CombatHudView, CombatProjectileMono, CombatProjectileView, CombatScene, CombatVfxMono, CombatVfxView | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 tools/battles/debug.json |
 | Mono/Combat | UnitAnimationMono, UnitAnimationView, UnitCombatMono, UnitCombatView, UnitModelMono, UnitModelView | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 tools/battles/debug.json |

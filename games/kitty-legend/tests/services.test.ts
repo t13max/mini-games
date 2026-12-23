@@ -1,21 +1,19 @@
-import {DailyManager} from '../core/gameplay/daily/DailyManager.ts'
-import {StaminaManager} from '../core/gameplay/daily/StaminaManager.ts'
-import {TemplateManager} from '../core/template/TemplateManager.ts'
-import {vanillaTables} from '../core/template/GameTables.ts'
-import {ItemTemplate} from '../core/template/Templates.ts'
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
-import {GmManager} from '../core/gameplay/gm/GmManager.ts'
-import {getProgress} from '../core/gameplay/dungeon/AdventureSettlement.ts'
+import {parseContent, readContent} from '../gameplay/mod/ModLoader.ts'
+import {prepareModsAsync} from '../gameplay/mod/ModManager.ts'
+import {getVanillaTables, TemplateManager} from '../gameplay/template/TemplateManager.ts'
+import {DailyManager} from '../gameplay/daily/DailyManager.ts'
+import {StaminaManager} from '../gameplay/daily/StaminaManager.ts'
+import {ItemTemplate} from '../gameplay/template/Templates.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {GmManager} from '../gameplay/gm/GmManager.ts'
+import {DungeonManager} from '../gameplay/dungeon/DungeonManager.ts'
 import '../web/mod/ModDiscovery.ts'
 import {expect, it, vi} from 'vitest'
-import {GameBootstrap} from '../core/GameBootstrap.ts'
-import {GameEventBus} from '../core/event/GameEventBus.ts'
-import {dungeonTables} from '../core/template/BattleTables.ts'
+import {GameBootstrap} from '../gameplay/GameBootstrap.ts'
+import {GameEventBus} from '../gameplay/event/GameEventBus.ts'
 import {FolderFileProvider} from '../cli/FolderFileProvider.ts'
-import {ZipFileProvider} from '../core/io/ZipFileProvider.ts'
-import {readContent} from '../core/mod/ContentMod.ts'
+import {ZipFileProvider} from '../framework/io/ZipFileProvider.ts'
 import {createTestArchive} from './modFixture.ts'
 import {fileURLToPath} from 'node:url'
 
@@ -74,7 +72,7 @@ it('原版 GM 命令共用存档事务, 跳层不发奖励, 重开后保留独�
     saves.create({name: 'Cli', seed: 42})
     PlayerManager.inst().selectStarterUnit({templateId: 1001})
     expect(GmManager.inst().getCommands()).toHaveLength(22)
-    const items = getGameOverview()!.items
+    const items = PlayerManager.inst().getGameOverview()!.items
     for (const line of [
         'lvl 1 5',
         'stg 1 2',
@@ -87,17 +85,17 @@ it('原版 GM 命令共用存档事务, 跳层不发奖励, 重开后保留独�
         'sed 123',
         'inf 1'
     ]) {
-        expect(GmManager.inst().execute({commandLine: line}, dungeonTables).success, line).toBe(true)
+        expect(GmManager.inst().execute({commandLine: line}, getVanillaTables()).success, line).toBe(true)
     }
-    expect(getGameOverview()!.items).toEqual(items)
+    expect(PlayerManager.inst().getGameOverview()!.items).toEqual(items)
     const before = structuredClone(data)
     expect(GmManager.inst().execute({commandLine: 'sta set -1'}).success).toBe(false)
     expect(data).toEqual(before)
     lifecycle.shutdown()
     expect(GmManager.inst().getCommands()).toEqual([])
     SaveManager.inst().open(host)
-    expect(getGameOverview()).toMatchObject({stamina: 119, seed: 123})
-    expect(getProgress({type: 1})).toMatchObject({
+    expect(PlayerManager.inst().getGameOverview()).toMatchObject({stamina: 119, seed: 123})
+    expect(DungeonManager.inst().getProgress({type: 1})).toMatchObject({
         data: {ClearedIds: [10001], BestDurationMap: {10001: 2.5}}
     })
 })
@@ -111,10 +109,10 @@ it('单例按具体类区分, 先访问父类也不会覆盖子类', () => {
     expect(DailyManager.inst()).toBe(daily)
 })
 
-it('同一配置重复启动保留注册, 切换配置清理旧指令和旧表', () => {
+it('同一配置重复启动保留注册, 切换配置清理旧指令和旧表', async () => {
     const game = GameBootstrap.inst()
     const templates = TemplateManager.inst()
-    const item = vanillaTables.ItemTemplate[0]!
+    const item = getVanillaTables().ItemTemplate[0]!
     const replacement = {...item, Name: '测试物品'}
     try {
         game.start()
@@ -122,9 +120,20 @@ it('同一配置重复启动保留注册, 切换配置清理旧指令和旧表',
         GmManager.inst().register('test.only', () => ({success: true, data: 'ok'}))
         game.start()
         expect(GmManager.inst().execute({commandLine: 'test.only'}).success).toBe(true)
-        game.start({tables: {...vanillaTables, ItemTemplate: [replacement]}})
-        expect(templates.get(ItemTemplate, item.Id)).toBe(replacement)
+        const pack = parseContent(
+            new Map([
+                ['mod.json', JSON.stringify({id: 'shop'})],
+                ['tables/ItemTemplate.json', JSON.stringify([replacement])]
+            ])
+        )
+        const content = await prepareModsAsync([pack], {})
+        game.start(content)
+        expect(templates.get(ItemTemplate, item.Id)).toMatchObject({...replacement, Key: 'shop:coin'})
+        expect(templates.getByKey(ItemTemplate, 'shop:coin')).toBe(templates.get(ItemTemplate, item.Id))
         expect(GmManager.inst().execute({commandLine: 'test.only'}).success).toBe(false)
+        game.start()
+        expect(templates.getByKey(ItemTemplate, 'shop:coin')).toBeUndefined()
+        expect(templates.getByKey(ItemTemplate, 'game:coin')).toBe(item)
     } finally {
         game.shutdown()
     }

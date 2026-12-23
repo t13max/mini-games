@@ -1,6 +1,6 @@
 import {existsSync, lstatSync, readFileSync, readdirSync, realpathSync} from 'node:fs'
 import {join} from 'node:path'
-import {normalizePath, type IFileProvider} from '../core/io/IFileProvider.ts'
+import {normalizePath, type IFileProvider} from '../framework/io/IFileProvider.ts'
 
 /**
  * 基于文件系统目录的文件访问实现.

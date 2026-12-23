@@ -1,20 +1,19 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {ShopManager} from '../core/gameplay/shop/ShopManager.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {RewardManager} from '../core/gameplay/reward/RewardManager.ts'
-import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
-import {DailyManager} from '../core/gameplay/daily/DailyManager.ts'
-import {TemplateManager} from '../core/template/TemplateManager.ts'
-import {GameEventBus} from '../core/event/GameEventBus.ts'
-import {OnRewardReceivedEvent} from '../core/event/Events.ts'
+import {getVanillaTables, TemplateManager} from '../gameplay/template/TemplateManager.ts'
+import {ShopManager} from '../gameplay/shop/ShopManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {RewardManager} from '../gameplay/reward/RewardManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {DailyManager} from '../gameplay/daily/DailyManager.ts'
+import {GameEventBus} from '../gameplay/event/GameEventBus.ts'
+import {OnRewardReceivedEvent} from '../gameplay/event/Events.ts'
 import {expect, it} from 'vitest'
-import type {SaveData} from '../core/data/Datas.ts'
-import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
+import type {SaveData} from '../gameplay/data/Datas.ts'
+import type {Tables} from '../gameplay/template/Templates.ts'
 import {shopCommand} from '../cli/ShopCommand.ts'
 import {equipmentCommand} from '../cli/EquipmentCommand.ts'
 import original from './fixtures/csharp-shop.json'
 
-function start(tables: GameTables = vanillaTables) {
+function start(tables: Tables = getVanillaTables()) {
     let slots: {slots: SaveData[]} | null = null
     const host = {
         now: () => 1,
@@ -105,7 +104,7 @@ it('同商品限购跨刷新累计, 换日重置次数和体力, 失败不改动
 })
 
 it('随机预览只推进抽取序列, 自定义混合奖励按顺序创建实例, 超量发放回滚', () => {
-    const tables = structuredClone(vanillaTables) as GameTables
+    const tables = structuredClone(getVanillaTables()) as Tables
     const reward = {
         Id: 99999,
         Key: '',
@@ -148,10 +147,10 @@ it('奖励事件仅在领取写入成功后触发, 预览和失败不通知', ()
     game.mutate(() => RewardManager.inst().resolveReward({rewardId: 10101, receive: false}))
     game.mutate(() => DailyManager.inst().signIn())
     game.mutate(() => DailyManager.inst().signIn())
-    const before = getGameOverview()
+    const before = PlayerManager.inst().getGameOverview()
     blocked = true
     expect(() => game.mutate(() => ShopManager.inst().buy({index: 1}))).toThrow('写入失败')
-    expect(getGameOverview()).toEqual(before)
+    expect(PlayerManager.inst().getGameOverview()).toEqual(before)
     expect(received).toEqual([70001, 30001])
     blocked = false
     const purchase = game.mutate(() => ShopManager.inst().buy({index: 1}))

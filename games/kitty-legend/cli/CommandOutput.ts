@@ -1,20 +1,21 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {GmManager} from '../core/gameplay/gm/GmManager.ts'
-import {getShop} from '../core/gameplay/shop/ShopManager.ts'
-import {getInventory} from '../core/gameplay/inventory/InventoryManager.ts'
-import {getFormation} from '../core/gameplay/formation/FormationManager.ts'
-import type {AdvanceDayResp, DailyResp} from '../core/contracts/DailyContracts.ts'
-import type {UnitListResp} from '../core/contracts/UnitContracts.ts'
-import type {EquipListResp, AccessoryListResp} from '../core/contracts/EquipmentContracts.ts'
-import type {ItemResp, UseItemResp} from '../core/contracts/InventoryContracts.ts'
-import type {SaveListResp} from '../core/contracts/SaveContracts.ts'
-import type {GetGmCommandsResp} from '../core/contracts/GmContracts.ts'
-import type {DrawProgressResp} from '../core/contracts/DrawContracts.ts'
-import type {TowerResp} from '../core/contracts/TowerContracts.ts'
-import type {DungeonProgressResp} from '../core/contracts/DungeonContracts.ts'
-import type {StarterUnitsResp, PlayerOverviewResp, PlayerProgressResp} from '../core/contracts/PlayerContracts.ts'
-import {vanillaTables, type GameTables} from '../core/template/GameTables.ts'
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {GmManager} from '../gameplay/gm/GmManager.ts'
+import {getShop} from '../gameplay/shop/ShopManager.ts'
+import {getInventory} from '../gameplay/inventory/InventoryManager.ts'
+import {FormationManager} from '../gameplay/formation/FormationManager.ts'
+import type {AdvanceDayResp, DailyResp} from '../gameplay/contracts/DailyContracts.ts'
+import type {UnitListResp} from '../gameplay/contracts/UnitContracts.ts'
+import type {EquipListResp, AccessoryListResp} from '../gameplay/contracts/EquipmentContracts.ts'
+import type {ItemResp, UseItemResp} from '../gameplay/contracts/InventoryContracts.ts'
+import type {SaveListResp} from '../gameplay/contracts/SaveContracts.ts'
+import type {GetGmCommandsResp} from '../gameplay/contracts/GmContracts.ts'
+import type {DrawProgressResp} from '../gameplay/contracts/DrawContracts.ts'
+import type {TowerResp} from '../gameplay/contracts/TowerContracts.ts'
+import type {DungeonProgressResp} from '../gameplay/contracts/DungeonContracts.ts'
+import type {StarterUnitsResp, PlayerOverviewResp, PlayerProgressResp} from '../gameplay/contracts/PlayerContracts.ts'
+import type {Tables} from '../gameplay/template/Templates.ts'
 
 /**
  * 将命令结果映射到原版 CLI 的 JSON 协议. 纯文本和 JSON 共用同一次玩法调用.
@@ -23,7 +24,7 @@ export function commandResponse(
     args: string[],
 
     start: number,
-    tables: GameTables = vanillaTables
+    tables: Tables = getVanillaTables()
 ) {
     const [group, action, key, value] = args
     const id = Number(key)
@@ -66,7 +67,7 @@ export function commandResponse(
             return UnitMap[PlayerProgress.StarterUnitId]
         case 'player': {
             if (action === 'overview') {
-                const current = getGameOverview()!
+                const current = PlayerManager.inst().getGameOverview()!
                 return {
                     Name: current.name,
                     AvatarUnitTemplateId: current.avatarUnitTemplateId,
@@ -98,7 +99,7 @@ export function commandResponse(
         }
         case 'formation': {
             if (action === 'set') return success
-            const formation = getFormation(data.FormationMap[id]!, Number(value ?? 1))
+            const formation = FormationManager.inst().toResp(data.FormationMap[id]!, Number(value ?? 1))
             return action === 'units'
                 ? {Units: Object.values(formation.PositionUnitMap).map(unitId => UnitMap[unitId])}
                 : formation

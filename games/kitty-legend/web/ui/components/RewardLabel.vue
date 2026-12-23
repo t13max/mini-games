@@ -1,14 +1,13 @@
 <script setup lang="ts">
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import {computed} from 'vue'
-import {getRewardLabels} from '../../../core/gameplay/reward/RewardManager.ts'
-import {RewardType} from '../../../core/defines/GameplayEnums.ts'
-import {vanillaTables} from '../../../core/template/GameTables.ts'
-import {content} from '../../mod/ModStorage.ts'
+import {getRewardLabels} from '../../../gameplay/reward/RewardManager.ts'
+import {RewardType} from '../../../gameplay/defines/Enums.ts'
 import ItemIcon from './ItemIcon.vue'
 import UnitPortrait from './UnitPortrait.vue'
 
 const props = defineProps<{id: number}>()
-const labels = computed(() => getRewardLabels(content.value?.tables ?? vanillaTables, props.id))
+const labels = computed(() => getRewardLabels(TemplateManager.inst().tables, props.id))
 </script>
 <template>
   <span v-for="(entry,index) in labels" :key="index" class="reward">

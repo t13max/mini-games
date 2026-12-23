@@ -1,10 +1,11 @@
-import {catalogTables} from '../../core/template/CatalogTables.ts'
-import {createTestArchive} from '../../tests/modFixture.ts'
+import {getVanillaTables} from '../../gameplay/template/TemplateManager.ts'
+import {strToU8, zipSync} from 'fflate'
+import {createTestArchive, TEST_MOD_SOURCE} from '../../tests/modFixture.ts'
 import {chromium} from 'playwright-core'
 import {preview} from 'vite'
 import assert from 'node:assert/strict'
 
-const units = catalogTables.UnitTemplate
+const units = getVanillaTables().UnitTemplate
 const browser = await chromium.launch({
     channel: process.env.CHROME_CHANNEL ?? 'chrome',
     args: ['--enable-unsafe-swiftshader']
@@ -26,6 +27,24 @@ try {
         const idle = () => page.waitForSelector('nav button:first-child:enabled[aria-pressed=true]')
         await action('新的冒险').waitFor()
         assert.equal(await page.locator('canvas').count(), 0)
+        {
+            const archive = zipSync({
+                'mod.json': strToU8(JSON.stringify({id: 'trial', entry: 'logic.ts'})),
+                'logic.ts': strToU8(TEST_MOD_SOURCE)
+            })
+            await action('Mod').click()
+            await page
+                .getByLabel('选择 ZIP')
+                .setInputFiles({name: 'trial.zip', mimeType: 'application/zip', buffer: Buffer.from(archive)})
+            const started = page.waitForEvent('console', message => message.text().includes('[trial] 入口验证启动'))
+            await Promise.all([started, action('导入并启用').click()])
+            await page.getByRole('dialog').waitFor({state: 'hidden'})
+            await action('Mod').click()
+            const stopped = page.waitForEvent('console', message => message.text().includes('[trial] 入口验证关闭'))
+            await Promise.all([stopped, action('切回原版').click()])
+            assert.deepEqual(failures, [])
+            console.log('网页 TS 入口编译, 加载与卸载通过')
+        }
         await action('开发工具').click()
         // 单独验证存档和菜单时, 无需遍历图鉴的所有角色和试战阵容.
         if (process.argv.includes('--ui-only')) {

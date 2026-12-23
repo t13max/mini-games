@@ -1,17 +1,16 @@
 <script setup lang="ts">
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
-import {PromotionManager} from '../../../core/gameplay/promotion/PromotionManager.ts'
+import {PromotionManager} from '../../../gameplay/promotion/PromotionManager.ts'
 import {computed, ref, watch} from 'vue'
-import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import {vanillaTables} from '../../../core/template/GameTables.ts'
-import {content} from '../../mod/ModStorage.ts'
+import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
+import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import HeroCard from '../components/HeroCard.vue'
 import UnitPortrait from '../components/UnitPortrait.vue'
 
 const props = defineProps<{current: GameOverview}>()
 const emit = defineEmits<{roster: [req: GameOperation]}>()
-const tables = content.value?.tables ?? vanillaTables
+const tables = TemplateManager.inst().tables
 const recipeId = ref(tables.ComposeTemplate[0]?.Id)
 const recipe = computed(() => tables.ComposeTemplate.find(row => row.Id === recipeId.value))
 const materials = ref<number[]>([])

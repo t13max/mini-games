@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {SETTING_RULES} from '../../../core/settings/SettingsManager.ts'
+import {SETTING_RULES} from '../../../gameplay/settings/SettingsManager.ts'
 import TipsPanel from '../components/TipsPanel.vue'
 import {onMounted, ref} from 'vue'
 import {preferences, settings} from '../../settings/SettingsState.ts'

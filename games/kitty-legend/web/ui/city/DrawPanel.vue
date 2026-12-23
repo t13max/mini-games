@@ -1,19 +1,18 @@
 <script setup lang="ts">
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import OptionPanel from '../components/OptionPanel.vue'
-import {DrawManager} from '../../../core/gameplay/draw/DrawManager.ts'
+import {DrawManager} from '../../../gameplay/draw/DrawManager.ts'
 import {computed, ref, watch} from 'vue'
-import {ItemUseType, DrawType} from '../../../core/defines/GameplayEnums.ts'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import type {DrawResp} from '../../../core/contracts/DrawContracts.ts'
-import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
-import {vanillaTables} from '../../../core/template/GameTables.ts'
-import {content} from '../../mod/ModStorage.ts'
+import {ItemUseType, DrawType} from '../../../gameplay/defines/Enums.ts'
+import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
+import type {DrawResp} from '../../../gameplay/contracts/DrawContracts.ts'
+import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 import ItemIcon from '../components/ItemIcon.vue'
 import HeroCard from '../components/HeroCard.vue'
 
 const props = defineProps<{current: GameOverview; draw?: DrawResp; busy: boolean}>()
 const emit = defineEmits<{roster: [req: GameOperation]; dismiss: []}>()
-const tables = content.value?.tables ?? vanillaTables
+const tables = TemplateManager.inst().tables
 const poolId = ref(props.current.poolId)
 const pool = computed(() => tables.DrawPoolTemplate.find(row => row.Id === poolId.value)!)
 const progress = computed(() => props.current.pools.find(row => row.id === poolId.value)!)

@@ -1,24 +1,22 @@
 <script setup lang="ts">
-import type {DungeonTemplate} from '../../../core/template/Templates.ts'
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
-import {PromotionManager} from '../../../core/gameplay/promotion/PromotionManager.ts'
 import SkillIcon from '../components/SkillIcon.vue'
-import {createCatalog} from '../../../core/gameplay/unit/UnitCatalogBuilder.ts'
+import {UnitManager} from '../../../gameplay/unit/UnitManager.ts'
 import HeroCard from '../components/HeroCard.vue'
 import ItemIcon from '../components/ItemIcon.vue'
 import DrawPanel from './DrawPanel.vue'
 import ComposePanel from './ComposePanel.vue'
 import FormationPanel from './FormationPanel.vue'
-import type {DrawResp} from '../../../core/contracts/DrawContracts.ts'
+import type {DrawResp} from '../../../gameplay/contracts/DrawContracts.ts'
 import ShopPanel from './ShopPanel.vue'
 
-import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
+import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 
 import {computed, ref, watch} from 'vue'
-import {vanillaTables} from '../../../core/template/GameTables.ts'
-import {levelCosts} from '../../../core/gameplay/promotion/PromotionRules.ts'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import {content} from '../../mod/ModStorage.ts'
+import {PromotionManager} from '../../../gameplay/promotion/PromotionManager.ts'
+import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import EquipmentPanel from './EquipmentPanel.vue'
 
 const props = defineProps<{
@@ -35,12 +33,12 @@ const emit = defineEmits<{
     roster: [req: GameOperation]
     inventory: [req: GameOperation]
 }>()
-const tables = content.value?.tables ?? vanillaTables
+const tables = TemplateManager.inst().tables
 const selected = ref(props.current.units[0]?.id)
 const unit = computed(() => props.current.units.find(row => row.id === selected.value) ?? props.current.units[0])
 const catalog = computed(() => {
-    const t = content.value?.tables
-    return createCatalog(t?.UnitTemplate, t?.SkillTemplate, t?.StarterUnitTemplate)
+    const t = TemplateManager.inst().tables
+    return UnitManager.inst().createCatalog(t.UnitTemplate, t.SkillTemplate, t.StarterUnitTemplate)
 })
 const skills = computed(() => catalog.value.units.find(row => row.id === unit.value?.templateId)?.skills)
 const targetLevel = ref(1)
@@ -59,7 +57,7 @@ const cost = computed(() =>
     Number.isInteger(targetLevel.value) &&
     targetLevel.value > unit.value.level &&
     targetLevel.value <= unit.value.maxLevel
-        ? levelCosts(tables, {Level: unit.value.level}, targetLevel.value)
+        ? PromotionManager.inst().levelCosts(tables, {Level: unit.value.level}, targetLevel.value)
         : undefined
 )
 const isChoosing = ref(false)

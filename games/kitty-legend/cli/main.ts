@@ -1,27 +1,25 @@
-import {getGameOverview} from '../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../core/gameplay/save/SaveManager.ts'
-import {PlayerManager} from '../core/gameplay/player/PlayerManager.ts'
-import {GmManager} from '../core/gameplay/gm/GmManager.ts'
-import {TemplateManager} from '../core/template/TemplateManager.ts'
-import {ModManager} from '../core/mod/ModManager.ts'
-import {templateTypes} from '../core/template/TemplateRegistry.ts'
-import {ErrorCode, type FailureCode} from '../core/defines/ErrorCode.ts'
+import {SaveManager} from '../gameplay/save/SaveManager.ts'
+import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
+import {GmManager} from '../gameplay/gm/GmManager.ts'
+import {TemplateManager} from '../gameplay/template/TemplateManager.ts'
+import {ModManager} from '../gameplay/mod/ModManager.ts'
+import {templateTypes} from '../gameplay/template/Templates.ts'
+import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
 import {commandResponse} from './CommandOutput.ts'
 import {commandHelp, normalizeArgs, catalogCommand} from './CommandRegistry.ts'
 import {MechanismTestCommand} from './MechanismTestCommand.ts'
-import * as Log from '../core/logging/Log.ts'
+import * as Log from '../framework/logging/Log.ts'
 import {readFileSync, writeFileSync} from 'node:fs'
-import {dungeonTables} from '../core/template/BattleTables.ts'
-import {GameBootstrap} from '../core/GameBootstrap.ts'
+import {GameBootstrap} from '../gameplay/GameBootstrap.ts'
 import {dungeonCommand} from './DungeonCommand.ts'
 import {shopCommand} from './ShopCommand.ts'
 import {rosterCommand} from './RosterCommand.ts'
 import {equipmentCommand} from './EquipmentCommand.ts'
 import {combatCommand, parseCombatReport} from './CombatCommand.ts'
-import {createCatalog} from '../core/gameplay/unit/UnitCatalogBuilder.ts'
+import {UnitManager} from '../gameplay/unit/UnitManager.ts'
 
 import vanilla from '../mods/vanilla/mod.json'
-import type {openMods} from './ModLoader.ts'
+import type {openModsAsync} from './ModLoader.ts'
 import {runScript} from './ScriptRunner.ts'
 
 interface Options {
@@ -118,12 +116,12 @@ async function executeCliAsync(options: Options) {
         args.splice(flag, 2)
     }
     const modFlag = args.findIndex(arg => arg === '-m' || arg === '--mods')
-    let content: ReturnType<typeof openMods> | undefined
+    let content: Awaited<ReturnType<typeof openModsAsync>> | undefined
     if (modFlag >= 0) {
         const path = args[modFlag + 1]
         if (!path) throw Error('缺少 Mod 路径')
         args.splice(modFlag, 2)
-        content = (await import('./ModLoader.ts')).openMods(path)
+        content = await (await import('./ModLoader.ts')).openModsAsync(path)
     }
     args = normalizeArgs(args)
     if (args[0] === 'shell') args = []
@@ -160,7 +158,7 @@ async function executeCliAsync(options: Options) {
             return
         }
         if (args[0] === 'combat' && args[1] === 'verify') {
-            const report = new MechanismTestCommand(content?.tables).run(args[2])
+            const report = new MechanismTestCommand(TemplateManager.inst().tables).run(args[2])
             console.log(
                 json
                     ? JSON.stringify(report)
@@ -173,15 +171,15 @@ async function executeCliAsync(options: Options) {
         }
         if (args[0] === 'report' && args[1] === 'parse') {
             if (!args[2] || args.length > 4) throw Error('用法: report parse <文件> [readable|full]')
-            console.log(parseCombatReport(args[2], args[3], content?.tables))
+            console.log(parseCombatReport(args[2], args[3], TemplateManager.inst().tables))
             return
         }
         if (args[0] === 'combat' || args[0] === 'battle') {
             if (json || compact) args.push(compact ? '--compact' : '--json')
-            console.log(combatCommand(args, content?.tables))
+            console.log(combatCommand(args, TemplateManager.inst().tables))
             return
         }
-        if (script && !getGameOverview()) {
+        if (script && !PlayerManager.inst().getGameOverview()) {
             const created = SaveManager.inst().create({name, seed: Date.now() | 0})
             if (!created.success) throw Error(created.message)
         }
@@ -205,15 +203,19 @@ async function runCommandsAsync(
     args: string[],
     ask: Options['ask'],
 
-    content?: ReturnType<typeof openMods>,
+    content?: Awaited<ReturnType<typeof openModsAsync>>,
     json = false,
     compact = false,
     scriptJson = false
 ) {
-    const tables = content?.tables
-    const catalog = createCatalog(tables?.UnitTemplate, tables?.SkillTemplate, tables?.StarterUnitTemplate)
+    const tables = TemplateManager.inst().tables
+    const catalog = UnitManager.inst().createCatalog(
+        tables.UnitTemplate,
+        tables.SkillTemplate,
+        tables.StarterUnitTemplate
+    )
     const mods = content?.mods ?? [vanilla]
-    function reject(message: string, errorCode: FailureCode = ErrorCode.InvalidArgument) {
+    function reject(message: string, errorCode: ErrorCode = ErrorCode.InvalidArgument) {
         if (args.length) throw Object.assign(Error(message), {errorCode: ErrorCode[errorCode]})
         return message
     }
@@ -248,7 +250,7 @@ async function runCommandsAsync(
             const key = (lookup[1] + ':' + lookup[2]).toLowerCase()
             const table =
                 content &&
-                (Object.keys(content.tables) as (keyof typeof content.tables)[]).find(
+                (Object.keys(templateTypes) as (keyof typeof templateTypes)[]).find(
                     name => name.toLowerCase() === lookup[1]!.toLowerCase()
                 )
             const id = table && TemplateManager.inst().getByKey(templateTypes[table], lookup[2]!)?.Id
@@ -308,7 +310,7 @@ async function runCommandsAsync(
         }
         const gm = /^gm (?:execute|exe) (.+)$/.exec(command)
         if (gm || ['gm list', 'gm ls'].includes(command)) {
-            const result = GmManager.inst().execute({commandLine: gm?.[1] ?? 'help'}, tables ?? dungeonTables)
+            const result = GmManager.inst().execute({commandLine: gm?.[1] ?? 'help'}, tables)
             if (!result.success) return reject(result.message, result.errorCode)
             if (json && gm) return JSON.stringify(result.data)
             if (Array.isArray(result.data.Data) && (!gm || /^(help|h)$/.test(gm[1]!))) {
@@ -334,7 +336,7 @@ async function runCommandsAsync(
         if (roster !== undefined) return roster
         const equipment = equipmentCommand(command, reject)
         if (equipment !== undefined) return equipment
-        const current = getGameOverview()
+        const current = PlayerManager.inst().getGameOverview()
         if (['save show', 'sv sh', 'unit', 'inventory list', 'inv ls'].includes(command)) {
             if (!current) return reject('尚未加载存档，请用 save create Cli 或 save load <名称>')
             if (command.startsWith('u'))

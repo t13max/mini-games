@@ -1,11 +1,11 @@
-import {TickManager} from '../core/service/TickManager.ts'
-import {CombatManager} from '../core/combat/CombatManager.ts'
-import {defaults} from '../core/combat/CombatScenario.ts'
+import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
+import {TickManager} from '../framework/tick/TickManager.ts'
+import {CombatManager} from '../gameplay/combat/CombatManager.ts'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {expect, it} from 'vitest'
-import {runCombat} from '../core/combat/CombatFactory.ts'
-import type {ProjectileTracks} from '../core/combat/ProjectileModule.ts'
+import {runCombat} from '../gameplay/combat/CombatFactory.ts'
+import type {ProjectileTracks} from '../gameplay/combat/ProjectileModule.ts'
 import ranged from '../tools/battles/ranged.json'
 import presets from '../mods/vanilla/tables/EquipPresetTemplate.json'
 import accessories from '../mods/vanilla/tables/AccessoryTemplate.json'
@@ -186,7 +186,7 @@ it('直线弹道多次命中和固定领域与原版自定义配置战报一致'
         gunzipSync(readFileSync(new URL('./fixtures/csharp-modules.json.gz', import.meta.url))).toString()
     )
     const zone = {
-        ...defaults.ImpactTemplate.find(row => row.Id === 100111)!,
+        ...getVanillaTables().ImpactTemplate.find(row => row.Id === 100111)!,
         Id: 990001,
         Impact: 12,
         Param1: 100111,
@@ -198,10 +198,17 @@ it('直线弹道多次命中和固定领域与原版自定义配置战报一致'
     const result = runCombat(
         {...ranged, MaxDuration: 6},
         {
-            ...defaults,
-            ImpactTemplate: [...defaults.ImpactTemplate, zone],
-            SkillTemplate: defaults.SkillTemplate.map(row => (row.Id === 10011 ? {...row, Impacts: [zone.Id]} : row)),
-            ProjectileTemplate: defaults.ProjectileTemplate.map(row => ({...row, Type: 1, Count: 2, Radius: 0.65}))
+            ...getVanillaTables(),
+            ImpactTemplate: [...getVanillaTables().ImpactTemplate, zone],
+            SkillTemplate: getVanillaTables().SkillTemplate.map(row =>
+                row.Id === 10011 ? {...row, Impacts: [zone.Id]} : row
+            ),
+            ProjectileTemplate: getVanillaTables().ProjectileTemplate.map(row => ({
+                ...row,
+                Type: 1,
+                Count: 2,
+                Radius: 0.65
+            }))
         }
     )
     expect(singlePrecision(result)).toEqual(singlePrecision(expected))

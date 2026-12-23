@@ -6,8 +6,8 @@ import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {preview} from 'vite'
-import type {RunTowerNodeResp} from '../../core/contracts/TowerContracts.ts'
-import type {SaveData} from '../../core/data/Datas.ts'
+import type {RunTowerNodeResp} from '../../gameplay/contracts/TowerContracts.ts'
+import type {SaveData} from '../../gameplay/data/Datas.ts'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const home = await mkdtemp(join(tmpdir(), 'kitty-parity-'))

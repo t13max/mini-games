@@ -1,8 +1,8 @@
 import type {EffectCatalog} from './EffectCatalog.ts'
-import {CombatReportEventType} from '../../core/combat/report/CombatReportEventType.ts'
+import {CombatReportEventType} from '../../gameplay/combat/report/CombatReportEventType.ts'
 import {Group, IcosahedronGeometry, Mesh, MeshBasicMaterial, type Scene} from 'three'
-import type {ProjectileTracks} from '../../core/combat/ProjectileModule.ts'
-import type {runCombat} from '../../core/combat/CombatFactory.ts'
+import type {ProjectileTracks} from '../../gameplay/combat/ProjectileModule.ts'
+import type {runCombat} from '../../gameplay/combat/CombatFactory.ts'
 
 type Report = ReturnType<typeof runCombat>['Report']
 

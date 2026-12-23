@@ -1,14 +1,13 @@
-import {getGameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
-import {SaveManager} from '../../../core/gameplay/save/SaveManager.ts'
-import {PlayerManager} from '../../../core/gameplay/player/PlayerManager.ts'
-import {GmManager} from '../../../core/gameplay/gm/GmManager.ts'
-import type {Result} from '../../../core/defines/Result.ts'
-import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
+import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import {PlayerManager, type GameOverview} from '../../../gameplay/player/PlayerManager.ts'
+import {SaveManager} from '../../../gameplay/save/SaveManager.ts'
+import {GmManager} from '../../../gameplay/gm/GmManager.ts'
+import type {Result} from '../../../gameplay/defines/Result.ts'
+import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 
-import type {DrawResp} from '../../../core/contracts/DrawContracts.ts'
+import type {DrawResp} from '../../../gameplay/contracts/DrawContracts.ts'
 import {ref, shallowRef} from 'vue'
 import {transactionAsync} from '../../storage/IndexedDbStorage.ts'
-import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
 import {content} from '../../mod/ModStorage.ts'
 
@@ -76,8 +75,7 @@ export function useSaveSelection() {
         busy.value = true
         message.value = notice.value = gmOutput.value = ''
         try {
-            const dungeons =
-                content.value?.tables ?? (await import('../../../core/template/BattleTables.ts')).dungeonTables
+            const dungeons = TemplateManager.inst().tables
             const response = await withSaveAsync(name.value, () => {
                 const result = GmManager.inst().execute({commandLine: command}, dungeons)
                 if (!result.success) throw Error(result.message)
@@ -89,7 +87,7 @@ export function useSaveSelection() {
                     : typeof result.data.Data === 'string'
                       ? result.data.Data
                       : JSON.stringify(result.data.Data, null, 2)
-                return {summary: getGameOverview(), output}
+                return {summary: PlayerManager.inst().getGameOverview(), output}
             })
             current.value = response.summary
             gmOutput.value = response.output
@@ -165,7 +163,7 @@ export function useSaveSelection() {
                     names,
                     draw: result?.success ? result.draw : undefined,
                     notice: showNotice && result?.success && !result.draw ? String(result.data) : '',
-                    summary: getGameOverview(),
+                    summary: PlayerManager.inst().getGameOverview(),
                     failure: result && !result.success ? result.message : ''
                 }
             })
