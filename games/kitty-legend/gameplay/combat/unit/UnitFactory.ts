@@ -1,4 +1,4 @@
-import type {MonsterTemplate} from '../../template/Templates.ts'
+import type {MonsterTemplate, UnitTemplate} from '../../template/Templates.ts'
 import type {BuffEffect_32_Impact} from './buff/effect/BuffEffect_32_Impact.ts'
 import {Constants} from '../Constants.ts'
 import {AttrKey} from './attr/AttrKey.ts'
@@ -128,8 +128,62 @@ export function createUnit(
     const ultimate = ultimateSkill && {skill: ultimateSkill, impacts: ultimateSkill.Impacts.map(effect)}
     const passive = passiveSkill && {skill: passiveSkill, impacts: passiveSkill.Impacts.map(effect)}
     const listeners: BuffEffect_32_Impact[] = []
+    const {base, rates, equipment, attributes} = calculateInitialAttributes(
+        template,
+        row.Level,
+        quality.AttrRate,
+        row.Constellation,
+        row.EquipPresetIds,
+        row.AccessoryTemplateIds,
+        tables
+    )
+    const hp = attributes.get(AttrKey.HpLimit)!
+    return {
+        equipment,
+        base,
+        attributes,
+        rates,
+        triggers,
+        passive,
+        listeners,
+        damaged: new Set<number>(),
+        ultimate,
+        castingUltimate: false,
+        interrupted: false,
+        castPosition: {X: 0, Y: 0, Z: 0},
+        id: index + 2,
+        aiType,
+        faction: row.FactionId,
+        campIndex,
+        targetId: 0,
+        template,
+        skill,
+        projectile,
+        effect,
+        impacts,
+        recovery: 0,
+        pos: position(row.Position || spawn || ''),
+        hp,
+        maxHp: hp,
+        energy: 0,
+        state: UnitState.Born,
+        actionId: 0
+    }
+}
+
+/**
+ * 计算进入战斗前的属性, 供战斗单位和养成面板共用.
+ */
+export function calculateInitialAttributes(
+    template: UnitTemplate,
+    level: number,
+    attrRate: number,
+    constellation: number,
+    equipPresetIds: unknown[],
+    accessoryTemplateIds: unknown[],
+    tables: CombatTables
+) {
     // 品质加成作用于等级成长后的基础属性, 每步保持单精度.
-    const level = row.Level
     const base = new Map([
         [AttrKey.HpLimit, f(template.Hp + f(f(template.HpGrowth) * (level - 1)))],
         [AttrKey.Attack, f(template.Attack + f(f(template.AttackGrowth) * (level - 1)))],
@@ -167,56 +221,25 @@ export function createUnit(
     base.set(AttrKey.AttackEnergy, Constants.BASE_ATTACK_ENERGY)
     base.set(AttrKey.HitEnergy, Constants.BASE_HIT_ENERGY)
     const rates = new Map([
-        [AttrKey.HpLimitP, quality.AttrRate],
-        [AttrKey.AttackP, quality.AttrRate],
-        [AttrKey.MagicP, quality.AttrRate],
+        [AttrKey.HpLimitP, attrRate],
+        [AttrKey.AttackP, attrRate],
+        [AttrKey.MagicP, attrRate],
         [AttrKey.AttackSpeedP, 0],
         [AttrKey.MoveSpeedP, 0],
-        [AttrKey.ArmorP, quality.AttrRate],
-        [AttrKey.MagicResistP, quality.AttrRate]
+        [AttrKey.ArmorP, attrRate],
+        [AttrKey.MagicResistP, attrRate]
     ])
     const equipment = applyEquipmentAttributes(
         template.Id,
-        row.Constellation,
-        row.EquipPresetIds,
-        row.AccessoryTemplateIds,
+        constellation,
+        equipPresetIds,
+        accessoryTemplateIds,
         tables,
         base,
         rates
     )
     const attributes = AttrModule.calc(base, rates)
-    const hp = attributes.get(AttrKey.HpLimit)!
-    return {
-        equipment,
-        base,
-        attributes,
-        rates,
-        triggers,
-        passive,
-        listeners,
-        damaged: new Set<number>(),
-        ultimate,
-        castingUltimate: false,
-        interrupted: false,
-        castPosition: {X: 0, Y: 0, Z: 0},
-        id: index + 2,
-        aiType,
-        faction: row.FactionId,
-        campIndex,
-        targetId: 0,
-        template,
-        skill,
-        projectile,
-        effect,
-        impacts,
-        recovery: 0,
-        pos: position(row.Position || spawn || ''),
-        hp,
-        maxHp: hp,
-        energy: 0,
-        state: UnitState.Born,
-        actionId: 0
-    }
+    return {base, rates, equipment, attributes}
 }
 
 /**

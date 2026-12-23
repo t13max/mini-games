@@ -1,3 +1,6 @@
+import {buildLoadout} from '../combat/scenario/CombatLoadout.ts'
+import {calculateInitialAttributes} from '../combat/unit/UnitFactory.ts'
+import {AttrKey} from '../combat/unit/attr/AttrKey.ts'
 import {TowerManager} from '../tower/TowerManager.ts'
 import {InventoryManager} from '../inventory/InventoryManager.ts'
 import {EquipmentManager} from '../equipment/EquipmentManager.ts'
@@ -135,7 +138,8 @@ export class PlayerManager extends ServiceBase {
                 .getAll()
                 .map(unit => ({
                     ...unit,
-                    power: this.getUnitPower(save.UnitMap[unit.id]!)
+                    power: this.getUnitPower(save.UnitMap[unit.id]!),
+                    attributes: this.getUnitAttributes(save, save.UnitMap[unit.id]!)
                 })),
             teams: Object.values(save.FormationMap).flatMap(row =>
                 row.Teams.map(team => ({
@@ -155,6 +159,30 @@ export class PlayerManager extends ServiceBase {
                     return {id: item.Id, name: item.Name, count, usable: item.UseType === ItemUseType.Stamina}
                 }),
             ...ShopManager.inst().get()
+        }
+    }
+
+    private getUnitAttributes(save: SaveData, unit: UnitData) {
+        const tables = TemplateManager.inst().tables
+        const {hero, presets} = buildLoadout(save, unit)
+        const template = TemplateManager.inst().get(UnitTemplate, hero.TemplateId)!
+        const quality = tables.QualityRuleTemplate.find(row => row.Quality === template.Star + hero.Quality)!
+        const {attributes} = calculateInitialAttributes(
+            template,
+            hero.Level,
+            quality.AttrRate,
+            hero.Constellation,
+            hero.EquipPresetIds,
+            hero.AccessoryTemplateIds,
+            {...tables, EquipPresetTemplate: presets}
+        )
+        return {
+            hp: attributes.get(AttrKey.HpLimit)!,
+            attack: attributes.get(AttrKey.Attack)!,
+            magic: attributes.get(AttrKey.Magic)!,
+            armor: attributes.get(AttrKey.Armor)!,
+            resist: attributes.get(AttrKey.MagicResist)!,
+            attackSpeed: attributes.get(AttrKey.AttackSpeed)!
         }
     }
 

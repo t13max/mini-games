@@ -6,7 +6,6 @@ import {computed, ref, watch} from 'vue'
 import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import HeroCard from '../components/HeroCard.vue'
-import UnitPortrait from '../components/UnitPortrait.vue'
 
 const props = defineProps<{current: GameOverview}>()
 const emit = defineEmits<{roster: [req: GameOperation]}>()
@@ -42,7 +41,12 @@ const slots = computed(
                   : choices.some(unit => !reason(unit, index))
                     ? '可选择'
                     : reason(choices[0]!, index)
-            return {id, hero, status, choices}
+            const available = choices.filter(unit => !materials.value.includes(unit.id))
+            const isLevelShort =
+                available.length > 0 && available.every(unit => unit.level < recipe.value!.RequiredLevel)
+            const isStarShort =
+                available.length > 0 && available.every(unit => unit.star < recipe.value!.RequiredQuality)
+            return {id, hero, status, choices, isLevelShort, isStarShort}
         }) ?? []
 )
 function fill() {
@@ -58,14 +62,7 @@ function fill() {
 }
 function compose() {
     const rule = recipe.value!
-    if (
-        !window.confirm(
-            '确定合成' +
-                template(rule.ResultUnitId).Name +
-                '? 所选英雄及其重复数量将被消耗, 装备和饰品保留, 原阵位清空.'
-        )
-    )
-        return
+    if (!window.confirm('确定合成? 所选英雄及其重复数量将被消耗, 装备和饰品保留, 原阵位清空.')) return
     const req = {composeTemplateId: rule.Id, materialUnitIds: [...materials.value]}
     emit('roster', () => PromotionManager.inst().compose(req))
 }
@@ -73,28 +70,31 @@ function compose() {
 <template>
   <div v-if="recipe">
 
-      <button class="target" @click="isChoosing=true"><UnitPortrait :id="recipe.ResultUnitId"/> {{ template(recipe.ResultUnitId).Name }} · 切换目标</button>
+    <h2>合成目标</h2>
+    <button class="target" aria-label="选择合成目标" aria-haspopup="dialog" @click="isChoosing=true">
+      <HeroCard is-compact can-switch :id="recipe.ResultUnitId" :size="76" :name="template(recipe.ResultUnitId).Name" :star="template(recipe.ResultUnitId).Star"/>
+    </button>
     <ChoicePanel v-if="isChoosing" title="合成目标" @close="isChoosing=false">
       <div class="hero-grid">
         <button class="hero-tile" v-for="row in tables.ComposeTemplate" :key="row.Id" :aria-pressed="recipeId===row.Id" @click="recipeId=row.Id;isChoosing=false">
-          <HeroCard :id="row.ResultUnitId" :name="template(row.ResultUnitId).Name" :star="template(row.ResultUnitId).Star"/>
+          <HeroCard is-compact :id="row.ResultUnitId" :name="template(row.ResultUnitId).Name" :star="template(row.ResultUnitId).Star"/>
         </button>
       </div>
     </ChoicePanel>
     <h2>所需材料 {{ selected }}/{{ slots.length }}</h2>
-    <p>每名英雄至少 {{ recipe.RequiredQuality }}★ · Lv.{{ recipe.RequiredLevel }}</p>
     <div class="materials">
       <button v-for="(slot,i) in slots" :key="i" class="hero-tile" :class="{pending:!slot.hero}" :aria-pressed="active===i" :aria-label="'材料 '+(i+1)" @click="active=i">
-        <HeroCard :id="slot.id" :name="template(slot.id).Name" :star="slot.hero?.star ?? recipe.RequiredQuality" :level="slot.hero?.level">
+        <HeroCard is-compact :id="slot.id" :name="template(slot.id).Name" :star="recipe.RequiredQuality" :level="recipe.RequiredLevel"
+          :is-level-short="!slot.hero && slot.isLevelShort" :is-star-short="!slot.hero && slot.isStarShort">
           <span :class="{chosen:slot.hero}">{{ slot.status }}</span>
         </HeroCard>
       </button>
     </div>
-    <h2>持有的{{ template(slots[active]!.id).Name.split('·')[0] }}</h2>
+    <h2>持有英雄</h2>
     <div class="hero-grid" v-if="slots[active]!.choices.length">
       <button class="hero-tile" v-for="hero in slots[active]!.choices" :key="hero.id" :disabled="!!reason(hero,active)"
         :aria-pressed="materials[active]===hero.id" @click="materials[active]=materials[active]===hero.id ? 0 : hero.id">
-        <HeroCard :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
+        <HeroCard is-compact :is-level-short="hero.level<recipe.RequiredLevel" :is-star-short="hero.star<recipe.RequiredQuality" :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
           <span>重复 {{ hero.duplicates }}</span>
           <span>{{ reason(hero,active) || (hero.id===materials[active] ? '取消选择' : '选择') }}</span>
         </HeroCard>
@@ -106,8 +106,9 @@ function compose() {
   <p v-else>暂无合成配方</p>
 </template>
 <style scoped>
-.pending :deep(.face) { filter:grayscale(.8) brightness(.48) }
-.target { width:100%; color:inherit; text-shadow:none; cursor:pointer; text-align:center; padding:10px; background:#ffefc2; border-radius:12px; font-weight:bold }
+.pending :deep(.portrait), .hero-tile:disabled :deep(.portrait) { filter:grayscale(1) brightness(.72) }
+button.hero-tile:disabled { filter:none; opacity:1 }
+.target { display:block; margin:12px auto; padding:0; border:0; background:none; box-shadow:none; border-radius:22% }
 p { text-align:center; font-size:14px }
 .materials { display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:8px }
 .materials span { color:#93371f }

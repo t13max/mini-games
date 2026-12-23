@@ -21,6 +21,7 @@ const tabs = ['养成', '装备', '召唤', '布阵', '合成', '商店', '背�
 const tab = ref<(typeof tabs)[number] | '主城'>('主城')
 const battleDungeon = ref<DungeonTemplate>()
 
+const hasSeenSwitchHint = ref(false)
 const resourceClicks = ref(0)
 const isGmOpen = ref(false)
 const {gmOutput, executeGmAsync} = props.game
@@ -107,7 +108,7 @@ function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
       <DungeonPanel v-if="tab === '副本' || battleDungeon" v-show="tab === '副本'" :current="current"
         @sync="game.current.value = $event" @loading="busy = $event" @formation="open('布阵', $event)" />
       <InventoryPanel v-if="tab === '背包'" :busy="busy" :current="current" @change="applyOperationAsync" />
-      <RosterPanel v-else-if="tab !== '副本'" :current="current" :tab="tab" :battle-dungeon="battleDungeon" :busy="busy" :draw="draw" @dismiss="draw = undefined"
+      <RosterPanel v-else-if="tab !== '副本'" :has-seen-switch-hint="hasSeenSwitchHint" @hint-shown="hasSeenSwitchHint=true" :current="current" :tab="tab" :battle-dungeon="battleDungeon" :busy="busy" :draw="draw" @dismiss="draw = undefined"
         @clear="clear" @shop="applyOperationAsync" @inventory="applyOperationAsync" @roster="battleDungeon ? saveFormationAsync($event) : applyOperationAsync($event)" />
     </article>
   </div>

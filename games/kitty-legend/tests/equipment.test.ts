@@ -7,7 +7,8 @@ import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
 import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {expect, it} from 'vitest'
 import type {SaveData} from '../gameplay/data/Datas.ts'
-import {prepareTraining} from '../gameplay/combat/scenario/CombatScenario.ts'
+import {AttrKey} from '../gameplay/combat/unit/attr/AttrKey.ts'
+import {prepareScenario, prepareTraining} from '../gameplay/combat/scenario/CombatScenario.ts'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {combatCommand} from '../cli/command/CombatCommand.ts'
 
@@ -123,7 +124,17 @@ it('穿戴后的网页试战与 CLI 使用相同强化值, 战报和随机种子
     expect(training.request.Units[1]).toMatchObject({TemplateId: 9001, Level: 1, Quality: 2, FactionId: 2})
     const report = runCombat(training.request, training.tables)
     expect(report).toEqual(JSON.parse(combatCommand(['combat', 'saved', '1', '--json'])))
-    expect(PlayerManager.inst().getGameOverview()!.equipment[0]!.attrs[0]).toBe('攻击 +13')
+    const overview = PlayerManager.inst().getGameOverview()!
+    expect(overview.equipment[0]!.attrs[0]).toBe('攻击 +13')
+    const fighter = prepareScenario(training.request, training.tables).units[0]!
+    expect(overview.units[0]!.attributes).toEqual({
+        hp: fighter.maxHp,
+        attack: fighter.attributes.get(AttrKey.Attack),
+        magic: fighter.attributes.get(AttrKey.Magic),
+        armor: fighter.attributes.get(AttrKey.Armor),
+        resist: fighter.attributes.get(AttrKey.MagicResist),
+        attackSpeed: fighter.attributes.get(AttrKey.AttackSpeed)
+    })
     expect(slot()).toEqual(before)
 })
 

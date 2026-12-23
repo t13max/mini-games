@@ -209,6 +209,33 @@ try {
         await action('养成').click()
         assert.match(await panel.innerText(), /战力/)
         assert.equal(await panel.locator('.switcher .hero img').count(), 1)
+        const profile = panel.locator('.profile')
+        assert.equal(await profile.locator('.attributes b').count(), 6)
+        assert.equal(await profile.locator('.switcher .swap').count(), 1)
+        assert.doesNotMatch(await profile.innerText(), /切换/)
+        await profile.locator('.info').click()
+        assert.equal(await page.getByRole('dialog', {name: '选择角色'}).count(), 0)
+        const beforeUpgrade = await profile.locator('.attributes').innerText()
+        for (const width of [320, 375, 768]) {
+            await page.setViewportSize({width, height: 812})
+            assert(await profile.evaluate(node => node.scrollWidth <= node.clientWidth))
+            assert(
+                await profile.locator('.face').evaluate(node => {
+                    const face = node.getBoundingClientRect()
+                    const level = node.querySelector('.level')!.getBoundingClientRect()
+                    return level.right <= face.right && face.right - level.right < 8 && level.bottom <= face.bottom
+                })
+            )
+            assert(
+                await panel.locator('.upgrade-cost').evaluate(node => {
+                    const line = node.parentElement!.getBoundingClientRect()
+                    const button = node.nextElementSibling!.getBoundingClientRect()
+                    const cost = node.querySelector('.inspect')!.getBoundingClientRect()
+                    return Math.abs(button.right - line.right) < 1 && cost.right <= button.left
+                })
+            )
+        }
+        await page.setViewportSize({width: 375, height: 812})
         await checkSkillIconsAsync(1001)
         assert.equal(await panel.getByText('GM 养成测试').count(), 0)
         const cost = panel.locator('.line .inspect').first()
@@ -222,6 +249,7 @@ try {
         await action('关闭').click()
         await action('升级').click()
         await panel.getByText('已升级至 Lv.2').waitFor()
+        assert.notEqual(await profile.locator('.attributes').innerText(), beforeUpgrade)
         await action('主菜单').click()
         await action('开发工具').click()
         await action('GM 工具').click()
@@ -271,6 +299,18 @@ try {
         await action('收下').click()
         await panel.getByText('累计 10').waitFor()
         await action('合成').click()
+        const recipe = getVanillaTables().ComposeTemplate[0]!
+        const materials = panel.locator('.materials')
+        assert.deepEqual(
+            await materials.locator('.level').allInnerTexts(),
+            recipe.CostUnitIds.map(() => 'Lv.' + recipe.RequiredLevel)
+        )
+        assert.equal(await panel.locator('.hero > b').count(), 0)
+        assert((await materials.locator('.level.short').count()) > 0)
+        await action('选择合成目标').click()
+        const targets = page.getByRole('dialog', {name: '合成目标'})
+        assert.equal(await targets.locator('.hero > b').count(), 0)
+        await targets.getByRole('button', {name: '关闭'}).click()
         await action('一键选择').click()
         assert(await action('确认合成').isDisabled())
         await panel
