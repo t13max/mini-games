@@ -97,7 +97,7 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
   <fieldset :disabled="busy">
     <div v-if="unitId!==undefined" class="row">
       <b>角色配装</b>
-      <TrainingButton :key="unitId" :name="current.name" :target="{unitId}"/>
+      <TrainingButton :key="unitId" :name="current.name" :unit-id="unitId"/>
     </div>
     <div v-if="!isBrowsing" class="slots">
       <button v-for="slot in slots" :key="slot.name" class="hero-tile"
@@ -134,10 +134,10 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
         <button class="wear-accessory" v-if="isPicking && !('slot' in preview) && (!preview.owner || preview.owner===unitId)" @click="toggleAccessory(preview.id,!!preview.owner)">{{ preview.owner ? '卸下饰品' : '佩戴' }}</button>
       </div>
       <div class="filters">
-        <HelpButton title="装备说明" text="点击图标查看属性. 在角色页穿戴或卸下装备, 在装备页查看强化消耗和属性变化."/>
         <OptionPanel v-if="!isPicking" v-model="part" title="按部位筛选" :options="PARTS.map((name,id)=>({id,name}))" @update:model-value="suit=0"/>
         <OptionPanel v-if="part!==ACCESSORY" v-model="suit" title="按套装筛选" :options="suits"/>
-      </div>
+    <HelpButton title="装备说明" text="点击图标查看属性. 在角色页穿戴或卸下装备, 在装备页查看强化消耗和属性变化."/>
+  </div>
       <PagedPanel v-if="items.length" :key="part+'-'+suit" :items="items" :size="8" :initial-index="items.findIndex(row=>row.id===preview?.id)" @turn="selected=$event.id" v-slot="{rows}">
       <div class="hero-grid">
         <button v-for="row in rows" :key="row.id" class="hero-tile" :aria-label="row.name" :aria-pressed="preview?.id===row.id" @click="selected=row.id">
@@ -168,7 +168,7 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
 .gear { background:#fff7df; border:1px solid #bc8b52; border-radius:12px; padding:10px; height:156px; overflow:auto; display:grid; grid-template-rows:auto minmax(0,1fr) auto; position:relative }
 fieldset { min-width:0; margin:0; padding:0; border:0 }
 .hero-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin:5px 0 }
-.hero-grid button { padding:3px 0; font-size:12px }
+.hero-grid button { justify-self:center; width:min(100%,80px); aspect-ratio:1; justify-content:center; padding:0; font-size:12px }
 .hero-grid small { font-size:11px; margin:0 }
 .attributes { overflow:auto }
 .gear>.row,.gear>.wear-accessory { position:absolute; top:5px; right:8px }

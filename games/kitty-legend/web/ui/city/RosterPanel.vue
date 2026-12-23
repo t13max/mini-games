@@ -20,6 +20,7 @@ import {PromotionManager} from '../../../gameplay/promotion/PromotionManager.ts'
 import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import EquipmentPanel from './EquipmentPanel.vue'
 
+const team = defineModel<number>('team', {required: true})
 const props = defineProps<{
     current: GameOverview
     busy: boolean
@@ -126,9 +127,9 @@ function convertDuplicate(unitId: number, convertCount: number) {
       </template>
       <p v-else>暂无角色, 可以前往召唤.</p>
       <div v-if="unit" class="sections">
-      <HelpButton title="角色说明" text="点击头像切换英雄. 在属性页查看技能, 装备页更换配装, 养成页升级或提升星级."/>
         <button v-for="name in SECTIONS" :aria-label="name==='装备' ? '角色装备' : name" :key="name" :aria-pressed="section===name" :class="{gold:section===name}" @click="section=name">{{ name }}</button>
-      </div>
+    <HelpButton title="角色说明" text="点击头像切换英雄. 在属性页查看技能, 装备页更换配装, 养成页升级或提升星级."/>
+  </div>
       <div v-if="unit && section==='属性'">
         <div class="attributes">
           <span v-for="(label,key) in attributeLabels" :key="key">{{ label }} <b>{{ key==='attackSpeed' ? Number(unit.attributes[key].toFixed(2)) : Math.round(unit.attributes[key]) }}</b></span>
@@ -179,7 +180,7 @@ function convertDuplicate(unitId: number, convertCount: number) {
     </template>
     <EquipmentPanel v-else-if="tab==='装备'" :current="current" :busy="busy" @change="emit('inventory', $event)"/>
     <DrawPanel v-else-if="tab === '召唤'" :current="current" :busy="busy" :draw="draw" @dismiss="emit('dismiss')" @roster="emit('roster',$event)"/>
-    <FormationPanel v-else-if="tab === '布阵'" :current="current" :busy="busy" :battle-dungeon="battleDungeon" @roster="emit('roster',$event)"/>
+    <FormationPanel v-else-if="tab === '布阵'" :current="current" :busy="busy" v-model:team="team" :battle-dungeon="battleDungeon" @roster="emit('roster',$event)"/>
     <ShopPanel @clear="emit('clear')" v-else-if="tab === '商店'" :current="current" @change="emit('shop', $event)" />
     <ComposePanel v-else :current="current" @roster="emit('roster',$event)"/>
   </fieldset>
@@ -208,8 +209,9 @@ button.switcher { border:0; background:none; padding:0; box-shadow:none; text-sh
 .attributes b { color:#462714 }
 .upgrade-cost { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; flex:1; min-width:0 }
 .skills { display:grid; grid-template-columns:repeat(auto-fit,minmax(65px,1fr)); gap:5px; margin-top:14px }
+.ability :deep(.skill-icon) { box-shadow:none; background:none }
 .ability { display:flex; flex-direction:column; align-items:center; gap:6px; font-size:12px; overflow-wrap:anywhere }
-button.ability { padding:8px 2px; background:#ffedbe; border:1px solid #be904e; box-shadow:inset 0 2px #fff9e0; color:#623717; text-shadow:none }
+button.ability { padding:8px 2px; background:none; border:0; box-shadow:none; color:#623717; text-shadow:none }
 @media(max-height:740px) {
   .line { padding:4px 0 }
   .sections { margin:5px 0 }

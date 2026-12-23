@@ -37,6 +37,6 @@ const labels = computed(() =>
   </span>
 </template>
 <style scoped>
-b { position:absolute; top:-7px; left:-2px; z-index:1; pointer-events:none; font-size:10px; background:#a63917; color:white; padding:0 3px; border-radius:4px }
+b { writing-mode:vertical-rl; margin-right:4px; pointer-events:none; font-size:10px; background:#a63917; color:white; padding:0 3px; border-radius:4px }
 .reward { position:relative; display:inline-flex; align-items:center; margin:3px 6px 3px 0; vertical-align:middle }
 </style>

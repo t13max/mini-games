@@ -3,6 +3,8 @@ import {dungeonName, firstEmptyTeam} from './dungeonDisplay.ts'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
 import {TowerNodeType} from '../../../gameplay/defines/Enums.ts'
+import TeamButtons from '../components/TeamButtons.vue'
+import UnitPortrait from '../components/UnitPortrait.vue'
 import HelpButton from '../components/HelpButton.vue'
 import OptionPanel from '../components/OptionPanel.vue'
 import {PlayerManager, type GameOverview} from '../../../gameplay/player/PlayerManager.ts'
@@ -55,6 +57,24 @@ const type = ref(types.includes(100) ? 100 : types[0])
 const levels = computed(() => tables.DungeonTemplate.filter(row => row.Type === type.value))
 const id = ref(levels.value[0]?.Id)
 const dungeon = computed(() => levels.value.find(row => row.Id === id.value))
+const team = defineModel<number>('team', {required: true})
+watch(
+    id,
+    () => {
+        team.value = 1
+    },
+    {immediate: true}
+)
+const allies = computed(() => {
+    const row = props.current.teams.find(entry => entry.type === type.value && entry.index === team.value)
+    return Array.from({length: dungeon.value!.FormationLimit}, (_, i) =>
+        props.current.units.find(unit => unit.id === row?.positions[i])
+    )
+})
+function openFormation(level: DungeonTemplate, index: number) {
+    team.value = index
+    emit('formation', level)
+}
 const progress = computed(() => props.current.dungeons[type.value!])
 const node = computed(() => tables.TowerNodeTemplate.find(row => row.DungeonId === id.value))
 const tower = computed(() => props.current.tower)
@@ -65,6 +85,7 @@ const count = ref(1)
 const result = shallowRef<{won: boolean; battles: BattleInfo[]; message: string}>()
 const replay = shallowRef<BattleInfo>()
 const challenge = shallowRef<ReturnType<DungeonManager['describeChallenge']>>()
+const enemy = computed(() => challenge.value?.find(row => row.index === team.value))
 const error = ref('')
 const loading = ref(false)
 
@@ -204,7 +225,7 @@ async function previewAsync() {
         <OptionPanel v-model="type" title="副本玩法" :disabled="loading" :options="types.map(id=>({id,name:dungeonName(id,tables.DungeonTemplate)}))"/>
         <b v-if="type===100">{{ finished ? '主线已通关' : '第 ' + tower.Level + ' 层' }}</b>
         <OptionPanel v-else v-model="id" title="副本关卡" :disabled="loading" :options="levels.map(row=>({id:row.Id,name:'第 '+row.Level+' 层'}))"/>
-        <HelpButton title="副本说明" text="选择路线或关卡后会保存敌阵, 不消耗体力. 普通副本挑战失败也会扣除体力. 通关后可扫荡, 扫荡只发放普通奖励."/>
+        <HelpButton title="副本说明" text="选择路线或关卡后会保存敌阵, 不消耗体力. 数字按钮切换同一场的敌我阵容, 点击己方阵容进行布阵. 普通副本挑战失败也会扣除体力. 通关后可扫荡, 扫荡只发放普通奖励."/>
       </div>
       <div v-if="type === 100" class="routes">
         <button v-if="!finished && !tower.NodeIds.length" class="gold" :disabled="loading" @click="generateAsync()">生成当前路线</button>
@@ -212,33 +233,43 @@ async function previewAsync() {
           @click="id = tables.TowerNodeTemplate.find(row => row.Id === route)?.DungeonId">路线 {{ i + 1 }}</button>
       </div>
       <template v-if="type !== 100 || selected">
+        <div class="reward-row">
         <div class="rewards">
           <b>通关奖励</b>
           <RewardLabel v-if="node?.RewardId ?? dungeon.RewardId" :id="node?.RewardId ?? dungeon.RewardId"/>
           <RewardLabel v-if="firstReward" :id="firstReward" is-first/>
         </div>
-        <div v-for="row in challenge" :key="row.index" class="enemy">
-          <b>敌阵 {{ row.index }} · {{ row.theme }}</b>
+          <TeamButtons v-if="isBattle" v-model="team" :count="dungeon.BattleCount"/>
+        </div>
+        <div v-if="enemy" class="enemy">
+          <b>敌阵 {{ enemy.index }} · {{ enemy.theme }}</b>
           <div class="faces">
-            <DetailIcon v-for="(monster,index) in row.monsters" :key="index" kind="units" :id="monster.unitId" :size="40">
+            <DetailIcon v-for="(monster,index) in enemy.monsters" :key="index" kind="units" :id="monster.unitId" :size="40">
               <template #label><small>Lv.{{ monster.level }}</small></template>
-              第 {{ row.index }} 场 · Lv.{{ monster.level }}
+              第 {{ enemy.index }} 场 · Lv.{{ monster.level }}
             </DetailIcon>
           </div>
         </div>
+        <button v-if="isBattle" class="allies" :aria-label="'己方阵容 第 '+team+' 队'" :disabled="loading" @click="openFormation(dungeon,team)">
+          己方
+          <span v-for="(hero,index) in allies" :key="index">
+            <UnitPortrait v-if="hero" :id="hero.templateId" :size="40"/>
+            <template v-else>+</template>
+          </span>
+          ›
+        </button>
         <p v-if="best !== undefined">通关 {{ progress?.ClearCountMap[dungeon.Id] }} 次 · 最快 {{ best.toFixed(2) }} 秒</p>
         <p v-if="isBattle">{{ dungeon.BattleCount }} 场 · 每队最多 {{ dungeon.FormationLimit }} 人 {{ missingTeam ? ' · 第 '+missingTeam+' 队未布阵':'' }}</p>
         <p v-if="lockReason">{{ lockReason }}</p>
         <div class="routes">
-          <button v-if="isBattle" :disabled="loading" @click="emit('formation',dungeon)">布阵</button>
-          <button class="gold" :disabled="loading || !!lockReason" @click="missingTeam ? emit('formation',dungeon) : fightAsync(dungeon.Id,node?.Id)">
+          <button class="gold" :disabled="loading || !!lockReason" @click="missingTeam ? openFormation(dungeon,missingTeam) : fightAsync(dungeon.Id,node?.Id)">
             {{ isBattle ? '开始挑战 · '+(node?0:dungeon.StaminaCost)+' 体力':'领取奖励' }}
           </button>
         </div>
         <div v-if="!node" class="routes">
           <input v-model.number="count" type="number" min="1" aria-label="扫荡次数" :disabled="loading || best===undefined">
           <button :disabled="loading || best===undefined || !!lockReason || !Number.isSafeInteger(count) || count<1" @click="sweepAsync(dungeon.Id)">
-            扫荡 · {{ best===undefined?'通关后解锁':count*dungeon.StaminaCost+' 体力' }}
+            扫荡{{ best===undefined?'':' · '+count*dungeon.StaminaCost+' 体力' }}
           </button>
         </div>
       </template>
@@ -264,6 +295,10 @@ async function previewAsync() {
 .routes button { width:auto; min-width:66px }
 .routes input { width:55px; padding:8px; border:1px solid #bc8b52; border-radius:7px }
 .selectors { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; text-align:center; align-items:center }
+.reward-row { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.allies { display:flex; justify-content:space-evenly; align-items:center; gap:3px; background:#265447; text-shadow:none; border-color:#173e39; box-shadow:inset 0 2px #47765d }
+.allies span { display:grid; place-items:center; width:min(40px,11vw); aspect-ratio:1; border-radius:26%; background:#163f35; font-size:20px }
+.allies :deep(.portrait) { max-width:100% }
 .rewards,.faces { display:flex; align-items:center; white-space:nowrap; overflow-x:auto; gap:5px; padding:10px 1px 4px; font-size:13px }
 .faces { justify-content:space-evenly; padding:4px 0 }
 .faces :deep(.inspect) { flex-direction:column; gap:3px }
@@ -275,4 +310,10 @@ button { width:100%; padding:7px; font-size:14px }
 p { font-size:14px; line-height:1.6; margin:7px 0 }
 small { display:block; margin:6px 0; color:#744527 }
 .enemy { background:#fff6dc; border:1px solid #c39357; border-radius:10px; margin:10px 0; padding:10px }
+@media(max-height:740px) {
+  .enemy { margin:4px 0; padding:4px; font-size:13px }
+  .faces { padding:1px 0 }
+  .rewards { padding:2px 0 }
+  p { margin:3px 0; font-size:13px }
+}
 </style>

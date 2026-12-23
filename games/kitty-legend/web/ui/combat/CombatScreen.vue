@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import ChoicePanel from '../components/ChoicePanel.vue'
-import DetailIcon from '../components/DetailIcon.vue'
 import {ref, onMounted} from 'vue'
 import {useCombatPlayback} from './useCombatPlayback.ts'
 import type {prepareTraining} from '../../../gameplay/combat/scenario/CombatScenario.ts'
@@ -15,7 +13,6 @@ const props = defineProps<{
     loadout?: Parameters<typeof prepareTraining>[0]
 }>()
 defineEmits<{close: []}>()
-const isInspecting = ref(false)
 const dialog = ref<HTMLDialogElement>()
 const canvas = ref<HTMLCanvasElement>()
 const {
@@ -27,7 +24,6 @@ const {
     outcome,
     isCheering,
     selected,
-    equipment,
     substitutes,
     advanced,
     markNames,
@@ -49,7 +45,7 @@ onMounted(() => {
     <div class="bar">
       <b v-if="stage">第 {{ stage }} 场</b>
       <b v-else-if="battle">战斗回放</b>
-      <b v-else-if="loadout">{{ 'members' in loadout ? '队伍试战' : '配装试战' }}</b>
+      <b v-else-if="loadout">配装试战</b>
       <select v-else v-model="selected" aria-label="试战阵容" :disabled="!ready && !error" @change="loadAsync">
         <option value="duel">单挑 1v1</option>
         <option value="pair">小队 2v2</option>
@@ -109,18 +105,6 @@ onMounted(() => {
       <button :disabled="!ready" @click="toggle">{{ outcome ? '重播' : paused ? '继续' : '暂停' }}</button>
     </div>
     <small v-if="substitutes.length" class="substitutes">暂用职业模型 · {{ substitutes.join('、') }}</small>
-    <button class="inspect-battle" @click="isInspecting=true">查看双方配装</button>
-    <ChoicePanel v-if="isInspecting" title="双方配装" @close="isInspecting=false">
-      <div v-for="(row,index) in equipment" :key="index" class="loadout">
-        <div><DetailIcon kind="units" :id="row.unitId" :size="32"/> {{ row.label }}</div>
-        <span v-if="!row.equipment.length && !row.accessories.length">未穿戴</span>
-        <DetailIcon v-for="(item,i) in row.equipment" :key="'gear'+i" kind="equipment" :id="item.id" :size="42">
-          <template #label><span class="level">+{{ item.level }}</span></template>
-          强化 +{{ item.level }}
-        </DetailIcon>
-        <DetailIcon v-for="(id,i) in row.accessories" :key="'acc'+i" kind="accessories" :id="id" :size="42"/>
-      </div>
-    </ChoicePanel>
   </dialog>
 </template>
 
@@ -131,9 +115,6 @@ dialog.combat { width:min(96vw,900px); max-width:96vw; padding:0; background:#50
 .bar { padding:10px 3%; background:linear-gradient(#844629,#502d22) }
 small { margin-right:auto }
 .substitutes { display:block; padding:4px 12px; color:#ffe7ac }
-.inspect-battle { margin:0 3% 8px }
-.loadout { padding:6px 0; font-size:13px; border-bottom:1px solid #cd9e60 }
-.level { position:absolute; right:1px; bottom:0; font-size:11px; background:#432715; color:white; border-radius:4px; padding:0 3px }
 button { flex:none; padding:7px 12px; font-size:14px }
 time { font-variant-numeric:tabular-nums }
 .loading { white-space:nowrap; font-size:clamp(16px,5vw,24px) }

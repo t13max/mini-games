@@ -77,9 +77,18 @@ function summon(count: DrawType) {
 </script>
 
 <template>
+  <div class="pool-row">
   <OptionPanel v-model="poolId" title="召唤卡池" :options="current.pools" @update:model-value="special=0"/>
-  <div class="pool-row"><b>累计 {{ progress.total }}</b><HelpButton :text="pool.Desc" title="召唤说明"/><button @click="isPreviewOpen=true">卡池预览</button></div>
-  <ChoicePanel v-if="isPreviewOpen" :title="pool.Name" @close="isPreviewOpen=false">
+  <OptionPanel v-model="special" title="召唤券类型" :options="[0,...tickets.map(ticket=>ticket.Id)].map(id=>({id,name:nameOf(id||pool.CostItemId)+' × '+countOf(id||pool.CostItemId)}))"/>
+  <HelpButton :text="pool.Desc+'\n本卡池累计召唤 '+progress.total+' 次'" title="召唤说明"/>
+  </div>
+  <button class="preview" aria-label="卡池预览" aria-haspopup="dialog" @click="isPreviewOpen=true">
+    <span class="portraits">
+      <HeroCard v-for="hero in poolUnits.slice(0,3)" :key="hero.Id" is-compact :id="hero.Id" :size="76" :name="hero.Name" :star="hero.Star"/>
+    </span>
+    <span>点击头像预览卡池 ›</span>
+  </button>
+  <ChoicePanel v-if="isPreviewOpen" class="pool-preview" :title="pool.Name" @close="isPreviewOpen=false">
     <div class="results">
       <DetailIcon v-for="hero in poolUnits" :key="hero.Id" kind="units" :id="hero.Id">
         <template #icon><HeroCard is-compact :id="hero.Id" :name="hero.Name" :star="hero.Star"/></template>
@@ -92,7 +101,6 @@ function summon(count: DrawType) {
   </ChoicePanel>
   <label>四星保底 <progress :value="progress.four" :max="pool.FourStarGuarantee"/> {{ progress.four }}/{{ pool.FourStarGuarantee }}</label>
   <label>五星保底 <progress :value="progress.five" :max="pool.FiveStarGuarantee"/> {{ progress.five }}/{{ pool.FiveStarGuarantee }}</label>
-  <OptionPanel v-model="special" title="召唤券类型" :options="[0,...tickets.map(ticket=>ticket.Id)].map(id=>({id,name:nameOf(id||pool.CostItemId)+' × '+countOf(id||pool.CostItemId)}))"/>
   <div class="offers">
     <div v-for="offer in offers" :key="offer.count" class="offer">
       <DetailIcon :id="offer.id" :count="countOf(offer.id)" :required="offer.total"/>
@@ -137,8 +145,16 @@ dialog { background:radial-gradient(#fff6db,#f5d69b); color:#57341c; width:min(6
 dialog::backdrop { background:#182424d9 }
 .results { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; max-height:52svh; overflow:auto; padding:4px }
 .results>div:only-child { grid-column:1/-1; width:80px; justify-self:center }
-.pool-row { display:flex; align-items:center; justify-content:space-between; margin:8px 0 }
-.pool-row button { padding:6px 12px; font-size:14px }
+.pool-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto; align-items:center; gap:5px }
+.pool-row :deep(.trigger) { font-size:13px; padding:8px 2px }
+.preview { display:grid; justify-items:center; gap:12px; width:100%; margin:clamp(6px,3vh,30px) 0; padding:16px 0 6px; background:radial-gradient(ellipse,#ffe898,transparent 70%); color:#81451e; border:none; box-shadow:none; text-shadow:none; font-size:13px }
+.portraits { display:flex; gap:14px }
+.portraits :deep(.portrait) { max-width:21vw }
+.portraits .hero:first-child { transform:rotate(-7deg) }
+.portraits .hero:nth-child(2) { transform:translateY(-7px) scale(1.12) }
+.portraits .hero:nth-child(3) { transform:rotate(7deg) }
+.pool-preview :deep(.caption) { background:linear-gradient(#ffe7a7,#ffedc4); border:none; margin-inline:-12px; padding:12px; color:#85451c; font-size:18px }
+.pool-preview :deep(.caption button) { border-radius:18px; padding:5px 14px }
 .badge { position:absolute; bottom:3px; background:#553621; color:white; padding:1px 5px; border-radius:5px; font-size:12px }
 .fresh { background:#b63218 }
 @media(max-width:520px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}}

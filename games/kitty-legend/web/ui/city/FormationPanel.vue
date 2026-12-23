@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {dungeonName, firstEmptyTeam} from '../dungeon/dungeonDisplay.ts'
+import {dungeonName} from '../dungeon/dungeonDisplay.ts'
 import HelpButton from '../components/HelpButton.vue'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
@@ -11,30 +11,26 @@ import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import UnitPortrait from '../components/UnitPortrait.vue'
 import HeroCard from '../components/HeroCard.vue'
-import TrainingButton from '../components/TrainingButton.vue'
+import TeamButtons from '../components/TeamButtons.vue'
 
 const props = defineProps<{current: GameOverview; busy: boolean; battleDungeon?: DungeonTemplate}>()
 const emit = defineEmits<{roster: [req: GameOperation]}>()
 const tables = TemplateManager.inst().tables
 const type = ref(props.battleDungeon?.Type ?? tables.FormationTemplate[0]!.Type)
-const teamIndex = ref(props.battleDungeon ? (firstEmptyTeam(props.current.teams, props.battleDungeon) ?? 1) : 1)
-const positions = ref<number[]>([])
+const teamIndex = defineModel<number>('team', {required: true})
 const active = ref(0)
 const dragged = ref<number>()
 const team = computed(() => props.current.teams.find(row => row.type === type.value && row.index === teamIndex.value))
+const positions = computed(() => {
+    const size = tables.FormationTemplate.find(row => row.Type === type.value)!.MaxUnits
+    return Array.from({length: size}, (_, i) => team.value?.positions[i] ?? 0)
+})
 const members = computed(() => positions.value.map(id => props.current.units.find(hero => hero.id === id)))
 const power = computed(() => members.value.reduce((sum, hero) => sum + (hero?.power ?? 0), 0))
-const saved = computed(() => !!team.value && positions.value.every((id, i) => id === (team.value?.positions[i] ?? 0)))
-watch(
-    [type, teamIndex],
-    () => {
-        const size = tables.FormationTemplate.find(row => row.Type === type.value)!.MaxUnits
-        positions.value = Array.from({length: size}, (_, i) => team.value?.positions[i] ?? 0)
-        active.value = Math.max(0, positions.value.indexOf(0))
-        dragged.value = undefined
-    },
-    {immediate: true}
-)
+watch([type, teamIndex], () => {
+    active.value = 0
+    dragged.value = undefined
+})
 
 const panel = ref<'选择英雄' | '导入阵容'>()
 const modes = tables.FormationTemplate.map(row => ({
@@ -51,7 +47,7 @@ function hasConflict(source: GameOverview['teams'][number]) {
     )
 }
 function importTeam(source: GameOverview['teams'][number]) {
-    positions.value = positions.value.map((_, index) => source.positions[index] ?? 0)
+    saveTeam(positions.value.map((_, index) => source.positions[index] ?? 0))
     panel.value = undefined
 }
 function assigned(id: number) {
@@ -63,14 +59,21 @@ function assigned(id: number) {
 function place(id: number, slot: number) {
     const owner = id && assigned(id)
     if (props.busy || (owner && owner !== teamIndex.value)) return
-    const from = positions.value.indexOf(id)
-    if (id && from >= 0) positions.value[from] = positions.value[slot]!
-    positions.value[slot] = id
-    active.value = id ? Math.max(0, positions.value.indexOf(0)) : slot
+    const next = [...positions.value]
+    const from = next.indexOf(id)
+    if (id && from >= 0) next[from] = next[slot]!
+    next[slot] = id
     dragged.value = undefined
+    saveTeam(next)
 }
-function saveTeam() {
-    const entries = positions.value.flatMap((id, slot) => (id ? [[slot, id]] : []))
+function selectHero(id: number) {
+    const slot = positions.value.indexOf(id)
+    if (slot >= 0) place(0, slot)
+    else place(id, active.value)
+    panel.value = undefined
+}
+function saveTeam(next: number[]) {
+    const entries = next.flatMap((id, slot) => (id ? [[slot, id]] : []))
     const req = {type: type.value, teamIndex: teamIndex.value, positions: Object.fromEntries(entries)}
     emit('roster', () => FormationManager.inst().set(req))
 }
@@ -80,9 +83,9 @@ function saveTeam() {
   <div class="choices">
     <OptionPanel v-if="!battleDungeon" v-model="type" title="阵容类型" :options="modes"/>
     <strong v-else>{{ modes.find(row=>row.id===type)?.name }}</strong>
-    <OptionPanel v-model="teamIndex" title="队伍" :options="[1,2,3].slice(0,battleDungeon?.BattleCount??3).map(id=>({id,name:'第 '+id+' 队'}))"/>
-    <HelpButton title="布阵说明" text="点击阵位选择英雄, 或拖动头像交换位置. 导入后请保存, 再切换队伍."/>
+    <TeamButtons v-model="teamIndex" :count="battleDungeon?.BattleCount??3"/>
     <button @click="panel='导入阵容'">导入阵容</button>
+    <HelpButton title="布阵说明" text="点击阵位选择英雄, 点击本队已上阵英雄可下阵. 拖动头像交换位置. 阵容变动后自动保存."/>
   </div>
   <div class="board">
     <b>↑ 敌方 · 战力 {{ power }}</b>
@@ -95,10 +98,6 @@ function saveTeam() {
         <span v-else>＋<small>空位</small></span>
       </button>
     </div>
-  </div>
-  <div class="choices">
-    <button :disabled="saved || !positions.some(Boolean)" @click="saveTeam">{{ battleDungeon ? '保存并返回' : '保存阵容' }}</button>
-    <TrainingButton :key="type+'-'+teamIndex" :name="current.name" :target="{type,teamIndex}" :disabled="!saved || busy"/>
   </div>
   <ChoicePanel v-if="panel==='导入阵容'" title="导入阵容" @close="panel=undefined">
     <p v-if="!sources.length">其他玩法暂无已保存阵容</p>
@@ -114,11 +113,11 @@ function saveTeam() {
     </button>
   </ChoicePanel>
   <ChoicePanel v-if="panel==='选择英雄'" title="选择英雄" @close="panel=undefined">
-  <button v-if="positions[active]" @click="place(0,active);panel=undefined">下阵</button>
+  <template #actions><button class="remove" v-if="positions[active]" @click="place(0,active);panel=undefined">下阵</button></template>
   <div class="hero-grid">
     <button v-for="hero in current.units" :key="hero.id" class="hero-tile" :aria-label="'上阵角色 '+hero.id"
-      :class="{occupied:!!assigned(hero.id)}" :disabled="!!assigned(hero.id) && (assigned(hero.id)!==teamIndex || positions[active]===hero.id)"
-      @click="place(hero.id,active);panel=undefined">
+      :class="{occupied:!!assigned(hero.id)}" :disabled="!!assigned(hero.id) && assigned(hero.id)!==teamIndex"
+      @click="selectHero(hero.id)">
       <HeroCard is-compact :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
         <span>{{ assigned(hero.id) ? '第 '+assigned(hero.id)+' 队' : '可上阵' }}</span>
       </HeroCard>
@@ -130,7 +129,8 @@ function saveTeam() {
 <style scoped>
 .source { display:grid; gap:5px; width:100%; margin:7px 0; font-size:14px }
 .choices,.rank { display:flex; gap:6px; align-items:center; justify-content:center; margin-block:10px }
-.choices>button.help { flex:none; padding:0 }
+.choices>.teams { flex:none; padding:0 }
+.remove { flex:none; padding:7px 12px; font-size:13px }
 .choices>* { min-width:0; flex:1; font-size:13px; padding:9px 3px }
 .board { text-align:center; background:linear-gradient(#173e39ed,#40694ee8),url('../../cover.svg') center/cover; padding:6px 4px; border:3px solid #694021; border-radius:16px; color:#ffe7aa }
 .rank { position:relative; padding-inline:19px; margin:6px 0 0 }

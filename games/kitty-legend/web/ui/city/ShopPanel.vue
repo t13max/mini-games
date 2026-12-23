@@ -29,11 +29,11 @@ const orders = ref<HTMLDialogElement>()
 <template>
   <div class="pages">
     <button v-for="label in ['日常', '礼包', '模拟充值']" :key="label" :aria-pressed="tab === label" @click="tab = label; emit('clear')">{{ label }}</button>
+    <HelpButton title="商店说明" text="商品每天重置, 手动刷新会消耗对应货币."/>
   </div>
   <div v-if="tab === '日常'" role="region" aria-label="每日商店">
     <div class="balance">
       <b><DetailIcon :id="current.currencyId" :count="current.balance"/></b>
-      <HelpButton title="商店说明" text="商品每天重置, 手动刷新会消耗对应货币."/>
       <span>已刷新 {{ current.refreshCount }}/{{ current.refreshLimit }}</span>
       <DetailIcon v-if="current.refreshCost!==undefined" :id="current.currencyId"><template #label>{{ formatAmount(current.refreshCost) }}</template>刷新消耗 {{ current.refreshCost }}</DetailIcon>
       <button :aria-label="current.refreshCost===undefined ? '今日刷新已用完' : '刷新 · ' + current.refreshCost + ' ' + current.currency" :disabled="current.refreshCost === undefined" @click="emit('change', () => ShopManager.inst().refresh())">
@@ -41,23 +41,20 @@ const orders = ref<HTMLDialogElement>()
         <template v-else>刷新</template>
       </button>
     </div>
-    <PagedPanel :items="current.products" :size="3" v-slot="{rows}">
-    <div class="product" v-for="p in rows" :key="p.slot">
-      <div>
-        <b>{{ p.name }}</b>
-        <em v-if="p.priceRate < 10000">{{ p.priceRate / 1000 }} 折</em>
-        <small><RewardLabel :id="p.rewardId"/></small>
-        <small>库存 {{ p.count }} · 今日已购 {{ p.bought }}/{{ p.limit }}</small>
-      </div>
-      <div class="price">
-        <DetailIcon v-if="!p.locked && p.count && p.bought < p.limit" :id="p.currencyId"><template #label>{{ formatAmount(p.cost) }}</template>价格 {{ p.cost }}</DetailIcon>
+    <div class="goods">
+      <div class="good" v-for="p in current.products" :key="p.slot">
+        <RewardLabel :id="p.rewardId"/>
+        <small>限购 {{ p.bought }}/{{ p.limit }}</small>
+        <div class="cost">
+          <em v-if="p.priceRate < 10000">{{ p.priceRate / 1000 }}折</em>
+          <DetailIcon :id="p.currencyId" :size="18"><template #label>{{ formatAmount(p.cost) }}</template>价格 {{ p.cost }}</DetailIcon>
+        </div>
         <button :aria-label="'购买槽位 ' + p.slot + ' ' + p.name" :disabled="p.locked || !p.count || p.bought >= p.limit"
           @click="emit('change', () => ShopManager.inst().buy({index:p.slot}))">
           {{ p.locked ? '未解锁' : !p.count ? '已售罄' : p.bought >= p.limit ? '已达限购' : '购买' }}
         </button>
       </div>
     </div>
-    </PagedPanel>
   </div>
   <div v-else-if="tab === '礼包'" role="region" aria-label="钻石礼包">
     <PagedPanel :items="catalog.gifts" :size="4" v-slot="{rows}">
@@ -100,7 +97,13 @@ const orders = ref<HTMLDialogElement>()
 
 <style scoped>
 .pages { display:flex; gap:5px; margin:4px 0 }
-.pages button { flex:auto; padding:7px 2px; font-size:13px }
+.pages button:not(.help) { flex:auto; padding:7px 2px; font-size:13px }
+.goods { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-top:6px }
+.good { display:grid; justify-items:center; align-content:center; background:#fff6df; border:1px solid #ce9d61; border-radius:11px; padding:4px; font-size:12px }
+.good button { width:100%; padding:5px 0 }
+.good small { font-size:12px }
+.cost { display:flex; align-items:center; font-size:12px }
+.cost em { margin:0; padding:1px; font-size:10px }
 .product { overflow-wrap:anywhere }
 .price { display:grid; flex:none; gap:3px; font-size:13px }
 .product,.balance { display:flex; justify-content:space-between; align-items:center; gap:6px }

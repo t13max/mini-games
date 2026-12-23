@@ -30,13 +30,7 @@ function choice(unit: GameOverview['units'][number], index: number) {
     return {canSelect: true, label: unit.id === materials.value[index] ? '取消选择' : '选择'}
 }
 const heroes = computed(() =>
-    props.current.units
-        .map(unit => ({
-            ...unit,
-            ...choice(unit, active.value),
-            isMatch: unit.templateId === recipe.value!.CostUnitIds[active.value]
-        }))
-        .sort((a, b) => Number(b.isMatch) - Number(a.isMatch))
+    owned(recipe.value!.CostUnitIds[active.value]!).map(unit => ({...unit, ...choice(unit, active.value)}))
 )
 const slots = computed(
     () =>
@@ -77,10 +71,12 @@ function compose() {
 }
 </script>
 <template>
-  <div v-if="recipe">
+  <div v-if="recipe" class="compose">
 
-    <HelpButton title="合成说明" text="点击目标切换配方. 选择材料后, 匹配的英雄排在前面. 合成消耗所选英雄及其重复数量, 保留装备与饰品."/>
-    <h2>合成目标</h2>
+    <div class="heading">
+      <h2>合成目标</h2>
+      <HelpButton title="合成说明" text="点击目标切换配方. 选择材料后, 仅显示持有的同名英雄. 合成消耗所选英雄及其重复数量, 保留装备与饰品."/>
+    </div>
     <button class="target" aria-label="选择合成目标" aria-haspopup="dialog" @click="isChoosing=true">
       <HeroCard is-compact can-switch :id="recipe.ResultUnitId" :size="76" :name="template(recipe.ResultUnitId).Name" :star="template(recipe.ResultUnitId).Star"/>
     </button>
@@ -102,14 +98,14 @@ function compose() {
     </div>
     <h2>持有英雄</h2>
     <div class="hero-grid" v-if="heroes.length">
-      <button class="hero-tile" v-for="hero in heroes" :key="hero.id" :disabled="!hero.isMatch || !hero.canSelect"
+      <button class="hero-tile" v-for="hero in heroes" :key="hero.id" :disabled="!hero.canSelect"
         :aria-pressed="materials[active]===hero.id" @click="materials[active]=materials[active]===hero.id ? 0 : hero.id">
         <HeroCard is-compact :is-level-short="hero.level<recipe.RequiredLevel" :is-star-short="hero.star<recipe.RequiredQuality" :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
-          <span v-if="hero.isMatch && hero.label">{{ hero.label }}</span>
+          <span v-if="hero.label">{{ hero.label }}</span>
         </HeroCard>
       </button>
     </div>
-    <p v-else>尚未获得英雄</p>
+    <p v-else>尚未获得该英雄</p>
     <div class="actions"><button @click="fill">一键选择</button><button :disabled="!selected || selected!==slots.length" @click="compose">确认合成</button></div>
   </div>
   <p v-else>暂无合成配方</p>
@@ -118,7 +114,15 @@ function compose() {
 .hero-grid { grid-template-columns:repeat(4,minmax(0,1fr)); align-content:start; gap:4px }
 .hero-grid .hero-tile { padding:5px 0; align-self:start }
 .hero-grid :deep(.portrait) { max-width:16vw }
-.help { float:right }
+.compose { display:grid; height:100%; grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto; position:relative }
+.compose>.hero-grid { max-height:none; margin:3px 0; overflow:auto; overscroll-behavior:contain }
+.heading { display:flex; align-items:center }
+.compose>p { margin:0; overflow:auto }
+.materials :deep(.portrait) { max-width:14vw }
+@media(max-height:680px) {
+  .target :deep(.portrait),.materials :deep(.portrait) { max-width:46px }
+  .materials span { font-size:11px }
+}
 h2 { font-size:16px; margin:6px 0 }
 .pending :deep(.portrait), .hero-tile:disabled :deep(.portrait) { filter:grayscale(1) brightness(.72) }
 button.hero-tile:disabled { filter:none; opacity:1 }

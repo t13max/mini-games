@@ -7,7 +7,7 @@ import {type Ref, computed, onUnmounted, ref} from 'vue'
 import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 import {hasModel} from '../../render/CharacterActor.ts'
 import type {ProjectileTracks} from '../../../gameplay/combat/projectile/ProjectileModule.ts'
-import {describeEquipment, prepareTraining} from '../../../gameplay/combat/scenario/CombatScenario.ts'
+import {prepareTraining} from '../../../gameplay/combat/scenario/CombatScenario.ts'
 import {CombatManager} from '../../../gameplay/combat/CombatManager.ts'
 import {battles} from '../../../tools/battles/index.ts'
 import {BattleView} from '../../render/BattleView.ts'
@@ -27,7 +27,6 @@ export function useCombatPlayback(
     const isCheering = ref(false)
     const outcome = ref('')
     const selected = ref<keyof typeof battles>('duel')
-    const equipment = ref<BattleInfo['equipment']>([])
     const substitutes = ref<string[]>([])
     const advanced = computed(() =>
         props.battle
@@ -120,7 +119,6 @@ export function useCombatPlayback(
         wave.value = 0
         error.value = outcome.value = ''
         units.value = []
-        equipment.value = []
         try {
             const tracks: ProjectileTracks = props.battle?.tracks ?? new Map()
             const stacks = props.battle?.stacks ?? new Map<number, {buffId: number; count: number}>()
@@ -134,7 +132,6 @@ export function useCombatPlayback(
             const tables = training?.tables ?? TemplateManager.inst().tables
             const result =
                 props.battle?.result ?? CombatManager.inst().runScenarioToEnd(request, tables, tracks, stacks)
-            equipment.value = props.battle?.equipment ?? describeEquipment(request, tables)
             substitutes.value = [
                 ...new Set(result.Report.Units.filter(u => !hasModel(u.UnitTemplateId)).map(u => u.Name.split('·')[0]!))
             ]
@@ -254,7 +251,6 @@ export function useCombatPlayback(
         outcome,
         isCheering,
         selected,
-        equipment,
         substitutes,
         advanced,
         markNames,

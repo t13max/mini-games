@@ -213,3 +213,14 @@ it('布阵查询返回指定队伍的协议快照, 修改位置不影响存档',
     result.data.Teams[0]!.PositionUnitMap[0] = 99
     expect(manager.getData(1)!.Teams.map(team => team.UnitIdMap[0])).toEqual([1, 2])
 })
+
+it('下阵最后一人移除该队, 不影响其他队伍且释放英雄', () => {
+    const {run, load} = start()
+    run('u new 1002')
+    load()
+    const manager = FormationManager.inst()
+    expect(manager.set({type: 1, teamIndex: 2, positions: {0: 2}}).success).toBe(true)
+    expect(manager.set({type: 1, teamIndex: 1, positions: {}}).success).toBe(true)
+    expect(manager.getData(1)!.Teams.map(team => team.TeamIndex)).toEqual([2])
+    expect(manager.set({type: 1, teamIndex: 2, positions: {0: 2, 1: 1}}).success).toBe(true)
+})

@@ -11,6 +11,6 @@ const isOpen = ref(false)
   </ChoicePanel>
 </template>
 <style scoped>
-button.help { flex:none; width:30px; height:30px; border-radius:50%; padding:0; font-size:17px }
+button.help { display:grid; place-items:center; align-self:center; margin-left:auto; line-height:1; text-shadow:none; flex:none; width:30px; height:30px; border-radius:50%; padding:0; font-size:17px }
 p { white-space:pre-line; line-height:1.7; font-size:15px }
 </style>

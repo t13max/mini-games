@@ -44,7 +44,7 @@ export class FormationManager extends ServiceBase {
             return fail(ErrorCode.InvalidArgument, '队伍序号必须在 1 到 3 之间')
         const limit = tables.FormationTemplate.find(row => row.Type === type)?.MaxUnits ?? 5
         const ids = Object.values(positions)
-        if (!ids.length || ids.length > limit) return fail(ErrorCode.InvalidArgument, '上阵单位数量非法')
+        if (ids.length > limit) return fail(ErrorCode.InvalidArgument, '上阵单位数量非法')
         if (Object.keys(positions).some(key => !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= limit))
             return fail(ErrorCode.InvalidArgument, '布阵位置超出允许范围')
         if (new Set(ids).size !== ids.length) return fail(ErrorCode.InvalidArgument, '同一单位不能在队内重复上阵')
@@ -53,9 +53,9 @@ export class FormationManager extends ServiceBase {
         const teams = (save.FormationMap[type]?.Teams ?? []).filter(team => team.TeamIndex !== teamIndex)
         if (teams.some(team => Object.values(team.UnitIdMap).some(id => ids.includes(id))))
             return fail(ErrorCode.InvalidArgument, '同一单位不能重复编入多支队伍')
-        teams.push({TeamIndex: teamIndex, UnitIdMap: {...positions}})
+        if (ids.length) teams.push({TeamIndex: teamIndex, UnitIdMap: {...positions}})
         save.FormationMap[type] = {Type: type, Teams: teams.sort((a, b) => a.TeamIndex - b.TeamIndex)}
-        return {success: true, data: '已保存第 ' + teamIndex + ' 队'}
+        return {success: true, data: (ids.length ? '已保存第 ' : '已清空第 ') + teamIndex + ' 队'}
     }
 
     /**

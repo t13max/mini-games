@@ -19,8 +19,8 @@ function useItem(itemId: number) {
 </script>
 <template>
   <div class="categories">
-      <HelpButton title="背包说明" text="点击图标查看详情. 可使用的道具会显示使用按钮, 装备和饰品可在角色页穿戴."/>
     <button v-for="(name,key) in CATEGORIES" :key="key" :aria-pressed="category===key" :class="{gold:category===key}" @click="category=key">{{ name }} · {{ current[key].length }}</button>
+    <HelpButton title="背包说明" text="点击图标查看详情. 可使用的道具会显示使用按钮, 装备和饰品可在角色页穿戴."/>
   </div>
   <p v-if="!current[category].length">暂无{{ CATEGORIES[category] }}</p>
   <PagedPanel v-else-if="category==='items'" :items="current.items" :size="16" v-slot="{rows}">

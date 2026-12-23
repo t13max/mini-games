@@ -39,10 +39,7 @@ async function signInAsync() {
     await applyOperationAsync(() => DailyManager.inst().signIn(), false)
     notice.value = ''
 }
-async function saveFormationAsync(operation: Parameters<typeof applyOperationAsync>[0]) {
-    await applyOperationAsync(operation)
-    if (!message.value) open('副本')
-}
+const dungeonTeam = ref(1)
 function clear() {
     draw.value = undefined
     notice.value = message.value = ''
@@ -58,6 +55,7 @@ function advanceDay() {
 
 function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
     clear()
+    if (!dungeon && target !== '副本') dungeonTeam.value = 1
     battleDungeon.value = dungeon
     tab.value = target
     workshop.value?.scrollTo(0, 0)
@@ -96,13 +94,13 @@ function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
       <p>主线第 {{ current.tower.Level }} 层</p>
       <button class="gold" :disabled="busy" @click="open('副本')">出发冒险</button>
     </article>
-    <article v-else ref="workshop" class="workshop">
+    <article v-else ref="workshop" class="workshop" :class="{composing:tab==='合成'}">
 
-      <DungeonPanel v-if="tab === '副本' || battleDungeon" v-show="tab === '副本'" :current="current"
+      <DungeonPanel v-model:team="dungeonTeam" v-if="tab === '副本' || battleDungeon" v-show="tab === '副本'" :current="current"
         @sync="game.current.value = $event" @loading="busy = $event" @formation="open('布阵', $event)" />
       <InventoryPanel v-if="tab === '背包'" :busy="busy" :current="current" @change="applyOperationAsync" />
-      <RosterPanel v-else-if="tab !== '副本'" :has-seen-switch-hint="hasSeenSwitchHint" @hint-shown="hasSeenSwitchHint=true" :current="current" :tab="tab" :battle-dungeon="battleDungeon" :busy="busy" :draw="draw" @dismiss="draw = undefined"
-        @clear="clear" @shop="applyOperationAsync" @inventory="applyOperationAsync" @roster="battleDungeon ? saveFormationAsync($event) : applyOperationAsync($event)" />
+      <RosterPanel v-else-if="tab !== '副本'" :has-seen-switch-hint="hasSeenSwitchHint" @hint-shown="hasSeenSwitchHint=true" :current="current" :tab="tab" v-model:team="dungeonTeam" :battle-dungeon="battleDungeon" :busy="busy" :draw="draw" @dismiss="draw = undefined"
+        @clear="clear" @shop="applyOperationAsync" @inventory="applyOperationAsync" @roster="applyOperationAsync($event)" />
     </article>
     <nav aria-label="主城功能">
       <button v-if="battleDungeon" :disabled="busy" @click="open('副本')">返回关卡</button>
@@ -122,6 +120,8 @@ header>button,nav button,.daily button { flex:none; font-size:14px; padding:8px 
 .status .identity { width:100%; justify-content:center; gap:10px }
 .identity b { color:#ffdc70; overflow:hidden; text-overflow:ellipsis }
 article { padding:10px 12px; border-width:5px; border-radius:16px; overflow:auto; overscroll-behavior:contain; min-width:0 }
+.composing { overflow:hidden }
+.composing :deep(fieldset) { height:100%; min-height:0 }
 .home { text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px }
 .daily,.portraits { display:flex; align-items:center; justify-content:space-between; gap:6px }
 .daily { width:100% }
