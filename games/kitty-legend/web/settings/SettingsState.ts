@@ -1,19 +1,54 @@
-import {shallowRef, ref} from 'vue'
+import {computed, shallowRef, ref} from 'vue'
+import {SettingsData} from '../../gameplay/settings/SettingsData.ts'
 import {SettingsManager} from '../../gameplay/settings/SettingsManager.ts'
 
 const key = 'mini-games:kitty-legend:settings'
+
+function createDefaults() {
+    const defaults = new SettingsData()
+    defaults.isMonochrome = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+    return defaults
+}
+
 /**
  * 当前浏览器设置服务.
  */
-export const settings = SettingsManager.inst().setStorage({
-    read: () => localStorage.getItem(key),
-    write: text => localStorage.setItem(key, text)
-})
+export const settings = SettingsManager.inst().setStorage(
+    {
+        read: () => localStorage.getItem(key),
+        write: text => localStorage.setItem(key, text)
+    },
+    createDefaults
+)
 settings.initialize()
 /**
  * 供界面订阅的设置快照.
  */
 export const preferences = shallowRef(settings.settingsData())
+
+// 链接只影响本次预览, 手动切换或重置后以保存的设置为准.
+const hasMonochromePreview = ref(new URLSearchParams(location.search).get('mono') === '1')
+/**
+ * 当前页面实际使用的黑白模式.
+ */
+export const isMonochrome = computed(() => hasMonochromePreview.value || preferences.value.isMonochrome)
+
+/**
+ * 保存显示偏好后退出临时预览.
+ */
+export function toggleMonochrome() {
+    settings.update({isMonochrome: !isMonochrome.value})
+    hasMonochromePreview.value = false
+}
+
+/**
+ * 恢复本机默认设置并退出临时预览.
+ */
+export function resetSettings() {
+    settings.reset()
+    hasMonochromePreview.value = false
+}
+
 settings.subscribe(() => {
     preferences.value = settings.settingsData()
 })

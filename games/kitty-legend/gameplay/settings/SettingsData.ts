@@ -36,4 +36,14 @@ export class SettingsData {
      * 是否显示帧率.
      */
     showFps = false
+
+    /**
+     * 是否以黑白模式显示游戏.
+     */
+    isMonochrome = false
+
+    /**
+     * 黑白模式下的隐蔽强度, 0 保留原始灰度画面.
+     */
+    concealment = 0.9
 }

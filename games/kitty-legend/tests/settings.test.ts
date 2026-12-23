@@ -1,5 +1,31 @@
 import {expect, it} from 'vitest'
 import {SettingsManager} from '../gameplay/settings/SettingsManager.ts'
+import {SettingsData} from '../gameplay/settings/SettingsData.ts'
+
+it('旧设置使用宿主的黑白默认值, 手动关闭后重载保留, 重置恢复默认', () => {
+    let json = '{"targetFrameRate":30}'
+    const storage = {
+        read: () => json,
+        write: (value: string) => {
+            json = value
+        }
+    }
+    const settings = SettingsManager.inst().setStorage(storage, () => ({...new SettingsData(), isMonochrome: true}))
+    settings.initialize()
+    expect(settings.values).toMatchObject({isMonochrome: true, targetFrameRate: 30, concealment: 0.9})
+    settings.update({isMonochrome: false, concealment: 0.43})
+    settings.shutdown()
+    settings.initialize()
+    expect(settings.values).toMatchObject({isMonochrome: false, concealment: 0.43})
+    settings.update({concealment: -1})
+    expect(settings.values.concealment).toBe(0)
+    settings.update({concealment: 2})
+    expect(settings.values.concealment).toBe(1)
+    settings.reset()
+    expect(settings.values).toMatchObject({isMonochrome: true, concealment: 0.9})
+    settings.setStorage({...storage, read: () => null}).initialize()
+    expect(settings.values.isMonochrome).toBe(false)
+})
 
 it('设置按原版默认值加载, 限制范围, 写入失败时回退', () => {
     let json = '{"renderScale":2,"masterVolume":-1}'

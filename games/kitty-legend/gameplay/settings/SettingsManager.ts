@@ -9,6 +9,7 @@ type NumericKey = {[K in keyof SettingsData]: SettingsData[K] extends number ? K
  */
 export const SETTING_RULES = {
     renderScale: {min: 0.3, max: 1},
+    concealment: {min: 0, max: 1},
     targetFrameRate: {isInteger: true},
     masterVolume: {min: 0, max: 1},
     sfxVolume: {min: 0, max: 1},
@@ -37,7 +38,9 @@ export interface SettingsStorage {
  * 全局设置门面. 初始化时加载并应用, 修改后自动保存, 支持重置默认值.
  */
 export class SettingsManager extends ServiceBase {
-    private data = new SettingsData()
+    private createDefaults = () => new SettingsData()
+
+    private data = this.createDefaults()
 
     private initialized = false
 
@@ -46,9 +49,10 @@ export class SettingsManager extends ServiceBase {
     private storage!: SettingsStorage
 
     /**
-     * 绑定宿主的本地设置存储.
+     * 绑定宿主的本地设置存储和默认值.
      */
-    setStorage(storage: SettingsStorage) {
+    setStorage(storage: SettingsStorage, createDefaults = () => new SettingsData()) {
+        this.createDefaults = createDefaults
         this.shutdown()
         this.storage = storage
         return this
@@ -68,7 +72,7 @@ export class SettingsManager extends ServiceBase {
                 this.data = this.merge(stored)
             }
         } catch (error) {
-            this.data = new SettingsData()
+            this.data = this.createDefaults()
             Log.warning('[Settings] 读取失败, 使用默认设置 ' + String(error))
         }
         this.apply()
@@ -95,7 +99,7 @@ export class SettingsManager extends ServiceBase {
      * 重置为默认值并保存.
      */
     reset() {
-        this.save(new SettingsData())
+        this.save(this.createDefaults())
     }
 
     private merge(changes: object) {
@@ -143,7 +147,7 @@ export class SettingsManager extends ServiceBase {
     override shutdown() {
         this.listeners.clear()
         this.initialized = false
-        this.data = new SettingsData()
+        this.data = this.createDefaults()
     }
 
     /**

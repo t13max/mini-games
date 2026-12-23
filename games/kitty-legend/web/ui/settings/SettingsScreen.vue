@@ -2,7 +2,7 @@
 import {SETTING_RULES} from '../../../gameplay/settings/SettingsManager.ts'
 import TipsPanel from '../components/TipsPanel.vue'
 import {onMounted, ref} from 'vue'
-import {preferences, settings} from '../../settings/SettingsState.ts'
+import {isMonochrome, preferences, resetSettings, settings, toggleMonochrome} from '../../settings/SettingsState.ts'
 
 defineEmits<{close: []}>()
 const panel = ref<HTMLDialogElement>()
@@ -41,9 +41,15 @@ onMounted(() => panel.value?.showModal())
       </select>
     </label>
     <label>显示帧率<input type="checkbox" :checked="preferences.showFps" @change="update(() => settings.update({showFps: !preferences.showFps}))"></label>
+    <label>黑白模式<input type="checkbox" :checked="isMonochrome" @change="update(toggleMonochrome)"></label>
+    <label>隐蔽强度
+      <input type="range" aria-label="隐蔽强度" :disabled="!isMonochrome" :min="SETTING_RULES.concealment.min" :max="SETTING_RULES.concealment.max"
+        step="0.01" :value="preferences.concealment" @input="update(() => settings.update({concealment: ($event.target as HTMLInputElement).valueAsNumber}))">
+      <output>{{ Math.round(preferences.concealment * 100) }}%</output>
+    </label>
     <TipsPanel :message="error"/>
     <div class="actions">
-      <button @click="update(() => settings.reset())">重置设置</button>
+      <button @click="update(resetSettings)">重置设置</button>
     </div>
   </dialog>
 </template>
