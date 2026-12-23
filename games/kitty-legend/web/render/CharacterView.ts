@@ -14,6 +14,7 @@ import {
     SRGBColorSpace
 } from 'three'
 import {CharacterActor, releaseMeshes, type Motion, type UnitId} from './CharacterActor.ts'
+import {type CharacterSkin, loadSkinAsync} from './CharacterSkin.ts'
 export {actions, ids, type Motion} from './CharacterActor.ts'
 
 /**
@@ -21,6 +22,22 @@ export {actions, ids, type Motion} from './CharacterActor.ts'
  * 动作只影响展示, 不驱动战斗结算.
  */
 export class CharacterView {
+    private restoreSkin?: () => void
+
+    /**
+     * 切换前等待整套贴图就绪, 离开预览后丢弃迟到的结果.
+     */
+    async setSkinAsync(skin?: CharacterSkin) {
+        const model = this.model
+        const next = skin && (await loadSkinAsync(model.actor, skin))
+        if (this.disposed || model !== this.model) {
+            next?.dispose()
+            return
+        }
+        this.restoreSkin?.()
+        this.restoreSkin = next?.apply()
+    }
+
     private effects?: VfxView
 
     private effectStart = 0
@@ -130,6 +147,8 @@ export class CharacterView {
             next.dispose()
             return
         }
+        this.restoreSkin?.()
+        this.restoreSkin = undefined
         this.scene.remove(this.model.actor)
         this.model.dispose()
         this.model = next
@@ -175,6 +194,8 @@ export class CharacterView {
         this.previewActors.clear()
         this.observer.disconnect()
         this.renderer.setAnimationLoop(null)
+        this.restoreSkin?.()
+        this.restoreSkin = undefined
         this.model.dispose()
         releaseMeshes(this.scene)
         this.renderer.dispose()
