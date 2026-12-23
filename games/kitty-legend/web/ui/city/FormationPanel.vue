@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type {DungeonTemplate} from '../../../core/template/Templates.ts'
+import ChoicePanel from '../components/ChoicePanel.vue'
+import OptionPanel from '../components/OptionPanel.vue'
 import {FormationManager} from '../../../core/gameplay/formation/FormationManager.ts'
 import {computed, ref, watch} from 'vue'
 import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
@@ -8,10 +11,10 @@ import {content} from '../../mod/ModStorage.ts'
 import HeroCard from '../components/HeroCard.vue'
 import TrainingButton from '../components/TrainingButton.vue'
 
-const props = defineProps<{current: GameOverview; busy: boolean; formationType?: number}>()
+const props = defineProps<{current: GameOverview; busy: boolean; battleDungeon?: DungeonTemplate}>()
 const emit = defineEmits<{roster: [req: GameOperation]}>()
 const tables = content.value?.tables ?? vanillaTables
-const type = ref(props.formationType ?? tables.FormationTemplate[0]!.Type)
+const type = ref(props.battleDungeon?.Type ?? tables.FormationTemplate[0]!.Type)
 const teamIndex = ref(1)
 const positions = ref<number[]>([])
 const active = ref(0)
@@ -21,7 +24,7 @@ const members = computed(() => positions.value.map(id => props.current.units.fin
 const power = computed(() => members.value.reduce((sum, hero) => sum + (hero?.power ?? 0), 0))
 const saved = computed(() => !!team.value && positions.value.every((id, i) => id === (team.value?.positions[i] ?? 0)))
 watch(
-    [team, type, teamIndex],
+    [type, teamIndex],
     () => {
         const size = tables.FormationTemplate.find(row => row.Type === type.value)!.MaxUnits
         positions.value = Array.from({length: size}, (_, i) => team.value?.positions[i] ?? 0)
@@ -31,6 +34,24 @@ watch(
     {immediate: true}
 )
 
+const panel = ref<'选择英雄' | '导入阵容'>()
+const modes = tables.FormationTemplate.map(row => ({
+    id: row.Type,
+    name: row.Type === 100 ? '主线塔' : '玩法 ' + row.Type
+}))
+const sources = computed(() =>
+    props.current.teams.filter(row => row.type !== type.value && Object.values(row.positions).some(Boolean))
+)
+function hasConflict(source: GameOverview['teams'][number]) {
+    return Object.entries(source.positions).some(
+        ([slot, id]) =>
+            id && (Number(slot) >= positions.value.length || (assigned(id) && assigned(id) !== teamIndex.value))
+    )
+}
+function importTeam(source: GameOverview['teams'][number]) {
+    positions.value = positions.value.map((_, index) => source.positions[index] ?? 0)
+    panel.value = undefined
+}
 function assigned(id: number) {
     if (positions.value.includes(id)) return teamIndex.value
     return props.current.teams.find(
@@ -55,8 +76,10 @@ function saveTeam() {
 
 <template>
   <div class="choices">
-    <select v-model="type" aria-label="阵容类型"><option v-for="row in tables.FormationTemplate" :key="row.Id" :value="row.Type">{{ row.Type === 100 ? '主线塔' : '玩法 '+row.Type }}</option></select>
-    <select v-model="teamIndex" aria-label="队伍"><option v-for="i in 3" :key="i" :value="i">第 {{ i }} 队</option></select>
+    <OptionPanel v-if="!battleDungeon" v-model="type" title="阵容类型" :options="modes"/>
+    <strong v-else>{{ modes.find(row=>row.id===type)?.name }}</strong>
+    <OptionPanel v-model="teamIndex" title="队伍" :options="[1,2,3].slice(0,battleDungeon?.BattleCount??3).map(id=>({id,name:'第 '+id+' 队'}))"/>
+    <button @click="panel='导入阵容'">导入阵容</button>
   </div>
   <div class="board">
     <b>↑ 敌方 · 战力 {{ power }}</b>
@@ -64,33 +87,43 @@ function saveTeam() {
       <small>{{ r ? '后排' : '前排' }}</small>
       <button v-for="(hero,i) in row" :key="i" class="hero-tile" :aria-label="'位置 '+(r*2+i)" :aria-pressed="active===r*2+i"
         :draggable="!!hero" @dragstart="dragged=hero?.id" @dragend="dragged=undefined" @dragover.prevent
-        @drop.prevent="dragged && place(dragged,r*2+i)" @click="active=r*2+i">
+        @drop.prevent="dragged && place(dragged,r*2+i)" @click="active=r*2+i;panel='选择英雄'">
         <HeroCard v-if="hero" :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level"/>
         <span v-else>＋<small>空位</small></span>
       </button>
     </div>
   </div>
   <div class="choices">
-    <button :disabled="!positions[active]" @click="place(0,active)">下阵</button>
-    <button :disabled="saved || !positions.some(Boolean)" @click="saveTeam">保存阵容</button>
+    <button :disabled="saved || !positions.some(Boolean)" @click="saveTeam">{{ battleDungeon ? '保存并返回' : '保存阵容' }}</button>
     <TrainingButton :key="type+'-'+teamIndex" :name="current.name" :target="{type,teamIndex}" :disabled="!saved || busy"/>
   </div>
   <p>点击阵位后选择英雄, 或拖动头像交换位置. 请先保存再切换队伍.</p>
+  <ChoicePanel v-if="panel==='导入阵容'" title="导入阵容" @close="panel=undefined">
+    <p v-if="!sources.length">其他玩法暂无已保存阵容</p>
+    <button class="source" v-for="row in sources" :key="row.type+'-'+row.index" :disabled="hasConflict(row)" @click="importTeam(row)">
+      {{ modes.find(mode=>mode.id===row.type)?.name }} · 第 {{ row.index }} 队
+      <small>{{ Object.values(row.positions).map(id=>current.units.find(hero=>hero.id===id)?.name).join(' / ') }}</small>
+      <small v-if="hasConflict(row)">阵位或英雄占用冲突</small>
+    </button>
+  </ChoicePanel>
+  <ChoicePanel v-if="panel==='选择英雄'" title="选择英雄" @close="panel=undefined">
+  <button v-if="positions[active]" @click="place(0,active);panel=undefined">下阵</button>
   <div class="hero-grid">
     <button v-for="hero in current.units" :key="hero.id" class="hero-tile" :aria-label="'上阵角色 '+hero.id"
       :disabled="!!assigned(hero.id) && (assigned(hero.id)!==teamIndex || positions[active]===hero.id)"
-      :draggable="!assigned(hero.id)" @dragstart="dragged=hero.id" @dragend="dragged=undefined" @click="place(hero.id,active)">
+      @click="place(hero.id,active);panel=undefined">
       <HeroCard :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
         <span>{{ assigned(hero.id) ? '第 '+assigned(hero.id)+' 队' : '可上阵' }}</span>
       </HeroCard>
     </button>
   </div>
+  </ChoicePanel>
 </template>
 
 <style scoped>
+.source { display:grid; gap:5px; width:100%; margin:7px 0; font-size:14px }
 .choices,.rank { display:flex; gap:6px; align-items:center; justify-content:center; margin-block:10px }
 .choices>* { min-width:0; flex:1; font-size:13px; padding:9px 3px }
-select { background:#fff9e6; color:inherit; border-radius:8px }
 .board { text-align:center; background:linear-gradient(#173e39ed,#40694ee8),url('../../cover.svg') center/cover; padding:12px 5px; border:3px solid #694021; border-radius:16px; color:#ffe7aa }
 .rank { position:relative; padding-inline:19px }
 .rank>small { position:absolute; left:2px; writing-mode:vertical-rl; letter-spacing:3px }

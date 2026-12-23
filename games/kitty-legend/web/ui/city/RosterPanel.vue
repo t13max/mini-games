@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type {DungeonTemplate} from '../../../core/template/Templates.ts'
+import ChoicePanel from '../components/ChoicePanel.vue'
 import {PromotionManager} from '../../../core/gameplay/promotion/PromotionManager.ts'
 import SkillIcon from '../components/SkillIcon.vue'
 import {createCatalog} from '../../../core/gameplay/unit/UnitCatalogBuilder.ts'
@@ -14,7 +16,7 @@ import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
 
 import {computed, ref, watch} from 'vue'
 import {vanillaTables} from '../../../core/template/GameTables.ts'
-import {getLevelCosts} from '../../../core/gameplay/promotion/PromotionRules.ts'
+import {levelCosts} from '../../../core/gameplay/promotion/PromotionRules.ts'
 import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import {content} from '../../mod/ModStorage.ts'
 import EquipmentPanel from './EquipmentPanel.vue'
@@ -24,7 +26,7 @@ const props = defineProps<{
     busy: boolean
     draw?: DrawResp
     tab: string
-    formationType?: number
+    battleDungeon?: DungeonTemplate
 }>()
 const emit = defineEmits<{
     clear: []
@@ -57,10 +59,16 @@ const cost = computed(() =>
     Number.isInteger(targetLevel.value) &&
     targetLevel.value > unit.value.level &&
     targetLevel.value <= unit.value.maxLevel
-        ? getLevelCosts(tables, unit.value.level, targetLevel.value)
+        ? levelCosts(tables, {Level: unit.value.level}, targetLevel.value)
         : undefined
 )
-const picker = ref<HTMLDetailsElement>()
+const isChoosing = ref(false)
+const stage = computed(() =>
+    tables.UnitStageTemplate.find(row => row.UnitId === unit.value?.templateId && row.FromStage === unit.value?.stage)
+)
+function itemName(id: number) {
+    return tables.ItemTemplate.find(row => row.Id === id)!.Name
+}
 
 function levelUp(unitId: number, targetLevel: number) {
     emit('roster', () => PromotionManager.inst().levelUp({unitId, targetLevel}))
@@ -82,15 +90,17 @@ function convertDuplicate(unitId: number, convertCount: number) {
 <template>
   <fieldset :disabled="busy">
     <template v-if="tab === '养成' || tab === '装备'">
-      <details v-if="unit" ref="picker">
-        <summary><HeroCard :id="unit.templateId" :name="unit.name" :level="unit.level" :star="unit.star"/>{{ unit.name }} · 切换角色 · 战力 {{ unit.power }}</summary>
+      <template v-if="unit">
+        <button class="switcher" @click="isChoosing=true"><HeroCard :id="unit.templateId" :name="unit.name" :level="unit.level" :star="unit.star"/>{{ unit.name }} · 切换角色 · 战力 {{ unit.power }}</button>
+        <ChoicePanel v-if="isChoosing" title="选择角色" @close="isChoosing=false">
         <div class="hero-grid">
-          <button v-for="hero in current.units" :key="hero.id" class="hero-tile" :aria-pressed="hero.id===selected" @click="selected=hero.id;picker!.open=false">
+          <button v-for="hero in current.units" :key="hero.id" class="hero-tile" :aria-pressed="hero.id===selected" @click="selected=hero.id;isChoosing=false">
             <HeroCard :id="hero.templateId" :name="hero.name" :level="hero.level" :star="hero.star">#{{ hero.id }}</HeroCard>
           </button>
         </div>
-      </details>
-      <p v-else>暂无角色，可以前往召唤。</p>
+      </ChoicePanel>
+      </template>
+      <p v-else>暂无角色, 可以前往召唤.</p>
       <EquipmentPanel v-if="unit && tab === '装备'" :current="current" :unit-id="unit.id" :busy="busy" @change="emit('inventory', $event)" />
       <template v-else-if="unit">
         <div class="stats">
@@ -106,11 +116,11 @@ function convertDuplicate(unitId: number, convertCount: number) {
         <div v-if="unit.level < unit.maxLevel" class="line">
           <label>升至 <input v-model.number="targetLevel" aria-label="目标等级" type="number" :min="unit.level + 1" :max="unit.maxLevel"> / {{ unit.maxLevel }}</label>
           <button :disabled="!cost" @click="levelUp(unit.id, targetLevel)">升级</button>
-          <small><ItemIcon v-if="cost" :id="tables.PromotionTemplate.find(row=>row.Level===unit!.level+1)!.CostItemId"/>{{ cost || '请选择有效等级' }}</small>
+          <small v-if="cost"><span v-for="[id,count] in cost" :key="id" :title="itemName(id)" :aria-label="itemName(id)+' × '+count"><ItemIcon :id="id"/>×{{ count }}</span></small><small v-else>等级无效</small>
         </div>
         <p v-else>当前星级已满级</p>
         <div v-if="unit.stageCost" class="line">
-          <small><ItemIcon v-for="id in tables.UnitStageTemplate.find(row=>row.UnitId===unit!.templateId && row.FromStage===unit!.stage)!.CostItemIds" :key="id" :id="id"/>{{ unit.stageCost }}</small>
+          <small v-if="stage"><span v-for="(id,i) in stage.CostItemIds" :key="id" :title="itemName(id)" :aria-label="itemName(id)+' × '+stage.CostCounts[i]"><ItemIcon :id="id"/>×{{ stage.CostCounts[i] }}</span></small>
           <button @click="advanceStage(unit.id)">{{ unit.stage ? '觉醒' : '进化' }}</button>
         </div>
         <div v-if="unit.qualityCost" class="line">
@@ -129,7 +139,7 @@ function convertDuplicate(unitId: number, convertCount: number) {
       </template>
     </template>
     <DrawPanel v-else-if="tab === '召唤'" :current="current" :busy="busy" :draw="draw" @dismiss="emit('dismiss')" @roster="emit('roster',$event)"/>
-    <FormationPanel v-else-if="tab === '布阵'" :current="current" :busy="busy" :formation-type="formationType" @roster="emit('roster',$event)"/>
+    <FormationPanel v-else-if="tab === '布阵'" :current="current" :busy="busy" :battle-dungeon="battleDungeon" @roster="emit('roster',$event)"/>
     <ShopPanel @clear="emit('clear')" v-else-if="tab === '商店'" :current="current" @change="emit('shop', $event)" />
     <ComposePanel v-else :current="current" @roster="emit('roster',$event)"/>
   </fieldset>
@@ -140,14 +150,14 @@ fieldset { padding:0; border:0; min-width:0; margin:0 }
 .stats,.line { display:flex; align-items:center; justify-content:space-between; gap:6px }
 button { padding:9px 5px; font-size:14px }
 button:disabled { opacity:.55; cursor:default }
-.line { padding:8px 0; border-bottom:1px solid #d5b17c; flex-wrap:wrap }
+.line { padding:8px 0; border-bottom:1px solid #d5b17c; white-space:nowrap; font-size:13px; overflow-x:auto }
 .line button { flex:none; padding:8px 12px }
-input[type=number] { padding:9px; color:inherit; background:#fff9e6; border:1px solid #bc8b52; border-radius:8px; font-size:14px }
-input[type=number] { width:76px }
+input[type=number] { width:52px; padding:6px 2px; color:inherit; background:#fff9e6; border:1px solid #bc8b52; border-radius:8px; font-size:14px }
 .stats { border-radius:10px; background:#613821; color:#ffe1a1; font-size:13px; margin:8px 0; padding:11px }
-small { max-width:68%; line-height:1.6 }
+small { display:flex; gap:6px; line-height:1.6 }
 p { line-height:1.6; font-size:14px }
-summary { cursor:pointer; text-align:center; color:#683d1b; font-size:14px; border-radius:12px; padding:10px; background:#fff4d6 }
-summary .hero { margin-bottom:6px }
-.ability { display:inline-flex; align-items:center; gap:5px; margin:3px 7px 3px 0; vertical-align:middle; font-size:14px }
+.switcher { width:100%; display:flex; align-items:center; justify-content:center; gap:12px; text-shadow:none }
+summary,.switcher { cursor:pointer; text-align:center; color:#683d1b; font-size:14px; border-radius:12px; padding:10px; background:#fff4d6 }
+summary { display:flex; justify-content:space-evenly; overflow:auto; padding:6px 0 }
+.ability { display:flex; flex-direction:column; align-items:center; gap:3px; white-space:nowrap; font-size:12px }
 </style>

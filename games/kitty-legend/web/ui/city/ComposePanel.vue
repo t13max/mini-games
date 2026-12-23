@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ChoicePanel from '../components/ChoicePanel.vue'
 import {PromotionManager} from '../../../core/gameplay/promotion/PromotionManager.ts'
 import {computed, ref, watch} from 'vue'
 import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
@@ -15,7 +16,7 @@ const recipeId = ref(tables.ComposeTemplate[0]?.Id)
 const recipe = computed(() => tables.ComposeTemplate.find(row => row.Id === recipeId.value))
 const materials = ref<number[]>([])
 const active = ref(0)
-const target = ref<HTMLDetailsElement>()
+const isChoosing = ref(false)
 const template = (id: number) => tables.UnitTemplate.find(row => row.Id === id)!
 const owned = (id: number) => props.current.units.filter(unit => unit.templateId === id)
 const selected = computed(() => materials.value.filter(Boolean).length)
@@ -72,18 +73,19 @@ function compose() {
 </script>
 <template>
   <div v-if="recipe">
-    <details ref="target">
-      <summary><UnitPortrait :id="recipe.ResultUnitId"/> {{ template(recipe.ResultUnitId).Name }} · 切换目标</summary>
+
+      <button class="target" @click="isChoosing=true"><UnitPortrait :id="recipe.ResultUnitId"/> {{ template(recipe.ResultUnitId).Name }} · 切换目标</button>
+    <ChoicePanel v-if="isChoosing" title="合成目标" @close="isChoosing=false">
       <div class="hero-grid">
-        <button class="hero-tile" v-for="row in tables.ComposeTemplate" :key="row.Id" :aria-pressed="recipeId===row.Id" @click="recipeId=row.Id;target!.open=false">
+        <button class="hero-tile" v-for="row in tables.ComposeTemplate" :key="row.Id" :aria-pressed="recipeId===row.Id" @click="recipeId=row.Id;isChoosing=false">
           <HeroCard :id="row.ResultUnitId" :name="template(row.ResultUnitId).Name" :star="template(row.ResultUnitId).Star"/>
         </button>
       </div>
-    </details>
+    </ChoicePanel>
     <h2>所需材料 {{ selected }}/{{ slots.length }}</h2>
     <p>每名英雄至少 {{ recipe.RequiredQuality }}★ · Lv.{{ recipe.RequiredLevel }}</p>
     <div class="materials">
-      <button v-for="(slot,i) in slots" :key="i" class="hero-tile" :aria-pressed="active===i" :aria-label="'材料 '+(i+1)" @click="active=i">
+      <button v-for="(slot,i) in slots" :key="i" class="hero-tile" :class="{pending:!slot.hero}" :aria-pressed="active===i" :aria-label="'材料 '+(i+1)" @click="active=i">
         <HeroCard :id="slot.id" :name="template(slot.id).Name" :star="slot.hero?.star ?? recipe.RequiredQuality" :level="slot.hero?.level">
           <span :class="{chosen:slot.hero}">{{ slot.status }}</span>
         </HeroCard>
@@ -105,7 +107,8 @@ function compose() {
   <p v-else>暂无合成配方</p>
 </template>
 <style scoped>
-summary { cursor:pointer; text-align:center; padding:10px; background:#ffefc2; border-radius:12px; font-weight:bold }
+.pending :deep(.face) { filter:grayscale(.8) brightness(.48) }
+.target { width:100%; color:inherit; text-shadow:none; cursor:pointer; text-align:center; padding:10px; background:#ffefc2; border-radius:12px; font-weight:bold }
 p { text-align:center; font-size:14px }
 .materials { display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:8px }
 .materials span { color:#93371f }

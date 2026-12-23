@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import ChoicePanel from '../components/ChoicePanel.vue'
 import {EquipmentManager} from '../../../core/gameplay/equipment/EquipmentManager.ts'
-import {computed, toRef} from 'vue'
+import OptionPanel from '../components/OptionPanel.vue'
+import {computed, ref, toRef} from 'vue'
 import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
 import ItemIcon from '../components/ItemIcon.vue'
@@ -13,49 +15,119 @@ const emit = defineEmits<{change: [req: GameOperation]}>()
 const unitId = toRef(props, 'unitId')
 const tables = content.value?.tables ?? vanillaTables
 const enhanceCost = (level: number) => tables.EquipEnhanceTemplate.find(row => row.Level === level + 1)!
-const equipment = computed(() => props.current.equipment.filter(row => !row.owner || row.owner === unitId.value))
-const accessories = computed(() => props.current.accessories.filter(row => !row.owner || row.owner === unitId.value))
+const PARTS = ['全部部位', '握', '冠', '带', '甲', '靴', '裤', '饰品']
+const ACCESSORY = 7
+const part = ref(0)
+const suit = ref(0)
+const selected = ref<number>()
+const isBrowsing = ref(false)
+const isPicking = ref(false)
+const suits = [{id: 0, name: '全部套装'}, ...tables.SuitTemplate.map(row => ({id: row.Id, name: row.Name}))]
+const worn = computed(() => props.current.accessories.filter(row => row.owner === unitId.value))
+const slots = computed(() => [
+    ...PARTS.slice(1, ACCESSORY).map((name, index) => ({
+        name,
+        part: index + 1,
+        item: props.current.equipment.find(row => row.owner === unitId.value && row.slot === index + 1)
+    })),
+    ...[0, 1].map(index => ({name: '饰品 ' + (index + 1), part: ACCESSORY, item: worn.value[index]}))
+])
+const items = computed(() =>
+    [...props.current.equipment, ...props.current.accessories].filter(row => {
+        if (isPicking.value && row.owner && row.owner !== unitId.value) return false
+        if (!('slot' in row)) return !suit.value && (!part.value || part.value === ACCESSORY)
+        return (
+            (!part.value || part.value === row.slot) &&
+            (!suit.value ||
+                tables.EquipTemplate.find(template => template.Id === row.templateId)!.SuitId === suit.value)
+        )
+    })
+)
+const preview = computed(() => items.value.find(row => row.id === selected.value) ?? items.value[0])
+function open(slot?: (typeof slots.value)[number]) {
+    part.value = slot?.part ?? 0
+    suit.value = 0
+    selected.value = slot?.item?.id
+    isPicking.value = !!slot
+    isBrowsing.value = !slot
+}
+function change(operation: GameOperation) {
+    isPicking.value = false
+    emit('change', operation)
+}
+function wear(equipId: number) {
+    change(() => EquipmentManager.inst().equip({equipId, unitId: unitId.value}))
+}
+function remove(slot: number) {
+    change(() => EquipmentManager.inst().unequip({slot, unitId: unitId.value}))
+}
+function enhance(equipId: number) {
+    change(() => EquipmentManager.inst().enhance({equipId}))
+}
+function toggleAccessory(accessoryId: number, isWorn: boolean) {
+    const req = {accessoryId, unitId: unitId.value}
+    change(() => (isWorn ? EquipmentManager.inst().takeOffAccessory(req) : EquipmentManager.inst().wearAccessory(req)))
+}
 </script>
-
 <template>
   <fieldset :disabled="busy">
     <legend>角色配装</legend>
     <div class="row">
-      <b>装备 {{ equipment.filter(row => row.owner).length }}/6 · 饰品 {{ accessories.filter(row => row.owner).length }}/2</b>
-      <TrainingButton :key="unitId" :name="current.name" :target="{ unitId }" />
+      <button @click="isBrowsing ? isBrowsing=false : open()">{{ isBrowsing ? '返回配装' : '查看全部装备' }}</button>
+      <TrainingButton :key="unitId" :name="current.name" :target="{unitId}"/>
     </div>
-    <p v-if="!equipment.length && !accessories.length">背包里还没有装备和饰品。</p>
-    <div v-for="row in equipment" :key="row.id" class="gear" :class="{ worn: row.owner }">
-      <div class="row">
-        <b><ItemIcon kind="equipment" :id="row.templateId" :size="44"/>#{{ row.id }} {{ row.name }} +{{ row.level }}</b>
-        <button v-if="row.owner" @click="emit('change', () => EquipmentManager.inst().unequip({slot:row.slot, unitId}))">卸下</button>
-        <button v-else @click="emit('change', () => EquipmentManager.inst().equip({equipId:row.id, unitId}))">{{ equipment.some(item => item.owner && item.slot === row.slot) ? '替换' : '穿戴' }}</button>
-      </div>
-      <p>{{ row.attrs.join(' · ') }}</p>
-      <div v-if="row.cost" class="row">
-        <small><ItemIcon :id="enhanceCost(row.level).CoinItemId"/>{{ enhanceCost(row.level).CoinCount }}
-          <ItemIcon :id="enhanceCost(row.level).MaterialItemId"/>{{ enhanceCost(row.level).MaterialCount }}</small>
-        <button @click="emit('change', () => EquipmentManager.inst().enhance({equipId:row.id}))">强化</button>
-      </div>
-      <small v-else>已满级</small>
+    <div v-if="!isBrowsing" class="slots">
+      <button v-for="slot in slots" :key="slot.name" class="hero-tile" :aria-label="slot.name" @click="open(slot)">
+        <small>{{ slot.name }}</small>
+        <template v-if="slot.item">
+          <ItemIcon :kind="slot.part===ACCESSORY?'accessories':'equipment'" :id="slot.item.templateId" :size="44"/>
+          <span>{{ slot.item.name }}{{ 'level' in slot.item ? ' +'+slot.item.level : '' }}</span>
+        </template>
+        <span v-else class="empty">+</span>
+      </button>
     </div>
-    <div v-for="row in accessories" :key="row.id" class="gear" :class="{ worn: row.owner }">
-      <div class="row">
-        <b><ItemIcon kind="accessories" :id="row.templateId" :size="44"/>#{{ row.id }} {{ row.name }}</b>
-        <button @click="emit('change', () => row.owner ? EquipmentManager.inst().takeOffAccessory({accessoryId:row.id, unitId}) : EquipmentManager.inst().wearAccessory({accessoryId:row.id, unitId}))">{{ row.owner ? '卸下饰品' : '佩戴' }}</button>
+    <component v-if="isBrowsing || isPicking" :is="isPicking ? ChoicePanel : 'div'" :title="isPicking ? '选择'+PARTS[part] : undefined" @close="isPicking=false">
+      <div v-if="preview" class="gear">
+        <b><ItemIcon :kind="'slot' in preview?'equipment':'accessories'" :id="preview.templateId" :size="42"/>{{ preview.name }} #{{ preview.id }}</b>
+        <p>{{ 'attrs' in preview ? preview.attrs.join(' · ') : preview.desc }}</p>
+        <p v-if="preview.owner && preview.owner!==unitId">{{ current.units.find(hero=>hero.id===preview?.owner)?.name }} 已穿戴</p>
+        <div v-else-if="'slot' in preview" class="row">
+          <button v-if="preview.owner" @click="remove(preview.slot)">卸下</button>
+          <button v-else @click="wear(preview.id)">{{ slots[preview.slot-1]?.item ? '替换' : '穿戴' }}</button>
+          <small>+{{ preview.level }}</small>
+          <template v-if="preview.cost">
+            <small><ItemIcon :id="enhanceCost(preview.level).CoinItemId"/>{{ enhanceCost(preview.level).CoinCount }}
+            <ItemIcon :id="enhanceCost(preview.level).MaterialItemId"/>{{ enhanceCost(preview.level).MaterialCount }}</small>
+            <button @click="enhance(preview.id)">强化</button>
+          </template>
+          <small v-else>已满级</small>
+        </div>
+        <button v-else @click="toggleAccessory(preview.id,!!preview.owner)">{{ preview.owner ? '卸下饰品' : '佩戴' }}</button>
       </div>
-      <p>{{ row.desc }}</p>
-    </div>
+      <div class="filters">
+        <OptionPanel v-if="!isPicking" v-model="part" title="按部位筛选" :options="PARTS.map((name,id)=>({id,name}))" @update:model-value="suit=0"/>
+        <OptionPanel v-if="part!==ACCESSORY" v-model="suit" title="按套装筛选" :options="suits"/>
+      </div>
+      <div class="hero-grid" v-if="items.length">
+        <button v-for="row in items" :key="row.id" class="hero-tile" :aria-pressed="preview?.id===row.id" @click="selected=row.id">
+          <ItemIcon :kind="'slot' in row?'equipment':'accessories'" :id="row.templateId" :size="46"/>
+          <span>{{ row.name }}</span><small>#{{ row.id }} {{ 'level' in row ? '+'+row.level : '' }} {{ row.owner?'已穿戴':'' }}</small>
+        </button>
+      </div>
+      <p v-else>暂无符合条件的装备或饰品</p>
+    </component>
   </fieldset>
 </template>
-
 <style scoped>
+.slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
+.hero-tile { display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 1px; overflow-wrap:anywhere }
+.empty { color:#b8844e; font-size:24px; line-height:44px }
+.filters { display:flex; gap:8px; margin-top:10px }
+.filters :deep(.trigger) { flex:1; min-width:0 }
+.gear { background:#fff7df; border:1px solid #bc8b52; border-radius:12px; padding:10px; min-height:110px }
 fieldset { min-width:0; margin:18px 0 0; padding:0; border:0; border-top:1px solid #bc8b52 }
 legend { font-size:18px; font-weight:bold; padding:0 10px 0 0 }
 button { flex:none; padding:7px 10px; font-size:13px }
 .row { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin:8px 0 }
-.gear { border:1px solid #bf905f; border-left:5px solid #bf905f; border-radius:10px; padding:0 10px; margin-bottom:8px; background:#fff4d7 }
-.worn { border-left-color:#437959; background:#f3f3ce }
-.gear b { display:flex; align-items:center; gap:4px; flex:1; min-width:0; overflow-wrap:anywhere }
 p,small { font-size:13px; line-height:1.6; margin:6px 0 }
 </style>

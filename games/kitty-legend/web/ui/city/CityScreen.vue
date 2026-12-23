@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type {DungeonTemplate} from '../../../core/template/Templates.ts'
+import ChoicePanel from '../components/ChoicePanel.vue'
 import {DailyManager} from '../../../core/gameplay/daily/DailyManager.ts'
 import {defineAsyncComponent, ref} from 'vue'
 import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import type {useSaveSelection} from '../menu/useSaveSelection.ts'
-import UnitPortrait from '../components/UnitPortrait.vue'
+import HeroCard from '../components/HeroCard.vue'
 import RewardLabel from '../components/RewardLabel.vue'
 import ItemIcon from '../components/ItemIcon.vue'
 import InventoryPanel from './InventoryPanel.vue'
@@ -14,8 +16,21 @@ const props = defineProps<{game: ReturnType<typeof useSaveSelection>; current: G
 const {busy, draw, notice, message, applyOperationAsync} = props.game
 const tabs = ['养成', '装备', '召唤', '布阵', '合成', '商店', '背包', '副本'] as const
 const tab = ref<(typeof tabs)[number] | '主城'>('主城')
-const formationType = ref<number>()
+const battleDungeon = ref<DungeonTemplate>()
 
+const rewardId = ref<number>()
+async function signInAsync() {
+    const id = props.current.signRewardId
+    await applyOperationAsync(() => DailyManager.inst().signIn(), false)
+    if (!message.value) {
+        rewardId.value = id
+        notice.value = ''
+    }
+}
+async function saveFormationAsync(operation: Parameters<typeof applyOperationAsync>[0]) {
+    await applyOperationAsync(operation)
+    if (!message.value) open('副本')
+}
 function clear() {
     draw.value = undefined
     notice.value = message.value = ''
@@ -29,9 +44,9 @@ function advanceDay() {
     }
 }
 
-function open(target: typeof tab.value, type?: number) {
+function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
     clear()
-    formationType.value = type
+    battleDungeon.value = dungeon
     tab.value = target
     window.scrollTo(0, 0)
 }
@@ -47,17 +62,19 @@ function open(target: typeof tab.value, type?: number) {
       <span v-for="id in [10001,10015]" :key="id" :aria-label="id === 10001 ? '金币' : '钻石'"><ItemIcon :id="id"/>{{ current.items.find(row=>row.id===id)?.count ?? 0 }}</span>
       <small>{{ busy ? '保存中...' : '自动保存' }}</small>
     </div>
+      <div class="daily">
+        <div><b>第 {{ current.day }} 天</b><br><RewardLabel v-if="current.signRewardId" :id="current.signRewardId"/><small v-else>今日无签到奖励</small></div>
+        <button :disabled="busy || current.signed || !current.signReward" @click="signInAsync">{{ current.signed ? '已签到' : '领取签到' }}</button>
+        <button :disabled="busy" @click="advanceDay">下一天</button>
+      </div>
+    <ChoicePanel v-if="rewardId" title="签到奖励" @close="rewardId=undefined"><RewardLabel :id="rewardId"/></ChoicePanel>
     <article v-if="tab === '主城'" class="home">
       <h1>主城</h1>
       <h2>冒险队 · {{ current.unitCount }} 人</h2>
       <div class="portraits">
-        <UnitPortrait v-for="hero in current.units.slice(0,5)" :key="hero.id" :id="hero.templateId" :size="48"/>
+        <HeroCard v-for="hero in current.units.slice(0,5)" :key="hero.id" :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level"/>
       </div>
-      <div class="daily">
-        <div><b>第 {{ current.day }} 天</b><br><RewardLabel v-if="current.signRewardId" :id="current.signRewardId"/><small v-else>今日无签到奖励</small></div>
-        <button :disabled="busy || current.signed || !current.signReward" @click="applyOperationAsync(() => DailyManager.inst().signIn())">{{ current.signed ? '已签到' : '领取签到' }}</button>
-        <button :disabled="busy" @click="advanceDay">下一天</button>
-      </div>
+
       <p>主线第 {{ current.tower.Level }} 层</p>
       <button class="gold" :disabled="busy" @click="open('副本')">出发冒险</button>
       <div class="grid">
@@ -67,28 +84,28 @@ function open(target: typeof tab.value, type?: number) {
     <article v-else class="workshop">
       <div class="heading">
         <button :disabled="busy" @click="open('主城')">返回主城</button>
-        <strong>{{ tab }}</strong>
-        <button v-if="formationType" :disabled="busy" @click="open('副本')">返回关卡</button>
+        <strong>{{ battleDungeon ? '战前布阵' : tab }}</strong>
+        <button v-if="battleDungeon" :disabled="busy" @click="open('副本')">返回关卡</button>
       </div>
-      <div class="grid">
+      <div v-if="!battleDungeon" class="grid">
         <button v-for="label in tabs" :key="label" :aria-pressed="tab === label" :disabled="busy || tab === label" @click="open(label)">{{ label }}</button>
       </div>
-      <DungeonPanel v-if="tab === '副本' || formationType" v-show="tab === '副本'" :current="current"
+      <DungeonPanel v-if="tab === '副本' || battleDungeon" v-show="tab === '副本'" :current="current"
         @sync="game.current.value = $event" @loading="busy = $event" @formation="open('布阵', $event)" />
       <InventoryPanel v-if="tab === '背包'" :busy="busy" :current="current" @change="applyOperationAsync" />
-      <RosterPanel v-else-if="tab !== '副本'" :current="current" :tab="tab" :formation-type="formationType" :busy="busy" :draw="draw" @dismiss="draw = undefined"
-        @clear="clear" @shop="applyOperationAsync" @inventory="applyOperationAsync" @roster="applyOperationAsync" />
+      <RosterPanel v-else-if="tab !== '副本'" :current="current" :tab="tab" :battle-dungeon="battleDungeon" :busy="busy" :draw="draw" @dismiss="draw = undefined"
+        @clear="clear" @shop="applyOperationAsync" @inventory="applyOperationAsync" @roster="battleDungeon ? saveFormationAsync($event) : applyOperationAsync($event)" />
     </article>
   </div>
 </template>
 
 <style scoped>
-.daily { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin-top:16px; background:#fff3d5; border:1px solid #d4ad6b; padding:10px; border-radius:14px; font-size:13px }
+.daily { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin:0 0 12px; background:#fff3d5; border:1px solid #d4ad6b; padding:10px; border-radius:14px; font-size:13px }
 .daily div { flex:1 0 110px }
 .daily button { flex:none; padding:8px; font-size:13px }
 .city { width:min(680px,95%); margin:24px auto 40px }
 .status,.heading,.portraits { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px }
-.status { background:#17322ded; color:#ffefc9; border-radius:16px; padding:14px; margin-bottom:20px; border:2px solid #e1b770; font-size:15px; overflow-wrap:anywhere }
+.status { background:#17322ded; color:#ffefc9; border-radius:16px; padding:14px; margin-bottom:6px; border:2px solid #e1b770; font-size:15px; overflow-wrap:anywhere }
 .status strong { color:#ffdc70 }
 .status small { color:#b4eabc }
 .home { margin:clamp(20px,4vh,60px) auto 0; max-width:510px; text-align:center }

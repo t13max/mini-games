@@ -30,7 +30,6 @@ const {
     markNames,
     wave,
     visibleUnits,
-    teams,
     toggle,
     skip,
     changeSpeed,
@@ -81,23 +80,6 @@ onMounted(() => {
       <button @click="$emit('close')">{{ stage ? (hasNext ? '下一场' : '查看结算') : battle ? '退出回放' : '退出试战' }}</button>
     </div>
     <div class="arena">
-      <div class="teams" :class="{ royale: teams.length === 3 }">
-        <div v-for="team in teams" :key="team.faction">
-          <strong>{{ team.label }}</strong>
-          {{ Math.ceil(team.hp) }} / {{ Math.ceil(team.max) }}
-        </div>
-      </div>
-      <div v-if="advanced || selected === 'marks'" class="marks" :style="{ gridTemplateColumns: 'repeat(' + (Math.min(6,Math.max(1,visibleUnits.length > 6 ? Math.ceil(visibleUnits.length / 2) : visibleUnits.length))) + ',minmax(0,1fr))' }">
-        <div v-for="unit in visibleUnits" :key="unit.id" :class="{ enemy: unit.faction === CombatFactionIds.Enemy }">
-          <b>{{ unit.name.split('·')[0] }}</b>
-          <div v-if="advanced" class="energy" :title="'能量 ' + unit.energy">
-            <i :style="{ width: (unit.hp ? unit.energy : 0) * 100 / Constants.MAX_ENERGY + '%' }"></i>
-          </div>
-          <em v-if="unit.hp && time < unit.until" class="casting">{{ unit.skill }}</em>
-          <em v-else-if="!unit.hp || !unit.marks.size">{{ unit.hp ? '—' : '阵亡' }}</em>
-          <em v-show="unit.hp" v-for="[id, count] in unit.marks" :key="id">{{ markNames[id] }}{{ count || '' }}</em>
-        </div>
-      </div>
       <span class="battle-fps" v-if="preferences.showFps">{{ framesPerSecond }} FPS</span>
       <div class="field">
         <canvas ref="canvas" aria-label="战斗画面"></canvas>
@@ -106,10 +88,15 @@ onMounted(() => {
           :style="{left:u.x+'%',top:u.y+'%'}" :title="u.name" role="meter" :aria-label="u.name" :aria-valuenow="u.hp" :aria-valuemax="u.max">
           <i :style="{width:u.hp / u.max * 100 + '%'}"></i>
           <b :style="{width:u.hp / u.max * 100 + '%'}"></b>
+          <div v-if="advanced" class="energy"><i :style="{width:u.energy*100/Constants.MAX_ENERGY+'%'}"></i></div>
+          <div class="effects" v-if="advanced || selected==='marks'">
+            <em v-if="time<u.until" class="casting">{{ u.skill }}</em>
+            <em v-for="[id,count] in u.marks" :key="id">{{ markNames[id] }}{{ count || '' }}</em>
+          </div>
           <span v-if="u.hit" :class="{heal:u.hit.startsWith('+')}" :key="u.sequence" :style="{animationPlayState: paused ? 'paused' : 'running'}">{{ u.hit }}</span>
         </div>
       </div>
-      <output v-if="error || !ready || outcome">{{ error || outcome || '正在加载战场…' }}</output>
+      <output :class="{loading:!error && !ready && !outcome}" v-if="error || !ready || outcome">{{ error || outcome || '正在加载战场…' }}</output>
     </div>
     <div class="bar">
       <small v-if="wave">第 {{ wave }} 波</small>
@@ -129,7 +116,7 @@ onMounted(() => {
 <style scoped>
 dialog { width:min(96vw,900px); max-width:96vw; padding:0; background:#502d22; color:#fff2c8; border:3px solid #bc8246; border-radius:19px; box-shadow:0 14px 50px #160b08a1 }
 dialog::backdrop { background:#14242bd1 }
-.bar,.teams { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .bar { padding:10px 3%; background:linear-gradient(#844629,#502d22) }
 small { margin-right:auto }
 .substitutes { display:block; padding:4px 12px; color:#ffe7ac }
@@ -138,35 +125,28 @@ summary { cursor:pointer; color:#ffd984; padding:5px 0 }
 details div:nth-child(5) { border-top:1px solid #9a6a49; margin-top:5px; padding-top:5px }
 button { flex:none; padding:7px 12px; font-size:14px }
 time { font-variant-numeric:tabular-nums }
-.marks { display:grid; overflow-wrap:anywhere; padding:6px 1%; font-size:clamp(10px,2.85vw,14px); background:#302420bd; text-align:center }
-.marks>div { min-height:4.5em }
-.energy { margin:4px auto; width:88%; background:#222232; height:5px; border-radius:4px; overflow:hidden }
-.energy i { display:block; height:100%; background:linear-gradient(90deg,#507cff,#80f8fb) }
-.marks .casting { color:#ffe578; font-weight:bold; text-shadow:0 1px #612912 }
-.marks b { color:#97f1ac }
-.marks>.enemy b { color:#ffa98e }
-.marks em { display:block; font-style:normal }
-.marks + .field canvas { height:clamp(180px,40svh,375px) }
+.loading { white-space:nowrap; font-size:clamp(16px,5vw,24px) }
+.energy { position:absolute; top:calc(100% + 1px); width:100%; height:3px; background:#142444; border-radius:4px; overflow:hidden }
+.energy i { display:block; height:100%; background:#48cfff }
+.effects { position:absolute; bottom:9px; width:150%; left:-25%; text-align:center; font-size:11px; text-shadow:0 1px 2px black }
+.effects em { background:#241c17bf; font-style:normal }
+.casting { color:#ffdc70 }
 .field { position:relative; overflow:hidden }
 .arena { position:relative; background:url('../../cover.svg') center/cover }
 canvas { height:clamp(180px,52svh,420px); cursor:default }
-.teams { padding:14px 4% 0; font-size:14px; text-shadow:0 1px 3px #201815; background:linear-gradient(#142523bf,transparent) }
-.teams>div { width:46%; position:relative }
-.teams>div:last-child { text-align:right }
 select { font:inherit; font-weight:bold; color:#fff2c8; background:#502d22; border:1px solid #d69a56; border-radius:8px; padding:6px }
 .meter { position:absolute; pointer-events:none; width:clamp(31px,8%,68px); height:8px; translate:-50% -100%; background:#321f1b; border:1px solid #251611; border-radius:5px; box-shadow:0 1px 2px #0009 }
-.meter i,.meter b { position:absolute; inset:0 auto 0 0; border-radius:4px; background:#ffdfa0; transition:width .48s ease .18s }
+.meter>i,.meter b { position:absolute; inset:0 auto 0 0; border-radius:4px; background:#ffdfa0; transition:width .48s ease .18s }
 .meter b { transition:width .14s; background:linear-gradient(#acff91,#25b753) }
 .meter.enemy b { background:linear-gradient(#ff9379,#e12a26) }
 .meter.other b { background:#bd89ff }
-.teams.royale>div { width:31%; font-size:12px; overflow-wrap:anywhere }
 .meter span,output { position:absolute; font-weight:900; font-size:24px }
 .meter span { left:50%; bottom:7px; translate:-50% 0; color:white; font-size:clamp(13px,3vw,18px); white-space:nowrap; text-shadow:0 2px 4px #5c1801; animation:hit .85s both }
 .meter span.heal { color:#a8ff88 }
 @keyframes hit { to { transform:translateY(-26px); opacity:0 } }
 output { top:30%; left:50%; transform:translateX(-50%); background:#351e1ad9; color:#ffda75; border-radius:30px; padding:8px 28px }
 @media(max-width:450px) {
-  .bar,.teams { font-size:13px }
+  .bar { font-size:13px }
   button { padding:7px 8px }
   canvas { height:36svh }
 }

@@ -10,12 +10,11 @@ import {content} from '../../mod/ModStorage.ts'
 import type {GameOverview} from '../../../core/gameplay/player/GameOverviewQuery.ts'
 import type {GameOperation} from '../../../core/contracts/SaveContracts.ts'
 
-const props = defineProps<{current: GameOverview}>()
+defineProps<{current: GameOverview}>()
 const emit = defineEmits<{clear: []; change: [req: GameOperation]}>()
 
 const tab = ref('日常')
 const catalog = getPurchaseCatalog(content.value?.tables)
-const balance = (itemId: number) => props.current.items.find(item => item.id === itemId)?.count ?? 0
 
 function orderName(type: 'gift' | 'recharge', id: number) {
     const rows = type === 'gift' ? catalog.gifts : catalog.recharges
@@ -26,7 +25,6 @@ const orders = ref<HTMLDialogElement>()
 </script>
 
 <template>
-  <div class="history"><button @click="orders?.showModal()">购买记录</button></div>
   <div class="pages">
     <button v-for="label in ['日常', '礼包', '模拟充值']" :key="label" :aria-pressed="tab === label" @click="tab = label; emit('clear')">{{ label }}</button>
   </div>
@@ -59,7 +57,6 @@ const orders = ref<HTMLDialogElement>()
       <div>
         <b>{{ row.name }}</b>
         <small><RewardLabel :id="row.rewardId"/></small>
-        <small>持有 {{ balance(row.itemId) }} {{ row.currency }}</small>
       </div>
       <button :aria-label="'购买' + row.name" @click="emit('change', now => GiftPackManager.inst().purchase({giftPackId:row.id}, now))">
         <ItemIcon :id="row.itemId"/>{{ row.cost }} {{ row.currency }}
@@ -67,7 +64,7 @@ const orders = ref<HTMLDialogElement>()
     </div>
   </div>
   <div v-else-if="tab === '模拟充值'" role="region" aria-label="本地模拟充值">
-    <div class="balance">只发放游戏道具，不会真实扣款。</div>
+    <div class="balance">只发放游戏道具, 不会真实扣款.<button @click="orders?.showModal()">购买记录</button></div>
     <div class="product" v-for="row in catalog.recharges" :key="row.id">
       <b><RewardLabel :id="row.rewardId"/></b>
       <button @click="emit('change', now => RechargeManager.inst().purchase({rechargeId:row.id}, now))">模拟 {{ row.price }} 元</button>

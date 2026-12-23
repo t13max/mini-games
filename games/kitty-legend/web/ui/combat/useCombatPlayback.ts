@@ -1,5 +1,4 @@
 import {catalogTables} from '../../../core/template/CatalogTables.ts'
-import {CombatFactionIds} from '../../../core/combat/rule/CombatRuleTypes.ts'
 import {CombatReportEventType} from '../../../core/combat/report/CombatReportEventType.ts'
 import {AttrKey} from '../../../core/combat/unit/attr/AttrKey.ts'
 import {SkillType} from '../../../core/combat/unit/skill/SkillType.ts'
@@ -76,27 +75,6 @@ export function useCombatPlayback(
         }[]
     >([])
     const visibleUnits = computed(() => units.value.filter(unit => unit.spawned))
-    const teams = computed(() =>
-        [...new Set(units.value.map(unit => unit.faction))]
-            .sort((a, b) => a - b)
-            .map(faction => {
-                const members = units.value.filter(u => u.faction === faction && u.spawned)
-                const alive = members.filter(u => u.hp > 0).length
-                const name =
-                    faction === CombatFactionIds.Player
-                        ? '我方'
-                        : faction === CombatFactionIds.Enemy
-                          ? '敌方'
-                          : '阵营 ' + faction
-                return {
-                    faction,
-                    members,
-                    label: members.length === 1 ? members[0]!.name : name + '  ' + alive + ' / ' + members.length,
-                    hp: members.reduce((sum, u) => sum + u.hp, 0),
-                    max: members.reduce((sum, u) => sum + u.max, 0)
-                }
-            })
-    )
     let view: BattleView | undefined
 
     function toggle() {
@@ -286,7 +264,6 @@ export function useCombatPlayback(
         markNames,
         wave,
         visibleUnits,
-        teams,
         toggle,
         skip,
         changeSpeed,

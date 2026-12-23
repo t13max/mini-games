@@ -55,12 +55,3 @@ export function describeUnit(unit: UnitData, tables: GameTables) {
         qualityCost: next && describe([[next.UpgradeCostItemId, next.UpgradeCostCount]])
     }
 }
-
-/**
- * 查询一次升级的总材料消耗.
- */
-export function getLevelCosts(tables: GameTables, current: number, target: number) {
-    return levelCosts(tables, {Level: current}, target)
-        ?.map(([id, count]) => tables.ItemTemplate.find(row => row.Id === id)!.Name + ' × ' + count)
-        .join(' · ')
-}

@@ -140,8 +140,8 @@ export function useSaveSelection() {
         return updateAsync(name.value, () => PlayerManager.inst().selectStarterUnit({templateId}))
     }
 
-    function applyOperationAsync(operation: GameOperation) {
-        return updateAsync(name.value, () => SaveManager.inst().mutate(operation), true)
+    function applyOperationAsync(operation: GameOperation, shouldShowNotice = true) {
+        return updateAsync(name.value, () => SaveManager.inst().mutate(operation), shouldShowNotice)
     }
 
     async function updateAsync(

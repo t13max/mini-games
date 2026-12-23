@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import OptionPanel from '../components/OptionPanel.vue'
 import {DrawManager} from '../../../core/gameplay/draw/DrawManager.ts'
 import {computed, ref, watch} from 'vue'
 import {ItemUseType, DrawType} from '../../../core/defines/GameplayEnums.ts'
@@ -69,9 +70,7 @@ function summon(count: DrawType) {
 </script>
 
 <template>
-  <select v-model="poolId" aria-label="召唤卡池" @change="special=0">
-    <option v-for="row in current.pools" :key="row.id" :value="row.id">{{ row.name }}</option>
-  </select>
+  <OptionPanel v-model="poolId" title="召唤卡池" :options="current.pools" @update:model-value="special=0"/>
   <div class="wallet">
     <b v-for="id in [special || pool.CostItemId,pool.AlternativeCostItemId].filter(Boolean)" :key="id">
       <ItemIcon :id="id" :size="30"/>{{ nameOf(id) }} × {{ countOf(id) }}
@@ -81,10 +80,7 @@ function summon(count: DrawType) {
   <label>四星保底 <progress :value="progress.four" :max="pool.FourStarGuarantee"/> {{ progress.four }}/{{ pool.FourStarGuarantee }}</label>
   <label>五星保底 <progress :value="progress.five" :max="pool.FiveStarGuarantee"/> {{ progress.five }}/{{ pool.FiveStarGuarantee }}</label>
   <p>{{ pool.Desc }}</p>
-  <select v-model="special" aria-label="召唤券类型">
-    <option :value="0">{{ nameOf(pool.CostItemId) }} × {{ countOf(pool.CostItemId) }}</option>
-    <option v-for="ticket in tickets" :key="ticket.Id" :value="ticket.Id">{{ ticket.Name }} × {{ countOf(ticket.Id) }}</option>
-  </select>
+  <OptionPanel v-model="special" title="召唤券类型" :options="[0,...tickets.map(ticket=>ticket.Id)].map(id=>({id,name:nameOf(id||pool.CostItemId)+' × '+countOf(id||pool.CostItemId)}))"/>
   <div class="offers">
     <button v-for="offer in offers" :key="offer.count" :disabled="busy || !offer.canBuy" :aria-label="offer.count===1 ? '单抽' : '十连召唤'" @click="summon(offer.count)">
       {{ offer.count===1 ? '单抽' : '十连召唤' }}
@@ -114,7 +110,6 @@ function summon(count: DrawType) {
 </template>
 
 <style scoped>
-select { width:100%; padding:10px; border:1px solid #bd8a49; border-radius:10px; background:#fff7df; font:inherit; color:inherit }
 .wallet,.offers,label { display:flex; align-items:center; gap:8px; margin:12px 0; font-size:14px }
 .wallet { flex-wrap:wrap; background:#57331e; color:#ffefbd; padding:12px; border-radius:12px; justify-content:space-around }
 progress { min-width:0; flex:1; accent-color:#9651b5 }

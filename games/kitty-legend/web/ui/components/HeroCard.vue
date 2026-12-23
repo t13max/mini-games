@@ -4,9 +4,8 @@ defineProps<{id: number; name: string; star: number; level?: number}>()
 </script>
 <template>
   <span class="hero" :title="name" :class="'rank-' + star">
-    <UnitPortrait :id="id" :size="46"/>
+    <span class="face"><UnitPortrait :id="id" :size="58"/><small>{{ star }}★</small><small v-if="level" class="level">Lv.{{ level }}</small></span>
     <b>{{ name.split('·')[0] }}</b>
-    <small>{{ star }}★ <template v-if="level">Lv.{{ level }}</template></small>
     <slot/>
   </span>
 </template>
@@ -16,5 +15,7 @@ defineProps<{id: number; name: string; star: number; level?: number}>()
 .rank-3 { --tone:#1d639f }
 .rank-4 { --tone:#8744a4 }
 .rank-5,.rank-6 { --tone:#ac5410 }
-small { color:var(--tone); font-size:12px; font-weight:bold }
+.face { position:relative; display:flex; margin-bottom:3px }
+small { position:absolute; bottom:-3px; left:-2px; font:bold 11px/15px Arial,sans-serif; border-radius:5px; padding:0 2px; color:#ffdb60; background:#291907ed; white-space:nowrap }
+.level { left:auto; right:-2px; color:white; background:#18322ef2 }
 </style>
