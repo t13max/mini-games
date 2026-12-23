@@ -64,7 +64,14 @@ const cost = computed(() =>
 )
 const isChoosing = ref(false)
 const attributeLabels = {hp: '生命', attack: '攻击', magic: '法强', armor: '护甲', resist: '魔抗', attackSpeed: '攻速'}
-const attributeFormat = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2})
+const SECTIONS = ['属性', '装备', '养成'] as const
+const section = ref<(typeof SECTIONS)[number]>('属性')
+const skillIndex = ref<number>()
+const skill = computed(() => (skillIndex.value === undefined ? undefined : skills.value?.[skillIndex.value]))
+function stepSkill(offset: number) {
+    const count = skills.value!.length
+    skillIndex.value = (skillIndex.value! + offset + count) % count
+}
 
 const stage = computed(() =>
     tables.UnitStageTemplate.find(row => row.UnitId === unit.value?.templateId && row.FromStage === unit.value?.stage)
@@ -94,20 +101,18 @@ function convertDuplicate(unitId: number, convertCount: number) {
 
 <template>
   <fieldset :disabled="busy">
-    <template v-if="tab === '养成' || tab === '装备'">
+    <template v-if="tab === '角色'">
       <template v-if="unit">
         <div class="profile">
           <button class="switcher" aria-label="切换英雄" aria-haspopup="dialog" @click="isChoosing=true;emit('hintShown')"
             @animationend="emit('hintShown')">
-            <HeroCard is-compact can-switch :is-guided="tab==='养成' && !hasSeenSwitchHint" :size="80"
+            <HeroCard is-compact can-switch :is-guided="!hasSeenSwitchHint" :size="80"
               :id="unit.templateId" :name="unit.name" :level="unit.level" :star="unit.star"/>
           </button>
           <div class="info">
             <strong>{{ unit.name }}</strong>
             <div class="power">战力 {{ unit.power.toLocaleString('zh-CN') }}</div>
-            <div class="attributes">
-              <span v-for="(label,key) in attributeLabels" :key="key">{{ label }} <b>{{ attributeFormat.format(unit.attributes[key]) }}</b></span>
-            </div>
+            <small>{{ ['初始','进化','觉醒'][unit.stage] }} · 命座 {{ unit.constellation }} · 重复 {{ unit.duplicates }}</small>
           </div>
         </div>
         <ChoicePanel v-if="isChoosing" title="选择角色" @close="isChoosing=false">
@@ -119,18 +124,29 @@ function convertDuplicate(unitId: number, convertCount: number) {
       </ChoicePanel>
       </template>
       <p v-else>暂无角色, 可以前往召唤.</p>
-      <EquipmentPanel v-if="unit && tab === '装备'" :current="current" :unit-id="unit.id" :busy="busy" @change="emit('inventory', $event)" />
-      <template v-else-if="unit">
-        <div class="stats">
-          <b>{{ unit.star }}★</b><b>{{ ['初始','进化','觉醒'][unit.stage] }}</b>
-          <b>命座 {{ unit.constellation }}</b><b>重复 {{ unit.duplicates }}</b>
+      <div v-if="unit" class="sections">
+        <button v-for="name in SECTIONS" :aria-label="name==='装备' ? '角色装备' : name" :key="name" :aria-pressed="section===name" :class="{gold:section===name}" @click="section=name">{{ name }}</button>
+      </div>
+      <div v-if="unit && section==='属性'">
+        <div class="attributes">
+          <span v-for="(label,key) in attributeLabels" :key="key">{{ label }} <b>{{ key==='attackSpeed' ? Number(unit.attributes[key].toFixed(2)) : Math.round(unit.attributes[key]) }}</b></span>
         </div>
-        <details v-if="skills?.length" :key="unit.id">
-          <summary>
-            <span v-for="skill in skills" :key="skill.id" class="ability"><SkillIcon :id="skill.id" :size="32"/>{{ skill.name }}</span>
-          </summary>
-          <p v-for="skill in skills" :key="skill.id"><b>{{ skill.name }}</b> · {{ skill.desc }}</p>
-        </details>
+        <div class="skills">
+          <button v-for="(entry,index) in skills" :key="entry.id" class="ability" aria-haspopup="dialog" @click="skillIndex=index">
+            <SkillIcon :id="entry.id" :size="42"/>{{ entry.name }}
+          </button>
+        </div>
+        <ChoicePanel v-if="skill" title="技能详情" @close="skillIndex=undefined">
+          <div class="ability"><SkillIcon :id="skill.id" :size="54"/><b>{{ skill.name }}</b></div>
+          <p>{{ skill.desc }}</p>
+          <div v-if="skills && skills.length>1" class="sections">
+            <button @click="stepSkill(-1)">上一个</button>
+            <button @click="stepSkill(1)">下一个</button>
+          </div>
+        </ChoicePanel>
+      </div>
+      <EquipmentPanel v-else-if="unit && section==='装备'" :current="current" :unit-id="unit.id" :busy="busy" @change="emit('inventory', $event)" />
+      <template v-else-if="unit">
         <div v-if="unit.level < unit.maxLevel" class="line">
           <div class="upgrade-cost">
           <label>升至 <input v-model.number="targetLevel" aria-label="目标等级" type="number" :min="unit.level + 1" :max="unit.maxLevel"> / {{ unit.maxLevel }}</label>
@@ -159,6 +175,7 @@ function convertDuplicate(unitId: number, convertCount: number) {
         </div>
       </template>
     </template>
+    <EquipmentPanel v-else-if="tab==='装备'" :current="current" :busy="busy" @change="emit('inventory', $event)"/>
     <DrawPanel v-else-if="tab === '召唤'" :current="current" :busy="busy" :draw="draw" @dismiss="emit('dismiss')" @roster="emit('roster',$event)"/>
     <FormationPanel v-else-if="tab === '布阵'" :current="current" :busy="busy" :battle-dungeon="battleDungeon" @roster="emit('roster',$event)"/>
     <ShopPanel @clear="emit('clear')" v-else-if="tab === '商店'" :current="current" @change="emit('shop', $event)" />
@@ -168,29 +185,31 @@ function convertDuplicate(unitId: number, convertCount: number) {
 
 <style scoped>
 fieldset { padding:0; border:0; min-width:0; margin:0 }
-.stats,.line { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.line { display:flex; align-items:center; justify-content:space-between; gap:6px }
 button { padding:9px 5px; font-size:14px }
 button:disabled { opacity:.55; cursor:default }
 .line { padding:8px 0; border-bottom:1px solid #d5b17c; white-space:nowrap; font-size:13px; flex-wrap:wrap }
 .line button { flex:none; padding:8px 12px }
 input[type=number] { width:52px; padding:6px 2px; color:inherit; background:#fff9e6; border:1px solid #bc8b52; border-radius:8px; font-size:14px }
-.stats { border-radius:10px; background:#613821; color:#ffe1a1; font-size:13px; margin:8px 0; padding:11px }
 small { display:flex; flex-wrap:wrap; gap:6px; font-size:13px; line-height:1.6 }
 p { line-height:1.6; font-size:14px }
-.profile { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:14px; padding:12px; border:1px solid #d7aa68; border-radius:14px; background:linear-gradient(115deg,#ffefc7,#fff8e5); container-type:inline-size }
+.profile { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:14px; padding:9px; border:1px solid #d7aa68; border-radius:14px; background:linear-gradient(115deg,#ffefc7,#fff8e5) }
 button.switcher { border:0; background:none; padding:0; box-shadow:none; text-shadow:none; border-radius:22% }
 .switcher:focus-visible { outline:3px solid #26718e; outline-offset:4px }
 .info { overflow-wrap:anywhere }
 .info strong { font-size:17px; color:#512913 }
 .power { font-size:14px; font-weight:bold; color:#985008; margin:3px 0 6px }
-.attributes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 10px; color:#815937; font-size:12px; font-variant-numeric:tabular-nums }
-.attributes span { display:flex; justify-content:space-between; gap:3px; flex-wrap:wrap }
+.sections { display:flex; gap:6px; margin:10px 0 }
+.attributes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 6%; background:#fff5d9; padding:6px 4%; border:1px solid #d7aa68; border-radius:12px; color:#815937; font-size:14px; font-variant-numeric:tabular-nums }
+.attributes span { display:flex; justify-content:space-between; gap:3px; white-space:nowrap; padding:10px 0 }
+.attributes span:nth-child(n+3) { border-top:1px solid #dfc495 }
 .attributes b { color:#462714 }
-@container (max-width:390px) {
-  .attributes { grid-template-columns:repeat(2,minmax(0,1fr)) }
-}
 .upgrade-cost { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; flex:1; min-width:0 }
-summary { cursor:pointer; text-align:center; color:#683d1b; font-size:14px; border-radius:12px; padding:10px; background:#fff4d6 }
-summary { display:flex; justify-content:space-evenly; overflow:auto; padding:6px 0 }
-.ability { display:flex; flex-direction:column; align-items:center; gap:3px; white-space:nowrap; font-size:12px }
+.skills { display:grid; grid-template-columns:repeat(auto-fit,minmax(65px,1fr)); gap:5px; margin-top:14px }
+.ability { display:flex; flex-direction:column; align-items:center; gap:6px; font-size:12px; overflow-wrap:anywhere }
+button.ability { padding:8px 2px; background:#ffedbe; border:1px solid #be904e; box-shadow:inset 0 2px #fff9e0; color:#623717; text-shadow:none }
+@media(max-height:740px) {
+  .line { padding:4px 0 }
+  .sections { margin:5px 0 }
+}
 </style>

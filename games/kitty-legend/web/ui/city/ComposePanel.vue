@@ -105,13 +105,22 @@ function compose() {
   <p v-else>暂无合成配方</p>
 </template>
 <style scoped>
+h2 { font-size:16px; margin:6px 0 }
 .pending :deep(.portrait), .hero-tile:disabled :deep(.portrait) { filter:grayscale(1) brightness(.72) }
 button.hero-tile:disabled { filter:none; opacity:1 }
-.target { display:block; margin:12px auto; padding:0; border:0; background:none; box-shadow:none; border-radius:22% }
+.target { display:block; margin:6px auto; padding:0; border:0; background:none; box-shadow:none; border-radius:22% }
 p { text-align:center; font-size:14px }
-.materials { display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:8px }
+.materials { display:grid; grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:4px }
 .materials span { color:#93371f }
 .materials .chosen { color:#216137 }
 .actions { display:flex; gap:8px }
 .actions button { font-size:15px }
+.materials button { padding:5px 0 }
+@media(max-height:740px) {
+  h2 { font-size:14px; margin:3px 0 }
+  .hero-grid { margin-block:4px }
+  .hero-tile { padding-block:4px }
+  .actions button { padding-block:7px }
+  .target { margin:3px auto }
+}
 </style>

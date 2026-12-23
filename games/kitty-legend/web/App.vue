@@ -86,7 +86,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <header>
+  <header v-if="page !== 'city'">
     <template v-if="page === 'menu'">
       <a v-if="!standalone" href="../" aria-label="返回游戏大厅">❮ 大厅</a>
       <strong v-else>{{ titles.menu }}</strong>
@@ -119,5 +119,5 @@ onMounted(async () => {
   </div>
   <SaveSelectScreen v-else-if="page === 'saves' || page === 'debug'" :game="game" :is-debug="page === 'debug'" @enter="enterAsync" />
   <CharacterScreen v-else-if="page === 'preview' || page === 'starter'" :is-starter="page === 'starter'" :busy="busy" :is-paused="showSettings" @choose="selectAsync"/>
-  <CityScreen v-else-if="page === 'city' && current" :game="game" :current="current" />
+  <CityScreen @menu="navigate('menu')" @settings="showSettings=true" v-else-if="page === 'city' && current" :game="game" :current="current" />
 </template>

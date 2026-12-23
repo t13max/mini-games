@@ -50,6 +50,35 @@ const attrNames: Record<number, string> = {
 export class EquipmentManager extends ServiceBase {
 
     /**
+     * 预览下一等级的确定增益, 随机副属性只提示触发机会, 不提前抽取.
+     */
+    previewEnhancement(equipId: number) {
+        const equip = DataManager.inst().save.EquipMap[equipId]
+        if (!equip) return
+        const rules = TemplateManager.inst().tables.EquipEnhanceTemplate
+        const rule = rules.find(row => row.Level === equip.Level + 1)
+        if (!rule) return
+        const before = getFinalAttrs(equip, rules)
+        const after = getFinalAttrs({...equip, Level: rule.Level}, rules)
+        const changes: string[] = []
+        for (const [key, value] of after) {
+            if (before.get(key) === value) continue
+            const suffix = key % 10 === Constants.PERCENT_OFFSET || key >= AttrKey.CriticalDamage ? '%' : ''
+            changes.push(
+                (attrNames[key] ?? key) +
+                    ' ' +
+                    Number(before.get(key)!.toFixed(2)) +
+                    suffix +
+                    ' → ' +
+                    Number(value.toFixed(2)) +
+                    suffix
+            )
+        }
+        if (rule.EnhanceSubAttr && before.size > equip.EnhancedSubAttrKeys.length + 1) changes.push('随机强化副属性')
+        return changes.join(' · ')
+    }
+
+    /**
      * 验证实例编号, 属性和穿戴关系. 损坏档必须在任何写入前拒绝.
      */
     static validateEquipment(save: SaveData, tables: Tables) {

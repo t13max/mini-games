@@ -96,7 +96,7 @@ function saveTeam() {
     <button :disabled="saved || !positions.some(Boolean)" @click="saveTeam">{{ battleDungeon ? '保存并返回' : '保存阵容' }}</button>
     <TrainingButton :key="type+'-'+teamIndex" :name="current.name" :target="{type,teamIndex}" :disabled="!saved || busy"/>
   </div>
-  <p>点击阵位后选择英雄, 或拖动头像交换位置. 请先保存再切换队伍.</p>
+  <details><summary>布阵说明</summary>点击阵位后选择英雄, 或拖动头像交换位置. 请先保存再切换队伍.</details>
   <ChoicePanel v-if="panel==='导入阵容'" title="导入阵容" @close="panel=undefined">
     <p v-if="!sources.length">其他玩法暂无已保存阵容</p>
     <button class="source" v-for="row in sources" :key="row.type+'-'+row.index" :disabled="hasConflict(row)" @click="importTeam(row)">
@@ -123,13 +123,13 @@ function saveTeam() {
 .source { display:grid; gap:5px; width:100%; margin:7px 0; font-size:14px }
 .choices,.rank { display:flex; gap:6px; align-items:center; justify-content:center; margin-block:10px }
 .choices>* { min-width:0; flex:1; font-size:13px; padding:9px 3px }
-.board { text-align:center; background:linear-gradient(#173e39ed,#40694ee8),url('../../cover.svg') center/cover; padding:12px 5px; border:3px solid #694021; border-radius:16px; color:#ffe7aa }
-.rank { position:relative; padding-inline:19px }
+.board { text-align:center; background:linear-gradient(#173e39ed,#40694ee8),url('../../cover.svg') center/cover; padding:6px 4px; border:3px solid #694021; border-radius:16px; color:#ffe7aa }
+.rank { position:relative; padding-inline:19px; margin:6px 0 0 }
 .rank>small { position:absolute; left:2px; writing-mode:vertical-rl; letter-spacing:3px }
-.rank button { flex:0 0 min(105px,calc((100% - 12px) / 3)); height:106px; padding:6px 1px }
+.rank button { flex:0 0 min(105px,calc((100% - 12px) / 3)); height:clamp(76px,10dvh,84px); padding:2px 1px }
 .rank button>span:not(.hero) { font-size:24px; display:grid }
 .rank button small { font-size:12px }
 .hero-grid button.occupied { filter:grayscale(1); opacity:.58 }
 .rank :deep(.hero b) { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-p { font-size:13px; margin-bottom:4px }
+details { font-size:13px; text-align:center; cursor:pointer }
 </style>

@@ -188,6 +188,30 @@ try {
         await page.waitForSelector('select[aria-label="开局角色"]:enabled')
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
         await action('确认选择').click()
+        for (const name of ['角色', '角色装备', '养成', '装备', '召唤', '布阵', '合成', '商店', '背包', '副本']) {
+            await action(name).click()
+            if (name === '副本') await action('副本玩法').waitFor()
+            for (const [width, height] of [
+                [320, 640],
+                [375, 812],
+                [390, 844],
+                [1280, 720]
+            ] as const) {
+                await page.setViewportSize({width, height})
+                assert(
+                    await page
+                        .locator('.workshop')
+                        .evaluate(
+                            node =>
+                                document.documentElement.scrollHeight <= innerHeight &&
+                                node.scrollHeight <= node.clientHeight &&
+                                node.scrollWidth <= node.clientWidth
+                        ),
+                    name + ' 超出屏幕 ' + width
+                )
+            }
+        }
+        await page.setViewportSize({width: 375, height: 812})
         await action('背包').click()
         const panel = page.locator('#app')
         const bagItem = (name: string) => panel.locator('.bag').getByRole('button', {name, exact: true})
@@ -206,16 +230,16 @@ try {
         await action('继续游戏').click()
         await action('背包').click()
         await bagItem('经验胶囊').getByText('100', {exact: true}).waitFor()
-        await action('养成').click()
+        await action('角色').click()
         assert.match(await panel.innerText(), /战力/)
         assert.equal(await panel.locator('.switcher .hero img').count(), 1)
         const profile = panel.locator('.profile')
-        assert.equal(await profile.locator('.attributes b').count(), 6)
+        assert.equal(await panel.locator('.attributes b').count(), 6)
         assert.equal(await profile.locator('.switcher .swap').count(), 1)
         assert.doesNotMatch(await profile.innerText(), /切换/)
         await profile.locator('.info').click()
         assert.equal(await page.getByRole('dialog', {name: '选择角色'}).count(), 0)
-        const beforeUpgrade = await profile.locator('.attributes').innerText()
+        const beforeUpgrade = await panel.locator('.attributes').innerText()
         for (const width of [320, 375, 768]) {
             await page.setViewportSize({width, height: 812})
             assert(await profile.evaluate(node => node.scrollWidth <= node.clientWidth))
@@ -227,6 +251,12 @@ try {
                 })
             )
             assert(
+                await panel
+                    .locator('.attributes span')
+                    .evaluateAll(rows => rows.every(row => row.scrollWidth <= row.clientWidth))
+            )
+            await action('养成').click()
+            assert(
                 await panel.locator('.upgrade-cost').evaluate(node => {
                     const line = node.parentElement!.getBoundingClientRect()
                     const button = node.nextElementSibling!.getBoundingClientRect()
@@ -234,9 +264,17 @@ try {
                     return Math.abs(button.right - line.right) < 1 && cost.right <= button.left
                 })
             )
+            await action('属性').click()
         }
         await page.setViewportSize({width: 375, height: 812})
         await checkSkillIconsAsync(1001)
+        const workshop = panel.locator('.workshop')
+        const height = await workshop.evaluate(node => node.scrollHeight)
+        await panel.locator('.ability').first().click()
+        await page.getByRole('dialog', {name: '技能详情'}).waitFor()
+        assert.equal(await workshop.evaluate(node => node.scrollHeight), height)
+        await action('关闭').click()
+        await action('养成').click()
         assert.equal(await panel.getByText('GM 养成测试').count(), 0)
         const cost = panel.locator('.line .inspect').first()
         const required = getVanillaTables().PromotionTemplate.find(row => row.Level === 2)!.CostCount
@@ -249,7 +287,8 @@ try {
         await action('关闭').click()
         await action('升级').click()
         await panel.getByText('已升级至 Lv.2').waitFor()
-        assert.notEqual(await profile.locator('.attributes').innerText(), beforeUpgrade)
+        await action('属性').click()
+        assert.notEqual(await panel.locator('.attributes').innerText(), beforeUpgrade)
         await action('主菜单').click()
         await action('开发工具').click()
         await action('GM 工具').click()
@@ -313,10 +352,7 @@ try {
         await targets.getByRole('button', {name: '关闭'}).click()
         await action('一键选择').click()
         assert(await action('确认合成').isDisabled())
-        await panel
-            .getByText(/等级不足/)
-            .first()
-            .waitFor()
+        await materials.locator('.level.short').first().waitFor()
         await action('布阵').click()
         const sizes = await panel
             .locator('.rank button')
@@ -356,7 +392,12 @@ try {
         await page.getByText('胜利', {exact: true}).waitFor({timeout: 30000})
         await action('退出试战').click()
         await action('背包').click()
-        assert.deepEqual(await readIconsAsync('.gear-bag img'), gearIcons)
+        const category = (name: string) => panel.locator('.categories button').filter({hasText: name})
+        await category('装备').click()
+        const equipmentIcons = await readIconsAsync('.gear-bag img')
+        await category('饰品').click()
+        assert.deepEqual([...equipmentIcons, ...(await readIconsAsync('.gear-bag img'))], gearIcons)
+        await category('道具').click()
         assert.equal(await action('使用').count(), 0)
         await bagItem('体力药剂').click()
         await action('使用').click()
@@ -364,14 +405,15 @@ try {
             .locator('.status')
             .getByText(/体力 180/)
             .waitFor()
-        await action('装备').click()
+        await action('角色').click()
+        await action('角色装备').click()
         assert.equal(await panel.locator('.slots button').count(), 8)
         await action('握').click()
         assert.deepEqual(await readIconsAsync('.gear b img'), gearIcons.slice(0, 1))
         await action('穿戴').click()
         await panel.locator('.slots img').first().waitFor()
         assert.deepEqual(await readIconsAsync('.slots img'), gearIcons.slice(0, 1))
-        await action('查看全部装备').click()
+        await action('装备').click()
         assert.deepEqual(await readIconsAsync('.hero-grid img'), gearIcons)
         await action('按套装筛选').click()
         await action('嗜血').click()
@@ -382,13 +424,14 @@ try {
         await action('开发工具').click()
         await action('GM 工具').click()
         await panel.getByText('GM 测试工具').click()
-        for (const name of ['金币 +63000', '强化石 +30']) await action(name).click()
+        for (const name of ['金币 +63000', '强化石 +30', '体力药剂 +1']) await action(name).click()
         await action('返回预览').click()
         await action('主菜单').click()
         await action('继续游戏').click()
         await action('装备').click()
-        for (const name of ['查看全部装备', '强化', '强化', '按部位筛选', '饰品', '佩戴']) await action(name).click()
-        await action('卸下饰品').waitFor()
+        for (const name of ['强化', '强化', '按部位筛选', '饰品', '角色', '角色装备', '饰品 1', '佩戴'])
+            await action(name).click()
+        await action('饰品 1').locator('img').waitFor()
         await page.reload()
         await action('继续游戏').click()
         await action('布阵').click()
@@ -400,27 +443,57 @@ try {
         await action('装备').click()
         await panel.getByText(/嗜血之握 \+2/).waitFor()
         await action('背包').click()
-        assert.equal(await panel.locator('.gear-bag .worn').count(), 2)
+        for (const name of ['装备', '饰品']) {
+            await category(name).click()
+            assert.equal(await panel.locator('.gear-bag .worn').count(), 1)
+        }
+        await category('道具').click()
+        for (const [width, columns] of [
+            [320, 4],
+            [375, 4],
+            [390, 4],
+            [430, 5],
+            [768, 8]
+        ] as const) {
+            await page.setViewportSize({width, height: 812})
+            const layout = await panel.locator('.bag').evaluate(node => {
+                const first = node.firstElementChild!.getBoundingClientRect()
+                return {
+                    columns: getComputedStyle(node).gridTemplateColumns.split(' ').length,
+                    inset: first.left - node.getBoundingClientRect().left,
+                    count: [...node.children].filter(child => child.getBoundingClientRect().top === first.top).length
+                }
+            })
+            assert.equal(layout.columns, columns)
+            assert(layout.inset < 10 && layout.count >= 4)
+        }
+        await page.setViewportSize({width: 375, height: 812})
         await bagItem('金币').getByText('55K', {exact: true}).waitFor()
         await bagItem('强化石').getByText('24', {exact: true}).waitFor()
-        await action('装备').click()
+        await action('角色').click()
+        await action('角色装备').click()
         await action('配装试战').click()
         await action('跳过欢呼').click({timeout: 30000})
         await page.getByText('胜利', {exact: true}).waitFor({timeout: 30000})
         await action('退出试战').click()
         await action('饰品 1').click()
         await action('卸下饰品').click()
-        await action('查看全部装备').click()
+        await action('握').click()
         await action('卸下').click()
+        await action('握').click()
         await action('穿戴').waitFor()
+        await action('关闭').click()
         await action('返回主城').click()
         await action('领取签到').click()
-        await page.getByRole('dialog', {name: '签到奖励'}).waitFor()
-        await action('关闭').click()
+        await action('已签到').waitFor()
+        assert.equal(await page.getByRole('dialog', {name: '签到奖励'}).count(), 0)
         await action('商店').click()
         const shop = page.getByRole('region', {name: '每日商店'})
         assert(await shop.evaluate(el => el.scrollWidth <= el.clientWidth))
         assert.equal(await action('领取签到').count(), 0)
+        await action('下一页').click()
+        assert.equal(await shop.getByRole('button', {name: /^购买槽位 1 /}).count(), 0)
+        await action('上一页').click()
         await shop.getByRole('button', {name: /^购买槽位 1 /}).click()
         await panel.getByText(/购买成功/).waitFor()
         await action('刷新 · 1000 金币').click()
@@ -464,6 +537,7 @@ try {
         await action('预览固定敌阵').click()
         await panel.getByText(/第 3 场 ·/).waitFor()
         assert.equal(await challenge.innerText(), enemies)
+        await action('关闭').click()
         await action('副本玩法').click()
         await action('主线塔 · 玩法 100').click()
         await action('生成当前路线').click()

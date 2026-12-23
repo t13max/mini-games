@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
+import ChoicePanel from '../components/ChoicePanel.vue'
 import OptionPanel from '../components/OptionPanel.vue'
 import {PlayerManager, type GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import {DungeonManager} from '../../../gameplay/dungeon/DungeonManager.ts'
@@ -223,7 +224,7 @@ async function previewAsync() {
         </div>
         <button :disabled="loading || (!!node && !selected)" @click="previewAsync">预览固定敌阵</button>
         <small>首次预览会保存敌阵，不消耗体力。</small>
-        <template v-if="challenge">
+        <ChoicePanel v-if="challenge" title="固定敌阵" @close="challenge=undefined">
           <div v-for="row in challenge" :key="row.index" class="enemy">
             <b>第 {{ row.index }} 场 · {{ row.theme }}</b>
             <small>编组 #{{ row.groupId }} · 等级 {{ row.rate }}%</small>
@@ -231,7 +232,7 @@ async function previewAsync() {
               <span>{{ monster.name }}</span><span>Lv.{{ monster.level }}</span>
             </div>
           </div>
-        </template>
+        </ChoicePanel>
       </template>
       <TipsPanel is-single-line :message="error"/>
     </template>
@@ -250,15 +251,15 @@ async function previewAsync() {
 </template>
 
 <style scoped>
-.routes { display:flex; align-items:center; gap:6px; margin:10px 0; flex-wrap:wrap }
+.routes { display:flex; align-items:center; gap:6px; margin:5px 0; flex-wrap:wrap }
 .routes b { font-size:14px }
 .routes button { width:auto; min-width:66px }
 .routes input { width:55px; padding:8px; border:1px solid #bc8b52; border-radius:7px }
-.team { display:flex; gap:12px; font-size:14px; margin:12px 0; line-height:1.6 }
+.team { display:flex; gap:12px; font-size:14px; margin:5px 0; line-height:1.6 }
 .team b { flex:none }
 .enemy button { margin-top:8px }
 button:disabled { opacity:.55; cursor:default }
-button { width:100%; padding:9px; font-size:14px }
+button { width:100%; padding:7px; font-size:14px }
 .summary { padding:10px; border-radius:9px; background:#613821; color:#ffe1a1; font-size:14px }
 p,.monster { font-size:14px; line-height:1.6; margin:7px 0 }
 small { display:block; margin:6px 0; color:#744527 }

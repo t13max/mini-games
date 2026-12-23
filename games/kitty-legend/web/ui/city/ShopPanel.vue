@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PagedPanel from '../components/PagedPanel.vue'
 import {RechargeManager} from '../../../gameplay/shop/RechargeManager.ts'
 import {GiftPackManager} from '../../../gameplay/shop/GiftPackManager.ts'
 import DetailIcon from '../components/DetailIcon.vue'
@@ -33,7 +34,8 @@ const orders = ref<HTMLDialogElement>()
       <b><DetailIcon :id="current.currencyId" :count="current.balance"/></b>
       <span>已刷新 {{ current.refreshCount }}/{{ current.refreshLimit }}</span>
     </div>
-    <div class="product" v-for="p in current.products" :key="p.slot">
+    <PagedPanel :items="current.products" :size="3" v-slot="{rows}">
+    <div class="product" v-for="p in rows" :key="p.slot">
       <div>
         <b>{{ p.name }}</b>
         <em v-if="p.priceRate < 10000">{{ p.priceRate / 1000 }} 折</em>
@@ -48,6 +50,7 @@ const orders = ref<HTMLDialogElement>()
         </button>
       </div>
     </div>
+    </PagedPanel>
     <footer>
       <DetailIcon v-if="current.refreshCost!==undefined" :id="current.currencyId"><template #label>{{ formatAmount(current.refreshCost) }}</template>刷新消耗 {{ current.refreshCost }}</DetailIcon>
       <button :aria-label="current.refreshCost===undefined ? '今日刷新已用完' : '刷新 · ' + current.refreshCost + ' ' + current.currency" :disabled="current.refreshCost === undefined" @click="emit('change', () => ShopManager.inst().refresh())">
@@ -57,7 +60,8 @@ const orders = ref<HTMLDialogElement>()
     </footer>
   </div>
   <div v-else-if="tab === '礼包'" role="region" aria-label="钻石礼包">
-    <div class="product" v-for="row in catalog.gifts" :key="row.id">
+    <PagedPanel :items="catalog.gifts" :size="4" v-slot="{rows}">
+    <div class="product" v-for="row in rows" :key="row.id">
       <div>
         <b>{{ row.name }}</b>
         <small><RewardLabel :id="row.rewardId"/></small>
@@ -69,13 +73,16 @@ const orders = ref<HTMLDialogElement>()
         </button>
       </div>
     </div>
+    </PagedPanel>
   </div>
   <div v-else-if="tab === '模拟充值'" role="region" aria-label="本地模拟充值">
     <div class="balance">只发放游戏道具, 不会真实扣款.<button @click="orders?.showModal()">购买记录</button></div>
-    <div class="product" v-for="row in catalog.recharges" :key="row.id">
+    <PagedPanel :items="catalog.recharges" :size="5" v-slot="{rows}">
+    <div class="product" v-for="row in rows" :key="row.id">
       <b><RewardLabel :id="row.rewardId"/></b>
       <button @click="emit('change', now => RechargeManager.inst().purchase({rechargeId:row.id}, now))">模拟 {{ row.price }} 元</button>
     </div>
+    </PagedPanel>
   </div>
   <dialog ref="orders" aria-label="购买记录">
     <div class="history"><button @click="orders?.close()">关闭记录</button></div>
@@ -92,7 +99,7 @@ const orders = ref<HTMLDialogElement>()
 </template>
 
 <style scoped>
-.pages { display:flex; gap:5px; margin:12px 0 }
+.pages { display:flex; gap:5px; margin:4px 0 }
 .pages button { flex:auto; padding:7px 2px; font-size:13px }
 .product { overflow-wrap:anywhere }
 .price { display:grid; flex:none; gap:3px; font-size:13px }
@@ -101,11 +108,17 @@ dialog { background:#fff0c9; color:#502b19; border:4px solid #713f24; border-rad
 dialog::backdrop { background:#27160ccc }
 .history { text-align:right }
 .history button { font-size:12px; padding:6px 10px }
-.balance { margin-top:12px; padding:10px; background:#613821; color:#ffe1a1; border-radius:9px; font-size:14px }
-.product { padding:10px 2px; border-bottom:1px solid #c99f69; font-size:15px }
+.balance { margin-top:5px; padding:10px; background:#613821; color:#ffe1a1; border-radius:9px; font-size:14px }
+.product { padding:5px 2px; border-bottom:1px solid #c99f69; font-size:15px }
 small { display:block; line-height:1.6; color:#744527; overflow-wrap:anywhere }
 em { margin-left:6px; padding:2px 5px; font: bold 12px sans-serif; color:#fff7da; background:#a33f22; border-radius:5px }
 button { flex:none; padding:9px; font-size:13px }
 button:disabled { opacity:.55; cursor:default }
 footer { margin-top:12px; flex-wrap:wrap }
+@media(max-height:740px) {
+  .balance,.product { padding:3px }
+  .product small { line-height:1.2 }
+  .price button,footer button { padding:6px 8px }
+  .price { gap:0 }
+}
 </style>

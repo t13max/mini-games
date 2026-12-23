@@ -128,4 +128,9 @@ dialog::backdrop { background:#182424d9 }
 .results>div:only-child { grid-column:1/-1; width:140px; justify-self:center }
 strong { color:#a33814; letter-spacing:1px }
 @media(max-width:520px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:740px) {
+  .wallet,.offers,label,h2,p { margin:5px 0 }
+  .wallet { padding:5px }
+  p { font-size:13px }
+}
 </style>

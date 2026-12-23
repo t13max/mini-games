@@ -45,6 +45,8 @@ it('种子 42 的开局, 连续掉落和四级强化与原版 CLI 存档一致',
         InventoryManager.inst().describeChange(10001, () => InventoryManager.inst().add({itemId: 10001, count: 63000}))
     )
     const before = structuredClone(slot())
+    expect(EquipmentManager.inst().previewEnhancement(2)).toContain('→')
+    expect(slot()).toEqual(before)
     expect(game.mutate(() => EquipmentManager.inst().enhance({equipId: 2}))).toMatchObject({
         errorCode: ErrorCode.ResourceNotEnough
     })
@@ -66,6 +68,7 @@ it('种子 42 的开局, 连续掉落和四级强化与原版 CLI 存档一致',
     expect(slot().EquipMap[3]?.Attrs).toEqual({50: Math.fround(9.91), 40: Math.fround(8.74), 110: Math.fround(5.04)})
     expect(slot().EquipMap[4]?.Attrs).toEqual({40: 10, 50: 10, 100: 10})
     expect(slot().RandomCount).toBe(32)
+    expect(EquipmentManager.inst().previewEnhancement(2)).toBeUndefined()
     expect(slot().ItemMap).toEqual({10002: 10, 10003: 100})
     expect(reload().mutate(() => EquipmentManager.inst().enhance({equipId: 2}))).toMatchObject({
         errorCode: ErrorCode.InvalidState
