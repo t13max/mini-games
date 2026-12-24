@@ -291,6 +291,11 @@ export class DrawPoolTemplate extends TemplateBase {
  */
 export class DungeonTemplate extends TemplateBase {
     /**
+     * 战斗场景编号.
+     */
+    SceneId = 0
+
+    /**
      * 副本类型.
      */
     Type = 0

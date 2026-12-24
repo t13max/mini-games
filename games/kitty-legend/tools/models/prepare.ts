@@ -3,7 +3,7 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises'
 import {posix, join} from 'node:path'
 import {AnimationClip} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {indexModelsAsync, readAssetAsync} from './KayKitSource.ts'
+import {indexModelsAsync, readAssetAsync, SCENE_ASSETS} from './KayKitSource.ts'
 import units from '../../mods/vanilla/tables/UnitTemplate.json'
 
 const assets = new URL('../../assets/', import.meta.url)
@@ -108,19 +108,8 @@ for (const unit of units.filter(row => row.Id !== 9001)) {
 }
 await outputAsync(new URL('characters/catalog.json', assets), JSON.stringify(catalog, null, 2) + '\n')
 
-for (const file of [
-    'pillar_decorated',
-    'barrel_large',
-    'crates_stacked',
-    'torch_lit',
-    'banner_shield_red',
-    'banner_shield_blue'
-]) {
-    await exportAssetAsync(findAsset(file + '.gltf', 'KayKit Dungeon Remastered 1.1'), 'scenes/dungeon')
-}
-
-for (const file of ['Tree_1_A_Color1', 'Tree_2_A_Color1', 'Bush_1_A_Color1', 'Bush_2_B_Color1']) {
-    await exportAssetAsync(findAsset(file + '.gltf'), 'scenes/forest')
+for (const [folder, pack, files] of SCENE_ASSETS) {
+    for (const file of files) await exportAssetAsync(findAsset(file + '.gltf', pack), 'scenes/' + folder)
 }
 
 // 按骨架规格共享动作.

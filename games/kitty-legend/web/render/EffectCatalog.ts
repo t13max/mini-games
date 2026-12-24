@@ -12,6 +12,13 @@ const DEFINITIONS = import.meta.glob<{
     rise: number
     trail: number
 }>('../../assets/vfx/*/*.json', {eager: true, import: 'default'})
+/**
+ * 包含未被技能引用的全部可预览特效路径.
+ */
+export const EFFECT_PATHS = Object.keys(DEFINITIONS)
+    .map(path => path.slice('../../assets/'.length))
+    .sort()
+
 const TEXTURES = import.meta.glob<string>('../../assets/vfx/textures/*.svg', {
     eager: true,
     import: 'default',

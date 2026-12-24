@@ -10,12 +10,18 @@ import {actions, ids as modelIds, CharacterView, type Motion} from '../../render
 
 const props = defineProps<{isStarter: boolean; busy: boolean; isPaused: boolean}>()
 defineEmits<{choose: [id: number]}>()
-const effectsPreview = ref(new URLSearchParams(location.search).get('preview') === 'effects')
+const ScenePreviewPanel = defineAsyncComponent(() => import('../debug/ScenePreviewPanel.vue'))
+const TABS = ['动画与皮肤', '场景预览', '特效预览']
+const tab = ref(!props.isStarter && new URLSearchParams(location.search).get('preview') === 'effects' ? 2 : 0)
+const speed = ref(1)
+watch(speed, value => {
+    if (view) view.speed = value
+})
 const EffectPreviewPanel = defineAsyncComponent(() => import('../debug/EffectPreviewPanel.vue'))
 const CombatScreen = defineAsyncComponent(() => import('../combat/CombatScreen.vue'))
 const showBattle = ref(false)
-watch([showBattle, () => props.isPaused], ([battle, paused]) => {
-    if (view) view.paused = battle || paused
+watch([showBattle, () => props.isPaused, tab], ([battle, paused, current]) => {
+    if (view) view.paused = battle || paused || current === 1
 })
 const catalog = computed(() => {
     const t = TemplateManager.inst().tables
@@ -84,7 +90,8 @@ async function showUnitAsync(index: number) {
         view ??= new CharacterView(canvas.value!, () => {
             active.value = '待机'
         })
-        view.paused = props.isPaused || showBattle.value
+        view.speed = speed.value
+        view.paused = props.isPaused || showBattle.value || tab.value === 1
         await view.load(id)
         if (view) ready.value = true
     } catch (cause) {
@@ -105,17 +112,29 @@ onUnmounted(() => {
 
 <template>
   <CombatScreen v-if="showBattle" @close="showBattle = false" />
-  <main>
-    <section :aria-label="isStarter ? '开局角色展示' : '角色动作预览'">
+  <main :class="{studio:!isStarter}">
+    <nav v-if="!isStarter" aria-label="预览工具">
+      <button v-for="(name,index) in TABS" :key="name" :aria-pressed="tab===index" @click="tab=index">{{name}}</button>
+    </nav>
+    <ScenePreviewPanel v-if="tab===1" :unit-id="ids[selected]!" :is-paused="isPaused"/>
+    <section v-show="tab!==1" :aria-label="isStarter ? '开局角色展示' : '角色动作预览'">
       <canvas ref="canvas" @pointerdown="begin" @pointermove="drag" tabindex="0"
         @keydown.left.prevent="view?.rotate(-0.24)" @keydown.right.prevent="view?.rotate(0.24)"
         aria-label="角色模型，可左右拖动或使用方向键旋转"></canvas>
       <p class="hint">{{ error || skinError || (isChangingSkin ? '正在换肤...' : ready ? '↔　拖动旋转' : '正在加载角色…') }}</p>
-      <nav v-if="!isStarter" aria-label="角色动作">
+      <div v-if="!isStarter" class="picker">
+        <button aria-label="上一个角色" :disabled="isChangingSkin||(!ready&&!error)" @click="showUnitAsync((selected+ids.length-1)%ids.length)">❮</button>
+        <select :value="selected" aria-label="选择预览角色" :disabled="isChangingSkin||(!ready&&!error)" @change="showUnitAsync(Number(($event.target as HTMLSelectElement).value))">
+          <option v-for="(id,index) in ids" :key="id" :value="index">{{id}} · {{catalog.units.find(unit=>unit.id===id)?.name}}</option>
+        </select>
+        <button aria-label="下一个角色" :disabled="isChangingSkin||(!ready&&!error)" @click="showUnitAsync((selected+1)%ids.length)">❯</button>
+      </div>
+      <EffectPreviewPanel v-if="tab===2" :get-view="()=>view" :ready="ready" :is-paused="isPaused"/>
+      <nav v-if="!isStarter&&tab===0" aria-label="角色动作">
         <button v-for="(_, motion) in actions" :key="motion" :disabled="!ready"
           :aria-pressed="active === motion" @click="play(motion)">{{ motion }}</button>
       </nav>
-      <div v-if="!isStarter" class="tools">
+      <div v-if="!isStarter&&tab===0" class="tools">
         <button @click="showBattle = true">试战</button>
         <label v-if="skins.length" class="skin">换肤
           <select :value="skinId" :disabled="!ready || isChangingSkin" @change="changeSkinAsync">
@@ -123,19 +142,20 @@ onUnmounted(() => {
             <option v-for="skin in skins" :key="skin.id" :value="skin.id">{{ skin.name }}</option>
           </select>
         </label>
-        <button :aria-pressed="effectsPreview" @click="effectsPreview = !effectsPreview">特效预览</button>
+        <select v-model="speed" aria-label="动作速度">
+          <option v-for="rate in [0.25,0.5,1,1.5,2]" :key="rate" :value="rate">{{rate}}x 倍速</option>
+        </select>
       </div>
     </section>
-    <article v-if="unitInfo">
+    <article v-if="isStarter && unitInfo">
       <div class="switch">
         <button aria-label="上一个角色" :disabled="busy || isChangingSkin || (!ready && !error)" @click="showUnitAsync((selected + ids.length - 1) % ids.length)">❮</button>
         <small>{{ selected + 1 }} / {{ ids.length }}</small>
         <button aria-label="下一个角色" :disabled="busy || isChangingSkin || (!ready && !error)" @click="showUnitAsync((selected + 1) % ids.length)">❯</button>
       </div>
-      <EffectPreviewPanel v-if="!isStarter && effectsPreview" :get-view="()=>view" :motion="active" :ready="ready"/>
       <div class="stars">{{ '★'.repeat(unitInfo.star) }}</div>
       <h1>{{ unitInfo.name }}</h1>
-      <div v-if="isStarter" class="choices">
+      <div class="choices">
         <div class="starters">
           <button v-for="(unit,index) in catalog.starters" :key="unit.id" :aria-label="unit.name" :aria-pressed="selected===index"
             :disabled="busy || isChangingSkin || (!ready && !error)" @click="showUnitAsync(index)">
@@ -148,14 +168,6 @@ onUnmounted(() => {
         <button class="gold" :disabled="busy" @click="$emit('choose', unitInfo.id)">确认选择</button>
         <small>每个存档只能选择一次</small>
       </div>
-      <details v-else class="gallery">
-        <summary>角色图鉴 · {{ ids.length }}</summary>
-        <div>
-          <button v-for="(id,index) in ids" :key="id" :disabled="busy || isChangingSkin || (!ready && !error)" :aria-label="catalog.units.find(u=>u.id===id)?.name" :aria-pressed="selected===index" @click="showUnitAsync(index)">
-            <UnitPortrait :id="id" :size="42"/>
-          </button>
-        </div>
-      </details>
       <div class="role">◆　{{ roles[unitInfo.role] ?? unitInfo.role }}　◆</div>
       <dl>
         <div v-for="(value, label) in { 生命: unitInfo.hp, 攻击: unitInfo.attack, 魔法: unitInfo.magic }" :key="label">
@@ -179,4 +191,27 @@ onUnmounted(() => {
 .skin select { max-width:9em; padding:7px 4px; border-radius:8px; border:2px solid #805129; background:#392321; color:#ffe580; font:inherit }
 .choices { display:grid; gap:8px; margin:12px 0; text-align:center }
 select { width:100%; padding:10px; border-radius:8px; background:#fff9e6; color:inherit; font:inherit }
+.studio {display:flex;flex-direction:column;gap:8px;height:calc(100dvh - 68px);min-height:0;align-items:center;padding:10px 0 12px;max-width:1160px}
+.studio section {min-height:0;flex:1;width:100%;gap:7px}
+.studio canvas {flex:1;min-height:0;height:0;touch-action:none}
+.studio .hint {margin:0;font-size:12px;padding:3px 14px}
+.studio button,.studio select {font-size:14px;padding:8px 5px}
+.studio nav {padding:4px;border-radius:14px}
+.studio .tools,.picker {display:flex;justify-content:center;width:min(510px,100%);gap:6px;margin:0;flex-wrap:nowrap}
+.picker select {width:65%;text-align:center;font-weight:bold}
+.studio .tools select {width:auto;max-width:32vw}
+.studio .skin {color:#fff5ce;background:#392321;border-radius:10px;padding-left:6px}
+@media(max-width:800px){.studio {height:calc(100dvh - 54px);padding:6px 0}}
+@media(max-height:530px) and (orientation:landscape){
+.studio {padding:3px 0;gap:4px}
+.studio button,.studio select {padding:5px}
+.studio section:has(fieldset) {grid-template-rows:1fr auto auto 1fr}
+.studio section:has(fieldset) canvas {grid-row:1/5;grid-column:1}
+.studio section:has(fieldset) .picker {grid-column:2;grid-row:2}
+.studio section {display:grid;grid-template-columns:1fr 48%;grid-template-rows:1fr auto 1fr;align-content:center}
+.studio canvas {grid-row:1/4;height:100%}
+.studio .hint {display:none}
+.picker {align-self:end}
+.studio .tools {align-self:start}
+}
 </style>

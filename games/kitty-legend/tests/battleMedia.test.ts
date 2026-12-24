@@ -1,6 +1,8 @@
+import {validateCrossTableRules} from '../gameplay/template/TableValidator.ts'
+import {BATTLE_SCENES} from '../gameplay/defines/BattleScenes.ts'
 import {expect, it, vi, afterEach} from 'vitest'
 import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
-import {EffectCatalog, effectStyle} from '../web/render/EffectCatalog.ts'
+import {EffectCatalog, effectStyle, EFFECT_PATHS} from '../web/render/EffectCatalog.ts'
 import {BattleAudio} from '../web/render/BattleAudio.ts'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {CombatReportEventType} from '../gameplay/combat/report/CombatReportEventType.ts'
@@ -66,4 +68,18 @@ it('弹道发射和命中读取各自配置, 不重复播放同一行动的普�
     audio.apply({...entry, EventType: CombatReportEventType.ProjectileHit}, false)
     audio.apply({...entry, EventType: CombatReportEventType.Impact}, false)
     expect(play.mock.calls).toEqual([[projectile.LaunchSound], [projectile.ImpactSound]])
+})
+
+it('同类型副本可独立选景, 拒绝未定义的场景编号', () => {
+    const tables = getVanillaTables()
+    const first = tables.DungeonTemplate[0]!
+    const scenes = tables.DungeonTemplate.filter(row => row.Type === first.Type).map(row => row.SceneId)
+    expect(new Set(scenes).size).toBeGreaterThan(1)
+    expect(new Set(tables.DungeonTemplate.map(row => row.SceneId))).toEqual(new Set(BATTLE_SCENES.keys()))
+    expect(() => validateCrossTableRules({...tables, DungeonTemplate: [{...first, SceneId: 0}]})).toThrow('SceneId')
+})
+
+it('全部特效资源都可直接预览', () => {
+    expect(EFFECT_PATHS.length).toBeGreaterThanOrEqual(70)
+    for (const path of EFFECT_PATHS) expect(effectStyle(path, 1).url).toBeTruthy()
 })

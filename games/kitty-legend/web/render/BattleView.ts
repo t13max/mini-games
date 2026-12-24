@@ -10,11 +10,7 @@ import {TipsType} from '../../gameplay/combat/tips/TipsType.ts'
 import {UnitState} from '../../gameplay/combat/unit/ai/UnitState.ts'
 import {BattleEnvironment} from './BattleEnvironment.ts'
 import {
-    CylinderGeometry,
-    DirectionalLight,
-    HemisphereLight,
     Mesh,
-    MeshStandardMaterial,
     MeshBasicMaterial,
     ShaderMaterial,
     OrthographicCamera,
@@ -132,6 +128,13 @@ export class BattleView {
         private onError: (cause: unknown) => void,
         private onHead: (id: number, x: number, y: number) => void
     ) {
+        // 独立试战没有关联副本, 固定使用竞技场.
+        if (session.dungeonId === 0) this.sceneId = 4
+        else {
+            const dungeon = tables.DungeonTemplate.find(row => row.Id === session.dungeonId)
+            if (!dungeon) throw Error('找不到副本 ' + session.dungeonId)
+            this.sceneId = dungeon.SceneId
+        }
         this.effects = new EffectCatalog(tables)
         this.audio = new BattleAudio(tables)
         this.vfx = new VfxView(this.scene, this.effects)
@@ -148,37 +151,9 @@ export class BattleView {
         const team = session.units.length > 2
         this.camera.position.set(0, team ? 10 : 5, 11)
         this.camera.lookAt(0, 0.92, 0)
-        const sun = new DirectionalLight(0xffefd2, 3)
-        sun.position.set(-3, 7, 4)
-        sun.castShadow = true
-        sun.shadow.mapSize.set(1024, 1024)
-        sun.shadow.normalBias = 0.015
-        this.scene.add(sun, new HemisphereLight(0xfffaff, 0xaca6c3, 2.3))
-        for (const [radius, y, color] of [
-            [5.8, -0.44, 0x674437],
-            [5.82, -0.34, 0xcd9148],
-            [5.85, -0.23, 0x754a33],
-            [5.8, -0.12, 0xd7b581]
-        ] as const) {
-            const tier = new Mesh(
-                new CylinderGeometry(radius * (team ? 1.55 : 1), radius * (team ? 1.55 : 1), 0.24, 32),
-                new MeshStandardMaterial({color})
-            )
-            tier.position.y = y
-            tier.receiveShadow = true
-            this.scene.add(tier)
-        }
-        for (const radius of [1.6, 1.75, 4.96, 5.4]) {
-            const ring = new Mesh(
-                new RingGeometry(radius, radius + 0.06, 32),
-                new MeshStandardMaterial({color: 0xb67c45})
-            )
-            ring.rotation.x = -Math.PI / 2
-            ring.position.y = 0.006
-            ring.receiveShadow = true
-            this.scene.add(ring)
-        }
     }
+
+    private readonly sceneId: number
 
     /**
      * 加载战斗模型和回放资源.
@@ -188,7 +163,7 @@ export class BattleView {
         this.scene.add(this.environment)
         await Promise.all([
             this.loadUnitsAsync(),
-            this.environment.loadAsync(this.session.dungeonId, this.session.units.length > 2)
+            this.environment.loadAsync(this.scene, this.sceneId, this.session.units.length > 2)
         ])
         if (this.disposed) return
         this.session.start()
@@ -463,7 +438,7 @@ export class BattleView {
                 this.actors.get(unit.UnitId)!.play('待机')
             }
         }
-        let half = 1.9
+        let half = this.session.units.length > 2 ? 4.3 : 2.75
         const facing = new Map<number, number>()
         for (const track of this.tracks) {
             if (!track.length) continue

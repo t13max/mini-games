@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import {computed, onMounted, onUnmounted, ref, watch} from 'vue'
-import {EffectCatalog, effectStyle} from '../../render/EffectCatalog.ts'
-import type {CharacterView, Motion} from '../../render/CharacterView.ts'
+import {EffectCatalog, effectStyle, EFFECT_PATHS} from '../../render/EffectCatalog.ts'
+import type {CharacterView} from '../../render/CharacterView.ts'
 import {VfxView} from '../../render/VfxView.ts'
 import {BattleAudio} from '../../render/BattleAudio.ts'
 
-const props = defineProps<{getView: () => CharacterView | undefined; motion: Motion; ready: boolean}>()
+const props = defineProps<{getView: () => CharacterView | undefined; isPaused: boolean; ready: boolean}>()
 const audio = new BattleAudio(TemplateManager.inst().tables)
 const entries = computed(() => {
     const tables = TemplateManager.inst().tables
     const styles = new Map<string, ReturnType<typeof effectStyle> & {sound: string}>()
     function add(path: string, scale: number, sound: string) {
         if (!path) return
-        const key = path + '|' + sound
-        styles.set(key, {...effectStyle(path, scale), sound})
+        if (styles.has(path)) return
+        styles.set(path, {...effectStyle(path, scale), sound})
     }
     for (const row of tables.SkillTemplate) add(row.CastEffect, row.CastEffectScale, row.CastSound)
     for (const row of tables.ImpactTemplate) add(row.Effect, row.EffectScale, row.Sound)
@@ -22,15 +22,16 @@ const entries = computed(() => {
         add(row.Model, row.ModelScale, row.LaunchSound)
         add(row.ImpactEffect, row.ImpactEffectScale, row.ImpactSound)
     }
+    for (const path of EFFECT_PATHS) add(path, 1, '')
     return [...styles.values()].sort((a, b) => a.name.localeCompare(b.name))
 })
 const search = ref('')
 const kind = ref('')
 const index = ref(0)
-const cycle = ref(false)
+const mode = ref('single')
 const muted = ref(true)
 const scale = ref(1)
-const stats = ref<CharacterView['diagnostics']>()
+
 const filtered = computed(() =>
     entries.value.filter(
         row =>
@@ -41,13 +42,14 @@ const filtered = computed(() =>
 const selected = computed(() => filtered.value[index.value])
 function play() {
     const style = selected.value
-    if (!style || !props.ready) return
+    if (!style || !props.ready || props.isPaused) return
     const view = props.getView()
     view?.previewEffect(scene => new VfxView(scene, new EffectCatalog(TemplateManager.inst().tables)), {
         ...style,
         scale: style.scale * scale.value
     })
-    if (!muted.value) audio.play(style.sound)
+    if (!muted.value && style.sound) audio.play(style.sound)
+    next = performance.now() + Math.max(1000, style.duration * 1000 + 450)
 }
 function step(delta: number) {
     const count = filtered.value.length
@@ -58,6 +60,7 @@ function step(delta: number) {
 watch(filtered, () => {
     index.value = 0
 })
+watch(mode, play)
 watch(muted, value => {
     if (value) audio.stop()
 })
@@ -65,12 +68,10 @@ let timer: number
 let next = 0
 onMounted(() => {
     timer = window.setInterval(() => {
-        stats.value = props.getView()?.diagnostics
-        if (cycle.value && props.ready && performance.now() > next) {
-            step(1)
-            next = performance.now() + 5000
-        }
-    }, 500)
+        if (mode.value === 'single' || !props.ready || props.isPaused || performance.now() < next) return
+        if (mode.value === 'cycle') step(1)
+        else play()
+    }, 100)
 })
 onUnmounted(() => {
     clearInterval(timer)
@@ -97,19 +98,21 @@ onUnmounted(() => {
       <button :disabled="!ready||!selected" @click="step(1)">下一个</button>
     </div>
     <div>
-      <label><input type="checkbox" v-model="cycle"/>轮播</label>
+      <select v-model="mode" aria-label="播放模式">
+        <option value="single">单次</option><option value="repeat">循环</option><option value="cycle">轮播</option>
+      </select>
       <label><input type="checkbox" v-model="muted"/>静音</label>
       <input type="range" min="0.25" max="2" step="0.25" v-model.number="scale" aria-label="效果缩放"/>
       ×{{ scale }}
     </div>
-    <output v-if="stats">{{ motion }} · 几何 {{ stats.geometries }} · 纹理 {{ stats.textures }} · 绘制 {{ stats.calls }} · 三角形 {{ stats.triangles }}</output>
   </fieldset>
 </template>
 
 <style scoped>
-fieldset {min-width:0;margin:8px 0;padding:10px;border:2px solid #ab7539;border-radius:12px;background:#fff1cd;color:#4f2a16;font-size:14px}
-div {display:flex;align-items:center;gap:6px;margin:6px 0}
+fieldset {width:min(100%,550px);min-width:0;margin:0;padding:3px 8px;border:2px solid #ab7539;border-radius:12px;background:#fff1cd;color:#4f2a16;font-size:14px}
+div {display:flex;align-items:center;gap:6px;margin:4px 0}
 button,input:not([type=checkbox]),select {min-width:0;flex:1;padding:5px}
 select {width:100%}
-output {font-size:12px}
+button {font-size:14px}
+@media(max-height:530px){fieldset {grid-column:2;grid-row:3;align-self:start} div{margin:2px 0} button,input:not([type=checkbox]),select{font-size:12px;padding:3px} }
 </style>

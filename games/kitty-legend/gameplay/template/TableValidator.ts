@@ -1,3 +1,4 @@
+import {BATTLE_SCENES} from '../defines/BattleScenes.ts'
 import {UnitStage} from '../defines/Enums.ts'
 import {CombatModeType} from '../combat/rule/CombatRuleTypes.ts'
 import type {BuffEffectTemplate, Tables} from './Templates.ts'
@@ -27,6 +28,7 @@ export function validateCrossTableRules(t: Tables) {
         }
     }
     for (const row of t.DungeonTemplate) {
+        if (!BATTLE_SCENES.has(row.SceneId)) throw Error('DungeonTemplate SceneId 无效 ' + row.Id + '/' + row.SceneId)
         if (
             row.BattleCount !== row.EnemyLevelRates.length ||
             row.EnemyLevelRates.some(rate => rate < 1 || rate > 100) ||

@@ -53,19 +53,6 @@ export class CharacterView {
         this.effectStart = performance.now()
     }
 
-    /**
-     * 当前渲染器的资源和绘制统计.
-     */
-    get diagnostics() {
-        const {memory, render} = this.renderer.info
-        return {
-            geometries: memory.geometries,
-            textures: memory.textures,
-            calls: render.calls,
-            triangles: render.triangles
-        }
-    }
-
     private scene = new Scene()
 
     private camera = new OrthographicCamera(-2, 2, 2, -2, 0.1, 50)
@@ -160,7 +147,7 @@ export class CharacterView {
             if (this.paused || !this.clock.shouldRender(time)) return
             if (this.renderer.getPixelRatio() !== this.clock.pixelRatio)
                 this.renderer.setPixelRatio(this.clock.pixelRatio)
-            this.model.update(Math.max(0, Math.min((time - this.previous) / 1000, 0.08)))
+            this.model.update(this.speed * Math.max(0, Math.min((time - this.previous) / 1000, 0.08)))
             this.previous = time
             this.effects?.render(Math.max(0, time - this.effectStart), 1000, this.previewActors)
             this.renderer.render(this.scene, this.camera)
@@ -171,6 +158,11 @@ export class CharacterView {
      * 是否暂停图鉴渲染.
      */
     paused = false
+
+    /**
+     * 角色动作预览倍速.
+     */
+    speed = 1
 
     /**
      * 播放指定动作.

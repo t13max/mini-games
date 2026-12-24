@@ -25,7 +25,8 @@ try {
         page.setDefaultTimeout(10000)
         await page.goto(new URL('kitty-legend/', base).href)
         const action = (name: string) => page.getByRole('button', {name, exact: true})
-        const idle = () => page.waitForSelector('nav button:first-child:enabled[aria-pressed=true]')
+        const idle = () =>
+            page.waitForSelector('nav[aria-label=角色动作] button:first-child:enabled[aria-pressed=true]')
         await action('新的冒险').waitFor()
         const versionLabel = page.getByText('v' + version, {exact: true})
         for (const width of [375, 1280]) {
@@ -61,6 +62,17 @@ try {
             await page.setViewportSize({width: 375, height: 812})
             await idle()
         } else {
+            await action('场景预览').click()
+            const scenes = page.getByLabel('战斗场景', {exact: true})
+            for (const value of ['2', '3', '4', '1']) {
+                await scenes.selectOption(value)
+                await page.locator('.stage span').waitFor({state: 'hidden'})
+            }
+            await action('特效预览').click()
+            await action('播放特效').waitFor()
+            assert((await page.getByLabel('选择特效').locator('option').count()) >= 70)
+            await action('播放特效').click()
+            await action('动画与皮肤').click()
             const canvas = page.locator('canvas')
             for (const viewport of [
                 {width: 1280, height: 800},
@@ -69,7 +81,10 @@ try {
                 await page.setViewportSize(viewport)
                 for (const name of units.filter(unit => unit.Id !== 9001).map(unit => unit.Name.split('·')[0]!)) {
                     await idle()
-                    assert.match(await page.locator('h1').innerText(), new RegExp(name))
+                    assert.match(
+                        await page.getByLabel('选择预览角色').locator('option:checked').innerText(),
+                        new RegExp(name)
+                    )
                     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
                     await action('移动').click()
                     assert.equal(await action('移动').getAttribute('aria-pressed'), 'true')
