@@ -307,7 +307,7 @@ async function previewAsync() {
 <template>
   <BattleFormationPanel v-if="dungeon && isForming" v-model:team="team" :current="current" :busy="busy" :dungeon="dungeon"
     :level="type===100 ? tower.Level : dungeon.Level" @roster="emit('roster',$event)">
-    <EnemyLineup v-if="enemy" :enemy="enemy"/>
+    <EnemyLineup v-if="enemy" :enemy="enemy" :current="current" :type="dungeon.Type" @roster="emit('roster',$event)"/>
   </BattleFormationPanel>
   <div v-else-if="dungeon" role="region" aria-label="副本敌阵">
     <template v-if="!result">
@@ -331,7 +331,7 @@ async function previewAsync() {
         </div>
           <TeamButtons v-if="isBattle" v-model="team" :count="dungeon.BattleCount"/>
         </div>
-        <EnemyLineup v-if="enemy" :enemy="enemy"/>
+        <EnemyLineup v-if="enemy" :enemy="enemy" :current="current" :type="dungeon.Type" @roster="emit('roster',$event)"/>
         <button v-if="isBattle" class="allies" :aria-label="'己方阵容 第 '+team+' 队'" :disabled="loading" @click="openFormation(team)">
           己方
           <span v-for="(hero,index) in allies" :key="index">

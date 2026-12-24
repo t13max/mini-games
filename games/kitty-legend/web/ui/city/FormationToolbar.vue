@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import {ref} from 'vue'
+import GuidePanel from './GuidePanel.vue'
 import ChoicePanel from '../components/ChoicePanel.vue'
 import HelpButton from '../components/HelpButton.vue'
 import HeroCard from '../components/HeroCard.vue'
 import TeamButtons from '../components/TeamButtons.vue'
 import type {useFormation} from './useFormation.ts'
 
+const isGuideOpen = ref(false)
 const props = defineProps<{formation: ReturnType<typeof useFormation>; count: number}>()
 function lineup(positions: Record<number, number>) {
     return props.formation.members.map((_, index) =>
@@ -18,9 +21,11 @@ function lineup(positions: Record<number, number>) {
     <slot/>
     <TeamButtons v-model="formation.teamIndex" :count="count"/>
     <button class="import gold" title="按职业和战力重排当前队, 保留其他队伍" @click="formation.recommend">一键布阵</button>
+    <button class="import" @click="isGuideOpen=true">推荐阵容</button>
     <button class="import" @click="formation.isImporting=true">导入阵容</button>
     <HelpButton title="布阵说明" text="一键布阵按职业和战力重排当前队, 保留其他队伍. 点击阵位, 再点下方英雄上阵. 点击列表中本队英雄可下阵. 拖动阵位头像可换位. 阵容变动后自动保存."/>
   </div>
+  <GuidePanel v-if="isGuideOpen" is-formation :current="formation.current" :type="formation.type" :team-index="formation.teamIndex" @apply="formation.saveTeam" @close="isGuideOpen=false"/>
   <ChoicePanel v-if="formation.isImporting" title="导入阵容" @close="formation.isImporting=false">
     <p v-if="!formation.sources.length">其他玩法暂无已保存阵容</p>
     <button class="source" v-for="row in formation.sources" :key="row.type+'-'+row.index" :disabled="formation.hasConflict(row)" @click="formation.importTeam(row)">

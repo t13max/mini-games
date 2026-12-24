@@ -90,6 +90,8 @@ export function useFormation(
         save(() => FormationManager.inst().set(req))
     }
     return reactive({
+        type,
+        saveTeam,
         current,
         teamIndex,
         active,

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import GuidePanel from './GuidePanel.vue'
+import {FormationManager} from '../../../gameplay/formation/FormationManager.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
 import {DailyManager} from '../../../gameplay/daily/DailyManager.ts'
 import {defineAsyncComponent, ref} from 'vue'
@@ -22,6 +24,12 @@ const isForming = ref(false)
 
 const hasSeenSwitchHint = ref(false)
 const resourceClicks = ref(0)
+const isGuideOpen = ref(false)
+function applyGuide(ids: number[]) {
+    void applyOperationAsync(() =>
+        FormationManager.inst().set({type: 100, teamIndex: 1, positions: Object.fromEntries(ids.entries())})
+    )
+}
 const isGmOpen = ref(false)
 function handleResources() {
     if (resourceClicks.value < 5) {
@@ -69,9 +77,11 @@ function open(target: typeof tab.value, forming = false) {
       <span v-for="id in [10001,10015]" :key="id" :aria-label="id === 10001 ? '金币' : '钻石'"><ItemIcon :id="id"/>{{ formatAmount(current.items.find(row=>row.id===id)?.count ?? 0) }}</span>
     </button>
       <div class="tools">
+        <button v-if="tab==='主城'" :disabled="busy" @click="isGuideOpen=true">攻略</button>
         <button :disabled="busy" @click="$emit('settings')">设置</button>
       </div>
     </header>
+    <GuidePanel v-if="isGuideOpen" :current="current" :type="100" :team-index="1" @apply="applyGuide" @close="isGuideOpen=false"/>
     <ChoicePanel v-if="isGmOpen" title="Gm" @close="isGmOpen=false">
       <GmPanel is-expanded :busy="busy" :output="gmOutput" @execute="executeGmAsync"/>
     </ChoicePanel>
