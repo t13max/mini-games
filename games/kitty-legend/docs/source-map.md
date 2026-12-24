@@ -2,7 +2,7 @@
 
 ## 从入口跟到结算
 
-- **建档与养成**. [网页存档选择](../web/ui/menu/useSaveSelection.ts) 和 [CLI](../cli/main.ts) 都直接调用玩法管理器. 以角色升级为例, 直接由 PromotionManager.inst().levelUp 校验消耗和修改角色. SaveManager.mutate 直接修改当前存档, 写入失败时恢复数据, 成功后发布奖励通知. 界面从 PlayerManager 重新获取摘要.
+- **建档与养成**. [网页存档选择](../web/ui/menu/useSaveSelection.ts) 和 [CLI](../tools/cli/main.ts) 都直接调用玩法管理器. 以角色升级为例, 直接由 PromotionManager.inst().levelUp 校验消耗和修改角色. SaveManager.mutate 直接修改当前存档, 写入失败时恢复数据, 成功后发布奖励通知. 界面从 PlayerManager 重新获取摘要.
 - **副本与塔**. DungeonManager 负责副本挑战和扫荡, TowerManager 负责爬塔. 两者通过 CombatSeriesManager 组织战斗, 通过 RewardManager 发奖. 网页实时执行各场, 最后一场胜利或任一场失败后统一结算. 退出未完成的挑战不写档, 回放不发奖.
 - **战斗帧**. [CombatFactory](../gameplay/combat/scenario/CombatFactory.ts) 装配单场战斗, CombatContext 管理准备, 开始, 帧推进和停止. CombatRosterModule 在帧开始固定行动顺序. [CombatUnit](../gameplay/combat/unit/CombatUnit.ts) 按移动, 增益, 行为树, 生命恢复, 技能及状态机的顺序处理本单位. BtModule 持有每个单位自己的 CombatBtContext.
 - **伤害与复活**. DamageSettlement 处理分摊, 吸收和扣血. CombatRosterModule 收到 OnUnitDeadEvent 后保留阵亡单位. Impact_9_Respawn 恢复原有模块和生命, CombatReport.registerUnit 按实例编号去重. 战报的首次入场快照与后续复活事件分别记录.
@@ -11,7 +11,7 @@
 
 ## 与 Unity 的边界
 
-纯逻辑管理器沿用原版 ServiceBase 单例, Unity 的 MonoSingleton 生命周期由网页入口接管. C# 的作用域释放用 try/finally 实现. 实时战斗中 [CombatSession](../web/ui/combat/CombatSession.ts) 与 CombatReportModule 分别订阅 OnCombatEntryEvent. 前者在渲染帧清空待播放通知, 后者保留历史供回放. 测试战斗用 tools/battles 中的具体阵容和 createCombatContext 创建, 不构造空配置战斗. 下面的映射用于定位代码, 具体行为以固定输入的战报与存档对照为准.
+纯逻辑管理器沿用原版 ServiceBase 单例, Unity 的 MonoSingleton 生命周期由网页入口接管. C# 的作用域释放用 try/finally 实现. 实时战斗中 [CombatSession](../web/ui/combat/CombatSession.ts) 与 CombatReportModule 分别订阅 OnCombatEntryEvent. 前者在渲染帧清空待播放通知, 后者保留历史供回放. 测试战斗用 assets/battles 中的具体阵容和 createCombatContext 创建, 不构造空配置战斗. 下面的映射用于定位代码, 具体行为以固定输入的战报与存档对照为准.
 
 ## 文件对照
 
@@ -23,14 +23,14 @@
 | Core/Converter | IntListConverter, IntMapConverter, Vector3IntConverter | framework/converter, 表工具复用整数列表解析 |
 | Core/Data | DataManager | gameplay/data/DataManager.ts 维护当前存档, gameplay/save/SaveManager.ts 负责槽位与写入 |
 | Core/Event | EventManager, IEvent | framework/event/EventManager.ts 与 IEvent.ts, 可取消事件基类 |
-| Core/IO | FolderFileProvider, IFileProvider, ZipFileProvider | framework/io 与 cli/storage/FolderFileProvider.ts, 浏览器仅加载 ZIP |
+| Core/IO | FolderFileProvider, IFileProvider, ZipFileProvider | framework/io 与 tools/cli/storage/FolderFileProvider.ts, 浏览器仅加载 ZIP |
 | Core/Logging | Log | framework/logging/Log, Node 日志与标准输出分离 |
 | Core/Mod | IMod, ModInfo, ModManager, ModManifest | 协议见 gameplay/contracts/ModContracts.ts. gameplay/mod/ModManager, framework/mod 下的 IMod, ModBase 与 gameplay/mod 下的 ModLoader, ModApi |
 | Core | MonoSingleton, ServiceBase | ServiceBase.inst() 按具体类型创建单例, GameBootstrap 和 Vue 挂载与卸载钩子接管 MonoSingleton 生命周期 |
 | Core/Random | RandomUtils | framework/random/RandomUtils.ts, 每个存档快照共用随机源, 按种子与随机计数恢复 |
 | Core/Template | TemplateBase, TemplateManager | framework/template/TemplateBase, 36 张表各自对应模板类, TemplateManager 统一加载, TableValidator 校验配置 |
 | Core/Tick | Interfaces, TickManager | framework/tick/TickManager.ts, 含 ITick 和 ITickRegistry |
-| Core/Utils | MathUtils, Param, PathUtils, UuidUtils | gameplay/data/DataManager 和 cli/utils/PathUtils, 装备, 单位与正式战斗共用存档实例序列 |
+| Core/Utils | MathUtils, Param, PathUtils, UuidUtils | gameplay/data/DataManager 和 tools/cli/utils/PathUtils, 装备, 单位与正式战斗共用存档实例序列 |
 | Defines | Constants, Datas, Events, Templates | framework/defines/Constants, data/Datas, event/GameEventBus 和 template/Templates |
 | Gameplay/Combat | CombatActionContext, CombatContext, CombatManager, CombatModuleBase, CombatSeriesManager, CombatTriggerContext | CombatContext 管理战斗状态与帧循环. CombatFactory 装配战斗, DamageSettlement 处理伤害, CombatEventBindings 和 CombatTriggerDispatcher 处理事件和条件. 支持存档单位启动, 连战和嵌套触发 |
 | Gameplay/Combat | Constants, Interfaces | Constants, CombatModuleBase 和 unit/UnitModuleBase. 通用帧率见 TickManager |
@@ -92,32 +92,32 @@
 | Gameplay/Shop | ShopManager | gameplay/shop/ShopManager.ts |
 | Gameplay/Tower | Enums, TowerManager | gameplay/tower/TowerManager.ts, 与副本共用结算逻辑 |
 | Gameplay/Unit | UnitManager | gameplay/unit/UnitManager.ts |
-| Mono/Combat | AnimationCatalog, CombatDebugMono, CombatDebugView, CombatFloatingTextMono, CombatFloatingTextView, CombatHudMono | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 tools/battles/debug.json |
-| Mono/Combat | CombatHudView, CombatProjectileMono, CombatProjectileView, CombatScene, CombatVfxMono, CombatVfxView | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 tools/battles/debug.json |
-| Mono/Combat | UnitAnimationMono, UnitAnimationView, UnitCombatMono, UnitCombatView, UnitModelMono, UnitModelView | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 tools/battles/debug.json |
-| Mono/Combat | UnitMovementMono, UnitMovementView, UnitStatusMono, UnitStatusView, UnitVfxMono, UnitVfxView | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 tools/battles/debug.json |
-| Mono/Combat | VisualCatalog | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 tools/battles/debug.json |
+| Mono/Combat | AnimationCatalog, CombatDebugMono, CombatDebugView, CombatFloatingTextMono, CombatFloatingTextView, CombatHudMono | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 assets/battles/debug.json |
+| Mono/Combat | CombatHudView, CombatProjectileMono, CombatProjectileView, CombatScene, CombatVfxMono, CombatVfxView | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 assets/battles/debug.json |
+| Mono/Combat | UnitAnimationMono, UnitAnimationView, UnitCombatMono, UnitCombatView, UnitModelMono, UnitModelView | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 assets/battles/debug.json |
+| Mono/Combat | UnitMovementMono, UnitMovementView, UnitStatusMono, UnitStatusView, UnitVfxMono, UnitVfxView | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 assets/battles/debug.json |
+| Mono/Combat | VisualCatalog | web/render 的 CharacterActor, BattleView, BattleAudio, ProjectileView, VfxView 与 CombatScreen. 调试阵容见 assets/battles/debug.json |
 | Mono | GameFlowManager | web/ui/dungeon/DungeonPanel 协调结算, 逐场回放与返回 |
-| Preview/Kaykit/Animation | AnimationView | CharacterActor, CharacterView 和 tools/models/prepare.ts, tools/portraits 离线捕获头像 |
-| Preview/Kaykit/Character | CharacterView | CharacterActor, CharacterView 和 tools/models/prepare.ts, tools/portraits 离线捕获头像 |
-| Preview/Kaykit/Core | CameraController, ControlPanel | CharacterActor, CharacterView 和 tools/models/prepare.ts, tools/portraits 离线捕获头像 |
-| Preview/Kaykit/Data | Catalog | CharacterActor, CharacterView 和 tools/models/prepare.ts, tools/portraits 离线捕获头像 |
-| Preview/Kaykit/Editor | KaykitBuilder, UnitIconCaptureBuilder | CharacterActor, CharacterView 和 tools/models/prepare.ts, tools/portraits 离线捕获头像 |
-| Preview/Kaykit/Skill | SkillView | CharacterActor, CharacterView 和 tools/models/prepare.ts, tools/portraits 离线捕获头像 |
+| Preview/Kaykit/Animation | AnimationView | CharacterActor, CharacterView 和 tools/assets/models/prepare.ts, tools/assets/portraits 离线捕获头像 |
+| Preview/Kaykit/Character | CharacterView | CharacterActor, CharacterView 和 tools/assets/models/prepare.ts, tools/assets/portraits 离线捕获头像 |
+| Preview/Kaykit/Core | CameraController, ControlPanel | CharacterActor, CharacterView 和 tools/assets/models/prepare.ts, tools/assets/portraits 离线捕获头像 |
+| Preview/Kaykit/Data | Catalog | CharacterActor, CharacterView 和 tools/assets/models/prepare.ts, tools/assets/portraits 离线捕获头像 |
+| Preview/Kaykit/Editor | KaykitBuilder, UnitIconCaptureBuilder | CharacterActor, CharacterView 和 tools/assets/models/prepare.ts, tools/assets/portraits 离线捕获头像 |
+| Preview/Kaykit/Skill | SkillView | CharacterActor, CharacterView 和 tools/assets/models/prepare.ts, tools/assets/portraits 离线捕获头像 |
 | Preview/Polygon | PolygonArsenalCameraController, PolygonArsenalCatalog, PolygonArsenalController, PolygonArsenalEntry | web/ui/debug/EffectPreviewPanel 和 render/EffectCatalog, 按已引用效果检索, 分类, 播放和轮播 |
-| Test | CombatTest, TestManager, TestScene, UnitTest | tests, tools/check-preview 和 tools/check-interoperability, 用 Vitest 及浏览器验证代替 Unity 测试场景 |
+| Test | CombatTest, TestManager, TestScene, UnitTest | tests, tools/verification/check-preview 和 tools/verification/check-interoperability, 用 Vitest 及浏览器验证代替 Unity 测试场景 |
 | UI/Debug | AnimatorDebugPanel | CharacterScreen 图鉴动作, DebugPanel 管理 GM 工具, ?preview=effects 渲染统计和设置中的帧率显示 |
 | UI/Menu | MainMenu, MainMenuScreen, ModListItem, ModMenu, ModScreen, SaveListItem | web/App, web/ui/menu 下的 MainMenuScreen, ModScreen 和 web/ui/settings/SettingsScreen |
 | UI/Menu | SaveSelectMenu, SaveSelectScreen | web/App, web/ui/menu 下的 SaveSelectScreen, ModScreen 和 web/ui/settings/SettingsScreen |
-| UI/Runtime | CombatResultScreen, CombatResultUI, IconTexturePostprocessor, MainCityScreen, MainCityUI, RuntimeUi | CityScreen, RosterPanel, DungeonPanel 和 CombatScreen. 头像生成见 tools/portraits |
+| UI/Runtime | CombatResultScreen, CombatResultUI, IconTexturePostprocessor, MainCityScreen, MainCityUI, RuntimeUi | CityScreen, RosterPanel, DungeonPanel 和 CombatScreen. 头像生成见 tools/assets/portraits |
 
 ## 工具对照
 
 | 原目录 | 当前入口 | 实现与验证 |
 | --- | --- | --- |
-| Tools/Cli | cli/main.ts, cli/core/ScriptRunner.ts, tools/cli/examples | cli/command/MechanismTestCommand, cli/core/CommandRegistry 和 cli/command/ReportCommand 对应机制验证, 命令别名和战报 |
-| Tools/Battles | tools/battles/unity, tests/mechanism.test.ts | 输入样本已保留, 生成的旧报告留在原项目 |
+| Tools/Cli | tools/cli/main.ts, tools/cli/core/ScriptRunner.ts, tools/cli/examples | tools/cli/command/MechanismTestCommand, tools/cli/core/CommandRegistry 和 tools/cli/command/ReportCommand 对应机制验证, 命令别名和战报 |
+| Tools/Battles | tools/verification/battles/unity, tests/mechanism.test.ts | 输入样本已保留, 生成的旧报告留在原项目 |
 | Tools/TableTool | tools/tables/main.ts, TableCompiler.ts, Workbook.ts, TableOutput.ts | npm run tables:check 与 npm run tables:export. 可视化编辑器见 TODO.md |
 | Tools/Tests | tests | 游戏目录 npm run check. balance.test.ts 覆盖原版等级预算, 3620 抽分布和持续伤害 |
-| Tools/ComfyUI | tools/comfyui | 生产清单和两套离线 dry-run 已验证. 实际生成需要外部 ComfyUI |
+| Tools/ComfyUI | tools/assets/comfyui | 生产清单和两套离线 dry-run 已验证. 实际生成需要外部 ComfyUI |
 | Tools 根目录脚本 | 仓库 package.json 的 npm 命令 | 游戏目录 npm run report -- <路径> [readable|full] 和 npm run verify |

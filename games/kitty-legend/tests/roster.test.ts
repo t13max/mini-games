@@ -4,13 +4,13 @@ import {SaveManager} from '../gameplay/save/SaveManager.ts'
 import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
 import {FormationManager} from '../gameplay/formation/FormationManager.ts'
 import {UnitManager} from '../gameplay/unit/UnitManager.ts'
-import {combatCommand} from '../cli/command/CombatCommand.ts'
+import {combatCommand} from '../tools/cli/command/CombatCommand.ts'
 import {prepareTraining} from '../gameplay/combat/scenario/CombatScenario.ts'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {expect, it} from 'vitest'
 import type {SaveData} from '../gameplay/data/Datas.ts'
-import {rosterCommand} from '../cli/command/RosterCommand.ts'
-import {equipmentCommand} from '../cli/command/EquipmentCommand.ts'
+import {rosterCommand} from '../tools/cli/command/RosterCommand.ts'
+import {equipmentCommand} from '../tools/cli/command/EquipmentCommand.ts'
 
 function start() {
     let slots: {slots: SaveData[]} | null = null

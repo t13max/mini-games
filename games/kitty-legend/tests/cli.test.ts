@@ -15,7 +15,7 @@ it('CLI 单次命令和交互模式共用进度, 损坏存档和重复领取不�
             process.execPath,
             existsSync(entry)
                 ? [entry, 'kitty-legend', ...args]
-                : ['--import', 'tsx', fileURLToPath(new URL('../cli/standalone.ts', import.meta.url)), ...args],
+                : ['--import', 'tsx', fileURLToPath(new URL('../tools/cli/standalone.ts', import.meta.url)), ...args],
             {
                 encoding: 'utf8',
                 env: {...process.env, MINI_GAMES_HOME: home},

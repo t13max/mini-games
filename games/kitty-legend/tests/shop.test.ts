@@ -9,8 +9,8 @@ import {OnRewardReceivedEvent} from '../gameplay/event/Events.ts'
 import {expect, it} from 'vitest'
 import type {SaveData} from '../gameplay/data/Datas.ts'
 import type {Tables} from '../gameplay/template/Templates.ts'
-import {shopCommand} from '../cli/command/ShopCommand.ts'
-import {equipmentCommand} from '../cli/command/EquipmentCommand.ts'
+import {shopCommand} from '../tools/cli/command/ShopCommand.ts'
+import {equipmentCommand} from '../tools/cli/command/EquipmentCommand.ts'
 
 function start(tables: Tables = getVanillaTables()) {
     let slots: {slots: SaveData[]} | null = null

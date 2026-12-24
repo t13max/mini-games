@@ -14,7 +14,7 @@ const home = await mkdtemp(join(tmpdir(), 'kitty-parity-'))
 const path = join(home, 'kitty-legend.json')
 
 function cli(args: string[], input?: string) {
-    const result = spawnSync(process.execPath, ['--import', 'tsx', 'cli/standalone.ts', ...args], {
+    const result = spawnSync(process.execPath, ['--import', 'tsx', 'tools/cli/standalone.ts', ...args], {
         cwd: root,
         encoding: 'utf8',
         input,

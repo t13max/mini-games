@@ -2,7 +2,7 @@ import {AttrKey} from '../gameplay/combat/unit/attr/AttrKey.ts'
 import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {expect, it} from 'vitest'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
-import ranged from '../tools/battles/ranged.json'
+import ranged from '../assets/battles/ranged.json'
 
 it('超额暴击转换为闪避, 增益替换时回收旧加成', () => {
     // 让盾击先施加极速快递的增益, 临时提高暴击率以越过转换阈值.

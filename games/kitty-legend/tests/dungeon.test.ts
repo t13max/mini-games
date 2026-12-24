@@ -1,7 +1,7 @@
 import {firstEmptyTeam, dungeonName} from '../web/ui/dungeon/dungeonDisplay.ts'
 import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {expect, it} from 'vitest'
-import {dungeonCommand} from '../cli/command/DungeonCommand.ts'
+import {dungeonCommand} from '../tools/cli/command/DungeonCommand.ts'
 import {DungeonManager, type DungeonTables} from '../gameplay/dungeon/DungeonManager.ts'
 import type {SaveData} from '../gameplay/data/Datas.ts'
 import {SaveManager} from '../gameplay/save/SaveManager.ts'

@@ -14,7 +14,7 @@ import {PlayerManager, type GameOverview} from '../../../gameplay/player/PlayerM
 import {DungeonManager} from '../../../gameplay/dungeon/DungeonManager.ts'
 import {TowerManager} from '../../../gameplay/tower/TowerManager.ts'
 import {describeReward} from '../../../gameplay/reward/RewardManager.ts'
-import {AdventureText} from '../../../presentation/AdventureText.ts'
+import {AdventureText} from '../../../gameplay/dungeon/AdventureText.ts'
 import type {Result} from '../../../gameplay/defines/Result.ts'
 import type {RewardResp} from '../../../gameplay/contracts/RewardContracts.ts'
 import {onUnmounted, computed, defineAsyncComponent, ref, shallowRef, watch} from 'vue'

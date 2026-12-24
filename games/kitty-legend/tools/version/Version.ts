@@ -4,12 +4,9 @@
 export function shouldBumpVersion(paths: readonly string[]) {
     return paths.some(path => {
         if (/\.md$|\.(test|spec)\.[jt]s$/i.test(path)) return false
-        // 试战阵容虽然放在工具目录, 但网页和 CLI 运行时都会读取.
-        if (path.startsWith('tools/battles/')) {
-            return /^tools\/battles\/([^/]+\.json|index\.ts|unity\/battle-mode-[^/]+\.json)$/.test(path)
-        }
+        if (path.startsWith('tools/cli/')) return /\.[jt]s$/.test(path)
         return (
-            /^(assets|cli|framework|gameplay|mods|presentation|tables|web|wechat)\//.test(path) ||
+            /^(assets|framework|gameplay|mods|tables|web|wechat)\//.test(path) ||
             path === 'manifest.js' ||
             path === 'vite.config.ts'
         )

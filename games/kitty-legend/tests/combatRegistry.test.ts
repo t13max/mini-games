@@ -14,7 +14,7 @@ import {parseContent} from '../gameplay/mod/ModLoader.ts'
 import {GameBootstrap} from '../gameplay/GameBootstrap.ts'
 import {getVanillaTables, TemplateManager} from '../gameplay/template/TemplateManager.ts'
 import type {CombatAssembly} from '../gameplay/registry/RegistryAttributes.ts'
-import ranged from '../tools/battles/ranged.json'
+import ranged from '../assets/battles/ranged.json'
 
 it('代码入口按命名空间注册效果, 后加载覆盖同名键且不会污染原版战斗', async ({onTestFinished}) => {
     const counters = {attack: 0, shield: 0}

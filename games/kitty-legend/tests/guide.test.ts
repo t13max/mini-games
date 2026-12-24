@@ -7,7 +7,7 @@ import {FormationManager} from '../gameplay/formation/FormationManager.ts'
 import {UnitManager} from '../gameplay/unit/UnitManager.ts'
 import {PromotionManager} from '../gameplay/promotion/PromotionManager.ts'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
-import duel from '../tools/battles/duel.json'
+import duel from '../assets/battles/duel.json'
 
 const tables = getVanillaTables()
 it('升级上限按连续消耗计算, 不超过当前星级, 材料不足停在当前等级', () => {

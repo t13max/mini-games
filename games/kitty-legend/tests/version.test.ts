@@ -1,14 +1,20 @@
 import {expect, it, vi} from 'vitest'
 import {nextVersion, shouldBumpVersion} from '../tools/version/Version.ts'
 import {version} from '../package.json'
-import {runCli} from '../cli/main.ts'
+import {runCli} from '../tools/cli/main.ts'
 
 it('仅文档, 测试, 开发工具或版本元数据不触发升版', () => {
     expect(shouldBumpVersion(['README.md', 'docs/wechat.md', 'AGENTS.md', 'web/README.md'])).toBe(false)
     expect(
         shouldBumpVersion(['tests/version.test.ts', 'tools/version/Version.ts', 'vitest.config.ts', 'package.json'])
     ).toBe(false)
-    expect(shouldBumpVersion(['tools/battles/reports/duel.json', 'tools/battles/unity/fixtures/test.json'])).toBe(false)
+    expect(
+        shouldBumpVersion([
+            'tools/cli/examples/combat-flow.txt',
+            'tools/verification/battles/reports/duel.json',
+            'tools/verification/battles/unity/fixtures/test.json'
+        ])
+    ).toBe(false)
 })
 
 it('混合提交只要包含游戏内容就升版', () => {
@@ -18,9 +24,10 @@ it('混合提交只要包含游戏内容就升版', () => {
         'assets/hero.glb',
         'tables/GameTemplate.xlsx',
         'mods/vanilla/mod.json',
-        'cli/main.ts',
-        'tools/battles/duel.json',
-        'tools/battles/unity/battle-mode-survival.json'
+        'tools/cli/main.ts',
+        'tools/cli/index.js',
+        'assets/battles/duel.json',
+        'assets/battles/unity/battle-mode-survival.json'
     ]) {
         expect(shouldBumpVersion(['docs/wechat.md', path]), path).toBe(true)
     }

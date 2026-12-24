@@ -5,5 +5,5 @@ games/kitty-legend/mods/vanilla/.tables-stage-*/
 .idea/
 .env*
 *.log
-/games/kitty-legend/tools/battles/reports/
+/games/kitty-legend/tools/verification/battles/reports/
 /games/kitty-legend/outputs/

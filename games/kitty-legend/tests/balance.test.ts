@@ -9,7 +9,7 @@ import {DamageSource, DamageType, DotType} from '../gameplay/combat/damage/Enums
 import {CombatReportEventType} from '../gameplay/combat/report/CombatReportEventType.ts'
 import {BuffEffect_4_Dot} from '../gameplay/combat/unit/buff/effect/BuffEffect_4_Dot.ts'
 import {BuffEffect_11_Shield} from '../gameplay/combat/unit/buff/effect/BuffEffect_11_Shield.ts'
-import duel from '../tools/battles/duel.json'
+import duel from '../assets/battles/duel.json'
 
 it('原版全部怪物的等级上限和主线第 29 层难度', () => {
     const stars = new Map(getVanillaTables().UnitTemplate.map(row => [row.Id, row.Star]))

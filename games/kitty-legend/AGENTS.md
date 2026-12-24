@@ -6,7 +6,7 @@
 
 - TS 和 JS 以用户手工整理的 framework/bt/BtNode.ts 和 framework/bt/Parallel.ts 为排版样例. 使用 4 空格缩进, 单引号, 无行尾分号. 具名导入花括号内不加空格. 非空方法体展开为多行.
 - 类的字段, 构造器, 重载, 方法和接口成员之间保留一个空行. 说明注释紧贴所属成员, 空行放在注释前. 不把多条独立语句挤在一行. 保留逻辑分段的空行.
-- 新增或修改 TS, JS 或 Vue 脚本后, 在本目录执行 `npm run format -- <本次修改的文件或目录>` 和 `npm run format:check -- <相同路径>`. 路径相对游戏目录. 不批量覆盖用户手调的文件. 默认检查范围见 tools/format.mjs.
+- 新增或修改 TS, JS 或 Vue 脚本后, 在本目录执行 `npm run format -- <本次修改的文件或目录>` 和 `npm run format:check -- <相同路径>`. 路径相对游戏目录. 不批量覆盖用户手调的文件. 默认检查范围见 tools/dev/format.mjs.
 - 原版存在枚举的业务编号必须沿用对应成员和原值. 表格, 存档, 战报与 MOD 协议维持原始数值或序列化字符串. 不将模板 ID, 公式系数或百分比基数机械转换为枚举.
 - 注释一律用**中文**
 - 标点符号一律用**英文**标点 (`,` `.` `(` `)` `:`), 禁止中文标点 (`，` `。` `（` `）` `：`)
@@ -63,7 +63,7 @@
 ### ES 模块
 
 - 小猫猫传奇工作区包名 @mini-games/kitty-legend. 使用 ES 模块, 不创建全局命名空间.
-- 路径和导出与模块职责一致. framework, gameplay, cli, web 和 tools 按运行环境分层.
+- 路径和导出与模块职责一致. framework, gameplay, web 和 tools 按运行环境分层.
 - 迁移时移除旧引擎命名空间, 禁止用全局对象模拟程序集或复制历史别名.
 
 ### 事件命名
@@ -198,7 +198,7 @@
 - 使用资源清单, Vite URL 导入和动态 import 按需加载. 优先 glTF 或 GLB. 禁止在大厅预载所有游戏资源.
 - manifest.js 只保存已开放平台和大厅元数据, 资源索引只保存引用及元数据, 不嵌入业务资源.
 - 移动资源时同步维护导入, 清单, glTF 外部贴图和 bin 引用. 保持注册键稳定, 验证开发和生产路径.
-- 生成工具直接写入规范目录并维护引用. 禁止从 dist 回拷或手改构建产物.
+- 生成工具直接写入规范目录并维护引用. 独立网页构建写入 outputs/web, 禁止从构建目录回拷或手改构建产物.
 - 启动时只同步加载首屏必需资源和少量配置, 新增同步依赖前说明原因.
 
 ### Mod
@@ -229,14 +229,14 @@
 - GameBootstrap 负责启动和关闭. SaveManager 负责存档槽位和写入回滚. 玩法通过 DataManager.inst() 读取当前存档, 通过 TemplateManager.inst() 查询生效配置.
 - web 根目录保留入口和 App.vue. 页面和组件放 web/ui/<功能>, 组合式函数命名为 useXxx.ts. 渲染, 存储, Mod 和设置分别放在 web/render, storage, mod 和 settings, 避免反向引用页面组件.
 
-- framework 放通用框架, 不引用 gameplay. gameplay 根目录放启动和生命周期编排. 玩法放 gameplay/<领域>, 每个 Manager 独立成同名文件. 领域辅助方法优先归属对应 Manager, 通用工具才使用 Utils 后缀. Web 和 CLI 共享的展示文案放 presentation.
-- framework 和 gameplay 文件使用 PascalCase, 子目录使用小写. Web, CLI 和 tools 的入口与脚本按用途命名. 工具按任务归入子目录, 两层均不依赖工具, 展示层或示例 Mod.
+- framework 放通用框架, 不引用 gameplay. gameplay 根目录放启动和生命周期编排. 玩法放 gameplay/<领域>, 每个 Manager 独立成同名文件. 领域辅助方法优先归属对应 Manager, 通用工具才使用 Utils 后缀. Web 和 CLI 共享的展示文案放在 gameplay 对应领域, 试战阵容放 assets/battles.
+- framework 和 gameplay 文件使用 PascalCase, 子目录使用小写. Web, CLI 和 tools 的入口与脚本按用途命名. 工具按任务归入子目录, CLI 与桌面端分别放 tools/cli 和 tools/desktop, 两层均不依赖工具, 展示层或示例 Mod.
 - 所有 XxxReq 和 XxxResp 统一定义在 gameplay/contracts, 以业务名加 Contracts 命名. 玩法直接返回所需结果, 仅在输出边界整理协议字段. CLI 命令模块使用 PascalCase 和 Command 后缀, index.js, main.ts, standalone.ts 保留入口名. Manager 使用具名请求, 内部字段用 camelCase. CLI JSON, 战报和存档按外部协议序列化, 在输入输出边界转换. 禁止为同一请求再定义 Input 别名.
 - 对象结构和行为契约使用 interface, 联合类型, 元组, 函数签名和派生类型使用 type. 状态和业务变更归属 Manager. 独立的纯计算可使用具名函数, 不再添加只转发参数的包装.
 - 优先直接调用业务方法. 业务失败使用 ErrorCode. CLI 输出枚举名, 不改变协议值. 日志, 文案和命令解析保留原文. 核心事件以事件类订阅, 传递实例派发, 禁止手写事件名字符串. 代码 Mod 直接订阅事件类, shutdown 时解除监听.
 - 在游戏目录使用 npm run lint 检查 TS 和 Vue 脚本. npm run check 串行执行 ESLint, 类型检查和 Vitest.
 - 游戏与战斗事件分别放 gameplay/event/Events.ts 和 gameplay/combat/event/Events.ts. 具体事件用 Try 或 On 开头, 分别通过 try 和 on 派发. 总线只负责派发, 业务方负责构造事件.
-- 可信 Mod 由 web/mod/ModDiscovery.ts 和 cli/mod/ModLoader.ts 从项目目录发现. 外部 ZIP 和 CLI 目录通过清单 entry 加载可信 TS 或 JS 入口. 通用注册表不导入具体 Mod. 任何扩展都必须保留加载和卸载边界.
+- 可信 Mod 由 web/mod/ModDiscovery.ts 和 tools/cli/mod/ModLoader.ts 从项目目录发现. 外部 ZIP 和 CLI 目录通过清单 entry 加载可信 TS 或 JS 入口. 通用注册表不导入具体 Mod. 任何扩展都必须保留加载和卸载边界.
 
 ## 游戏版本
 

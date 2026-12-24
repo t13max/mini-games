@@ -7,7 +7,7 @@
 微信小游戏作为第三个独立客户端, 使用 TypeScript + Three.js + 现成的 2D UI 库. 保持网页版的画面风格, 玩法数值, 交互流程和战斗表现. 触控操作按手机屏幕和安全区适配. 暂不引入 Cocos 或 Godot.
 
 - 只新增一个客户端目录 `wechat/`. Web 和微信各自维护 render, UI 和平台接口, 禁止互相导入. 不提取顶层 render, 不为微信预改网页版.
-- 共用 framework, gameplay, presentation, 配置和美术源文件. 通过 [GameBootstrap](../gameplay/GameBootstrap.ts) 启动和关闭服务, 调用相同的 Manager 和协议. 画面消费逻辑快照和战报, 不在 UI 中重算战斗或结算.
+- 共用 framework, gameplay, 配置和美术源文件. 通过 [GameBootstrap](../gameplay/GameBootstrap.ts) 启动和关闭服务, 调用相同的 Manager 和协议. 画面消费逻辑快照和战报, 不在 UI 中重算战斗或结算.
 - 首版以本地单机为目标. 外部代码 Mod, 存档文件导入导出和开发者工具单独评估, 不默认承诺与 Web 对齐. 登录, 云存档, 广告和支付另行规划.
 
 ## 计划目录

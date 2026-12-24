@@ -11,9 +11,9 @@
 | 启动与框架 | [GameBootstrap](gameplay/GameBootstrap.ts) 按依赖顺序启动服务, 退出时反序关闭. [framework](framework) 提供通用能力, [gameplay](gameplay) 定义具体玩法和配置. |
 | 角色, 背包, 商店, 副本与爬塔 | Web 和 CLI 通过 [ServiceBase](framework/service/ServiceBase.ts) 提供的 inst() 直接调用各玩法管理器. [SaveManager](gameplay/save/SaveManager.ts) 负责切档, 保存和失败回滚. |
 | 战斗与结算 | [战斗逻辑](gameplay/combat). [事件定义](gameplay/combat/event/Events.ts) 与 [游戏事件](gameplay/event/Events.ts) 分开. |
-| 业务参数与对外格式 | [各业务协议](gameplay/contracts) 使用小驼峰字段. [命令输出](cli/core/CommandOutput.ts) 保留 CLI JSON 的原版字段. |
-| 扩展 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](cli/mod/ModLoader.ts), [Mod 加载](gameplay/mod). 示例见 [Amber](example-mods/amber). |
-| 配置与资源 | [运行时配置](gameplay/template), [导表工具](tools/tables), [模型工具](tools/models). |
+| 业务参数与对外格式 | [各业务协议](gameplay/contracts) 使用小驼峰字段. [命令输出](tools/cli/core/CommandOutput.ts) 保留 CLI JSON 的原版字段. |
+| 扩展 | [网页发现](web/mod/ModDiscovery.ts), [CLI 加载](tools/cli/mod/ModLoader.ts), [Mod 加载](gameplay/mod). 示例见 [Amber](example-mods/amber). |
+| 配置与资源 | [运行时配置](gameplay/template), [导表工具](tools/tables), [模型工具](tools/assets/models). |
 | 测试与迁移对照 | [验证方法](docs/testing.md), [原工程对应位置](docs/source-map.md). |
 | 后续平台计划 | [微信小游戏开发方案](docs/wechat.md), 尚未实施. |
 
@@ -41,7 +41,7 @@ npm run verify
 npm run tables:check
 ~~~
 
-开发地址见 Vite 输出. 构建结果在 dist, 通过 HTTP 提供静态文件. 本机安装 Chrome 后, 可在构建后执行 npm run check:interop, 在临时存档中对比触控网页和 CLI 的主线结算. 图鉴路径加 ?preview=effects 可检索和播放配置引用的特效, 查看几何体, 纹理和绘制统计. 运行 npm run portraits 可在系统临时目录 kitty-model-portraits 中生成模型预览. 正式头像和技能图标分别存放于 assets/portraits 和 assets/skills, 使用单位和技能的模板 Id 命名, 每张为独立的透明 PNG.
+开发地址见 Vite 输出. 独立构建结果在 outputs/web, 通过 HTTP 提供静态文件. 本机安装 Chrome 后, 可在构建后执行 npm run check:interop, 在临时存档中对比触控网页和 CLI 的主线结算. 图鉴路径加 ?preview=effects 可检索和播放配置引用的特效, 查看几何体, 纹理和绘制统计. 运行 npm run portraits 可在系统临时目录 kitty-model-portraits 中生成模型预览. 正式头像和技能图标分别存放于 assets/portraits 和 assets/skills, 使用单位和技能的模板 Id 命名, 每张为独立的透明 PNG.
 
 ## 从仓库根目录运行
 
@@ -67,7 +67,7 @@ npm run kitty:check
 
 网页开发工具中的"试战"可切换单挑 (1v1), 小队 (2v2), 混编 (3v3), 远程 (3v3), 印记 (3v3), 大招 (3v3), 影舞 (3v3), 击退 (3v3), 伏击 (3v3), 复活 (3v3), 圣盾 (3v3) 和满编 (5v5) 的 3D 歼灭战, 支持暂停, 倍速和重播. 试战读取当前配置, 不消耗体力, 不发奖励, 不修改存档. 角色图鉴和试战的单位范围不同.
 
-从仓库根目录运行相同战斗, 或复制 games/kitty-legend/tools/battles/duel.json 修改后传入文件路径.
+从仓库根目录运行相同战斗, 或复制 games/kitty-legend/assets/battles/duel.json 修改后传入文件路径.
 
 ```sh
 npm run cli -- kitty-legend combat run duel
@@ -93,7 +93,7 @@ npm run cli -- kitty-legend combat run parade
 npm run cli -- kitty-legend combat run seeds
 npm run cli -- kitty-legend combat run healing
 npm run cli -- kitty-legend combat run army
-npm run --silent cli -- kitty-legend combat run games/kitty-legend/tools/battles/duel.json --json
+npm run --silent cli -- kitty-legend combat run games/kitty-legend/assets/battles/duel.json --json
 ```
 
 独立战斗已用原版战报对照全部 48 个单位模板的初始普攻, 包括召唤物 9001. 混编示例为骑士, 野蛮人, 盗贼对战戈莱姆, 骷髅战士, 召唤物. 远程示例用单次命中追踪弹道, 目标决定飞行方向, 沿途其他敌人可以拦截.
@@ -114,7 +114,7 @@ npm run --silent cli -- kitty-legend combat run games/kitty-legend/tools/battles
 
 - Constellation 为 0 到 6 的整数, 逐级叠加星座属性.
 - EquipPresetIds 填装备预设编号, 同一槽位只能装备一件. 同套装达到 2 件和 4 件时分别激活对应效果.
-- AccessoryTemplateIds 最多填写两个饰品模板编号, 可重复. 具体请求见 [反甲示例](tools/battles/thorns.json).
+- AccessoryTemplateIds 最多填写两个饰品模板编号, 可重复. 具体请求见 [反甲示例](assets/battles/thorns.json).
 
 双方各 1 到 5 名单位, 按各自阵营的输入顺序落位. Position 留空使用阵型出生点, 也可填写 X|Y|Z. 多人试战的绿圈代表我方, 红圈代表敌方. 血条按各方阵位分段. 同队模型靠得过近时会在显示层分开, 不改变战报坐标或攻击距离. Seed 用于复现闪避等随机判定.
 
@@ -258,7 +258,7 @@ npm run models:prepare -- "../../../素材/The Complete KayKit Collection v6"
 
 ## 迁移对照
 
-[项目设计](docs/设计.md) 说明玩法和数值. 开发时参考 [配置表](docs/table.md), [测试](docs/testing.md), [Mod 指南](docs/mods.md) 和 [原版对应关系](docs/source-map.md). 网页和 CLI 的试战样本位于 tools/battles, 原版输入样本另存于 tools/battles/unity.
+[项目设计](docs/设计.md) 说明玩法和数值. 开发时参考 [配置表](docs/table.md), [测试](docs/testing.md), [Mod 指南](docs/mods.md) 和 [原版对应关系](docs/source-map.md). 网页和 CLI 的试战样本位于 assets/battles, 原版输入样本另存于 tools/verification/battles/unity.
 
 ## 代码格式
 
@@ -272,7 +272,7 @@ npm run format -- gameplay/combat/unit/skill
 npm run format:check -- gameplay/combat/unit/skill
 ```
 
-在仓库根目录使用 `npm run kitty:format` 和 `npm run kitty:format:check`. 默认检查 framework, gameplay, presentation, example-mods, cli, web, tools, tests 和构建配置. 无参数写入会跳过手工排版的 framework/bt. 单行 JSDoc 会展开为多行, 字符串中的示例保持原样. `npm run kitty:check` 会先执行默认范围的格式检查, 再检查类型和运行测试.
+在仓库根目录使用 `npm run kitty:format` 和 `npm run kitty:format:check`. 默认检查 framework, gameplay, example-mods, assets/battles, web, tools, tests 和构建配置. 无参数写入会跳过手工排版的 framework/bt. 单行 JSDoc 会展开为多行, 字符串中的示例保持原样. `npm run kitty:check` 会先执行默认范围的格式检查, 再检查类型和运行测试.
 
 ## 游戏版本
 
@@ -285,10 +285,10 @@ npm run format:check -- gameplay/combat/unit/skill
 | 明确更新版本 | `npm run version:bump -- minor` | 0.1.1 -> 0.2.0 |
 | 发布正式版 | `npm run version:bump -- release` | 0.2.0 -> 1.0.0 |
 
-钩子按[暂存路径](tools/version/Version.ts)判断, 包括 Web 和 CLI 使用的 tools/battles 试战阵容. 仅改版本文件不会触发自动升版. 手动升版后将游戏 package.json 和根目录 package-lock.json 一起暂存. 版本以 HEAD 为基准, 重试提交不会重复加一. 重新构建和部署同一提交沿用原版本.
+钩子按[暂存路径](tools/version/Version.ts)判断, 包括 Web 和 CLI 使用的 assets/battles 试战阵容. 仅改版本文件不会触发自动升版. 手动升版后将游戏 package.json 和根目录 package-lock.json 一起暂存. 版本以 HEAD 为基准, 重试提交不会重复加一. 重新构建和部署同一提交沿用原版本.
 
 ## 模块位置
 
 - gameplay/combat/unit 保存单个单位的属性, 技能和生命周期. roster 管理整场的单位集合, 阵营查询和目标选择. scenario 负责准备场景和组装战斗.
 - 练习对手和战斗参数维护在 tables/GameTemplate.xlsx 的 TrainingTemplate 工作表. 使用 `npm run tables:export` 导出.
-- cli/main.ts 负责启动和关闭. cli/core 处理解析, 分发, 脚本及协议输出. cli/command 按业务组织命令. cli/mod 和 cli/storage 分别提供扩展加载和目录读取.
+- tools/cli/main.ts 负责启动和关闭. tools/cli/core 处理解析, 分发, 脚本及协议输出. tools/cli/command 按业务组织命令. tools/cli/mod 和 tools/cli/storage 分别提供扩展加载和目录读取.

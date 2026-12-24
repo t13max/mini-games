@@ -43,7 +43,7 @@ npm run cli -- combat run duel
 指定战斗文件:
 
 ```bash
-npm run cli -- combat run tools/battles/unity/battle-01-roster.json full
+npm run cli -- combat run tools/verification/battles/unity/battle-01-roster.json full
 ```
 
 战斗逻辑修改需要重复运行相同输入, 比较战斗结果和结构化 JSON 战报. 新的回归场景应作为可复现战斗配置保存, 本地生成的 reports 不提交.
@@ -59,7 +59,7 @@ npm run cli -- combat verify all
 运行单个用例:
 
 ```bash
-npm run cli -- combat verify tools/battles/unity/mechanisms/mechanism-06-hoarder-stack-execute.json
+npm run cli -- combat verify tools/verification/battles/unity/mechanisms/mechanism-06-hoarder-stack-execute.json
 ```
 
 `mechanism-07-attack-effect-repeat.json` 验证鬼刀每N次真实普攻额外结算1次攻击特效, 普攻本体不重复, 鬼刀自身不递归, 其他攻击特效可以参与额外结算.
@@ -70,9 +70,9 @@ npm run cli -- combat verify tools/battles/unity/mechanisms/mechanism-06-hoarder
 - `SetupBuffs`: 在战斗准备完成后, 战斗开始前挂载测试 Buff. 单位索引按 `Scenario.Units` 从 0 开始.
 - `Expectations`: 按事件类型, 单位索引, SkillId, ImpactId, BuffId, 伤害类型, 属性和值域过滤结构化战报.
 
-测试专用配置位于 `tools/battles/unity/fixtures/tables`, 只由 `combat verify` 叠加加载, 不进入 Vanilla Excel 或运行时 JSON. 每个用例固定 seed 并运行两次, 完整结果不一致时确定性验证失败.
+测试专用配置位于 `tools/verification/battles/unity/fixtures/tables`, 只由 `combat verify` 叠加加载, 不进入 Vanilla Excel 或运行时 JSON. 每个用例固定 seed 并运行两次, 完整结果不一致时确定性验证失败.
 
-输出位于 `tools/battles/reports`:
+输出位于 `tools/verification/battles/reports`:
 
 - `mechanism-test-report.md`: 汇总结果和每条断言的第一条证据.
 - `<用例>.result.json`: 完整结构化战报.
@@ -82,13 +82,13 @@ npm run cli -- combat verify tools/battles/unity/mechanisms/mechanism-06-hoarder
 
 ### 角色重做回归
 
-`tools/battles/unity/battle-09-first-unit-rework.json` 使用固定 seed `41909`, 同时覆盖忍者影印, 游侠专注, 法师奥术观察, 女巫单层诅咒刷新与减益扩散, 帮手们开场及破盾礼物和农夫们受伤播种. 重复运行后应产生完全相同的结果和结构化战报.
+`tools/verification/battles/unity/battle-09-first-unit-rework.json` 使用固定 seed `41909`, 同时覆盖忍者影印, 游侠专注, 法师奥术观察, 女巫单层诅咒刷新与减益扩散, 帮手们开场及破盾礼物和农夫们受伤播种. 重复运行后应产生完全相同的结果和结构化战报.
 
-`tools/battles/unity/battle-10-second-unit-rework.json` 使用固定 seed `51026`, 同时覆盖骑士圣盾分担与破盾强化, 生存主义者残血护盾与破盾治疗, 4-GTN热量, 太空游侠星印, 主角一次性生命阈值印记与团队生命补齐, 超级英雄大伤保护与救援护盾. 重复运行后应产生完全相同的结果和结构化战报.
+`tools/verification/battles/unity/battle-10-second-unit-rework.json` 使用固定 seed `51026`, 同时覆盖骑士圣盾分担与破盾强化, 生存主义者残血护盾与破盾治疗, 4-GTN热量, 太空游侠星印, 主角一次性生命阈值印记与团队生命补齐, 超级英雄大伤保护与救援护盾. 重复运行后应产生完全相同的结果和结构化战报.
 
-`tools/battles/unity/battle-11-third-unit-rework.json` 使用固定 seed `61138`, 同时覆盖怪物吞食成长, 机器人其他友方能量下降充能, 骷髅小兵试炼与死亡诅咒, 穴居人距离狩猎, 骷髅法师腐蚀兑现, 魔法少女星光弹跳, 电子动画玩偶音符终曲和徒步旅行者击杀助攻补给分发. 重复运行后应产生完全相同的结果和结构化战报.
+`tools/verification/battles/unity/battle-11-third-unit-rework.json` 使用固定 seed `61138`, 同时覆盖怪物吞食成长, 机器人其他友方能量下降充能, 骷髅小兵试炼与死亡诅咒, 穴居人距离狩猎, 骷髅法师腐蚀兑现, 魔法少女星光弹跳, 电子动画玩偶音符终曲和徒步旅行者击杀助攻补给分发. 重复运行后应产生完全相同的结果和结构化战报.
 
-`tools/battles/unity/battle-12-fifth-unit-rework.json` 使用固定 seed `71325`, 同时覆盖戈莱姆两层生命阈值石甲, 圣骑士平A治疗与治疗守护, 霜魔像霜痕引爆和护盾破裂冻结. 重复运行后应产生完全相同的结果和结构化战报.
+`tools/verification/battles/unity/battle-12-fifth-unit-rework.json` 使用固定 seed `71325`, 同时覆盖戈莱姆两层生命阈值石甲, 圣骑士平A治疗与治疗守护, 霜魔像霜痕引爆和护盾破裂冻结. 重复运行后应产生完全相同的结果和结构化战报.
 
 ## 配置验证
 
@@ -168,8 +168,8 @@ Web 表现不能作为业务结果正确性的唯一证据.
 
 ## 回归测试
 
-- tests/combat.test.ts 使用 tools/battles 中的战斗输入, 校验同步执行与逐帧回放的一致性, 以及弹道, 领域和技能释放.
-- tests/mechanism.test.ts 逐个读取 tools/battles/unity/mechanisms 下的用例, 核对机制断言和重复运行结果.
+- tests/combat.test.ts 使用 assets/battles 中的战斗输入, 校验同步执行与逐帧回放的一致性, 以及弹道, 领域和技能释放.
+- tests/mechanism.test.ts 逐个读取 tools/verification/battles/unity/mechanisms 下的用例, 核对机制断言和重复运行结果.
 - tests/equipment.test.ts 校验练习战斗使用 TrainingTemplate, Web 与 CLI 共享配装和种子, 不推进存档状态.
 - tests/protocol.test.ts 使用内存存档连续执行命令, 校验 JSON 响应及失败回滚.
 - tests/dungeon.test.ts 按配置逐关检查敌阵, 验证重复预览和配置失效时存档不被覆盖.

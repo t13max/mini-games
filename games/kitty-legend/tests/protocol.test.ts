@@ -1,6 +1,6 @@
 import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
 import {expect, it, vi} from 'vitest'
-import {runCli} from '../cli/main.ts'
+import {runCli} from '../tools/cli/main.ts'
 
 it('CLI 连续执行存档, 选角和查询, 失败时保留快照', async () => {
     const cases: [string, object][] = [

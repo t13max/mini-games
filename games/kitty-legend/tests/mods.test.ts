@@ -19,7 +19,7 @@ function run(home: string, args: string[], input = '') {
         process.execPath,
         existsSync(entry)
             ? [entry, 'kitty-legend', ...args]
-            : ['--import', 'tsx', fileURLToPath(new URL('../cli/standalone.ts', import.meta.url)), ...args],
+            : ['--import', 'tsx', fileURLToPath(new URL('../tools/cli/standalone.ts', import.meta.url)), ...args],
         {
             encoding: 'utf8',
             env: {...process.env, MINI_GAMES_HOME: home},

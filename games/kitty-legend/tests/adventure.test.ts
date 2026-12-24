@@ -10,9 +10,9 @@ import {DataManager} from '../gameplay/data/DataManager.ts'
 import {CombatSeriesManager} from '../gameplay/combat/CombatSeriesManager.ts'
 import {expect, it} from 'vitest'
 import type {SaveData} from '../gameplay/data/Datas.ts'
-import {dungeonCommand} from '../cli/command/DungeonCommand.ts'
-import {rosterCommand} from '../cli/command/RosterCommand.ts'
-import {equipmentCommand} from '../cli/command/EquipmentCommand.ts'
+import {dungeonCommand} from '../tools/cli/command/DungeonCommand.ts'
+import {rosterCommand} from '../tools/cli/command/RosterCommand.ts'
+import {equipmentCommand} from '../tools/cli/command/EquipmentCommand.ts'
 
 function start() {
     let data: {slots: SaveData[]} | null = null

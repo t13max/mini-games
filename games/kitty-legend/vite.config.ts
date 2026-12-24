@@ -12,5 +12,5 @@ export default defineConfig({
     publicDir: false,
     plugins: [vue()],
     server: {fs: {allow: [fileURLToPath(new URL('./', import.meta.url))]}},
-    build: {outDir: '../dist'}
+    build: {outDir: '../outputs/web', emptyOutDir: true}
 })

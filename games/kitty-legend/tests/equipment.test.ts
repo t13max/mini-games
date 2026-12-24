@@ -10,7 +10,7 @@ import type {SaveData} from '../gameplay/data/Datas.ts'
 import {AttrKey} from '../gameplay/combat/unit/attr/AttrKey.ts'
 import {describeEquipment, prepareScenario, prepareTraining} from '../gameplay/combat/scenario/CombatScenario.ts'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
-import {combatCommand} from '../cli/command/CombatCommand.ts'
+import {combatCommand} from '../tools/cli/command/CombatCommand.ts'
 
 function start(seed = 42) {
     let saved: {slots: SaveData[]} | null = null

@@ -10,7 +10,7 @@ import type {ProjectileTracks} from '../../../gameplay/combat/projectile/Project
 import {CombatSession} from './CombatSession.ts'
 import {createCombatContext} from '../../../gameplay/combat/scenario/CombatFactory.ts'
 import type {CombatSeries} from '../../../gameplay/combat/CombatSeriesManager.ts'
-import {battles} from '../../../tools/battles/index.ts'
+import {battles} from '../../../assets/battles/index.ts'
 import {BattleView} from '../../render/BattleView.ts'
 
 /**

@@ -93,9 +93,9 @@ it('协议目录只定义类型, CLI 命令模块使用统一的文件名', () =
             ).toBe(true)
         }
     }
-    for (const file of readdirSync(join(core, 'cli'))) {
-        if (!file.endsWith('.ts') || file === 'main.ts' || file === 'standalone.ts') continue
-        expect(file).toMatch(/^[A-Z]\w+\.ts$/)
+    for (const file of readdirSync(join(core, 'tools', 'cli', 'command'))) {
+        if (!file.endsWith('.ts')) continue
+        expect(file).toMatch(/^[A-Z]\w+Command\.ts$/)
     }
 })
 

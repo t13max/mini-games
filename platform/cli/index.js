@@ -46,7 +46,7 @@ async function start(g, args) {
     writeFileSync(path + '.tmp', JSON.stringify(data, null, 2))
     renameSync(path + '.tmp', path)
   }
-  const { default: run } = await import(new URL(g.id + '/cli/index.js', root))
+  const { default: run } = await import(new URL(g.id + '/' + (g.cliEntry ?? 'cli/index.js'), root))
   await run({ ask, load, save, args })
 }
 try {

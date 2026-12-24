@@ -2,7 +2,18 @@ import tseslint from 'typescript-eslint'
 import vueParser from 'vue-eslint-parser'
 
 export default [
-    {ignores: ['dist/**', 'coverage/**', 'outputs/**', 'tools/cli/**', 'mods/**', 'assets/**']},
+    {
+        ignores: [
+            'dist/**',
+            'coverage/**',
+            'outputs/**',
+            'tools/cli/Mods/**',
+            'tools/cli/Saves/**',
+            'mods/**',
+            'assets/*',
+            '!assets/battles/'
+        ]
+    },
     {
         files: ['**/*.ts', '**/*.vue'],
         languageOptions: {parser: tseslint.parser},
@@ -23,15 +34,15 @@ export default [
         files: [
             'framework/**/*.ts',
             'gameplay/**/*.ts',
-            'presentation/**/*.ts',
+            'assets/battles/**/*.ts',
             'web/**/*.ts',
             'web/**/*.vue',
-            'cli/**/*.ts'
+            'tools/cli/**/*.ts'
         ],
         rules: {'@typescript-eslint/consistent-type-definitions': ['error', 'interface']}
     },
     {
-        files: ['gameplay/**/*.ts', 'cli/**/*.ts', 'web/**/*.ts', 'web/**/*.vue'],
+        files: ['gameplay/**/*.ts', 'tools/cli/**/*.ts', 'web/**/*.ts', 'web/**/*.vue'],
         rules: {
             'no-restricted-syntax': [
                 'error',

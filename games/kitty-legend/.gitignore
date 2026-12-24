@@ -9,7 +9,7 @@ coverage/
 /tools/desktop/obj/
 /Kitty.lnk
 /mods/vanilla/.tables-stage-*/
-/tools/battles/reports/
+/tools/verification/battles/reports/
 /tools/cli/Mods/
 /tools/cli/Saves/
 /tools/cli/content_registry.json

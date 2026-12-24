@@ -4,7 +4,7 @@ import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
 import {expect, it} from 'vitest'
 import type {SaveData} from '../gameplay/data/Datas.ts'
 import type {Tables} from '../gameplay/template/Templates.ts'
-import {shopCommand} from '../cli/command/ShopCommand.ts'
+import {shopCommand} from '../tools/cli/command/ShopCommand.ts'
 
 function start(tables: Tables = getVanillaTables()) {
     let data: {slots: SaveData[]} | null = null

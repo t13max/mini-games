@@ -2,7 +2,7 @@ import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {expect, it} from 'vitest'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {TargetSelectorType} from '../gameplay/combat/unit/skill/TargetSelectorType.ts'
-import ranged from '../tools/battles/ranged.json'
+import ranged from '../assets/battles/ranged.json'
 
 it('周围友方, 随机敌人, 最远敌人和持有指定增益的友方', () => {
     const attack = getVanillaTables().ImpactTemplate.find(row => row.Id === 100111)!

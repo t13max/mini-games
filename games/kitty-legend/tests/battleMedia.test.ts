@@ -6,7 +6,7 @@ import {EffectCatalog, effectStyle, EFFECT_PATHS} from '../web/render/EffectCata
 import {BattleAudio} from '../web/render/BattleAudio.ts'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {CombatReportEventType} from '../gameplay/combat/report/CombatReportEventType.ts'
-import ranged from '../tools/battles/ranged.json'
+import ranged from '../assets/battles/ranged.json'
 
 vi.mock('../web/settings/SettingsState.ts', () => ({settings: {values: {masterVolume: 1, sfxVolume: 1}}}))
 
