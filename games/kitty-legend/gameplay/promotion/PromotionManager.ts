@@ -191,6 +191,23 @@ export class PromotionManager extends ServiceBase {
     }
 
     /**
+     * 按余额和星级上限求能一次升到的最高等级, 不足时返回当前等级.
+     */
+    affordableLevel(tables: Tables, level: number, maxLevel: number, countOf: (id: number) => number) {
+        const spent = new Map<number, number>()
+        while (level < maxLevel) {
+            const rows = tables.PromotionTemplate.filter(row => row.Level === level + 1)
+            if (rows.length !== 1) break
+            const {CostItemId, CostCount} = rows[0]!
+            const total = (spent.get(CostItemId) ?? 0) + CostCount
+            if (total > countOf(CostItemId)) break
+            spent.set(CostItemId, total)
+            level++
+        }
+        return level
+    }
+
+    /**
      * 根据角色与当前阶段查询下一阶段的消耗.
      */
     private stageCosts(tables: Tables, unit: UnitData): Cost[] | undefined {

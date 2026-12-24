@@ -4,6 +4,7 @@ import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 import BattleFormationPanel from './BattleFormationPanel.vue'
 import EnemyLineup from './EnemyLineup.vue'
+import QuantityInput from '../components/QuantityInput.vue'
 import {TowerNodeType} from '../../../gameplay/defines/Enums.ts'
 import TeamButtons from '../components/TeamButtons.vue'
 import HeroCard from '../components/HeroCard.vue'
@@ -97,6 +98,9 @@ const finished = computed(() => !tables.TowerTemplate.some(row => row.Level === 
 const selected = computed(() => node.value && tower.value.NodeIds.includes(node.value.Id))
 const best = computed(() => progress.value?.BestDurationMap[id.value!])
 const count = ref(1)
+const sweepLimit = computed(() =>
+    dungeon.value?.StaminaCost ? Math.floor(props.current.stamina / dungeon.value.StaminaCost) : 0
+)
 const result = shallowRef<{won: boolean; battles: BattleInfo[]; message: string}>()
 const replay = shallowRef<BattleInfo>()
 const challenge = shallowRef<ReturnType<DungeonManager['describeChallenge']>>()
@@ -344,9 +348,9 @@ async function previewAsync() {
             {{ isBattle ? '开始挑战 · '+(node?0:dungeon.StaminaCost)+' 体力':'领取奖励' }}
           </button>
         </div>
-        <div v-if="!node" class="routes">
-          <input v-model.number="count" type="number" min="1" aria-label="扫荡次数" :disabled="loading || best===undefined">
-          <button :disabled="loading || best===undefined || !!lockReason || !Number.isSafeInteger(count) || count<1" @click="sweepAsync(dungeon.Id)">
+        <div v-if="!node" class="routes sweep">
+          <QuantityInput v-model="count" label="扫荡次数" :min="1" :max="sweepLimit" :is-disabled="loading || best===undefined || !!lockReason"/>
+          <button :disabled="loading || best===undefined || !!lockReason || !Number.isSafeInteger(count) || count<1 || count>sweepLimit" @click="sweepAsync(dungeon.Id)">
             扫荡{{ best===undefined?'':' · '+count*dungeon.StaminaCost+' 体力' }}
           </button>
         </div>
@@ -373,7 +377,8 @@ async function previewAsync() {
 .routes b { font-size:14px }
 .bonus { display:block; margin-top:3px; font-size:12px }
 .routes button { width:auto; min-width:66px }
-.routes input { width:55px; padding:8px; border:1px solid #bc8b52; border-radius:7px }
+.routes.sweep { flex-wrap:nowrap }
+.routes.sweep>button { white-space:nowrap; padding-inline:2px; font-size:13px }
 .selectors { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; text-align:center; align-items:center }
 .reward-row { display:flex; align-items:center; justify-content:space-between; gap:6px }
 .allies { display:flex; justify-content:space-evenly; align-items:center; gap:3px; background:#265447; text-shadow:none; border-color:#173e39; box-shadow:inset 0 2px #47765d }

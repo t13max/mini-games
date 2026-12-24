@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import HelpButton from '../components/HelpButton.vue'
+import QuantityInput from '../components/QuantityInput.vue'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
 import SkillIcon from '../components/SkillIcon.vue'
@@ -44,6 +45,9 @@ const catalog = computed(() => {
 const skills = computed(() => catalog.value.units.find(row => row.id === unit.value?.templateId)?.skills)
 const targetLevel = ref(1)
 const convertCount = ref(1)
+const affordable = computed(() =>
+    unit.value ? PromotionManager.inst().affordableLevel(tables, unit.value.level, unit.value.maxLevel, countOf) : 0
+)
 watch(
     unit,
     row => {
@@ -147,12 +151,12 @@ function convertDuplicate(unitId: number, convertCount: number) {
       </div>
       <EquipmentPanel v-else-if="unit && section==='装备'" :current="current" :unit-id="unit.id" :busy="busy" @change="emit('inventory', $event)" />
       <template v-else-if="unit">
-        <div v-if="unit.level < unit.maxLevel" class="line">
+        <div v-if="unit.level < unit.maxLevel" class="line compact">
           <div class="upgrade-cost">
-          <label>升至 <input v-model.number="targetLevel" aria-label="目标等级" type="number" :min="unit.level + 1" :max="unit.maxLevel"> / {{ unit.maxLevel }}</label>
-          <small v-if="cost"><DetailIcon v-for="[id,count] in cost" :key="id" :id="id" :count="countOf(id)" :required="count"/></small><small v-else>等级无效</small>
+          <QuantityInput v-model="targetLevel" label="目标等级" :min="unit.level+1" :max="affordable"/>
+          <small v-if="cost"><DetailIcon v-for="[id,count] in cost" :key="id" :id="id" :size="18" :count="countOf(id)" :required="count"/></small><small v-else>等级无效</small>
           </div>
-          <button :disabled="!cost" @click="levelUp(unit.id, targetLevel)">升级</button>
+          <button :disabled="!cost || targetLevel>affordable" @click="levelUp(unit.id, targetLevel)">升级</button>
         </div>
         <p v-else>当前星级已满级</p>
         <div v-if="unit.stageCost" class="line">
@@ -168,10 +172,11 @@ function convertDuplicate(unitId: number, convertCount: number) {
           <DetailIcon v-else kind="units" :id="unit.templateId" :count="unit.duplicates" :required="1">重复角色</DetailIcon>
           <button :disabled="!unit.duplicates || unit.constellation >= 6" @click="upgradeConstellation(unit.id)">提升命座</button>
         </div>
-        <div v-if="unit.duplicates" class="line">
-          <input v-model.number="convertCount" aria-label="转换数量" type="number" min="1" :max="unit.duplicates">
+        <div v-if="unit.duplicates" class="line compact">
+          <QuantityInput v-model="convertCount" label="转换数量" :min="1" :max="unit.duplicates" all-label="全部"/>
+          <span v-if="Number.isInteger(convertCount) && convertCount>0 && convertCount<=unit.duplicates">剩{{ unit.duplicates-convertCount }}</span>
           <button :disabled="!Number.isInteger(convertCount) || convertCount < 1 || convertCount > unit.duplicates"
-            @click="convertDuplicate(unit.id, convertCount)">转为 {{ convertCount * unit.starshine }} 星辉</button>
+            @click="convertDuplicate(unit.id, convertCount)">转{{ convertCount * unit.starshine }}星辉</button>
         </div>
       </template>
     </template>
@@ -191,7 +196,6 @@ button { padding:9px 5px; font-size:14px }
 button:disabled { opacity:.55; cursor:default }
 .line { padding:8px 0; border-bottom:1px solid #d5b17c; white-space:nowrap; font-size:13px; flex-wrap:wrap }
 .line button { flex:none; padding:8px 12px }
-input[type=number] { width:52px; padding:6px 2px; color:inherit; background:#fff9e6; border:1px solid #bc8b52; border-radius:8px; font-size:14px }
 small { display:flex; flex-wrap:wrap; gap:6px; font-size:13px; line-height:1.6 }
 p { line-height:1.6; font-size:14px }
 .profile { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:14px; padding:9px; border:1px solid #d7aa68; border-radius:14px; background:linear-gradient(115deg,#ffefc7,#fff8e5) }
@@ -205,7 +209,10 @@ button.switcher { border:0; background:none; padding:0; box-shadow:none; text-sh
 .attributes span { display:flex; justify-content:space-between; gap:3px; white-space:nowrap; padding:10px 0 }
 .attributes span:nth-child(n+3) { border-top:1px solid #dfc495 }
 .attributes b { color:#462714 }
-.upgrade-cost { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; flex:1; min-width:0 }
+.line.compact,.upgrade-cost { display:flex; align-items:center; flex-wrap:nowrap; gap:4px; font-size:12px }
+.upgrade-cost { flex:1; justify-content:space-between; min-width:0 }
+.compact>button { font-size:13px; padding:7px 6px }
+.compact small { font-size:12px; min-width:0; flex-wrap:nowrap; overflow-x:auto }
 .skills { display:grid; grid-template-columns:repeat(auto-fit,minmax(65px,1fr)); gap:5px; margin-top:14px }
 .ability :deep(.skill-icon) { box-shadow:none; background:none }
 .ability { display:flex; flex-direction:column; align-items:center; gap:6px; font-size:12px; overflow-wrap:anywhere }
