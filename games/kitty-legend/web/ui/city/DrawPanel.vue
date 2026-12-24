@@ -121,7 +121,6 @@ function summon(count: DrawType) {
           </DetailIcon>
         </div>
       </div>
-      <p>消耗 <DetailIcon :id="draw.CostItemId"/> × {{ draw.CostCount }} · 剩余 {{ countOf(draw.CostItemId) }}</p>
       <div class="offers">
         <button @click="result?.close();emit('dismiss')">收下</button>
         <div class="offer">

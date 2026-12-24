@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
 import {DailyManager} from '../../../gameplay/daily/DailyManager.ts'
 import {defineAsyncComponent, ref} from 'vue'
@@ -19,7 +18,7 @@ const props = defineProps<{game: ReturnType<typeof useSaveSelection>; current: G
 const {busy, draw, notice, message, applyOperationAsync} = props.game
 const TABS = ['主城', '角色', '装备', '召唤', '布阵', '合成', '商店', '背包', '副本'] as const
 const tab = ref<(typeof TABS)[number]>('主城')
-const battleDungeon = ref<DungeonTemplate>()
+const isForming = ref(false)
 
 const hasSeenSwitchHint = ref(false)
 const resourceClicks = ref(0)
@@ -39,7 +38,6 @@ async function signInAsync() {
     await applyOperationAsync(() => DailyManager.inst().signIn(), false)
     notice.value = ''
 }
-const dungeonTeam = ref(1)
 function clear() {
     draw.value = undefined
     notice.value = message.value = ''
@@ -53,10 +51,9 @@ function advanceDay() {
     }
 }
 
-function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
+function open(target: typeof tab.value, forming = false) {
     clear()
-    if (!dungeon && target !== '副本') dungeonTeam.value = 1
-    battleDungeon.value = dungeon
+    isForming.value = forming
     tab.value = target
     workshop.value?.scrollTo(0, 0)
 }
@@ -96,15 +93,15 @@ function open(target: typeof tab.value, dungeon?: DungeonTemplate) {
     </article>
     <article v-else ref="workshop" class="workshop" :class="{composing:tab==='合成'}">
 
-      <DungeonPanel v-model:team="dungeonTeam" v-if="tab === '副本' || battleDungeon" v-show="tab === '副本'" :current="current"
-        @sync="game.current.value = $event" @loading="busy = $event" @formation="open('布阵', $event)" />
-      <InventoryPanel v-if="tab === '背包'" :busy="busy" :current="current" @change="applyOperationAsync" />
-      <RosterPanel v-else-if="tab !== '副本'" :has-seen-switch-hint="hasSeenSwitchHint" @hint-shown="hasSeenSwitchHint=true" :current="current" :tab="tab" v-model:team="dungeonTeam" :battle-dungeon="battleDungeon" :busy="busy" :draw="draw" @dismiss="draw = undefined"
+      <DungeonPanel v-if="tab === '副本'" :current="current" :is-forming="isForming" :busy="busy"
+        @sync="game.current.value = $event" @loading="busy = $event" @formation="open('副本',true)" @roster="applyOperationAsync($event)" />
+      <InventoryPanel v-else-if="tab === '背包'" :busy="busy" :current="current" @change="applyOperationAsync" />
+      <RosterPanel v-else :has-seen-switch-hint="hasSeenSwitchHint" @hint-shown="hasSeenSwitchHint=true" :current="current" :tab="tab" :busy="busy" :draw="draw" @dismiss="draw = undefined"
         @clear="clear" @shop="applyOperationAsync" @inventory="applyOperationAsync" @roster="applyOperationAsync($event)" />
     </article>
     <nav aria-label="主城功能">
-      <button v-if="battleDungeon" :disabled="busy" @click="open('副本')">返回关卡</button>
-      <button v-for="label in battleDungeon ? [] : TABS" :key="label" :aria-pressed="tab === label" :class="{gold:tab===label}" :disabled="busy || tab===label" @click="open(label)">{{ label }}</button>
+      <button v-if="isForming" :disabled="busy" @click="open('副本')">返回关卡</button>
+      <button v-for="label in isForming ? [] : TABS" :key="label" :aria-pressed="tab === label" :class="{gold:tab===label}" :disabled="busy || tab===label" @click="open(label)">{{ label }}</button>
     </nav>
   </div>
 </template>

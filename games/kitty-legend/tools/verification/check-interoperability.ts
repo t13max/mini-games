@@ -113,7 +113,7 @@ async function verifyAsync() {
             await tap('跳过')
             await tap('退出回放')
             await tap('继续冒险')
-            await tap('返回主城')
+            await tap('主城')
             await tap('主菜单')
             await tap('读取存档')
             const download = page.waitForEvent('download')

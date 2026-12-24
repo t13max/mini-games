@@ -3,6 +3,7 @@ import {computed, ref} from 'vue'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import {formatAmount} from './formatAmount.ts'
 import ChoicePanel from './ChoicePanel.vue'
+import ItemCard from './ItemCard.vue'
 import ItemIcon from './ItemIcon.vue'
 import UnitPortrait from './UnitPortrait.vue'
 
@@ -15,6 +16,7 @@ const props = withDefaults(
         required?: number
         isTile?: boolean
         isWorn?: boolean
+        level?: number
         canUse?: boolean
         busy?: boolean
     }>(),
@@ -42,14 +44,14 @@ function useItem() {
 </script>
 
 <template>
-  <button type="button" class="inspect" :class="{tile:isTile,worn:isWorn,short:required!==undefined && (count ?? 0)<required}"
+  <button type="button" class="inspect" :class="{tile:isTile,short:required!==undefined && (count ?? 0)<required}"
     :aria-label="entry.Name" aria-haspopup="dialog" @click="isOpen=true">
     <slot name="icon">
       <UnitPortrait v-if="kind==='units'" :id="id" :size="size"/>
+      <ItemCard v-else-if="isTile" :id="id" :kind="kind" :is-worn="isWorn" :level="level" :count="count"/>
       <ItemIcon v-else :kind="kind" :id="id" :size="size"/>
     </slot>
-    <span v-if="isWorn" class="badge">已佩戴</span>
-    <span v-if="count!==undefined" class="amount">{{ required===undefined ? formatAmount(count) : count }}<template v-if="required!==undefined">/{{ required }}</template></span>
+    <span v-if="!isTile && count!==undefined" class="amount">{{ required===undefined ? formatAmount(count) : count }}<template v-if="required!==undefined">/{{ required }}</template></span>
     <slot name="label"/>
   </button>
   <Teleport to="body">
@@ -73,11 +75,7 @@ function useItem() {
 button.inspect { display:inline-flex; align-items:center; justify-content:center; position:relative; flex:none; vertical-align:middle; border:0; padding:2px; background:none; box-shadow:none; font:inherit; color:inherit; text-shadow:none; white-space:nowrap; touch-action:manipulation }
 .inspect:hover { background:#d6993630 }
 .inspect.short { color:#aa271d; font-weight:bold }
-.inspect.tile { width:72px; height:72px; border:2px solid #b38449; border-radius:13px; background:linear-gradient(#fff6d7,#eac584) }
-.tile :deep(img) { margin:0 }
-.tile .amount,.badge { position:absolute; bottom:2px; right:3px; padding:1px 4px; background:#402715; color:#fff6ce; border-radius:5px; font:bold 12px/16px Arial,sans-serif }
-.worn { filter:grayscale(1); opacity:.72 }
-.badge { left:3px; top:2px; bottom:auto; text-align:center }
+.inspect.tile { width:min(100%,62px); padding:0; background:none }
 .detail { display:flex; align-items:center; gap:14px; padding:10px 4px; line-height:1.7; overflow-wrap:anywhere; font-size:14px }
 .use { display:block; margin:10px auto 0; padding:8px 36px }
 </style>

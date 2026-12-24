@@ -74,12 +74,10 @@ const orders = ref<HTMLDialogElement>()
   </div>
   <div v-else-if="tab === '模拟充值'" role="region" aria-label="本地模拟充值">
     <div class="balance">只发放游戏道具, 不会真实扣款.<button @click="orders?.showModal()">购买记录</button></div>
-    <PagedPanel :items="catalog.recharges" :size="5" v-slot="{rows}">
-    <div class="product" v-for="row in rows" :key="row.id">
+    <div class="product" v-for="row in catalog.recharges" :key="row.id">
       <b><RewardLabel :id="row.rewardId"/></b>
       <button @click="emit('change', now => RechargeManager.inst().purchase({rechargeId:row.id}, now))">模拟 {{ row.price }} 元</button>
     </div>
-    </PagedPanel>
   </div>
   <dialog ref="orders" aria-label="购买记录">
     <div class="history"><button @click="orders?.close()">关闭记录</button></div>

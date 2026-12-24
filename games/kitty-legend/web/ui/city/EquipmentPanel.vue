@@ -10,7 +10,7 @@ import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 import DetailIcon from '../components/DetailIcon.vue'
 import ItemIcon from '../components/ItemIcon.vue'
-import TrainingButton from '../components/TrainingButton.vue'
+import ItemCard from '../components/ItemCard.vue'
 
 const props = defineProps<{current: GameOverview; busy: boolean; unitId?: number}>()
 const emit = defineEmits<{change: [req: GameOperation]}>()
@@ -95,20 +95,14 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
 </script>
 <template>
   <fieldset :disabled="busy">
-    <div v-if="unitId!==undefined" class="row">
-      <b>角色配装</b>
-      <TrainingButton :key="unitId" :name="current.name" :unit-id="unitId"/>
-    </div>
     <div v-if="!isBrowsing" class="slots">
       <button v-for="slot in slots" :key="slot.name" class="hero-tile"
         :aria-label="slot.name" :title="slot.item?.name" @click="open(slot)">
-        <template v-if="slot.item">
-          <ItemIcon :kind="slot.part===ACCESSORY?'accessories':'equipment'" :id="slot.item.templateId" :size="44"/>
-          <span v-if="'level' in slot.item" class="enhance">+{{ slot.item.level }}</span>
-        </template>
-        <svg v-else class="empty" viewBox="0 0 48 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
-          <path :d="SLOT_PATHS[slot.part-1]"/>
-        </svg>
+        <ItemCard :id="slot.item?.templateId" :kind="slot.part===ACCESSORY?'accessories':'equipment'" :level="slot.item && 'level' in slot.item ? slot.item.level : undefined">
+          <svg class="empty" viewBox="0 0 48 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+            <path :d="SLOT_PATHS[slot.part-1]"/>
+          </svg>
+        </ItemCard>
       </button>
     </div>
     <component v-if="isBrowsing || isPicking" :is="isPicking ? ChoicePanel : 'div'" :title="isPicking ? '选择'+PARTS[part] : undefined" @close="isPicking=false">
@@ -141,11 +135,7 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
       <PagedPanel v-if="items.length" :key="part+'-'+suit" :items="items" :size="8" :initial-index="items.findIndex(row=>row.id===preview?.id)" @turn="selected=$event.id" v-slot="{rows}">
       <div class="hero-grid">
         <button v-for="row in rows" :key="row.id" class="hero-tile" :aria-label="row.name" :aria-pressed="preview?.id===row.id" @click="selected=row.id">
-          <span class="gear-icon">
-            <ItemIcon :kind="'slot' in row?'equipment':'accessories'" :id="row.templateId" :size="50"/>
-            <small v-if="row.owner" class="worn">已穿戴</small>
-            <small v-if="'level' in row" class="enhance">+{{ row.level }}</small>
-          </span>
+          <ItemCard :kind="'slot' in row?'equipment':'accessories'" :id="row.templateId" :is-worn="!!row.owner" :level="'level' in row ? row.level : undefined"/>
         </button>
       </div>
       </PagedPanel>
@@ -155,21 +145,14 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
 </template>
 <style scoped>
 .slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
-.hero-tile { display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 1px; overflow-wrap:anywhere }
-.gear-icon { position:relative; display:inline-flex }
-.gear-icon :deep(img) { margin:0 }
-.worn { position:absolute; left:0; top:0; background:#245540; color:white; border-radius:4px; padding:0 4px }
-.slots .hero-tile { position:relative; justify-self:center; justify-content:center; width:48px; height:48px; padding:0; border:0; box-shadow:none; background:none }
-.slots .hero-tile :deep(img) { width:100%; height:100%; margin:0 }
-.empty { width:64%; color:#817b71; opacity:.62 }
-.enhance { position:absolute; bottom:2px; right:2px; padding:0 4px; border-radius:5px; background:#291907ed; color:#fff; font:bold 11px/15px Arial,sans-serif }
+.slots .hero-tile { width:min(100%,50px); justify-self:center; padding:0 }
+.empty { width:64%; color:#775535; opacity:.65 }
 .filters { display:flex; gap:8px; margin-top:10px }
 .filters :deep(.trigger) { flex:1; min-width:0 }
 .gear { background:#fff7df; border:1px solid #bc8b52; border-radius:12px; padding:10px; height:156px; overflow:auto; display:grid; grid-template-rows:auto minmax(0,1fr) auto; position:relative }
 fieldset { min-width:0; margin:0; padding:0; border:0 }
 .hero-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin:5px 0 }
-.hero-grid button { justify-self:center; width:min(100%,80px); aspect-ratio:1; justify-content:center; padding:0; font-size:12px }
-.hero-grid small { font-size:11px; margin:0 }
+.hero-grid button { justify-self:center; width:min(100%,62px); padding:0 }
 .attributes { overflow:auto }
 .gear>.row,.gear>.wear-accessory { position:absolute; top:5px; right:8px }
 .gear>b { padding-right:68px }

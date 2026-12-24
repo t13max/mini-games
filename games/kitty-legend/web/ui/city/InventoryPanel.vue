@@ -25,14 +25,13 @@ function useItem(itemId: number) {
   <p v-if="!current[category].length">暂无{{ CATEGORIES[category] }}</p>
   <PagedPanel v-else-if="category==='items'" :items="current.items" :size="16" v-slot="{rows}">
   <div class="bag">
-    <DetailIcon v-for="item in rows" :key="item.id" :id="item.id" :size="50" is-tile
+    <DetailIcon v-for="item in rows" :key="item.id" :id="item.id" is-tile
       :count="item.count" :can-use="item.usable" :busy="busy" @use="useItem(item.id)"/>
   </div>
   </PagedPanel>
   <PagedPanel v-else :key="category" :items="[...current[category]]" :size="16" v-slot="{rows}">
       <div class="bag gear-bag">
-        <DetailIcon v-for="row in rows" :key="row.id" :id="row.templateId" :kind="category" :size="50" is-tile :is-worn="!!row.owner">
-          <template v-if="'level' in row" #label><span class="level">+{{ row.level }}</span></template>
+        <DetailIcon v-for="row in rows" :key="row.id" :id="row.templateId" :kind="category" is-tile :is-worn="!!row.owner" :level="'level' in row ? row.level : undefined">
           <div v-if="'attrs' in row">强化 +{{ row.level }} · {{ row.attrs.join(' · ') }}</div>
           <div v-if="row.owner">佩戴者 {{ current.units.find(hero=>hero.id===row.owner)?.name }}</div>
         </DetailIcon>
@@ -43,6 +42,4 @@ function useItem(itemId: number) {
 .categories { display:flex; gap:5px; margin-bottom:10px }
 .categories>button:not(.help) { font-size:13px; padding:8px 0 }
 .bag { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(72px,calc((100% - 18px) / 4)),1fr)); justify-items:center; gap:6px }
-.bag :deep(.inspect.tile) { width:min(100%,80px); height:auto; aspect-ratio:1 }
-.level { position:absolute; bottom:2px; right:3px; font:bold 12px Arial,sans-serif; color:#ffe29a; background:#402715; padding:2px 4px; border-radius:5px }
 </style>

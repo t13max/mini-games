@@ -15,7 +15,7 @@ defineProps<{
 </script>
 <template>
   <span class="hero" :title="isCompact ? undefined : name" :aria-label="isCompact ? name : undefined" :class="'rank-' + star">
-    <span class="face">
+    <span class="face" :class="{mini:size!==undefined && size<=46}">
       <UnitPortrait :id="id" :size="size ?? 58"/>
       <small :class="{short:isStarShort}">{{ star }}★</small>
       <small v-if="level" class="level" :class="{short:isLevelShort}">Lv.{{ level }}</small>
@@ -38,6 +38,8 @@ defineProps<{
 .face { position:relative; display:flex; margin-bottom:3px }
 small { position:absolute; top:3px; left:5px; font:bold 11px/15px Arial,sans-serif; border-radius:5px; padding:0 2px; color:#ffdb60; background:#291907ed; white-space:nowrap }
 .level { left:auto; right:5px; top:auto; bottom:3px; color:white; background:#18322ef2 }
+.mini small { top:1px; left:2px; font-size:10px; line-height:13px }
+.mini .level { top:auto; left:auto; right:2px; bottom:1px }
 small.short { color:#fff; background:#b2251a }
 .swap { position:absolute; top:-5px; right:-5px; display:grid; place-items:center; width:24px; height:24px; border:2px solid #fff3bd; border-radius:50%; color:#5c3410; background:linear-gradient(#fff19a,#f4a628); box-shadow:0 0 0 1px #864613,0 2px 4px #48270666 }
 .swap svg { width:17px; height:17px }

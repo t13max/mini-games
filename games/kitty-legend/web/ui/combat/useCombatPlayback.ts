@@ -1,4 +1,3 @@
-import {UnitStage} from '../../../gameplay/defines/Enums.ts'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import {CombatReportEventType} from '../../../gameplay/combat/report/CombatReportEventType.ts'
 import {AttrKey} from '../../../gameplay/combat/unit/attr/AttrKey.ts'
@@ -7,7 +6,6 @@ import {type Ref, computed, onUnmounted, ref} from 'vue'
 import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 import {hasModel} from '../../render/CharacterActor.ts'
 import type {ProjectileTracks} from '../../../gameplay/combat/projectile/ProjectileModule.ts'
-import {prepareTraining} from '../../../gameplay/combat/scenario/CombatScenario.ts'
 import {CombatManager} from '../../../gameplay/combat/CombatManager.ts'
 import {battles} from '../../../tools/battles/index.ts'
 import {BattleView} from '../../render/BattleView.ts'
@@ -15,10 +13,7 @@ import {BattleView} from '../../render/BattleView.ts'
 /**
  * 为每个战斗窗口维护独立的回放时钟, 战报展示状态和渲染资源.
  */
-export function useCombatPlayback(
-    props: Readonly<{battle?: BattleInfo; loadout?: Parameters<typeof prepareTraining>[0]}>,
-    canvas: Ref<HTMLCanvasElement | undefined>
-) {
+export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas: Ref<HTMLCanvasElement | undefined>) {
     const error = ref('')
     const ready = ref(false)
     const paused = ref(false)
@@ -28,14 +23,8 @@ export function useCombatPlayback(
     const outcome = ref('')
     const selected = ref<keyof typeof battles>('duel')
     const substitutes = ref<string[]>([])
-    const advanced = computed(() =>
-        props.battle
-            ? true
-            : props.loadout
-              ? ('members' in props.loadout ? props.loadout.members : [props.loadout]).some(
-                    member => member.hero.Stage > UnitStage.Initial
-                )
-              : battles[selected.value].Units.some(unit => 'Stage' in unit && Number(unit.Stage) > 0)
+    const advanced = computed(
+        () => !!props.battle || battles[selected.value].Units.some(unit => 'Stage' in unit && Number(unit.Stage) > 0)
     )
     const markNames: Record<number, string> = {
         100131: '纪律',
@@ -127,9 +116,8 @@ export function useCombatPlayback(
                     .tables.SkillTemplate.filter(s => s.Type === SkillType.Ultimate)
                     .map(s => [s.Id, s.Name])
             )
-            const training = props.loadout && prepareTraining(props.loadout, TemplateManager.inst().tables)
-            const request = training?.request ?? battles[selected.value]
-            const tables = training?.tables ?? TemplateManager.inst().tables
+            const request = battles[selected.value]
+            const tables = TemplateManager.inst().tables
             const result =
                 props.battle?.result ?? CombatManager.inst().runScenarioToEnd(request, tables, tracks, stacks)
             substitutes.value = [

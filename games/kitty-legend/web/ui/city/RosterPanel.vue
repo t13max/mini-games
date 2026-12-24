@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import HelpButton from '../components/HelpButton.vue'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
-import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
 import SkillIcon from '../components/SkillIcon.vue'
 import {UnitManager} from '../../../gameplay/unit/UnitManager.ts'
@@ -20,14 +19,12 @@ import {PromotionManager} from '../../../gameplay/promotion/PromotionManager.ts'
 import type {GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import EquipmentPanel from './EquipmentPanel.vue'
 
-const team = defineModel<number>('team', {required: true})
 const props = defineProps<{
     current: GameOverview
     busy: boolean
     draw?: DrawResp
     tab: string
     hasSeenSwitchHint: boolean
-    battleDungeon?: DungeonTemplate
 }>()
 const emit = defineEmits<{
     hintShown: []
@@ -180,7 +177,7 @@ function convertDuplicate(unitId: number, convertCount: number) {
     </template>
     <EquipmentPanel v-else-if="tab==='装备'" :current="current" :busy="busy" @change="emit('inventory', $event)"/>
     <DrawPanel v-else-if="tab === '召唤'" :current="current" :busy="busy" :draw="draw" @dismiss="emit('dismiss')" @roster="emit('roster',$event)"/>
-    <FormationPanel v-else-if="tab === '布阵'" :current="current" :busy="busy" v-model:team="team" :battle-dungeon="battleDungeon" @roster="emit('roster',$event)"/>
+    <FormationPanel v-else-if="tab === '布阵'" :current="current" @roster="emit('roster',$event)"/>
     <ShopPanel @clear="emit('clear')" v-else-if="tab === '商店'" :current="current" @change="emit('shop', $event)" />
     <ComposePanel v-else :current="current" @roster="emit('roster',$event)"/>
   </fieldset>

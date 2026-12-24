@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import {dungeonName, firstEmptyTeam} from './dungeonDisplay.ts'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
-import type {DungeonTemplate} from '../../../gameplay/template/Templates.ts'
+import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
+import BattleFormationPanel from './BattleFormationPanel.vue'
+import EnemyLineup from './EnemyLineup.vue'
 import {TowerNodeType} from '../../../gameplay/defines/Enums.ts'
 import TeamButtons from '../components/TeamButtons.vue'
-import UnitPortrait from '../components/UnitPortrait.vue'
+import HeroCard from '../components/HeroCard.vue'
 import HelpButton from '../components/HelpButton.vue'
 import OptionPanel from '../components/OptionPanel.vue'
 import {PlayerManager, type GameOverview} from '../../../gameplay/player/PlayerManager.ts'
@@ -20,11 +22,12 @@ import TipsPanel from '../components/TipsPanel.vue'
 import DetailIcon from '../components/DetailIcon.vue'
 import {withSaveAsync} from '../../storage/SaveStorage.ts'
 
-const props = defineProps<{current: GameOverview}>()
+const props = defineProps<{current: GameOverview; isForming: boolean; busy: boolean}>()
 const emit = defineEmits<{
     sync: [summary: typeof props.current]
     loading: [value: boolean]
-    formation: [dungeon: DungeonTemplate]
+    formation: []
+    roster: [req: GameOperation]
 }>()
 const CombatScreen = defineAsyncComponent(() => import('../combat/CombatScreen.vue'))
 const tables = TemplateManager.inst().tables
@@ -57,7 +60,7 @@ const type = ref(types.includes(100) ? 100 : types[0])
 const levels = computed(() => tables.DungeonTemplate.filter(row => row.Type === type.value))
 const id = ref(levels.value[0]?.Id)
 const dungeon = computed(() => levels.value.find(row => row.Id === id.value))
-const team = defineModel<number>('team', {required: true})
+const team = ref(1)
 watch(
     id,
     () => {
@@ -71,9 +74,9 @@ const allies = computed(() => {
         props.current.units.find(unit => unit.id === row?.positions[i])
     )
 })
-function openFormation(level: DungeonTemplate, index: number) {
+function openFormation(index: number) {
     team.value = index
-    emit('formation', level)
+    emit('formation')
 }
 const progress = computed(() => props.current.dungeons[type.value!])
 const node = computed(() => tables.TowerNodeTemplate.find(row => row.DungeonId === id.value))
@@ -219,7 +222,11 @@ async function previewAsync() {
 </script>
 
 <template>
-  <div v-if="dungeon" role="region" aria-label="副本敌阵">
+  <BattleFormationPanel v-if="dungeon && isForming" v-model:team="team" :current="current" :busy="busy" :dungeon="dungeon"
+    :level="type===100 ? tower.Level : dungeon.Level" @roster="emit('roster',$event)">
+    <EnemyLineup v-if="enemy" :enemy="enemy"/>
+  </BattleFormationPanel>
+  <div v-else-if="dungeon" role="region" aria-label="副本敌阵">
     <template v-if="!result">
       <div class="selectors">
         <OptionPanel v-model="type" title="副本玩法" :disabled="loading" :options="types.map(id=>({id,name:dungeonName(id,tables.DungeonTemplate)}))"/>
@@ -241,19 +248,11 @@ async function previewAsync() {
         </div>
           <TeamButtons v-if="isBattle" v-model="team" :count="dungeon.BattleCount"/>
         </div>
-        <div v-if="enemy" class="enemy">
-          <b>敌阵 {{ enemy.index }} · {{ enemy.theme }}</b>
-          <div class="faces">
-            <DetailIcon v-for="(monster,index) in enemy.monsters" :key="index" kind="units" :id="monster.unitId" :size="40">
-              <template #label><small>Lv.{{ monster.level }}</small></template>
-              第 {{ enemy.index }} 场 · Lv.{{ monster.level }}
-            </DetailIcon>
-          </div>
-        </div>
-        <button v-if="isBattle" class="allies" :aria-label="'己方阵容 第 '+team+' 队'" :disabled="loading" @click="openFormation(dungeon,team)">
+        <EnemyLineup v-if="enemy" :enemy="enemy"/>
+        <button v-if="isBattle" class="allies" :aria-label="'己方阵容 第 '+team+' 队'" :disabled="loading" @click="openFormation(team)">
           己方
           <span v-for="(hero,index) in allies" :key="index">
-            <UnitPortrait v-if="hero" :id="hero.templateId" :size="40"/>
+            <HeroCard v-if="hero" is-compact :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level" :size="46"/>
             <template v-else>+</template>
           </span>
           ›
@@ -262,7 +261,7 @@ async function previewAsync() {
         <p v-if="isBattle">{{ dungeon.BattleCount }} 场 · 每队最多 {{ dungeon.FormationLimit }} 人 {{ missingTeam ? ' · 第 '+missingTeam+' 队未布阵':'' }}</p>
         <p v-if="lockReason">{{ lockReason }}</p>
         <div class="routes">
-          <button class="gold" :disabled="loading || !!lockReason" @click="missingTeam ? openFormation(dungeon,missingTeam) : fightAsync(dungeon.Id,node?.Id)">
+          <button class="gold" :disabled="loading || !!lockReason" @click="missingTeam ? openFormation(missingTeam) : fightAsync(dungeon.Id,node?.Id)">
             {{ isBattle ? '开始挑战 · '+(node?0:dungeon.StaminaCost)+' 体力':'领取奖励' }}
           </button>
         </div>
@@ -297,12 +296,9 @@ async function previewAsync() {
 .selectors { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; text-align:center; align-items:center }
 .reward-row { display:flex; align-items:center; justify-content:space-between; gap:6px }
 .allies { display:flex; justify-content:space-evenly; align-items:center; gap:3px; background:#265447; text-shadow:none; border-color:#173e39; box-shadow:inset 0 2px #47765d }
-.allies span { display:grid; place-items:center; width:min(40px,11vw); aspect-ratio:1; border-radius:26%; background:#163f35; font-size:20px }
-.allies :deep(.portrait) { max-width:100% }
-.rewards,.faces { display:flex; align-items:center; white-space:nowrap; overflow-x:auto; gap:5px; padding:10px 1px 4px; font-size:13px }
-.faces { justify-content:space-evenly; padding:4px 0 }
-.faces :deep(.inspect) { flex-direction:column; gap:3px }
-.faces small { margin:0; font-size:11px }
+.allies>span { display:grid; place-items:center; width:min(46px,12vw); aspect-ratio:1; border-radius:26%; background:#163f35; font-size:20px }
+.allies :deep(.portrait) { max-width:12vw }
+.rewards { display:flex; align-items:center; white-space:nowrap; overflow-x:auto; gap:5px; padding:10px 1px 4px; font-size:13px }
 .routes .gold { flex:1 }
 .enemy button { margin-top:8px }
 button:disabled { opacity:.55; cursor:default }
@@ -312,7 +308,6 @@ small { display:block; margin:6px 0; color:#744527 }
 .enemy { background:#fff6dc; border:1px solid #c39357; border-radius:10px; margin:10px 0; padding:10px }
 @media(max-height:740px) {
   .enemy { margin:4px 0; padding:4px; font-size:13px }
-  .faces { padding:1px 0 }
   .rewards { padding:2px 0 }
   p { margin:3px 0; font-size:13px }
 }

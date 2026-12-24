@@ -33,6 +33,9 @@ html.subdued button:is([aria-pressed=true],[aria-selected=true],.enabled,:active
   box-shadow:inset 0 0 0 2px #444 !important;
 }
 html.subdued button:disabled { color:#666 !important; background:#eee !important; opacity:1 }
+html.subdued button:is(.hero-tile,.inspect,.target,.switcher) { background:transparent !important; box-shadow:none !important }
+html.subdued :is(.item-card,.hero .portrait,.hero-tile.empty) { background:white !important; box-shadow:inset 0 0 0 1px #888 !important; border-color:transparent !important }
+html.subdued .hero-tile[aria-pressed=true] :is(.face,.item-card),html.subdued .rank button.empty[aria-pressed=true] { outline-color:#444 }
 html.subdued :focus-visible { outline:2px solid #222 !important; outline-offset:2px }
 body { background:#304e48 url('../cover.svg') center center/cover fixed; font-family:"Microsoft YaHei",sans-serif; color:#4c2819 }
 header, nav, article { border:3px solid #492516; box-shadow:inset 0 0 0 2px #ca8946,0 4px 0 #301b16,0 10px 20px #20232655 }
@@ -110,7 +113,7 @@ header .back { flex:none; padding:8px 12px; font-size:14px }
 .book select,.book input:not([hidden]) { width:100%; padding:10px; margin-block:8px; background:#fff9e6; color:inherit; border:2px solid #bc8b52; border-radius:9px; font:inherit }
 .failure { position:sticky; top:0; width:min(94%,600px); z-index:2; margin:10px auto; border-radius:10px; background:#ffedd0; color:#952911; text-align:center; padding:12px; overflow-wrap:anywhere }
 .hero-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:7px; margin-block:10px; max-height:320px; overflow:auto; padding:3px }
-button.hero-tile,.hero-tile { border:2px solid #ce9d61; background:linear-gradient(#fff9e6,#f9dfad); text-shadow:none; color:#553020; border-radius:12px; padding:10px 3px; box-shadow:0 2px #946132; font-size:13px; min-width:0 }
-button.hero-tile[aria-pressed=true] { background:#ffe389; border-color:#98511b; outline:2px solid #f6a631; box-shadow:inset 0 0 0 2px #fff7cf }
+button.hero-tile { border:0; background:none; text-shadow:none; color:#553020; border-radius:12px; padding:5px 0; box-shadow:none; font-size:13px; min-width:0 }
+.hero-tile[aria-pressed=true] :is(.face,.item-card) { outline:3px solid #f6a631; outline-offset:1px; border-radius:24% }
 .hero-tile:disabled { filter:saturate(.55) }
 .hero-tile:focus-visible { outline:3px solid #326c91 }

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {ref, onMounted} from 'vue'
 import {useCombatPlayback} from './useCombatPlayback.ts'
-import type {prepareTraining} from '../../../gameplay/combat/scenario/CombatScenario.ts'
 import {Constants} from '../../../gameplay/combat/Constants.ts'
 import {CombatFactionIds} from '../../../gameplay/combat/rule/CombatRuleTypes.ts'
 import {framesPerSecond, preferences} from '../../settings/SettingsState.ts'
@@ -10,7 +9,6 @@ const props = defineProps<{
     battle?: BattleInfo
     stage?: number
     hasNext?: boolean
-    loadout?: Parameters<typeof prepareTraining>[0]
 }>()
 defineEmits<{close: []}>()
 const dialog = ref<HTMLDialogElement>()
@@ -45,7 +43,6 @@ onMounted(() => {
     <div class="bar">
       <b v-if="stage">第 {{ stage }} 场</b>
       <b v-else-if="battle">战斗回放</b>
-      <b v-else-if="loadout">配装试战</b>
       <select v-else v-model="selected" aria-label="试战阵容" :disabled="!ready && !error" @change="loadAsync">
         <option value="duel">单挑 1v1</option>
         <option value="pair">小队 2v2</option>
