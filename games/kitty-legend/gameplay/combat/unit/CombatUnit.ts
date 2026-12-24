@@ -235,9 +235,9 @@ export class CombatUnit implements ICombatUnit {
         if (!unit.hp) return
 
         // 行为树本帧只重新选敌. 待机状态需要等下一帧收到战斗意图.
-        const acquired = !this.behavior.tick(deltaTime)
-        this.getModule(LifecycleModule).tick(deltaTime)
         const machine = this.getModule(StateMachineModule)
+        const acquired = machine.hasDestination || !this.behavior.tick(deltaTime)
+        this.getModule(LifecycleModule).tick(deltaTime)
         const skills = machine.skills
         const locked = skills.isActionLocked()
         const born = machine.currentState === UnitState.Born && acquired && !this.context.handlers.stunned(unit)

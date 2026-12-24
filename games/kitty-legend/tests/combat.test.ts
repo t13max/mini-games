@@ -184,3 +184,61 @@ it('不记录战报事件时实时窗口依然可接收战斗通知', () => {
     expect(session.drain(Infinity)).toEqual(runCombat(duel).Report.Entries)
     session.dispose()
 })
+
+it('关闭自动后等待手动大招, 同一帧只接受一次, 回放保留实际施法', () => {
+    const context = createCombatContext(ult)
+    const session = new CombatSession({context, tracks: new Map(), stacks: new Map()})
+    session.start()
+    const team = context.roster
+    const hero = context.units[1]!
+    expect(team.isAutoUltimate).toBe(true)
+    team.setAutoUltimate(false)
+    expect(team.requestUltimate(hero.id)).toBe(false)
+    for (let i = 0; i < 213; i++) session.advance(1 / 30)
+    const skillId = hero.ultimate!.skill.Id
+    expect(
+        session.drain(213).some(e => e.EventType === 12 && e.SkillId === skillId && e.SourceUnitId === hero.id)
+    ).toBe(false)
+    expect(team.canRequestUltimate(hero.id)).toBe(true)
+    expect(team.requestUltimate(hero.id)).toBe(true)
+    expect(team.requestUltimate(hero.id)).toBe(false)
+    for (let i = 0; i < 45; i++) session.advance(1 / 30)
+    const casts = session
+        .drain(258)
+        .filter(e => e.EventType === 12 && e.SkillId === skillId && e.SourceUnitId === hero.id)
+    expect(casts).toHaveLength(1)
+    team.setAutoUltimate(true)
+    session.advance(0, true)
+    expect(session.result!.Report.Entries).toContainEqual(casts[0])
+    session.dispose()
+})
+
+it('指定敌人可切换, 地面移动取消追击并按移速抵达后重新选敌', () => {
+    const context = createCombatContext(ult)
+    context.start()
+    const team = context.roster
+    const hero = context.units[0]!
+    const enemies = team.getEnemies(hero)
+    const step = () => context.tick(1 / 30)
+    step()
+    expect(team.directUnit(hero.id, hero.id)).toBe(false)
+    expect(team.directUnit(enemies[0]!.id, hero.id)).toBe(false)
+    expect(team.directUnit(hero.id, {X: NaN, Z: 0})).toBe(false)
+    for (const enemy of [enemies[2]!, enemies[1]!]) {
+        expect(team.directUnit(hero.id, enemy.id)).toBe(true)
+        step()
+        expect(hero.targetId).toBe(enemy.id)
+    }
+    const start = hero.pos
+    const point = {X: Math.fround(start.X + 1), Z: start.Z}
+    expect(team.directUnit(hero.id, point)).toBe(true)
+    step()
+    expect(hero.targetId).toBe(0)
+    expect(hero.pos.X).toBeGreaterThan(start.X)
+    expect(hero.pos.X).toBeLessThan(point.X)
+    for (let i = 0; i < 90 && hero.pos.X !== point.X; i++) step()
+    expect(hero.pos).toMatchObject(point)
+    step()
+    expect(hero.targetId).toBe(team.getNearestEnemy(hero)!.id)
+    context.stop()
+})

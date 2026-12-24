@@ -92,7 +92,7 @@ export class ActionState extends UnitStateBase {
         const target = machine.target
         if (!target) return machine.enterNewState(UnitState.Idle)
         if (machine.movement.distanceTo(target) > machine.attackRange) return machine.enterNewState(UnitState.Chase)
-        if (machine.skills.canUseUltimate() && machine.skills.castSkill(SkillType.Ultimate, target)) return
+        if (machine.shouldUseUltimate() && machine.skills.castSkill(SkillType.Ultimate, target)) return
         machine.skills.castSkill(SkillType.Common, target)
     }
 }

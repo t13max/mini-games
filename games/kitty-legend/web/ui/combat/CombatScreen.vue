@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UnitPortrait from '../components/UnitPortrait.vue'
 import {ref, onMounted} from 'vue'
 import {useCombatPlayback} from './useCombatPlayback.ts'
 import {Constants} from '../../../gameplay/combat/Constants.ts'
@@ -28,6 +29,19 @@ const {
     markNames,
     wave,
     visibleUnits,
+    allies,
+    isAutomatic,
+    isLive,
+    canControl,
+    toggleAuto,
+    cast,
+    drag,
+    origin,
+    enemy,
+    beginDrag,
+    moveDrag,
+    cancelDrag,
+    endDrag,
     toggle,
     skip,
     changeSpeed,
@@ -73,15 +87,23 @@ onMounted(() => {
         <option value="battleRoyale">三方混战</option>
         <option value="survival">限时生存</option>
       </select>
+      <button v-if="isLive" class="auto" role="switch" :aria-checked="isAutomatic" :disabled="!canControl" @click="toggleAuto">自动释放 {{ isAutomatic ? '开' : '关' }}</button>
       <time>{{ time.toFixed(2) }} 秒</time>
       <button @click="$emit('close',!!outcome && !error)">{{ stage ? (error || !outcome ? '退出挑战' : hasNext && outcome==='胜利' ? '下一场' : '查看结算') : battle ? '退出回放' : '退出试战' }}</button>
     </div>
     <div class="arena">
       <span class="battle-fps" v-if="preferences.showFps">{{ framesPerSecond }} FPS</span>
       <div class="field">
-        <canvas ref="canvas" aria-label="战斗画面"></canvas>
+        <canvas ref="canvas" aria-label="战斗画面" :class="{interactive:canControl}"
+          @pointerdown="beginDrag" @pointermove="moveDrag" @pointerup="endDrag"
+          @pointercancel="cancelDrag" @lostpointercapture="cancelDrag"></canvas>
+        <svg v-if="drag?.hasMoved && origin && canControl" class="guide" :class="{lock:enemy}" aria-hidden="true">
+          <line :x1="origin.x+'%'" :y1="origin.y+'%'" :x2="drag.x+'%'" :y2="drag.y+'%'"/>
+          <circle :cx="drag.x+'%'" :cy="drag.y+'%'" r="13"/>
+          <circle v-if="enemy" :cx="enemy.x+'%'" :cy="enemy.y+'%'" r="22"/>
+        </svg>
         <div v-for="u in visibleUnits" :key="u.id" v-show="u.hp > 0 && u.y >= 0"
-          class="meter" :class="{enemy:u.faction === CombatFactionIds.Enemy, other:u.faction !== CombatFactionIds.Player && u.faction !== CombatFactionIds.Enemy}"
+          class="meter" :class="{targeted:enemy?.id===u.id,enemy:u.faction === CombatFactionIds.Enemy, other:u.faction !== CombatFactionIds.Player && u.faction !== CombatFactionIds.Enemy}"
           :style="{left:u.x+'%',top:u.y+'%'}" :title="u.name" role="meter" :aria-label="u.name" :aria-valuenow="u.hp" :aria-valuemax="u.max">
           <i :style="{width:u.hp / u.max * 100 + '%'}"></i>
           <b :style="{width:u.hp / u.max * 100 + '%'}"></b>
@@ -101,6 +123,14 @@ onMounted(() => {
       <button v-if="!outcome" :disabled="!ready" @click="skip">{{ isCheering ? '跳过欢呼' : '跳过' }}</button>
       <button :disabled="!ready" @click="changeSpeed">{{ speed }}×</button>
       <button v-if="!stage || !outcome" :disabled="!ready" @click="toggle">{{ outcome ? '重播' : paused ? '继续' : '暂停' }}</button>
+    </div>
+    <div v-if="allies.length" class="party" aria-label="己方角色">
+      <button v-for="ally in allies" :key="ally.id" class="hero" :class="{charged:ally.canCast,dead:!ally.hp}"
+        :disabled="!canControl || !ally.canCast" :title="ally.name" :aria-label="ally.name+' 释放大招'" @click="cast(ally.id)">
+        <UnitPortrait :id="ally.templateId" :size="54"/>
+        <span><i :style="{width:ally.hp/ally.max*100+'%'}"></i></span>
+        <span><i :style="{width:ally.energy/Constants.MAX_ENERGY*100+'%'}"></i></span>
+      </button>
     </div>
     <small v-if="substitutes.length" class="substitutes">暂用职业模型 · {{ substitutes.join('、') }}</small>
   </dialog>
@@ -123,7 +153,7 @@ time { font-variant-numeric:tabular-nums }
 .casting { color:#ffdc70 }
 .field { position:relative; overflow:hidden }
 .arena { position:relative; background:url('../../cover.svg') center/cover }
-canvas { height:clamp(180px,52svh,420px); cursor:default }
+canvas { display:block; width:100%; height:clamp(180px,min(61svh,100svh - 235px),540px); cursor:default }
 select { font:inherit; font-weight:bold; color:#fff2c8; background:#502d22; border:1px solid #d69a56; border-radius:8px; padding:6px }
 .meter { position:absolute; pointer-events:none; width:clamp(31px,8%,68px); height:8px; translate:-50% -100%; background:#321f1b; border:1px solid #251611; border-radius:5px; box-shadow:0 1px 2px #0009 }
 .meter>i,.meter b { position:absolute; inset:0 auto 0 0; border-radius:4px; background:#ffdfa0; transition:width .48s ease .18s }
@@ -139,8 +169,25 @@ output { white-space:nowrap; max-width:98%; overflow-x:auto; top:30%; left:50%; 
   .bar { font-size:13px; flex-wrap:wrap }
   .bar small { white-space:nowrap }
   button { padding:7px 8px }
-  canvas { height:36svh }
+  canvas { height:clamp(180px,min(52svh,100svh - 265px),440px) }
 }
+canvas.interactive { touch-action:none; cursor:grab }
+canvas.interactive:active { cursor:grabbing }
+.guide { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; stroke:#fff09a; stroke-width:3; fill:#ffe48144; filter:drop-shadow(0 1px 2px #411b0b) }
+.guide line { stroke-dasharray:7 5 }
+.guide.lock { stroke:#ff5531; fill:#ff442633 }
+.meter.targeted { outline:3px solid #ff622b; box-shadow:0 0 12px #fff }
+.auto[aria-checked=true] { background:linear-gradient(#478858,#21543b); color:#fff6cf }
+.party { display:flex; justify-content:safe center; gap:clamp(5px,1.6vw,16px); padding:12px 6px; overflow-x:auto; background:linear-gradient(#331b16,#603522); border-top:1px solid #bc8246 }
+.party .hero { display:grid; gap:3px; padding:3px; background:#301911; border:2px solid #a07149; border-radius:14px; opacity:1; filter:none; box-shadow:0 2px 3px #200e09 }
+.hero :deep(.portrait) { max-width:13vw; border:0 }
+.hero>span:not(.portrait) { display:block; height:5px; background:#121821; overflow:hidden; border-radius:4px }
+.hero i { display:block; height:100%; background:#79dc69 }
+.hero span:last-child i { background:#48cfff }
+.party .dead { filter:grayscale(1); opacity:.55 }
+.party .charged { border-color:#fff49b; box-shadow:0 0 0 2px #ffaa16,0 0 12px 3px #ffb318; cursor:pointer }
+.party .charged:active { transform:scale(.94) }
+@media(max-width:600px){ .bar { flex-wrap:wrap } select { max-width:38vw } }
 .battle-fps{position:absolute;bottom:5px;left:8px;background:#182e31bd;color:#fff6d3;padding:4px 8px;border-radius:6px;pointer-events:none}
 @media(max-width:450px){.bar{gap:4px;padding:8px 2%}.bar button{padding:7px 8px}.bar small{font-size:11px}}
 </style>

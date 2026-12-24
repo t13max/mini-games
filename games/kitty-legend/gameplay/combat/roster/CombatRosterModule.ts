@@ -7,7 +7,7 @@ import {StateMachineModule} from '../unit/ai/StateMachineModule.ts'
 import {SkillModule} from '../unit/skill/SkillModule.ts'
 import {CombatModuleBase} from '../CombatModuleBase.ts'
 import {CombatUnit} from '../unit/CombatUnit.ts'
-import {CombatRelationType} from '../rule/CombatRuleTypes.ts'
+import {CombatFactionIds, CombatRelationType, UnitAiType} from '../rule/CombatRuleTypes.ts'
 import type {Fighter} from '../scenario/CombatScenario.ts'
 import {CombatVector3, type Position} from '../math/CombatVector3.ts'
 import {MovementModule} from '../unit/movement/MovementModule.ts'
@@ -16,6 +16,62 @@ import {MovementModule} from '../unit/movement/MovementModule.ts'
  * 管理本场战斗单位, 目标选择与范围查询.
  */
 export class CombatRosterModule extends CombatModuleBase {
+    private isAutomatic = true
+
+    /**
+     * 本场己方大招是否自动释放.
+     */
+    get isAutoUltimate() {
+        return this.isAutomatic
+    }
+
+    /**
+     * 切换实时战斗的己方施法策略.
+     */
+    setAutoUltimate(isEnabled: boolean) {
+        if (!this.context.started || this.context.stopped) return
+        this.isAutomatic = isEnabled
+    }
+
+    private playerMachine(id: number) {
+        const unit = this.getUnit(id)
+        if (!this.context.started || this.context.stopped || unit?.factionId !== CombatFactionIds.Player) return
+        return unit.getModule(StateMachineModule)
+    }
+
+    /**
+     * 查询头像是否可提交大招指令.
+     */
+    canRequestUltimate(id: number) {
+        return !this.isAutomatic && !!this.playerMachine(id)?.canRequestUltimate()
+    }
+
+    /**
+     * 手动大招在下一次可行动时执行.
+     */
+    requestUltimate(id: number) {
+        if (!this.canRequestUltimate(id)) return false
+        this.stateMachine(id).requestUltimate()
+        return true
+    }
+
+    /**
+     * 指定移动落点或优先攻击的敌人. 固定防御塔不能移动.
+     */
+    directUnit(id: number, destination: number | Pick<Position, 'X' | 'Z'>) {
+        const machine = this.playerMachine(id)
+        if (!machine || machine.owner.aiType === UnitAiType.Tower) return false
+        if (typeof destination === 'number') {
+            if (!this.getEnemies(machine.owner).some(enemy => enemy.id === destination)) return false
+            machine.direct(destination)
+        } else {
+            const point = new CombatVector3(destination.X, machine.owner.pos.Y, destination.Z)
+            if (!Number.isFinite(point.X) || !Number.isFinite(point.Z)) return false
+            machine.direct(point)
+        }
+        return true
+    }
+
     /**
      * 获取状态机, 包含进入死亡状态和等待复活的单位.
      */

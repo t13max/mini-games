@@ -33,8 +33,15 @@ export class MovementModule extends UnitModuleBase {
      * 向目标移动.
      */
     moveTowards(target: Fighter, deltaTime: number) {
+        this.moveToPoint(target.pos, deltaTime)
+    }
+
+    /**
+     * 按单位移速和当前导航规则前往地面落点.
+     */
+    moveToPoint(point: Position, deltaTime: number) {
         const speed = this.owner.attributes.get(AttrKey.MoveSpeed)!
-        this.setPosition(this.context.navigation.moveTowards(this.owner.id, this.pos, target.pos, f(speed * deltaTime)))
+        this.setPosition(this.context.navigation.moveTowards(this.owner.id, this.pos, point, f(speed * deltaTime)))
     }
 
     /**

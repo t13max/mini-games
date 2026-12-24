@@ -1,3 +1,4 @@
+import {CombatFactionIds} from '../../../gameplay/combat/rule/CombatRuleTypes.ts'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import {CombatReportEventType} from '../../../gameplay/combat/report/CombatReportEventType.ts'
 import {AttrKey} from '../../../gameplay/combat/unit/attr/AttrKey.ts'
@@ -52,6 +53,8 @@ export function useCombatPlayback(
     const wave = ref(0)
     const units = ref<
         {
+            templateId: number
+            canCast: boolean
             spawned: boolean
             marks: Map<number, number>
             energy: number
@@ -69,6 +72,74 @@ export function useCombatPlayback(
         }[]
     >([])
     const visibleUnits = computed(() => units.value.filter(unit => unit.spawned))
+    const allies = computed(() => visibleUnits.value.filter(unit => unit.faction === CombatFactionIds.Player))
+    const isAutomatic = ref(true)
+    const isLive = ref(false)
+    const canControl = computed(
+        () => isLive.value && ready.value && !outcome.value && !isCheering.value && !error.value
+    )
+    const drag = ref<{pointer: number; id: number; x: number; y: number; target?: number; hasMoved: boolean}>()
+    const origin = computed(() => allies.value.find(unit => unit.id === drag.value?.id))
+    const enemy = computed(() => visibleUnits.value.find(unit => unit.id === drag.value?.target))
+
+    function roster() {
+        const source = session?.source
+        if (canControl.value && source && 'context' in source && !source.context.stopped) return source.context.roster
+    }
+
+    function toggleAuto() {
+        const team = roster()
+        if (!team) return
+        team.setAutoUltimate(!isAutomatic.value)
+        isAutomatic.value = team.isAutoUltimate
+        for (const ally of allies.value) ally.canCast = team.canRequestUltimate(ally.id)
+    }
+
+    function cast(id: number) {
+        const ally = allies.value.find(unit => unit.id === id)
+        if (ally && roster()?.requestUltimate(id)) ally.canCast = false
+    }
+
+    function pointerPosition(event: PointerEvent) {
+        const rect = canvas.value!.getBoundingClientRect()
+        return {
+            x: ((event.clientX - rect.left) * 100) / rect.width,
+            y: ((event.clientY - rect.top) * 100) / rect.height
+        }
+    }
+
+    function beginDrag(event: PointerEvent) {
+        if (!event.isPrimary || event.button !== 0 || !roster() || !view) return
+        const {x, y} = pointerPosition(event)
+        const id = view.pickUnit(x, y, true)
+        if (id === undefined) return
+        canvas.value!.setPointerCapture(event.pointerId)
+        drag.value = {pointer: event.pointerId, id, x, y, hasMoved: false}
+    }
+
+    function moveDrag(event: PointerEvent) {
+        const order = drag.value
+        if (!order || order.pointer !== event.pointerId || !view) return
+        const {x, y} = pointerPosition(event)
+        if (!order.hasMoved && Math.hypot(x - order.x, y - order.y) < 1.5) return
+        Object.assign(order, {x, y, hasMoved: true, target: view.pickUnit(x, y, false)})
+    }
+
+    function cancelDrag(event: PointerEvent) {
+        if (drag.value?.pointer === event.pointerId) drag.value = undefined
+    }
+
+    function endDrag(event: PointerEvent) {
+        moveDrag(event)
+        const order = drag.value
+        if (!order || order.pointer !== event.pointerId) return
+        drag.value = undefined
+        const {x, y, target, id} = order
+        if (!order.hasMoved || x < 0 || x > 100 || y < 0 || y > 100) return
+        const point = target ?? view?.groundPoint(x, y)
+        if (point != null) roster()?.directUnit(id, point)
+    }
+
     let view: BattleView | undefined
 
     let session: CombatSession | undefined
@@ -110,6 +181,9 @@ export function useCombatPlayback(
         view?.dispose()
         view = undefined
         ready.value = paused.value = isCheering.value = false
+        drag.value = undefined
+        isAutomatic.value = true
+        isLive.value = false
         time.value = 0
         wave.value = 0
         error.value = outcome.value = ''
@@ -132,6 +206,7 @@ export function useCombatPlayback(
                   props.battle ?? {context: createCombatContext(request, tables, tracks, stacks), tracks, stacks})
             const current = new CombatSession(source)
             session = current
+            isLive.value = 'context' in source
             const arrivals = new Set(
                 ('context' in current.source ? [] : current.source.result.Report.Entries)
                     .filter(e => e.EventType === CombatReportEventType.UnitSpawned)
@@ -143,6 +218,8 @@ export function useCombatPlayback(
                 ]
                 units.value.push(
                     ...current.units.slice(units.value.length).map(u => ({
+                        templateId: u.UnitTemplateId,
+                        canCast: false,
                         spawned: !arrivals.has(u.UnitId),
                         energy: 0,
                         skill: '',
@@ -221,6 +298,9 @@ export function useCombatPlayback(
                         else outcome.value = current.result!.Timeout ? '超时' : '落败'
                 },
                 seconds => {
+                    const team = roster()
+                    for (const ally of allies.value) ally.canCast = !!team?.canRequestUltimate(ally.id)
+                    if (!team || (drag.value && !origin.value?.hp)) drag.value = undefined
                     time.value = Math.min(seconds, current.end)
                     if (isCheering.value && seconds >= current.end + 1.45) {
                         isCheering.value = false
@@ -262,6 +342,19 @@ export function useCombatPlayback(
         markNames,
         wave,
         visibleUnits,
+        allies,
+        isAutomatic,
+        isLive,
+        canControl,
+        toggleAuto,
+        cast,
+        drag,
+        origin,
+        enemy,
+        beginDrag,
+        moveDrag,
+        cancelDrag,
+        endDrag,
         toggle,
         skip,
         changeSpeed,

@@ -1,3 +1,5 @@
+import {CombatFactionIds} from '../../rule/CombatRuleTypes.ts'
+import type {Position} from '../../math/CombatVector3.ts'
 import {UnitModuleBase} from '../UnitModuleBase.ts'
 import type {MovementModule} from '../movement/MovementModule.ts'
 import type {SkillModule} from '../skill/SkillModule.ts'
@@ -12,6 +14,60 @@ import {ActionState, BornState, ChaseState, DeadState, FleeState, IdleState, Wan
  * 接受行为树意图, 管理每个单位独立的状态缓存和切换.
  */
 export class StateMachineModule extends UnitModuleBase {
+    private destination?: Position
+
+    private hasUltimateRequest = false
+
+    /**
+     * 地面指令执行时暂时跳过行为树选敌.
+     */
+    get hasDestination() {
+        return !!this.destination
+    }
+
+    /**
+     * 行为树持续追击存活目标, 地面指令则清除原目标.
+     */
+    direct(order: Position | number) {
+        this.destination = typeof order === 'number' ? undefined : order
+        this.owner.targetId = typeof order === 'number' ? order : 0
+        this.hasUltimateRequest = false
+    }
+
+    /**
+     * 允许在普攻前后摇期间预输入一次大招.
+     */
+    canRequestUltimate() {
+        const target = this.target
+        return (
+            !this.hasUltimateRequest &&
+            !this.destination &&
+            !!target &&
+            !this.context.handlers.stunned(this.owner) &&
+            this.movement.distanceTo(target) <= this.attackRange &&
+            this.skills.canUseUltimate()
+        )
+    }
+
+    /**
+     * 记录已通过校验的施法请求.
+     */
+    requestUltimate() {
+        this.hasUltimateRequest = true
+    }
+
+    /**
+     * 仅在行动状态消费一次手动请求, 实际施法仍校验技能条件.
+     */
+    shouldUseUltimate() {
+        const shouldCast =
+            this.hasUltimateRequest ||
+            this.owner.faction !== CombatFactionIds.Player ||
+            this.context.roster.isAutoUltimate
+        this.hasUltimateRequest = false
+        return shouldCast && this.skills.canUseUltimate()
+    }
+
     private current?: IUnitState
 
     private readonly stateCache = new Map<UnitState, IUnitState>()
@@ -69,6 +125,16 @@ export class StateMachineModule extends UnitModuleBase {
             this.skills.interrupt()
             return
         }
+        if (this.destination && this.currentState !== UnitState.Born) {
+            this.enterNewState(UnitState.Chase)
+            this.movement.moveToPoint(this.destination, deltaTime)
+            const {X, Z} = this.owner.pos
+            if (X === this.destination.X && Z === this.destination.Z) {
+                this.destination = undefined
+                this.enterNewState(UnitState.Idle)
+            }
+            return
+        }
         this.current?.tick(this, deltaTime)
     }
 
@@ -95,6 +161,10 @@ export class StateMachineModule extends UnitModuleBase {
             this.stateCache.set(state, next)
         }
         this.current?.exit(this)
+        if (state === UnitState.Dead) {
+            this.destination = undefined
+            this.hasUltimateRequest = false
+        }
         this.current = next
         this.owner.state = state
         if (state === UnitState.Born) this.keepIdle = false

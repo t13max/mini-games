@@ -18,6 +18,9 @@ import {
     MeshBasicMaterial,
     ShaderMaterial,
     OrthographicCamera,
+    Plane,
+    Raycaster,
+    Vector2,
     RingGeometry,
     Scene,
     SphereGeometry,
@@ -364,6 +367,47 @@ export class BattleView {
         }
     }
 
+    /**
+     * 将画布百分比坐标反投影到地面, 还原战斗逻辑的轴向.
+     */
+    groundPoint(x: number, y: number) {
+        const ray = new Raycaster()
+        ray.setFromCamera(new Vector2(x / 50 - 1, 1 - y / 50), this.camera)
+        const point = ray.ray.intersectPlane(new Plane(new Vector3(0, 1, 0)), new Vector3())
+        return point && {X: -point.z, Z: point.x}
+    }
+
+    /**
+     * 按头脚间的屏幕距离选取最靠近指针的可见单位.
+     */
+    pickUnit(x: number, y: number, isPlayer: boolean) {
+        const {clientWidth, clientHeight} = this.canvas
+        let closest = Infinity
+        let selected: number | undefined
+        for (const unit of this.session.units) {
+            const id = unit.UnitId
+            const actor = this.actors.get(id)
+            if (
+                !actor?.actor.visible ||
+                this.deaths.has(id) ||
+                (unit.FactionId === CombatFactionIds.Player) !== isPlayer
+            )
+                continue
+            const feet = actor.actor.position.clone().project(this.camera)
+            actor.getHeadPosition(this.head)
+            this.head.project(this.camera)
+            const height = ((this.head.y - feet.y) * clientHeight) / 2
+            const dx = (x / 100 - (1 + feet.x) / 2) * clientWidth
+            const dy = (y / 100 - (1 - feet.y) / 2) * clientHeight + height / 2
+            const distance = Math.hypot(dx / Math.max(20, height * 0.4), dy / Math.max(22, height * 0.65))
+            if (distance <= 1 && distance < closest) {
+                closest = distance
+                selected = id
+            }
+        }
+        return selected
+    }
+
     private render(time: number) {
         if (!this.clock.shouldRender(time)) return
         if (this.renderer.getPixelRatio() !== this.clock.pixelRatio) this.renderer.setPixelRatio(this.clock.pixelRatio)
@@ -435,6 +479,14 @@ export class BattleView {
                 {x: b.Position.Z, y: b.Position.Y, z: -b.Position.X},
                 t
             )
+            if (
+                !a.TargetUnitId &&
+                !b.TargetUnitId &&
+                b.State === UnitState.Chase &&
+                (a.Position.X !== b.Position.X || a.Position.Z !== b.Position.Z)
+            ) {
+                actor.actor.lookAt(b.Position.Z, pos.y, -b.Position.X)
+            }
             if (!this.deaths.has(a.UnitId)) facing.set(a.UnitId, a.TargetUnitId || b.TargetUnitId)
         }
         if (this.markers.size) this.separateAllies(tick)
