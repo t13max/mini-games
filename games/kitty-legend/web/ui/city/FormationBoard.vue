@@ -23,8 +23,8 @@ defineProps<{formation: ReturnType<typeof useFormation>}>()
 <style scoped>
 .board { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; row-gap:14px; text-align:center; background:linear-gradient(#173e39ed,#40694ee8),url('../../cover.svg') center/cover; padding:12px 4px; border:3px solid #694021; border-radius:16px; color:#ffe7aa }
 .board>b { grid-column:2; grid-row:1/3; display:grid; gap:5px; padding:8px 5px; border-left:1px solid #ffe7aa66; font-size:13px }
-.board>b span { color:#ffda66; font-size:clamp(12px,3.6vw,16px) }
-.rank { display:flex; gap:clamp(10px,3vw,20px); justify-content:center; position:relative; padding-left:18px; align-items:center }
+.board>b span { color:#ffda66; font-size:clamp(12px,3.6cqw,16px) }
+.rank { display:flex; gap:clamp(10px,3cqw,20px); justify-content:center; position:relative; padding-left:18px; align-items:center }
 .rank>small { position:absolute; left:2px; writing-mode:vertical-rl; letter-spacing:3px }
 .rank button { flex:0 0 58px; height:58px; padding:0; border:0; border-radius:26% }
 .rank :deep(.face) { margin:0 }

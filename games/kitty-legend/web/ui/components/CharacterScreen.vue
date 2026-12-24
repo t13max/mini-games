@@ -175,7 +175,7 @@ onUnmounted(() => {
 .starters { display:grid; gap:5px }
 .starters button { display:grid; justify-items:center; padding:3px; background:#663e26; box-shadow:none; border-radius:24% }
 .starters button[aria-pressed=true] { background:#ffbf37; border-color:#ac5410; box-shadow:0 0 0 2px #ffbc36 }
-.starters :deep(.portrait) { max-width:100%; max-height:10dvh; width:auto !important; height:min(12vw,10dvh,58px); object-fit:contain }
+.starters :deep(.portrait) { max-width:100%; max-height:10dvh; width:auto !important; height:min(12cqw,10dvh,58px); object-fit:contain }
 .selection h1 { font-size:19px; margin:9px 0 3px }
 .abilities { min-height:0; overflow:auto; margin:6px 0 10px }
 .skill { margin:0; padding:6px 0; gap:9px; font-size:14px; border-top:1px solid #c5925480 }
@@ -193,18 +193,11 @@ select { width:100%; padding:10px; border-radius:8px; background:#392321; color:
 .studio nav {padding:4px;border-radius:14px}
 .studio .tools,.picker {display:flex;justify-content:center;width:min(510px,100%);gap:6px;margin:0;flex-wrap:nowrap}
 .picker select {width:65%;text-align:center;font-weight:bold}
-.studio .tools select {width:auto;max-width:32vw}
+.studio .tools select {width:auto;max-width:32cqw}
 .studio .skin {color:#fff5ce;background:#392321;border-radius:10px;padding-left:6px}
-@media(max-height:530px) and (orientation:landscape){
+@media(max-height:530px){
 .studio {padding:3px 0;gap:4px}
 .studio button,.studio select {padding:5px}
-.studio section:has(fieldset) {grid-template-rows:1fr auto auto 1fr}
-.studio section:has(fieldset) canvas {grid-row:1/5;grid-column:1}
-.studio section:has(fieldset) .picker {grid-column:2;grid-row:2}
-.studio section {display:grid;grid-template-columns:1fr 48%;grid-template-rows:1fr auto 1fr;align-content:center}
-.studio canvas {grid-row:1/4;height:100%}
 .studio .hint {display:none}
-.picker {align-self:end}
-.studio .tools {align-self:start}
 }
 </style>

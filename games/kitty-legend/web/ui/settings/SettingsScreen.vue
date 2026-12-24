@@ -86,7 +86,7 @@ onUnmounted(() => document.removeEventListener('fullscreenchange', syncFullscree
 </template>
 
 <style scoped>
-dialog {width:min(450px,94vw); max-height:90svh; padding:20px; color:#502b19; background:linear-gradient(#fff4cf,#f6d9a2); border:6px solid #703c21; border-radius:20px; box-shadow:inset 0 0 0 3px #df9f45; overflow-wrap:anywhere}
+dialog {width:min(450px,94cqw); max-height:90svh; padding:20px; color:#502b19; background:linear-gradient(#fff4cf,#f6d9a2); border:6px solid #703c21; border-radius:20px; box-shadow:inset 0 0 0 3px #df9f45; overflow-wrap:anywhere}
 dialog::backdrop {background:#13211dcc}
 .title,.actions {display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:22px}
 .actions {justify-content:flex-end; margin-top:16px}

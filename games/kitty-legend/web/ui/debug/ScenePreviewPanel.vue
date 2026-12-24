@@ -117,6 +117,6 @@ onUnmounted(() => {
 canvas {position:absolute;inset:0;height:100%;width:100%;border-radius:16px;touch-action:none}
 span {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#192d33dc;color:white;padding:8px;border-radius:10px}
 .controls {display:flex;align-items:center;gap:6px;width:min(100%,620px)}
-button,select {font-family:inherit;font-size:clamp(12px,3.4vw,16px);font-weight:bold;padding:9px 3px;white-space:nowrap}
+button,select {font-family:inherit;font-size:clamp(12px,3.4cqw,16px);font-weight:bold;padding:9px 3px;white-space:nowrap}
 select {min-width:0;flex:1.7;border:2px solid #613319;border-radius:10px;background:#ffedc4;color:#502810}
 </style>

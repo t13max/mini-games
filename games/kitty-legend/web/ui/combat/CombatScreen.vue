@@ -138,15 +138,14 @@ onMounted(() => {
 </template>
 
 <style scoped>
-dialog.combat { width:min(96vw,500px); max-width:96vw; padding:0; background:#502d22; color:#fff2c8; border:3px solid #bc8246; border-radius:19px; box-shadow:0 14px 50px #160b08a1 }
+dialog.combat { width:min(96cqw,500px); max-width:96cqw; padding:0; background:#502d22; color:#fff2c8; border:3px solid #bc8246; border-radius:19px; box-shadow:0 14px 50px #160b08a1 }
 .combat::backdrop { background:#14242bd1 }
-.bar { display:flex; align-items:center; justify-content:space-between; gap:8px }
-.bar { padding:10px 3%; background:linear-gradient(#844629,#502d22) }
-small { margin-right:auto }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap; font-size:13px; padding:8px 2%; background:linear-gradient(#844629,#502d22) }
+small { margin-right:auto; white-space:nowrap; font-size:11px }
 .substitutes { display:block; padding:4px 12px; color:#ffe7ac }
-button { flex:none; padding:7px 12px; font-size:14px }
+button { flex:none; padding:7px 8px; font-size:14px }
 time { font-variant-numeric:tabular-nums }
-.loading { white-space:nowrap; font-size:clamp(16px,5vw,24px) }
+.loading { white-space:nowrap; font-size:clamp(16px,5cqw,24px) }
 .energy { position:absolute; top:calc(100% + 1px); width:100%; height:3px; background:#142444; border-radius:4px; overflow:hidden }
 .energy i { display:block; height:100%; background:#48cfff }
 .effects { position:absolute; bottom:9px; width:max-content; left:50%; translate:-50% 0; white-space:nowrap; text-align:center; font-size:11px; text-shadow:0 1px 2px black }
@@ -154,7 +153,7 @@ time { font-variant-numeric:tabular-nums }
 .casting { color:#ffdc70 }
 .field { position:relative; overflow:hidden }
 .arena { position:relative; background:url('../../cover.svg') center/cover }
-canvas { display:block; width:100%; height:clamp(180px,min(61svh,100svh - 235px),540px); cursor:default }
+canvas { display:block; width:100%; height:clamp(180px,min(52svh,100svh - 265px),440px); cursor:default }
 select { font:inherit; font-weight:bold; color:#fff2c8; background:#502d22; border:1px solid #d69a56; border-radius:8px; padding:6px }
 .meter { position:absolute; pointer-events:none; width:clamp(31px,8%,68px); height:8px; translate:-50% -100%; background:#321f1b; border:1px solid #251611; border-radius:5px; box-shadow:0 1px 2px #0009 }
 .meter>i,.meter b { position:absolute; inset:0 auto 0 0; border-radius:4px; background:#ffdfa0; transition:width .48s ease .18s }
@@ -162,16 +161,10 @@ select { font:inherit; font-weight:bold; color:#fff2c8; background:#502d22; bord
 .meter.enemy b { background:linear-gradient(#ff9379,#e12a26) }
 .meter.other b { background:#bd89ff }
 .meter span,output { position:absolute; font-weight:900; font-size:24px }
-.meter span { left:50%; bottom:7px; translate:-50% 0; color:white; font-size:clamp(13px,3vw,18px); white-space:nowrap; text-shadow:0 2px 4px #5c1801; animation:hit .85s both }
+.meter span { left:50%; bottom:7px; translate:-50% 0; color:white; font-size:clamp(13px,3cqw,18px); white-space:nowrap; text-shadow:0 2px 4px #5c1801; animation:hit .85s both }
 .meter span.heal { color:#a8ff88 }
 @keyframes hit { to { transform:translateY(-26px); opacity:0 } }
 output { white-space:nowrap; max-width:98%; overflow-x:auto; top:30%; left:50%; transform:translateX(-50%); background:#351e1ad9; color:#ffda75; border-radius:30px; padding:8px 28px }
-@media(max-width:450px) {
-  .bar { font-size:13px; flex-wrap:wrap }
-  .bar small { white-space:nowrap }
-  button { padding:7px 8px }
-  canvas { height:clamp(180px,min(52svh,100svh - 265px),440px) }
-}
 canvas.interactive { touch-action:none; cursor:grab }
 canvas.interactive:active { cursor:grabbing }
 .guide { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; stroke:#fff09a; stroke-width:3; fill:#ffe48144; filter:drop-shadow(0 1px 2px #411b0b) }
@@ -179,9 +172,9 @@ canvas.interactive:active { cursor:grabbing }
 .guide.lock { stroke:#ff5531; fill:#ff442633 }
 .meter.targeted { outline:3px solid #ff622b; box-shadow:0 0 12px #fff }
 .auto[aria-checked=true] { background:linear-gradient(#478858,#21543b); color:#fff6cf }
-.party { display:flex; justify-content:safe center; gap:clamp(5px,1.6vw,16px); padding:12px 6px; overflow-x:auto; background:linear-gradient(#331b16,#603522); border-top:1px solid #bc8246 }
+.party { display:flex; justify-content:safe center; gap:clamp(5px,1.6cqw,16px); padding:12px 6px; overflow-x:auto; background:linear-gradient(#331b16,#603522); border-top:1px solid #bc8246 }
 .party .hero { display:grid; gap:3px; padding:3px; background:#301911; border:2px solid #a07149; border-radius:14px; opacity:1; filter:none; box-shadow:0 2px 3px #200e09 }
-.hero :deep(.portrait) { max-width:13vw; border:0 }
+.hero :deep(.portrait) { max-width:13cqw; border:0 }
 .hero>span:not(.portrait) { display:block; height:5px; background:#121821; overflow:hidden; border-radius:4px }
 .hero i { display:block; height:100%; background:#79dc69 }
 .hero .empty { visibility:hidden }
@@ -189,7 +182,6 @@ canvas.interactive:active { cursor:grabbing }
 .party .dead { filter:grayscale(1); opacity:.55 }
 .party .charged { border-color:#fff49b; box-shadow:0 0 0 2px #ffaa16,0 0 12px 3px #ffb318; cursor:pointer }
 .party .charged:active { transform:scale(.94) }
-@media(max-width:600px){ .bar { flex-wrap:wrap } select { max-width:38vw } }
+select { max-width:38cqw }
 .arena .fps { position:absolute; top:5px; right:6px }
-@media(max-width:450px){.bar{gap:4px;padding:8px 2%}.bar button{padding:7px 8px}.bar small{font-size:11px}}
 </style>

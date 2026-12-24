@@ -140,7 +140,7 @@ label+label progress { accent-color:#e19518 }
 .offer>button:last-child { width:100% }
 .offers { align-items:end; flex-wrap:wrap }
 .results :deep(.inspect) { padding:2px; width:100% }
-dialog { background:radial-gradient(#fff6db,#f5d69b); color:#57341c; width:min(610px,94vw); border:5px solid #763a1e; border-radius:20px; text-align:center; padding:14px }
+dialog { background:radial-gradient(#fff6db,#f5d69b); color:#57341c; width:min(610px,94cqw); border:5px solid #763a1e; border-radius:20px; text-align:center; padding:14px }
 dialog::backdrop { background:#182424d9 }
 .results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; max-height:52svh; overflow:auto; padding:4px }
 .results>div:only-child { grid-column:1/-1; width:80px; justify-self:center }
@@ -148,7 +148,7 @@ dialog::backdrop { background:#182424d9 }
 .pool-row :deep(.trigger) { font-size:13px; padding:8px 2px }
 .preview { display:grid; justify-items:center; gap:12px; width:100%; margin:clamp(6px,3vh,30px) 0; padding:16px 0 6px; background:radial-gradient(ellipse,#ffe898,transparent 70%); color:#81451e; border:none; box-shadow:none; text-shadow:none; font-size:13px }
 .portraits { display:flex; gap:14px }
-.portraits :deep(.portrait) { max-width:21vw }
+.portraits :deep(.portrait) { max-width:21cqw }
 .portraits .hero:first-child { transform:rotate(-7deg) }
 .portraits .hero:nth-child(2) { transform:translateY(-7px) scale(1.12) }
 .portraits .hero:nth-child(3) { transform:rotate(7deg) }

@@ -71,10 +71,6 @@ const SECTIONS = ['属性', '装备', '养成'] as const
 const section = ref<(typeof SECTIONS)[number]>('属性')
 const skillIndex = ref<number>()
 const skill = computed(() => (skillIndex.value === undefined ? undefined : skills.value?.[skillIndex.value]))
-function stepSkill(offset: number) {
-    const count = skills.value!.length
-    skillIndex.value = (skillIndex.value! + offset + count) % count
-}
 
 const stage = computed(() =>
     tables.UnitStageTemplate.find(row => row.UnitId === unit.value?.templateId && row.FromStage === unit.value?.stage)
@@ -143,10 +139,6 @@ function convertDuplicate(unitId: number, convertCount: number) {
         <ChoicePanel v-if="skill" title="技能详情" @close="skillIndex=undefined">
           <div class="ability"><SkillIcon :id="skill.id" :size="54"/><b>{{ skill.name }}</b></div>
           <p>{{ skill.desc }}</p>
-          <div v-if="skills && skills.length>1" class="sections">
-            <button @click="stepSkill(-1)">上一个</button>
-            <button @click="stepSkill(1)">下一个</button>
-          </div>
         </ChoicePanel>
       </div>
       <EquipmentPanel v-else-if="unit && section==='装备'" :current="current" :unit-id="unit.id" :busy="busy" @change="emit('inventory', $event)" />

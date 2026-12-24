@@ -40,6 +40,7 @@ internal sealed class KittyWindow : Form
     internal KittyWindow()
     {
         Text = "Kitty - 启动中";
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         BackColor = Color.Black;
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = LogicalToDeviceUnits(new Size(420, 800));

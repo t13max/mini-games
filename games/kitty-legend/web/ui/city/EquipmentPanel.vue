@@ -153,7 +153,7 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
   .slots .hero-tile { padding-block:2px }
 
 }
-.stats { white-space:pre-line; font-size:clamp(11px,3vw,13px); text-align:left; max-height:100%; overflow:auto; overflow-wrap:anywhere; line-height:1.35 }
+.stats { white-space:pre-line; font-size:clamp(11px,3cqw,13px); text-align:left; max-height:100%; overflow:auto; overflow-wrap:anywhere; line-height:1.35 }
 .empty { width:78%; color:#775535; opacity:.65 }
 .filters { display:flex; gap:8px; margin-top:10px }
 .filters :deep(.trigger) { flex:1; min-width:0 }

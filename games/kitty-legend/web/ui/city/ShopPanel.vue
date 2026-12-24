@@ -105,7 +105,7 @@ const orders = ref<HTMLDialogElement>()
 .product { overflow-wrap:anywhere }
 .price { display:grid; flex:none; gap:3px; font-size:13px }
 .product,.balance { display:flex; justify-content:space-between; align-items:center; gap:6px }
-dialog { background:#fff0c9; color:#502b19; border:4px solid #713f24; border-radius:18px; width:min(450px,94vw) }
+dialog { background:#fff0c9; color:#502b19; border:4px solid #713f24; border-radius:18px; width:min(450px,94cqw) }
 dialog::backdrop { background:#27160ccc }
 .history { text-align:right }
 .history button { font-size:12px; padding:6px 10px }

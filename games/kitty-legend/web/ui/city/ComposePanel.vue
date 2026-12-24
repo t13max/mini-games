@@ -113,12 +113,12 @@ function compose() {
 <style scoped>
 .hero-grid { grid-template-columns:repeat(4,minmax(0,1fr)); align-content:start; gap:4px }
 .hero-grid .hero-tile { padding:5px 0; align-self:start }
-.hero-grid :deep(.portrait) { max-width:16vw }
+.hero-grid :deep(.portrait) { max-width:16cqw }
 .compose { display:grid; height:100%; grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto; position:relative }
 .compose>.hero-grid { max-height:none; margin:3px 0; overflow:auto; overscroll-behavior:contain }
 .heading { display:flex; align-items:center }
 .compose>p { margin:0; overflow:auto }
-.materials :deep(.portrait) { max-width:14vw }
+.materials :deep(.portrait) { max-width:14cqw }
 @media(max-height:680px) {
   .target :deep(.portrait),.materials :deep(.portrait) { max-width:46px }
   .materials span { font-size:11px }

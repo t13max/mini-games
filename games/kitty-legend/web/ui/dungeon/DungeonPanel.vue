@@ -4,6 +4,8 @@ import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import type {GameOperation} from '../../../gameplay/contracts/SaveContracts.ts'
 import BattleFormationPanel from './BattleFormationPanel.vue'
 import EnemyLineup from './EnemyLineup.vue'
+import type {FailureMessage} from '../components/failureMessage.ts'
+import ChoicePanel from '../components/ChoicePanel.vue'
 import QuantityInput from '../components/QuantityInput.vue'
 import {TowerNodeType} from '../../../gameplay/defines/Enums.ts'
 import TeamButtons from '../components/TeamButtons.vue'
@@ -98,9 +100,13 @@ const finished = computed(() => !tables.TowerTemplate.some(row => row.Level === 
 const selected = computed(() => node.value && tower.value.NodeIds.includes(node.value.Id))
 const best = computed(() => progress.value?.BestDurationMap[id.value!])
 const count = ref(1)
+const isChoosingCount = ref(false)
 const sweepLimit = computed(() =>
     dungeon.value?.StaminaCost ? Math.floor(props.current.stamina / dungeon.value.StaminaCost) : 0
 )
+watch(sweepLimit, limit => {
+    count.value = Math.max(1, Math.min(count.value, limit))
+})
 const sweepCost = computed(() => {
     if (Number.isSafeInteger(count.value) && count.value >= 1 && count.value <= sweepLimit.value)
         return count.value * dungeon.value!.StaminaCost
@@ -118,7 +124,7 @@ const openingHint = computed(() => {
     if (tower.value.Level > 2 && props.current.stamina >= 6) return '经验本已解锁, 通关后可扫荡获取经验胶囊.'
     return ''
 })
-const error = ref('')
+const error = ref<FailureMessage>('')
 const loading = ref(false)
 
 const lockReason = computed(() => {
@@ -155,6 +161,7 @@ watch(id, () => {
     result.value = challenge.value = undefined
     error.value = ''
     count.value = 1
+    isChoosingCount.value = false
 })
 
 async function runAsync<T extends Result<unknown>>(execute: () => T, show: (action: T) => void) {
@@ -169,7 +176,7 @@ async function runAsync<T extends Result<unknown>>(execute: () => T, show: (acti
             return {action, summary: PlayerManager.inst().getGameOverview()}
         })
         if (!action.success) {
-            error.value = action.message
+            error.value = action
             return
         }
         emit('sync', summary!)
@@ -226,7 +233,7 @@ async function fightAsync(dungeonId: number, nodeId?: number) {
         )
         if (isDisposed) return
         if (!prepared.success) {
-            error.value = prepared.message
+            error.value = prepared
             return
         }
         const {series, complete} = prepared.data
@@ -249,7 +256,7 @@ async function fightAsync(dungeonId: number, nodeId?: number) {
             return {action, summary: PlayerManager.inst().getGameOverview()}
         })
         if (!action.success) {
-            error.value = action.message
+            error.value = action
             return
         }
         emit('sync', summary!)
@@ -289,7 +296,7 @@ async function previewAsync() {
                 ? TowerManager.inst().getChallenge({nodeId: node.value.Id})
                 : DungeonManager.inst().getChallenge({dungeonId})
         )
-        if (!preview.success) error.value = preview.message
+        if (!preview.success) error.value = preview
         else challenge.value = DungeonManager.inst().describeChallenge(preview.data, tables)
     } catch (cause) {
         error.value = cause instanceof Error ? cause.message : '无法读取敌阵'
@@ -344,11 +351,17 @@ async function previewAsync() {
             <template v-else>{{ isBattle ? '开始挑战 · 0 体力' : '领取奖励' }}</template>
           </button>
           <template v-if="!node">
-            <QuantityInput v-model="count" label="扫荡次数" all-label="满" :min="1" :max="sweepLimit" :is-disabled="loading || best===undefined || !!lockReason"/>
             <button :disabled="loading || best===undefined || !!lockReason || sweepCost===undefined"
               :aria-label="sweepCost===undefined?'扫荡':'扫荡 · '+sweepCost+' 体力'" @click="sweepAsync(dungeon.Id)">
               扫荡<span v-if="sweepCost!==undefined" class="cost">{{ sweepCost }}</span>
             </button>
+            <button class="times" aria-haspopup="dialog" :aria-label="'扫荡次数 '+count" :disabled="loading || best===undefined || !!lockReason || sweepLimit<1" @click="isChoosingCount=true">×{{ count }}</button>
+            <ChoicePanel v-if="isChoosingCount" title="扫荡次数" @close="isChoosingCount=false">
+              <div class="count-picker">
+                <QuantityInput v-model="count" label="扫荡次数" all-label="MAX" :min="1" :max="sweepLimit"/>
+                <span v-if="sweepCost!==undefined" class="cost">{{ sweepCost }}</span>
+              </div>
+            </ChoicePanel>
           </template>
         </div>
       </template>
@@ -377,20 +390,17 @@ async function previewAsync() {
 .routes b { font-size:14px }
 .bonus { display:block; margin-top:3px; font-size:12px }
 .routes button { width:auto; min-width:66px }
-.sweep { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:clamp(3px,1vw,6px); margin:6px 0 }
-.sweep>button { display:flex; align-items:center; justify-content:center; white-space:nowrap; padding:0; height:36px; font-size:clamp(12px,3.6vw,15px) }
-.sweep :deep(.quantity) { grid-template-columns:30px 36px 30px 30px }
-.sweep :deep(.quantity>*) { height:36px }
+.sweep { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:center; gap:clamp(3px,1cqw,6px); margin:6px 0 }
+.sweep>button { display:flex; align-items:center; justify-content:center; white-space:nowrap; padding:0; height:36px; font-size:clamp(12px,3.6cqw,15px) }
+.sweep>.times { min-width:46px; padding:0 8px }
+.count-picker { display:flex; align-items:center; justify-content:center; gap:10px; padding:8px 0 }
 .cost { display:inline-flex; align-items:center; margin-left:3px; font-variant-numeric:tabular-nums }
 .cost::before { content:''; width:.8em; height:1.1em; background:currentColor; clip-path:polygon(46% 0,97% 0,61% 40%,94% 40%,13% 100%,38% 56%,5% 56%) }
-@media(max-width:359px) {
-  .sweep :deep(.quantity) { grid-template-columns:25px 32px 25px 25px }
-}
 .selectors { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; text-align:center; align-items:center }
 .reward-row { display:flex; align-items:center; justify-content:space-between; gap:6px }
 .allies { display:flex; justify-content:space-evenly; align-items:center; gap:3px; background:#265447; text-shadow:none; border-color:#173e39; box-shadow:inset 0 2px #47765d }
-.allies>span { display:grid; place-items:center; width:min(46px,12vw); aspect-ratio:1; border-radius:26%; background:#163f35; font-size:20px }
-.allies :deep(.portrait) { max-width:12vw }
+.allies>span { display:grid; place-items:center; width:min(46px,12cqw); aspect-ratio:1; border-radius:26%; background:#163f35; font-size:20px }
+.allies :deep(.portrait) { max-width:12cqw }
 .rewards { display:flex; align-items:center; white-space:nowrap; overflow-x:auto; gap:5px; padding:10px 1px 4px; font-size:13px }
 .routes .gold { flex:none; margin-inline:auto; padding-inline:22px; min-height:42px }
 .loot { display:flex; align-items:center; gap:12px; overflow-x:auto; padding:6px 0; white-space:nowrap }

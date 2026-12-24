@@ -1,3 +1,4 @@
+import type {FailureMessage} from '../components/failureMessage.ts'
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
 import {PlayerManager, type GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import {SaveManager} from '../../../gameplay/save/SaveManager.ts'
@@ -22,7 +23,7 @@ export function useSaveSelection() {
     const recentKey = () => 'recent:' + (content.value?.profile ?? '')
     const current = ref<GameOverview>()
     const busy = ref(false)
-    const message = ref('')
+    const message = ref<FailureMessage>('')
     const notice = ref('')
 
     const draw = shallowRef<DrawResp>()
@@ -48,7 +49,7 @@ export function useSaveSelection() {
                 if (action === 'delete') return SaveManager.inst().delete({name: slot})
                 return SaveManager.inst().exportSave()
             })
-            if (!result.success) message.value = result.message
+            if (!result.success) message.value = result
             else if (action === 'export') {
                 const url = URL.createObjectURL(new Blob([result.data], {type: 'application/json'}))
                 const link = document.createElement('a')
@@ -77,7 +78,7 @@ export function useSaveSelection() {
             const dungeons = TemplateManager.inst().tables
             const response = await withSaveAsync(name.value, () => {
                 const result = GmManager.inst().execute({commandLine: command}, dungeons)
-                if (!result.success) throw Error(result.message)
+                if (!result.success) return result
                 const output = /^(help|h)$/i.test(command)
                     ? GmManager.inst()
                           .getCommands()
@@ -86,8 +87,12 @@ export function useSaveSelection() {
                     : typeof result.data.Data === 'string'
                       ? result.data.Data
                       : JSON.stringify(result.data.Data, null, 2)
-                return {summary: PlayerManager.inst().getGameOverview(), output}
+                return {success: true as const, summary: PlayerManager.inst().getGameOverview(), output}
             })
+            if (!response.success) {
+                message.value = response
+                return
+            }
             current.value = response.summary
             gmOutput.value = response.output
         } catch (cause) {
@@ -164,7 +169,7 @@ export function useSaveSelection() {
                     draw: result?.success ? result.draw : undefined,
                     notice: showNotice && result?.success && !result.draw ? String(result.data) : '',
                     summary: PlayerManager.inst().getGameOverview(),
-                    failure: result && !result.success ? result.message : ''
+                    failure: result && !result.success ? result : ''
                 }
             })
             gmOutput.value = ''

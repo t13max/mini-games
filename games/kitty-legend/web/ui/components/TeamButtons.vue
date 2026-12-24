@@ -11,5 +11,5 @@ const team = defineModel<number>({required: true})
 
 <style scoped>
 .teams { display:flex; gap:3px }
-.teams button { flex:none; width:clamp(30px,8vw,38px); height:36px; font-size:15px; padding:0 }
+.teams button { flex:none; width:clamp(30px,8cqw,38px); height:36px; font-size:15px; padding:0 }
 </style>

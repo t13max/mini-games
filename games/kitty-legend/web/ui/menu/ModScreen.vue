@@ -50,7 +50,7 @@ onMounted(() => panel.value?.showModal())
   </dialog>
 </template>
 <style scoped>
-dialog { width:min(420px,94vw); padding:22px; color:#502b19; background:linear-gradient(#fff4cf,#f6d9a2); border:6px solid #703c21; border-radius:20px; box-shadow:inset 0 0 0 3px #df9f45; overflow-wrap:anywhere }
+dialog { width:min(420px,94cqw); padding:22px; color:#502b19; background:linear-gradient(#fff4cf,#f6d9a2); border:6px solid #703c21; border-radius:20px; box-shadow:inset 0 0 0 3px #df9f45; overflow-wrap:anywhere }
 dialog::backdrop { background:#13211dcc }
 .title { display:flex; align-items:center; justify-content:space-between; font-size:22px }
 button { flex:none; padding:8px 12px }

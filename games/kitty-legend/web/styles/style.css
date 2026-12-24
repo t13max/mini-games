@@ -10,7 +10,6 @@ html.subdued {
   --panel:#171717;
   --raised:#292929;
   --ink:#f2f2f2;
-  background:#090909;
 }
 html.subdued body { background:#090909; color:var(--ink) }
 html.subdued img { opacity:var(--art-opacity) }
@@ -44,11 +43,13 @@ html.subdued button:is(.hero-tile,.inspect,.target,.switcher) { background:trans
 html.subdued :is(.item-card,.hero .portrait,.hero-tile.empty) { box-shadow:inset 0 0 0 1px #777 !important }
 html.subdued .hero-tile[aria-pressed=true] :is(.face,.item-card),html.subdued .rank button.empty[aria-pressed=true] { outline-color:#eee }
 html.subdued :focus-visible { outline:2px solid #eee !important; outline-offset:2px }
-body { background:#304e48 url('../cover.svg') center center/cover fixed; font-family:"Microsoft YaHei",sans-serif; color:#4c2819 }
+/* 所有页面共用竖屏宽度, 弹窗和固定元素也按此容器计算尺寸. */
+html { --game-width:min(100vw,420px); background:#000 }
+body { container-type:inline-size; width:var(--game-width); margin:0 auto; min-height:100dvh; background:#304e48 url('../cover.svg') center/cover; font-family:"Microsoft YaHei",sans-serif; color:#4c2819 }
 header, nav, article { border:3px solid #492516; box-shadow:inset 0 0 0 2px #ca8946,0 4px 0 #301b16,0 10px 20px #20232655 }
 header, nav { background:repeating-linear-gradient(176deg,#ffffff04 0 3px,transparent 4px 10px),linear-gradient(#945031,#532a20); color:#ffe7a1; text-shadow:0 2px #351b11 }
 header { display:flex; align-items:center; justify-content:space-between; padding:0 4%; height:54px; font-size:13px }
-header strong { font:bold 18px Georgia,"Microsoft YaHei",sans-serif; letter-spacing:4px }
+header strong { font:bold 16px Georgia,"Microsoft YaHei",sans-serif; letter-spacing:4px }
 header span, a { color:#ffe9b4; text-decoration:none; width:62px; font-weight:bold }
 header span { text-align:right }
 a:hover { color:white }
@@ -66,7 +67,7 @@ article { background:radial-gradient(#fff5d3,#f8e0ac 76%,#daaa66); border:9px so
 article:before { content:""; position:absolute; inset:7px; border:1px solid #b383495c; border-radius:9px; pointer-events:none }
 .stars,h1,.role,h2 { text-align:center }
 .stars { color:#ffb918; letter-spacing:5px; font-size:26px; -webkit-text-stroke:1px #a25a17; text-shadow:0 2px #98511b }
-h1 { font-size:clamp(23px,2.1vw,31px); margin:6px 0 }
+h1 { font-size:clamp(23px,2.1cqw,31px); margin:6px 0 }
 .role { color:#9c6022; font-weight:bold; font-size:14px }
 dl,h2,.skill { display:flex; align-items:center }
 dl { background:#ab602916; padding:12px 0; border-block:1px solid #ae7b406b; text-align:center }
@@ -79,18 +80,19 @@ h2:before,h2:after { content:""; height:1px; background:#c59254; flex:1 }
 .skill { gap:14px; margin-top:16px }
 .skill p { font-size:14px; line-height:1.55; margin:4px 0 0; color:#67442c }
 .switch { position:absolute; inset:20px 6% auto; display:flex; justify-content:space-between; align-items:center }
-.switch small { position:absolute; right:46px; color:#82502b }
 .switch button { flex:none; width:36px; padding:5px; border-radius:50% }
-@media(max-width:450px) { .switch small { display:none } }
+.switch small { display:none }
 
 .tools { display:flex; gap:5px }
-.tools button { flex:none; padding:7px 10px }
+.tools button { flex:none; font-size:13px; padding:7px 5px }
 .tools .enabled { color:#ffe580; box-shadow:inset 0 0 0 2px #edc369 }
-@media(max-width:450px) { .tools button { font-size:13px; padding:7px 5px } header strong { font-size:16px } }
 
-body { background-image:url('../cover.svg') }
+
+#app { overflow-x:clip }
+dialog { max-width:94cqw }
+dialog::backdrop { inset-inline:calc((100vw - var(--game-width)) / 2) }
 article { background-image:radial-gradient(#fff5d3,#f8e0ac 76%,#daaa66); background-size:100% 100% }
-.fps { position:fixed; top:max(2px,env(safe-area-inset-top)); right:max(6px,env(safe-area-inset-right)); z-index:10; color:#fff4ce; font:bold 11px/1.2 Arial,sans-serif; text-shadow:0 1px 2px #241207,0 0 3px #241207; pointer-events:none }
+.fps { position:fixed; top:max(2px,env(safe-area-inset-top)); right:calc(50vw - 50cqw + max(6px,env(safe-area-inset-right))); z-index:10; color:#fff4ce; font:bold 11px/1.2 Arial,sans-serif; text-shadow:0 1px 2px #241207,0 0 3px #241207; pointer-events:none }
 html.subdued .fps { color:#eee; text-shadow:0 0 2px #000 }
 @media(max-width:410px){header {padding:0 2%} header a {width:auto} header strong {letter-spacing:0;font-size:14px} .tools {gap:3px} .tools button {padding:7px 4px}}
 @media(max-width:345px){header strong {display:none}}
@@ -105,7 +107,7 @@ button:disabled:not([aria-pressed=true]) { opacity:.6; cursor:default }
 button.gold { width:100%; background:linear-gradient(#ffe88e,#f2a42d); box-shadow:inset 0 2px #fff9ba,0 2px #5d2f19; color:#502813; text-shadow:0 1px #ffe4a0 }
 header .back { flex:none; padding:8px 12px; font-size:14px }
 .centered { min-height:calc(100svh - 54px); display:grid; grid-template-columns:minmax(0,1fr); place-items:center; padding:40px 14px }
-.book { width:min(100%,510px); padding:28px clamp(18px,5vw,38px); overflow-wrap:anywhere }
+.book { width:min(100%,510px); padding:28px clamp(18px,5cqw,38px); overflow-wrap:anywhere }
 .book h1 { margin-bottom:20px }
 .book select,.book input:not([hidden]) { width:100%; padding:10px; margin-block:8px; background:#fff9e6; color:inherit; border:2px solid #bc8b52; border-radius:9px; font:inherit }
 .failure { position:sticky; top:0; width:min(94%,600px); z-index:2; margin:10px auto; border-radius:10px; background:#ffedd0; color:#952911; text-align:center; padding:12px; overflow-wrap:anywhere }
