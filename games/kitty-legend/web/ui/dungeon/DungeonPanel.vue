@@ -15,7 +15,8 @@ import {TowerManager} from '../../../gameplay/tower/TowerManager.ts'
 import {AdventureText} from '../../../presentation/AdventureText.ts'
 import type {Result} from '../../../gameplay/defines/Result.ts'
 import type {RewardResp} from '../../../gameplay/contracts/RewardContracts.ts'
-import {computed, defineAsyncComponent, ref, shallowRef, watch} from 'vue'
+import {onUnmounted, computed, defineAsyncComponent, ref, shallowRef, watch} from 'vue'
+import type {CombatSeries} from '../../../gameplay/combat/CombatSeriesManager.ts'
 import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 import RewardLabel from '../components/RewardLabel.vue'
 import TipsPanel from '../components/TipsPanel.vue'
@@ -32,17 +33,21 @@ const emit = defineEmits<{
 const CombatScreen = defineAsyncComponent(() => import('../combat/CombatScreen.vue'))
 const tables = TemplateManager.inst().tables
 const settlement = shallowRef<{title: string; reward: RewardResp}>()
-const battleIndex = ref<number>()
-function finishBattle() {
-    const next = battleIndex.value === undefined ? undefined : battleIndex.value + 1
-    if (next !== undefined && result.value?.battles[next]) {
-        battleIndex.value = next
-        replay.value = result.value.battles[next]
-        return
-    }
-    battleIndex.value = undefined
+const live = shallowRef<ReturnType<CombatSeries['next']>>()
+const stage = ref(0)
+const hasNext = ref(false)
+let resume: ((completed: boolean) => void) | undefined
+let isDisposed = false
+function finishBattle(completed = false) {
     replay.value = undefined
+    live.value = undefined
+    resume?.(completed)
+    resume = undefined
 }
+onUnmounted(() => {
+    isDisposed = true
+    finishBattle()
+})
 
 function continueAdventure() {
     const won = result.value?.won
@@ -174,21 +179,65 @@ async function sweepAsync(dungeonId: number) {
 
 async function fightAsync(dungeonId: number, nodeId?: number) {
     const level = nodeId === undefined ? undefined : tower.value.Level
-    await runAsync(
-        () =>
-            nodeId === undefined ? DungeonManager.inst().run({dungeonId}) : TowerManager.inst().runCurrent({nodeId}),
-        action => {
-            if (!action.success) return
-            const title = nodeId === undefined ? '副本结算' : action.battles.length ? '塔战斗结算' : '塔节点奖励'
-            settlement.value = {title, reward: action.data.Reward}
-            const won = action.data.Series.PlayerWon
-            result.value = {won, battles: action.battles, message: AdventureText.battle(action, won, level)}
-            if (action.battles.length) {
-                battleIndex.value = 0
-                replay.value = action.battles[0]
+    if (loading.value) return
+    if (nodeId !== undefined && !isBattle.value) {
+        await runAsync(
+            () => TowerManager.inst().runCurrent({nodeId}),
+            action => {
+                if (!action.success) return
+                settlement.value = {title: '塔节点奖励', reward: action.data.Reward}
+                result.value = {won: true, battles: [], message: AdventureText.battle(action, true, level)}
             }
+        )
+        return
+    }
+    loading.value = true
+    error.value = ''
+    settlement.value = undefined
+    stage.value = 0
+    const name = props.current.name
+    try {
+        const prepared = await withSaveAsync(name, () =>
+            nodeId === undefined ? DungeonManager.inst().begin({dungeonId}) : TowerManager.inst().begin({nodeId})
+        )
+        if (isDisposed) return
+        if (!prepared.success) {
+            error.value = prepared.message
+            return
         }
-    )
+        const {series, complete} = prepared.data
+        while (!series.finished) {
+            stage.value++
+            hasNext.value = series.hasNext
+            const encounter = series.next()
+            live.value = encounter
+            const completed = await new Promise<boolean>(resolve => {
+                resume = resolve
+            })
+            if (!completed || isDisposed) {
+                encounter.context.stop()
+                return
+            }
+            series.collect()
+        }
+        const {action, summary} = await withSaveAsync(name, () => {
+            const action = complete()
+            return {action, summary: PlayerManager.inst().getGameOverview()}
+        })
+        if (!action.success) {
+            error.value = action.message
+            return
+        }
+        emit('sync', summary!)
+        settlement.value = {title: nodeId === undefined ? '副本结算' : '塔战斗结算', reward: action.data.Reward}
+        const won = action.data.Series.PlayerWon
+        result.value = {won, battles: action.battles, message: AdventureText.battle(action, won, level)}
+    } catch (cause) {
+        console.error('CombatFailed', {dungeonId, nodeId, stage: stage.value, cause})
+        error.value = cause instanceof Error ? cause.message : '挑战失败'
+    } finally {
+        loading.value = false
+    }
 }
 
 watch(
@@ -283,8 +332,8 @@ async function previewAsync() {
       </button>
       <button class="gold" @click="continueAdventure">继续冒险</button>
     </div>
-    <CombatScreen v-if="replay" :key="battleIndex" :battle="replay" :stage="battleIndex === undefined ? undefined : battleIndex + 1"
-      :has-next="battleIndex !== undefined && !!result?.battles[battleIndex + 1]" @close="finishBattle" />
+    <CombatScreen v-if="live" :key="stage" :live="live" :stage="stage" :has-next="hasNext" @close="finishBattle"/>
+    <CombatScreen v-else-if="replay" :battle="replay" @close="finishBattle"/>
   </div>
 </template>
 

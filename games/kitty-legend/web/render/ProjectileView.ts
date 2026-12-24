@@ -55,22 +55,25 @@ export class ProjectileView {
         path: Report['Entries'][number]['Position'][]
     }[] = []
 
-    constructor(private scene: Scene, report: Report, tracks: ProjectileTracks, catalog: EffectCatalog) {
-        for (const entry of report.Entries) {
-            if (entry.EventType !== CombatReportEventType.ProjectileLaunched) continue
-            const path = tracks.get(entry.ProjectileId)
-            if (!path?.length) continue
-            const style = catalog.models.get(entry.ProjectileTemplateId)
-            if (style)
-                this.flights.push({
-                    start: entry.Tick,
-                    length: style.trail,
-                    url: style.url,
-                    color: style.color,
-                    scale: style.scale,
-                    path
-                })
-        }
+    constructor(private scene: Scene, private tracks: ProjectileTracks, private catalog: EffectCatalog) {}
+
+    /**
+     * 实时和回放都按发射通知建立弹道, 实时路径随逻辑帧增长.
+     */
+    launch(entry: Report['Entries'][number]) {
+        if (entry.EventType !== CombatReportEventType.ProjectileLaunched) return
+        const path = this.tracks.get(entry.ProjectileId)
+        if (!path?.length) return
+        const style = this.catalog.models.get(entry.ProjectileTemplateId)
+        if (style)
+            this.flights.push({
+                start: entry.Tick,
+                length: style.trail,
+                url: style.url,
+                color: style.color,
+                scale: style.scale,
+                path
+            })
     }
 
     /**

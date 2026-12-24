@@ -3,7 +3,7 @@
 ## 从入口跟到结算
 
 - **建档与养成**. [网页存档选择](../web/ui/menu/useSaveSelection.ts) 和 [CLI](../cli/main.ts) 都直接调用玩法管理器. 以角色升级为例, 直接由 PromotionManager.inst().levelUp 校验消耗和修改角色. SaveManager.mutate 直接修改当前存档, 写入失败时恢复数据, 成功后发布奖励通知. 界面从 PlayerManager 重新获取摘要.
-- **副本与塔**. DungeonManager 负责副本挑战和扫荡, TowerManager 负责爬塔. 两者通过 CombatSeriesManager 组织战斗, 通过 RewardManager 发奖. 网页读取已完成的战报回放, 不再次发奖.
+- **副本与塔**. DungeonManager 负责副本挑战和扫荡, TowerManager 负责爬塔. 两者通过 CombatSeriesManager 组织战斗, 通过 RewardManager 发奖. 网页实时执行各场, 最后一场胜利或任一场失败后统一结算. 退出未完成的挑战不写档, 回放不发奖.
 - **战斗帧**. [CombatFactory](../gameplay/combat/scenario/CombatFactory.ts) 装配单场战斗, CombatContext 管理准备, 开始, 帧推进和停止. CombatRosterModule 在帧开始固定行动顺序. [CombatUnit](../gameplay/combat/unit/CombatUnit.ts) 按移动, 增益, 行为树, 生命恢复, 技能及状态机的顺序处理本单位. BtModule 持有每个单位自己的 CombatBtContext.
 - **伤害与复活**. DamageSettlement 处理分摊, 吸收和扣血. CombatRosterModule 收到 OnUnitDeadEvent 后保留阵亡单位. Impact_9_Respawn 恢复原有模块和生命, CombatReport.registerUnit 按实例编号去重. 战报的首次入场快照与后续复活事件分别记录.
 - **增益**. BuffService 协调跨单位效果, BuffModule 管理一个单位的增益容器. BuffFactory 创建独立实例, BuffBox 按配置挂载条件. 同类效果通过 BuffEffectBase.onAddon 叠加, 状态迁移通过 migrateTo 和 onMigrate 处理.
@@ -11,7 +11,7 @@
 
 ## 与 Unity 的边界
 
-纯逻辑管理器沿用原版 ServiceBase 单例, Unity 的 MonoSingleton 生命周期由网页入口接管. C# 的作用域释放用 try/finally 实现. 原版 CombatUnit 中没有方法体逻辑的动画回调由网页渲染层消费战报实现表现. 测试战斗用 tools/battles 中的具体阵容和 createCombatContext 创建, 不构造空配置战斗. 下面的映射用于定位代码, 具体行为以固定输入的战报与存档对照为准.
+纯逻辑管理器沿用原版 ServiceBase 单例, Unity 的 MonoSingleton 生命周期由网页入口接管. C# 的作用域释放用 try/finally 实现. 实时战斗中 [CombatSession](../web/ui/combat/CombatSession.ts) 与 CombatReportModule 分别订阅 OnCombatEntryEvent. 前者在渲染帧清空待播放通知, 后者保留历史供回放. 测试战斗用 tools/battles 中的具体阵容和 createCombatContext 创建, 不构造空配置战斗. 下面的映射用于定位代码, 具体行为以固定输入的战报与存档对照为准.
 
 ## 文件对照
 

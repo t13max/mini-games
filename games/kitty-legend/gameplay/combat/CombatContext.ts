@@ -22,7 +22,9 @@ import {RandomUtils} from '../../framework/random/RandomUtils.ts'
 import {BuffService} from './unit/buff/BuffService.ts'
 import {type CombatTables, type Fighter} from './scenario/CombatScenario.ts'
 import {ProjectileModule} from './projectile/ProjectileModule.ts'
-import type {CombatReport} from './report/CombatReport.ts'
+import type {RunCombatResp} from '../contracts/CombatContracts.ts'
+import {bindCombatNotifications} from './event/CombatNotifications.ts'
+import {CombatReport} from './report/CombatReport.ts'
 import {type ICombatModule} from './CombatModuleBase.ts'
 import {CombatRosterModule} from './roster/CombatRosterModule.ts'
 import {DirectCombatNavigation} from './unit/movement/CombatNavigation.ts'
@@ -120,16 +122,21 @@ export class CombatContext implements CombatRuleContext, ITick {
 
     private ended = false
 
-    private outcome?: ReturnType<typeof this.report.finish>
+    private outcome?: RunCombatResp
 
     private frame = 0
 
+    private elapsed = 0
+
     /**
-     * 本场战斗编号.
+     * 本场通知序号, 不依赖战报是否记录.
      */
-    get id() {
-        return this.report.combatId
-    }
+    eventSequence = 0
+
+    /**
+     * 本场独立记录器.
+     */
+    readonly report = new CombatReport(this)
 
     /**
      * 已推进的逻辑帧数.
@@ -171,7 +178,9 @@ export class CombatContext implements CombatRuleContext, ITick {
         readonly tables: CombatTables,
         readonly random: RandomUtils,
         readonly maxDuration: number,
-        readonly report: CombatReport,
+        readonly id: number,
+        readonly seed: number,
+        readonly dungeonId: number,
         readonly nextId: () => number,
         readonly rules: CombatRuleModule,
         damage: DamageModule,
@@ -188,7 +197,7 @@ export class CombatContext implements CombatRuleContext, ITick {
      * 当前战斗时间, 单位为秒.
      */
     get currentTime() {
-        return this.report.time
+        return this.elapsed
     }
 
     /**
@@ -241,6 +250,7 @@ export class CombatContext implements CombatRuleContext, ITick {
             this.attached++
             module.initialize()
         }
+        bindCombatNotifications(this)
         this.handlers.prepare()
         this.combatEventBus.on(new OnCombatPreparedEvent())
     }
@@ -250,14 +260,24 @@ export class CombatContext implements CombatRuleContext, ITick {
      */
     tick(deltaTime: number) {
         if (!this.running || this.ended) return
-        this.frame = this.report.advance(deltaTime)
+        this.frame++
+        this.elapsed = Math.fround(this.elapsed + deltaTime)
         for (const module of this.modules) module.tick(deltaTime)
         if (this.frame % CombatContext.POSITION_SAMPLE_INTERVAL === 0) this.samplePositions()
         const result = this.rules.evaluateResult()
         if (result) {
             this.combatEventBus.on(new OnCombatFinishedEvent(result))
             this.samplePositions()
-            this.outcome = this.report.finish(result)
+            this.outcome = {
+                ...result,
+                CombatId: this.id,
+                Seed: this.seed,
+                DungeonId: this.dungeonId,
+                ModeType: this.rules.modeType,
+                TickCount: this.frame,
+                Duration: this.elapsed,
+                Report: this.report.toResp(result)
+            }
             this.stop()
         }
     }

@@ -65,6 +65,43 @@ export default function createMod(api: typeof import('../../gameplay/mod/ModApi.
 
 [加载器](../gameplay/mod/ModLoader.ts) 读取入口源码. [ModManager](../gameplay/mod/ModManager.ts) 按需加载 TypeScript 编译器并转译 TS, 不执行完整类型检查. 多文件工程请先把运行时依赖打包到一个入口文件中. 旧 sdk 字段需要改成 entry, 原脚本需改写为上述模块.
 
+## 订阅战斗事件
+
+在全局总线上订阅 `OnCombatCreatedEvent`. 每次创建逻辑战斗时都会收到一次通知, 此时内部规则已绑定, 单位尚未初始化. 通过 `context.combatEventBus` 注册本场监听. 实时挑战与同步模拟都会触发, 纯回放不会触发. 不要用战斗编号作为跨场唯一键, 独立试战可能复用编号.
+
+下面的入口统计每场战斗的伤害事件数. 本场总线在正常结束或中途停止时清理. 如果扩展会在战斗中途卸载, 也应主动解除仍在运行的监听.
+
+```ts
+export default function createMod(api: typeof import('../../gameplay/mod/ModApi.ts')) {
+    return class extends api.ModBase {
+        private off?: () => void
+
+        /**
+         * 为每场新战斗单独计数.
+         */
+        initialize() {
+            this.off = api.GameEventBus.inst().register(api.OnCombatCreatedEvent, ({context}) => {
+                let count = 0
+                const bus = context.combatEventBus
+                bus.register(api.CombatEvents.OnDamageEvent, () => {
+                    count++
+                })
+                bus.register(api.CombatEvents.OnCombatFinishedEvent, () => {
+                    this.log('本场伤害事件数 ' + count)
+                })
+            })
+        }
+
+        /**
+         * 解除全局监听.
+         */
+        shutdown() {
+            this.off?.()
+        }
+    }
+}
+```
+
 ## 存档
 
 CLI 使用 MINI_GAMES_HOME 或用户目录 .mini-games 下的 kitty-legend-mods.json 保存编号映射和所有 Mod 组合的进度. 网页使用本站 IndexedDB. 两端独立. 请一并备份编号映射与进度.

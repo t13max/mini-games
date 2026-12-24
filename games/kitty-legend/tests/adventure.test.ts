@@ -1,3 +1,4 @@
+import {CombatSession} from '../web/ui/combat/CombatSession.ts'
 import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {SaveManager} from '../gameplay/save/SaveManager.ts'
 import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
@@ -247,9 +248,63 @@ it('连续战斗拒绝非法队伍数和空敌阵, 不消耗随机序列', () =>
         })
     }
     const series = CombatSeriesManager.inst()
-    expect(series.runData(10001, [], [], 0, getVanillaTables())).toMatchObject({
+    expect(series.plan(10001, [], [], 0, getVanillaTables(), getVanillaTables())).toMatchObject({
         success: false,
         errorCode: ErrorCode.InvalidArgument
     })
     expect(save.RandomCount).toBe(before)
+})
+
+it('实时挑战在最后一场结束后才结算, 退出不写档, 不能重复领取', () => {
+    const {run, load, slot} = start()
+    setup.forEach(run)
+    const before = structuredClone(slot())
+    const begin = () => {
+        load()
+        const plan = TowerManager.inst().begin({nodeId: 10001, seed: 123}, getVanillaTables())
+        if (!plan.success) throw Error(plan.message)
+        return plan.data
+    }
+    const cancelled = begin()
+    expect(DataManager.inst().save).toEqual(before)
+    const live = new CombatSession(cancelled.series.next())
+    live.start()
+    live.advance(0.1)
+    live.dispose()
+    expect(cancelled.complete().success).toBe(false)
+    expect(slot()).toEqual(before)
+    const {series, complete} = begin()
+    while (!series.finished) {
+        const session = new CombatSession(series.next())
+        session.start()
+        session.advance(0, true)
+        session.dispose()
+        series.collect()
+    }
+    expect(slot()).toEqual(before)
+    load()
+    expect(complete().success).toBe(true)
+    expect(slot().Tower.Level).toBe(2)
+    expect(complete().success).toBe(false)
+    run('twr run 10004 124')
+    load()
+    const dungeon = DungeonManager.inst().begin({dungeonId: 10001, seed: 125}, getVanillaTables())
+    if (!dungeon.success) throw Error(dungeon.message)
+    dungeon.data.series.run()
+    expect(slot().Daily.Stamina).toBe(120)
+    load()
+    expect(dungeon.data.complete().success).toBe(true)
+    expect(slot().Daily.Stamina).toBe(114)
+})
+
+it('挑战进行中其他窗口保存进度后, 拒绝用旧挑战覆盖新进度', () => {
+    const {run, slot, load} = start()
+    const plan = TowerManager.inst().begin({nodeId: 10001, seed: 123}, getVanillaTables())
+    if (!plan.success) throw Error(plan.message)
+    plan.data.series.run()
+    run('inv add 10003 123')
+    const latest = structuredClone(slot())
+    load()
+    expect(plan.data.complete()).toMatchObject({success: false, errorCode: ErrorCode.InvalidState})
+    expect(slot()).toEqual(latest)
 })

@@ -115,15 +115,38 @@ export class TowerManager extends ServiceBase {
         const current = this.getCurrentNode(id, tables)
         if (!current.success) return current
         const node = current.data
-        const tower = this.getData()
         let series: BattleSeriesResp = {battles: [], won: true, duration: 0}
         if (node.Type === TowerNodeType.Battle) {
             const dungeon = tables.DungeonTemplate.find(row => row.Id === node.DungeonId)
             if (!dungeon) return fail(ErrorCode.TemplateNotFound, '副本不存在')
-            const result = DungeonManager.inst().runBattleData(dungeon, seed, false, tables, combat)
+            const result = DungeonManager.inst().planBattles(dungeon, seed, false, tables, combat)
             if (!result.success) return result
-            series = result.data
+            series = result.data.run()
         }
+        return this.settle(node, series)
+    }
+
+    /**
+     * 只为战斗节点准备实时挑战, 普通节点仍即时领取.
+     */
+    begin({nodeId, seed = 0}: RunTowerNodeReq, tables = TemplateManager.inst().tables) {
+        const node = tables.TowerNodeTemplate.find(row => row.Id === nodeId)
+        const dungeon = tables.DungeonTemplate.find(row => row.Id === node?.DungeonId)
+        if (node?.Type !== TowerNodeType.Battle || !dungeon)
+            return fail(ErrorCode.InvalidArgument, '不是有效的战斗节点')
+        return CombatSeriesManager.inst().begin<RunTowerNodeResp>(
+            () => {
+                // 空路线可能触发随机抽取, 也必须在挑战副本中执行.
+                const current = this.getCurrentNode(nodeId, tables)
+                if (!current.success) return current
+                return DungeonManager.inst().planBattles(dungeon, seed, false, tables, tables)
+            },
+            series => this.settle(node, series)
+        )
+    }
+
+    private settle(node: DungeonTables['TowerNodeTemplate'][number], series: BattleSeriesResp) {
+        const tower = this.getData()
         const first = series.won && !tower.FirstClearedNodeIds.includes(node.Id)
         const ids = series.won ? [node.RewardId, first ? node.FirstClearRewardId : 0] : []
         const error = RewardManager.inst().validateRewardData(ids)

@@ -118,22 +118,38 @@ export class DungeonManager extends ServiceBase {
     private runData({dungeonId: id, seed = 0}: RunDungeonReq, tables: DungeonTables, combat: CombatTables) {
         const dungeon = tables.DungeonTemplate.find(row => row.Id === id)
         if (!dungeon) return fail(ErrorCode.TemplateNotFound, '副本不存在')
-        const result = this.runBattleData(dungeon, seed, true, tables, combat)
+        const result = this.planBattles(dungeon, seed, true, tables, combat)
         if (!result.success) return result
-        const cost = DailyManager.inst().consumeStamina(dungeon.StaminaCost)
-        if (!cost.success) return cost
-        return this.completeData(dungeon, result.data)
+        return this.settle(dungeon, result.data.run())
     }
 
     /**
-     * 依次执行各场战斗.
+     * 准备实时副本, 最后一场结束后才扣体力并写入进度.
      */
-    runBattleData(
+    begin({dungeonId, seed = 0}: RunDungeonReq, tables = TemplateManager.inst().tables) {
+        const dungeon = tables.DungeonTemplate.find(row => row.Id === dungeonId)
+        if (!dungeon) return fail(ErrorCode.TemplateNotFound, '副本不存在')
+        return CombatSeriesManager.inst().begin<RunDungeonResp>(
+            () => this.planBattles(dungeon, seed, true, tables, tables),
+            series => this.settle(dungeon, series)
+        )
+    }
+
+    private settle(dungeon: DungeonTemplate, series: BattleSeriesResp) {
+        const cost = DailyManager.inst().consumeStamina(dungeon.StaminaCost)
+        if (!cost.success) return cost
+        return this.completeData(dungeon, series)
+    }
+
+    /**
+     * 校验挑战并生成各场请求.
+     */
+    planBattles(
         dungeon: DungeonTemplate,
         seed: number,
         validateUnlock: boolean,
         tables: DungeonTables,
-        combat?: CombatTables
+        combat: CombatTables
     ) {
         const save = DataManager.inst().save
 
@@ -156,7 +172,7 @@ export class DungeonManager extends ServiceBase {
             const error = RewardManager.inst().validateRewardData([dungeon.RewardId, dungeon.FirstClearRewardId])
             if (error) return error
         }
-        return CombatSeriesManager.inst().runData(id, challenge.data.Encounters, teams.data, seed, tables, combat)
+        return CombatSeriesManager.inst().plan(id, challenge.data.Encounters, teams.data, seed, tables, combat)
     }
 
     /**

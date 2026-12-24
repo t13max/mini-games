@@ -1,3 +1,4 @@
+import type {CombatContext} from '../combat/CombatContext.ts'
 import {TryEventBase, type IOnEvent} from '../../framework/event/IEvent.ts'
 import type {RewardInfo} from '../contracts/RewardContracts.ts'
 
@@ -46,4 +47,11 @@ export class OnRewardReceivedEvent implements IOnEvent, RewardInfo {
  */
 export class OnStarterSelectedEvent implements IOnEvent {
     constructor(readonly templateId: number, readonly unitId: number) {}
+}
+
+/**
+ * 内部规则绑定后, 单位初始化前通知扩展订阅本场事件.
+ */
+export class OnCombatCreatedEvent implements IOnEvent {
+    constructor(readonly context: CombatContext) {}
 }

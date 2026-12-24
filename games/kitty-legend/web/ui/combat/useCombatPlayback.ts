@@ -6,14 +6,19 @@ import {type Ref, computed, onUnmounted, ref} from 'vue'
 import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 import {hasModel} from '../../render/CharacterActor.ts'
 import type {ProjectileTracks} from '../../../gameplay/combat/projectile/ProjectileModule.ts'
-import {CombatManager} from '../../../gameplay/combat/CombatManager.ts'
+import {CombatSession} from './CombatSession.ts'
+import {createCombatContext} from '../../../gameplay/combat/scenario/CombatFactory.ts'
+import type {CombatSeries} from '../../../gameplay/combat/CombatSeriesManager.ts'
 import {battles} from '../../../tools/battles/index.ts'
 import {BattleView} from '../../render/BattleView.ts'
 
 /**
- * 为每个战斗窗口维护独立的回放时钟, 战报展示状态和渲染资源.
+ * 管理实时战斗与回放窗口的展示状态和资源.
  */
-export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas: Ref<HTMLCanvasElement | undefined>) {
+export function useCombatPlayback(
+    props: Readonly<{battle?: BattleInfo; live?: ReturnType<CombatSeries['next']>}>,
+    canvas: Ref<HTMLCanvasElement | undefined>
+) {
     const error = ref('')
     const ready = ref(false)
     const paused = ref(false)
@@ -24,7 +29,10 @@ export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas
     const selected = ref<keyof typeof battles>('duel')
     const substitutes = ref<string[]>([])
     const advanced = computed(
-        () => !!props.battle || battles[selected.value].Units.some(unit => 'Stage' in unit && Number(unit.Stage) > 0)
+        () =>
+            !!props.live ||
+            !!props.battle ||
+            battles[selected.value].Units.some(unit => 'Stage' in unit && Number(unit.Stage) > 0)
     )
     const markNames: Record<number, string> = {
         100131: '纪律',
@@ -45,7 +53,6 @@ export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas
     const units = ref<
         {
             spawned: boolean
-            initial: boolean
             marks: Map<number, number>
             energy: number
             skill: string
@@ -56,7 +63,6 @@ export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas
             x: number
             y: number
             hp: number
-            initialMax: number
             max: number
             hit: string
             sequence: number
@@ -65,22 +71,20 @@ export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas
     const visibleUnits = computed(() => units.value.filter(unit => unit.spawned))
     let view: BattleView | undefined
 
+    let session: CombatSession | undefined
+    function fail(cause: unknown) {
+        console.error('CombatFailed', {combatId: session?.result?.CombatId, cause})
+        view?.dispose()
+        view = undefined
+        session?.dispose()
+        ready.value = false
+        error.value = cause instanceof Error ? cause.message : '战斗失败'
+    }
+
     function toggle() {
         if (!view) return
         if (outcome.value) {
-            outcome.value = ''
-            wave.value = 0
-            for (const u of units.value) {
-                u.spawned = u.initial
-                u.hp = u.max = u.initialMax
-                u.hit = ''
-                u.marks.clear()
-                u.energy = 0
-                u.skill = ''
-                u.until = 0
-            }
-            time.value = 0
-            view.restart()
+            void loadAsync(true)
         } else view.paused = paused.value = !paused.value
     }
 
@@ -100,7 +104,9 @@ export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas
         if (view) view.speed = speed.value = speed.value === 1 ? 2 : 1
     }
 
-    async function loadAsync() {
+    async function loadAsync(shouldReplay = false) {
+        const replay = shouldReplay ? session?.result : undefined
+        const previous = session?.source
         view?.dispose()
         view = undefined
         ready.value = paused.value = isCheering.value = false
@@ -109,8 +115,10 @@ export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas
         error.value = outcome.value = ''
         units.value = []
         try {
-            const tracks: ProjectileTracks = props.battle?.tracks ?? new Map()
-            const stacks = props.battle?.stacks ?? new Map<number, {buffId: number; count: number}>()
+            const tracks: ProjectileTracks = (replay ? previous : (props.live ?? props.battle))?.tracks ?? new Map()
+            const stacks =
+                (replay ? previous : (props.live ?? props.battle))?.stacks ??
+                new Map<number, {buffId: number; count: number}>()
             const ultimates = new Map(
                 TemplateManager.inst()
                     .tables.SkillTemplate.filter(s => s.Type === SkillType.Ultimate)
@@ -118,38 +126,43 @@ export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas
             )
             const request = battles[selected.value]
             const tables = TemplateManager.inst().tables
-            const result =
-                props.battle?.result ?? CombatManager.inst().runScenarioToEnd(request, tables, tracks, stacks)
-            substitutes.value = [
-                ...new Set(result.Report.Units.filter(u => !hasModel(u.UnitTemplateId)).map(u => u.Name.split('·')[0]!))
-            ]
+            const source = replay
+                ? {result: replay, tracks, stacks}
+                : (props.live ??
+                  props.battle ?? {context: createCombatContext(request, tables, tracks, stacks), tracks, stacks})
+            const current = new CombatSession(source)
+            session = current
             const arrivals = new Set(
-                result.Report.Entries.filter(e => e.EventType === CombatReportEventType.UnitSpawned).map(
-                    e => e.TargetUnitId
-                )
+                ('context' in current.source ? [] : current.source.result.Report.Entries)
+                    .filter(e => e.EventType === CombatReportEventType.UnitSpawned)
+                    .map(e => e.TargetUnitId)
             )
-            units.value = result.Report.Units.map(u => ({
-                spawned: !arrivals.has(u.UnitId),
-                initial: !arrivals.has(u.UnitId),
-                energy: 0,
-                skill: '',
-                until: 0,
-                marks: new Map<number, number>(),
-                id: u.UnitId,
-                faction: u.FactionId,
-                name: u.Name,
-                x: 50,
-                y: -100,
-                hp: u.InitialHp,
-                initialMax: u.InitialHpLimit,
-                max: u.InitialHpLimit,
-                hit: '',
-                sequence: 0
-            }))
+            const syncUnits = () => {
+                substitutes.value = [
+                    ...new Set(current.units.filter(u => !hasModel(u.UnitTemplateId)).map(u => u.Name.split('·')[0]!))
+                ]
+                units.value.push(
+                    ...current.units.slice(units.value.length).map(u => ({
+                        spawned: !arrivals.has(u.UnitId),
+                        energy: 0,
+                        skill: '',
+                        until: 0,
+                        marks: new Map<number, number>(),
+                        id: u.UnitId,
+                        faction: u.FactionId,
+                        name: u.Name,
+                        x: 50,
+                        y: -100,
+                        hp: u.InitialHp,
+                        max: u.InitialHpLimit,
+                        hit: '',
+                        sequence: 0
+                    }))
+                )
+            }
             view = new BattleView(
                 canvas.value!,
-                result,
-                tracks,
+                current,
                 tables,
                 ultimates,
                 event => {
@@ -204,15 +217,19 @@ export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas
                         unit.hit = event.Missed ? '闪避' : event.Value ? '−' + event.Value.toFixed(2) : '格挡'
                     }
                     if (event.EventType === CombatReportEventType.CombatFinished)
-                        if (result.PlayerWon && !result.Timeout) isCheering.value = true
-                        else outcome.value = result.Timeout ? '超时' : '落败'
+                        if (current.result!.PlayerWon && !current.result!.Timeout) isCheering.value = true
+                        else outcome.value = current.result!.Timeout ? '超时' : '落败'
                 },
                 seconds => {
-                    time.value = Math.min(seconds, result.TickCount / result.Report.TickRate)
-                    if (isCheering.value && seconds >= result.TickCount / result.Report.TickRate + 1.45) {
+                    time.value = Math.min(seconds, current.end)
+                    if (isCheering.value && seconds >= current.end + 1.45) {
                         isCheering.value = false
                         outcome.value = '胜利'
                     }
+                },
+                syncUnits,
+                cause => {
+                    if (session === current) fail(cause)
                 },
                 (id, x, y) => {
                     const unit = units.value.find(row => row.id === id)!
@@ -222,14 +239,15 @@ export function useCombatPlayback(props: Readonly<{battle?: BattleInfo}>, canvas
             )
             view.speed = speed.value
             await view.loadAsync(new Map(TemplateManager.inst().tables.UnitTemplate.map(row => [row.Id, row.Role])))
-            ready.value = true
+            if (session === current) ready.value = true
         } catch (cause) {
-            view?.dispose()
-            view = undefined
-            error.value = cause instanceof Error ? cause.message : '试战加载失败'
+            fail(cause)
         }
     }
-    onUnmounted(() => view?.dispose())
+    onUnmounted(() => {
+        view?.dispose()
+        session = undefined
+    })
     return {
         error,
         ready,

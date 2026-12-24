@@ -1,3 +1,6 @@
+import {CombatSession} from '../web/ui/combat/CombatSession.ts'
+import {GameEventBus, OnCombatCreatedEvent, CombatEvents} from '../gameplay/mod/ModApi.ts'
+import {createCombatContext} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {battles} from '../tools/battles/index.ts'
 import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {TickManager} from '../framework/tick/TickManager.ts'
@@ -89,7 +92,7 @@ it('准备战斗后等待启动, 分帧消费事件与同步执行产生相同�
     const ticks = TickManager.inst()
     const manager = CombatManager.inst()
     manager.initialize()
-    const request = manager.prepareScenarioCombat(duel)
+    const request = manager.prepareCombat(duel)
     ticks.update(1 / 30)
     expect(manager.getCombatFrame(request).Tick).toBe(0)
     manager.startPreparedCombat(request.CombatId)
@@ -136,4 +139,48 @@ it('直线弹道多次命中和固定领域触发', () => {
     expect(events.some(e => e.ImpactId === zone.Id)).toBe(true)
     const hits = events.filter(e => e.EventType === 15)
     expect(new Set(hits.map(e => e.ProjectileId)).size).toBeLessThan(hits.length)
+})
+
+it('实时表现独立消费通知, 暂停和跳过不改变结果, 回放不创建战斗', () => {
+    const expected = CombatManager.inst().runToEnd(ranged)
+    const starts: number[] = []
+    const unregister = GameEventBus.inst().register(OnCombatCreatedEvent, ({context}) => {
+        expect(context.prepared).toBe(false)
+        context.combatEventBus.register(CombatEvents.OnCombatStartedEvent, () => starts.push(context.id))
+    })
+    try {
+        const tracks: ProjectileTracks = new Map()
+        const context = createCombatContext(ranged, undefined, tracks)
+        const session = new CombatSession({context, tracks, stacks: new Map()})
+        expect(context.tickCount).toBe(0)
+        expect(session.units.length).toBeGreaterThan(0)
+        session.start()
+        session.advance(1 / 30)
+        expect(context.tickCount).toBe(1)
+        session.advance(0)
+        expect(context.tickCount).toBe(1)
+        const events = session.drain(1)
+        expect(session.drain(1)).toEqual([])
+        session.advance(0, true)
+        expect([...events, ...session.drain(Infinity)]).toEqual(expected.Report.Entries)
+        expect(session.result).toEqual(expected)
+        session.dispose()
+        const replay = new CombatSession({result: expected, tracks, stacks: new Map()})
+        expect(replay.drain(Infinity)).toEqual(expected.Report.Entries)
+        replay.dispose()
+        expect(starts).toEqual([context.id])
+    } finally {
+        unregister()
+    }
+})
+
+it('不记录战报事件时实时窗口依然可接收战斗通知', () => {
+    const context = createCombatContext(duel)
+    context.report.add = () => {}
+    const session = new CombatSession({context, tracks: new Map(), stacks: new Map()})
+    session.start()
+    session.advance(0, true)
+    expect(session.result!.Report.Entries).toEqual([])
+    expect(session.drain(Infinity)).toEqual(runCombat(duel).Report.Entries)
+    session.dispose()
 })

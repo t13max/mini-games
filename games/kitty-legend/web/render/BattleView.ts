@@ -24,7 +24,7 @@ import {
     Vector3,
     WebGLRenderer
 } from 'three'
-import type {ProjectileTracks} from '../../gameplay/combat/projectile/ProjectileModule.ts'
+import type {CombatSession} from '../ui/combat/CombatSession.ts'
 import {ProjectileView} from './ProjectileView.ts'
 import type {runCombat} from '../../gameplay/combat/scenario/CombatFactory.ts'
 import {CharacterActor, hasModel, releaseMeshes, type UnitId} from './CharacterActor.ts'
@@ -33,7 +33,7 @@ type Result = ReturnType<typeof runCombat>
 type Entry = Result['Report']['Entries'][number]
 
 /**
- * 回放独立战报. 位置按相邻采样帧插值, 事件按原始序号消费.
+ * 实时与回放共用的战场, 按相邻逻辑帧插值.
  */
 export class BattleView {
     private readonly audio: BattleAudio
@@ -58,7 +58,11 @@ export class BattleView {
 
     private elapsed = 0
 
-    private cursor = 0
+    private isLoading = false
+
+    private shouldSkip = false
+
+    private roles!: ReadonlyMap<number, string>
 
     private previous = 0
 
@@ -102,18 +106,10 @@ export class BattleView {
     }
 
     /**
-     * 顺序消费剩余战报, 不重新运行战斗或重复结算.
+     * 由渲染循环统一执行跳过, 等待新入场模型加载完成.
      */
     skip() {
-        this.audio.reset()
-        this.vfx.reset()
-        const {Entries, TickRate} = this.result.Report
-        while (this.cursor < Entries.length) this.apply(Entries[this.cursor++]!, true)
-        this.hasCheered = true
-        this.winners.clear()
-        this.elapsed = this.result.TickCount / TickRate
-        this.onTime(this.elapsed)
-        this.previous = 0
+        this.shouldSkip = true
         this.paused = false
     }
 
@@ -124,19 +120,20 @@ export class BattleView {
 
     constructor(
         private canvas: HTMLCanvasElement,
-        private result: Result,
-        tracks: ProjectileTracks,
+        private session: CombatSession,
         tables: CombatTables,
         private ultimates: ReadonlyMap<number, string>,
         private onEvent: (event: Entry) => void,
         private onTime: (time: number) => void,
+        private onUnits: () => void,
+        private onError: (cause: unknown) => void,
         private onHead: (id: number, x: number, y: number) => void
     ) {
         this.effects = new EffectCatalog(tables)
         this.audio = new BattleAudio(tables)
         this.vfx = new VfxView(this.scene, this.effects)
-        this.shots = new ProjectileView(this.scene, result.Report, tracks, this.effects)
-        const hasBoss = result.Report.Units.some(
+        this.shots = new ProjectileView(this.scene, session.source.tracks, this.effects)
+        const hasBoss = session.units.some(
             unit =>
                 unit.FactionId === CombatFactionIds.Enemy &&
                 tables.UnitTemplate.some(row => row.Id === unit.UnitTemplateId && row.Boss === 1)
@@ -145,7 +142,7 @@ export class BattleView {
         this.renderer = new WebGLRenderer({canvas, alpha: true, antialias: true})
         this.renderer.shadowMap.enabled = true
         this.renderer.setPixelRatio(this.clock.pixelRatio)
-        const team = result.Report.Units.length > 2
+        const team = session.units.length > 2
         this.camera.position.set(0, team ? 10 : 5, 11)
         this.camera.lookAt(0, 0.92, 0)
         const sun = new DirectionalLight(0xffefd2, 3)
@@ -184,6 +181,25 @@ export class BattleView {
      * 加载战斗模型和回放资源.
      */
     async loadAsync(roles: ReadonlyMap<number, string>) {
+        this.roles = roles
+        this.scene.add(this.environment)
+        await Promise.all([
+            this.loadUnitsAsync(),
+            this.environment.loadAsync(this.session.dungeonId, this.session.units.length > 2)
+        ])
+        if (this.disposed) return
+        this.session.start()
+        this.renderer.setAnimationLoop(time => {
+            if (this.isLoading || this.disposed) return
+            try {
+                this.render(time)
+            } catch (error) {
+                this.onError(error)
+            }
+        })
+    }
+
+    private async loadUnitsAsync() {
         const models: Record<string, UnitId> = {
             Tank: 1001,
             Warrior: 1009,
@@ -192,12 +208,12 @@ export class BattleView {
             Mage: 1033,
             Support: 1040
         }
-        const {Units, PositionFrames} = this.result.Report
-        this.scene.add(this.environment)
-        const actors = Units.map(unit => {
+        const Units = this.session.units
+        this.onUnits()
+        const actors = Units.slice(this.actors.size).map(unit => {
             const id = unit.UnitTemplateId
             // 暂未接入专属模型时只替换表现层, 战报中的实体和模板编号保持不变.
-            const model = hasModel(id) ? id : (models[roles.get(id) ?? ''] ?? 1001)
+            const model = hasModel(id) ? id : (models[this.roles.get(id) ?? ''] ?? 1001)
             const actor = new CharacterActor()
             const shield = new Mesh(
                 new SphereGeometry(1.21, 16, 12),
@@ -220,8 +236,8 @@ export class BattleView {
             shield.visible = false
             this.actors.set(unit.UnitId, actor)
             this.shields.set(unit.UnitId, shield)
-            const track = PositionFrames.filter(frame => frame.UnitId === unit.UnitId)
-            if (track.length) this.tracks.push(track)
+            const track = this.session.track(unit.UnitId)
+            this.tracks.push(track)
             if (unit.IsSummon || track[0]?.Tick) this.spawnTicks.set(unit.UnitId, track[0]?.Tick ?? Infinity)
             if (Units.length > 2) {
                 const marker = new Mesh(
@@ -242,28 +258,7 @@ export class BattleView {
             this.scene.add(actor.actor, shield)
             return actor.load(model)
         })
-        await Promise.all([...actors, this.environment.loadAsync(this.result.DungeonId, Units.length > 2)])
-        if (!this.disposed) this.renderer.setAnimationLoop(time => this.render(time))
-    }
-
-    /**
-     * 从首帧重新播放.
-     */
-    restart() {
-        this.audio.reset()
-        this.vfx.reset()
-        this.previous = this.elapsed = this.cursor = 0
-        this.paused = false
-        this.deaths.clear()
-        this.winners.clear()
-        this.hasCheered = false
-        this.shieldBuffs.clear()
-        for (const pulse of this.pulses.values()) pulse.start = -Infinity
-        for (const actor of this.actors.values()) {
-            actor.actor.visible = true
-            actor.play('待机')
-        }
-        for (const shield of this.shields.values()) shield.visible = false
+        await Promise.all(actors)
     }
 
     /**
@@ -286,9 +281,14 @@ export class BattleView {
     }
 
     private apply(event: Entry, silent = false) {
+        if (!silent) this.shots.launch(event)
         if (!silent) this.vfx.apply(event)
         if (!silent && event.Tick > 0)
-            this.audio.apply(event, this.result.PlayerWon && !this.result.Timeout, this.ultimates.has(event.SkillId))
+            this.audio.apply(
+                event,
+                !!this.session.result?.PlayerWon && !this.session.result.Timeout,
+                this.ultimates.has(event.SkillId)
+            )
         const actor = this.actors.get(event.SourceUnitId)
         switch (event.EventType) {
             case CombatReportEventType.StateChanged:
@@ -339,7 +339,7 @@ export class BattleView {
      * 原版直线追击可能让同队模型重叠. 只调整模型显示位置, 不写回战报.
      */
     private separateAllies(tick: number) {
-        const units = this.result.Report.Units.filter(
+        const units = this.session.units.filter(
             u => !this.deaths.has(u.UnitId) && tick >= (this.spawnTicks.get(u.UnitId) ?? 0)
         )
         for (let pass = 0; pass < 4; pass++) {
@@ -372,19 +372,43 @@ export class BattleView {
         const ratio = this.renderer.getPixelRatio()
         const resized = this.canvas.width !== Math.floor(w * ratio) || this.canvas.height !== Math.floor(h * ratio)
         if (resized) this.renderer.setSize(w, h, false)
-        const {Entries, TickRate} = this.result.Report
-        const end = this.result.TickCount / TickRate
+        const TickRate = this.session.rate
         const dt = this.paused || !this.previous ? 0 : Math.min(0.15, (time - this.previous) / 1000) * this.speed
         this.previous = time
         // 结算后留出倒地动作的时间.
-        if (!resized && (this.paused || this.elapsed >= end + 1.6)) return
+        if (!resized && (this.paused || (this.elapsed >= this.session.end + 1.6 && !this.shouldSkip))) return
+        this.session.advance(dt, this.shouldSkip)
         this.elapsed += dt
-        const tick = this.elapsed * TickRate
-        while (this.cursor < Entries.length && Entries[this.cursor]!.Tick <= tick) this.apply(Entries[this.cursor++]!)
-        this.onTime(this.elapsed)
-        if (this.elapsed >= end && !this.hasCheered && this.result.PlayerWon && !this.result.Timeout) {
+        if (this.actors.size < this.session.units.length) {
+            this.isLoading = true
+            void this.loadUnitsAsync()
+                .then(() => {
+                    this.isLoading = false
+                    this.previous = 0
+                })
+                .catch(this.onError)
+            return
+        }
+        const end = this.session.end
+        if (this.shouldSkip) {
+            this.audio.reset()
+            this.vfx.reset()
             this.hasCheered = true
-            for (const unit of this.result.Report.Units) {
+            this.winners.clear()
+            this.elapsed = end + 1.6
+        }
+        const tick = this.elapsed * TickRate
+        for (const entry of this.session.drain(this.shouldSkip ? Infinity : tick)) this.apply(entry, this.shouldSkip)
+        this.shouldSkip = false
+        this.onTime(this.elapsed)
+        if (
+            this.elapsed >= end &&
+            !this.hasCheered &&
+            !!this.session.result?.PlayerWon &&
+            !this.session.result.Timeout
+        ) {
+            this.hasCheered = true
+            for (const unit of this.session.units) {
                 if (
                     unit.FactionId !== CombatFactionIds.Player ||
                     this.deaths.has(unit.UnitId) ||
@@ -398,10 +422,12 @@ export class BattleView {
         let half = 1.9
         const facing = new Map<number, number>()
         for (const track of this.tracks) {
-            const i = track.findIndex(frame => frame.Tick >= tick)
+            if (!track.length) continue
+            const positionTick = 'context' in this.session.source ? Math.max(0, tick - 1) : tick
+            const i = track.findIndex(frame => frame.Tick >= positionTick)
             const b = track[i < 0 ? track.length - 1 : i]!
             const a = i > 0 ? track[i - 1]! : b
-            const t = a === b ? 0 : (tick - a.Tick) / (b.Tick - a.Tick)
+            const t = a === b ? 0 : (positionTick - a.Tick) / (b.Tick - a.Tick)
             const actor = this.actors.get(a.UnitId)!
             actor.update(dt)
             const pos = actor.actor.position
@@ -475,6 +501,7 @@ export class BattleView {
      */
     dispose() {
         this.disposed = true
+        this.session.dispose()
         musicScene.value = 'town'
         this.vfx.dispose()
         this.audio.dispose()

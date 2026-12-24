@@ -33,7 +33,7 @@ export function combatCommand(args: string[], tables?: CombatTables) {
         (Object.hasOwn(battles, name)
             ? battles[name as keyof typeof battles]
             : JSON.parse(readFileSync(name, 'utf8').replace(/^\uFEFF/, '')))
-    const result = CombatManager.inst().runScenarioToEnd(request, tables)
+    const result = CombatManager.inst().runToEnd(request, tables)
     if (detail === '--compact')
         return JSON.stringify(compactReport(result, PlayerManager.inst().getGameOverview()?.name), null, 2)
     if (detail === '--json') return JSON.stringify(result, null, 2)

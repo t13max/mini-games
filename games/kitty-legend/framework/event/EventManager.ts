@@ -1,4 +1,3 @@
-import {ServiceBase} from '../service/ServiceBase.ts'
 import type {IEvent, IOnEvent, ITryEvent} from './IEvent.ts'
 
 // 使用构造函数本身作为键, 避免依赖压缩后的类名.
@@ -14,7 +13,7 @@ interface Listener<T> {
  * 事件按优先级降序, 同优先级先进先出. 每次分发使用快照,
  * 动态注册和注销只影响后续分发. 同步调用深度最多 16 层.
  */
-export class EventManager<Event extends IEvent> extends ServiceBase {
+export class EventManager<Event extends IEvent> {
 
     private readonly listeners = new Map<object, Listener<never>[]>()
 
@@ -77,7 +76,7 @@ export class EventManager<Event extends IEvent> extends ServiceBase {
     /**
      * 关闭时释放全部监听者.
      */
-    override shutdown() {
+    shutdown() {
         this.listeners.clear()
     }
 }

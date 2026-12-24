@@ -28,7 +28,8 @@ import * as TargetSelector from '../roster/TargetSelector.ts'
 import {BuffService, readBuff} from '../unit/buff/BuffService.ts'
 import {prepareScenario, type CombatTables, type Fighter} from './CombatScenario.ts'
 import {ProjectileModule, type ProjectileTracks} from '../projectile/ProjectileModule.ts'
-import {CombatReport} from '../report/CombatReport.ts'
+import {GameEventBus} from '../../event/GameEventBus.ts'
+import {OnCombatCreatedEvent} from '../../event/Events.ts'
 import {SummonModule} from '../summon/SummonModule.ts'
 import {ZoneModule} from '../zone/ZoneModule.ts'
 import {CombatContext} from '../CombatContext.ts'
@@ -104,7 +105,7 @@ export function createCombatContext(
     // 正式挑战从存档分配编号, 独立试战使用本场局部序列.
     let instanceId = 0
     const nextId = allocateId ?? (() => ++instanceId)
-    const report = new CombatReport(seed, dungeonId, nextId(), modeType)
+    const combatId = nextId()
     // 战斗, 单位, BuffBox 和弹道共用实例编号, 行动编号单独递增.
     const projectiles = new ProjectileModule(tracks)
     const summons = new SummonModule()
@@ -145,7 +146,7 @@ export function createCombatContext(
                 action,
                 impact: executor.effect(id)
             }),
-        (buffId, count) => stacks?.set(report.sequence, {buffId, count})
+        (buffId, count) => stacks?.set(context.eventSequence, {buffId, count})
     )
 
     interface Trigger {
@@ -342,7 +343,9 @@ export function createCombatContext(
         config,
         random,
         maxDuration,
-        report,
+        combatId,
+        seed,
+        dungeonId,
         nextId,
         rules,
         damageModule,
@@ -433,5 +436,11 @@ export function createCombatContext(
     const {trigger, attributeChanged, checkHpRate} = createCombatTriggers(context)
     const {heal, dodge, dealDamage, applyDamage} = createDamageSettlement(context, damageModule, buffs, trigger)
     registerCombatEvents(context, trigger, applyDamage, buffs)
-    return context
+    try {
+        GameEventBus.inst().on(new OnCombatCreatedEvent(context))
+        return context
+    } catch (error) {
+        context.stop()
+        throw error
+    }
 }

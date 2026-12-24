@@ -1,3 +1,4 @@
+import type {CombatReportEntryInfo} from '../../contracts/CombatReportContracts.ts'
 import type {IBuffBox} from '../unit/buff/BuffBox.ts'
 import type {BuffPurpose} from '../unit/buff/BuffPurpose.ts'
 import type {DestroyReason} from '../unit/buff/DestroyReason.ts'
@@ -535,4 +536,11 @@ export class OnUnitAddedEvent extends CombatEvent {
     ) {
         super()
     }
+}
+
+/**
+ * 一次已发生的表现通知, 实时窗口与战报独立订阅.
+ */
+export class OnCombatEntryEvent implements IOnCombatEvent {
+    constructor(readonly entry: CombatReportEntryInfo) {}
 }

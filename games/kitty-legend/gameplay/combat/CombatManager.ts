@@ -13,6 +13,8 @@ import type {
     CombatEventsResp
 } from '../contracts/CombatContracts.ts'
 export type {StartCombatReq, RunCombatReq} from '../contracts/CombatContracts.ts'
+import type {SaveData} from '../data/Datas.ts'
+import {createUnitInfo} from './event/CombatNotifications.ts'
 import {DataManager} from '../data/DataManager.ts'
 import {RandomUtils} from '../../framework/random/RandomUtils.ts'
 import {DungeonManager, type DungeonTables} from '../dungeon/DungeonManager.ts'
@@ -105,9 +107,13 @@ export class CombatManager extends ServiceBase implements ITick {
     /**
      * 读取当前存档的实际穿戴和阵容, 与独立场景共用单位装配.
      */
-    private createCombatData(req: RunCombatReq, tables: DungeonTables, combat: CombatTables = getVanillaTables()) {
+    private createCombatData(
+        req: RunCombatReq,
+        tables: DungeonTables,
+        combat: CombatTables = getVanillaTables(),
+        save = DataManager.inst().save
+    ) {
         if (req.DungeonId <= 0 || !req.AttackerUnitIds.length) throw Error('战斗请求无效')
-        const save = DataManager.inst().save
         const dungeon = tables.DungeonTemplate.find(row => row.Id === req.DungeonId)
         if (!dungeon) throw Error('副本配置不存在')
         const units = req.AttackerUnitIds.map(id => {
@@ -152,11 +158,23 @@ export class CombatManager extends ServiceBase implements ITick {
     /**
      * 启动实时副本战斗.
      */
-    startCombat(req: StartCombatReq, tables: DungeonTables, combat: CombatTables = getVanillaTables()) {
+    startUnitsCombat(req: StartCombatReq, tables: DungeonTables, combat: CombatTables = getVanillaTables()) {
         const {request, config, allocateId} = this.createCombatData(req, tables, combat)
-        const response = this.prepareScenarioCombat(request, config, allocateId)
+        const response = this.prepareCombat(request, config, allocateId)
         this.startPreparedCombat(response.CombatId)
         return response
+    }
+
+    /**
+     * 连战逐场创建上下文, 编号仅从本次挑战的存档副本分配.
+     */
+    createEncounter(req: RunCombatReq, tables: DungeonTables, combat: CombatTables, save: SaveData) {
+        const {request, config, allocateId} = this.createCombatData(req, tables, combat, save)
+        const tracks: ProjectileTracks = new Map()
+        const stacks = new Map<number, {buffId: number; count: number}>()
+        const equipment = describeEquipment(request, config)
+        const context = createCombatContext(request, config, tracks, stacks, allocateId)
+        return {context, tracks, stacks, equipment}
     }
 
     /**
@@ -166,21 +184,14 @@ export class CombatManager extends ServiceBase implements ITick {
         const {request, config, allocateId} = this.createCombatData(req, tables, combat)
         const tracks: ProjectileTracks = new Map()
         const stacks = new Map<number, {buffId: number; count: number}>()
-        const result = this.runScenarioToEnd(request, config, tracks, stacks, allocateId)
+        const result = this.runToEnd(request, config, tracks, stacks, allocateId)
         return {result, tracks, stacks, equipment: describeEquipment(request, config)}
-    }
-
-    /**
-     * 同步执行存档战斗, 只返回战斗结果.
-     */
-    runToEnd(req: RunCombatReq, tables: DungeonTables, combat: CombatTables = getVanillaTables()) {
-        return this.runUnitsToEnd(req, tables, combat).result
     }
 
     /**
      * 创建初始快照, 等待表现层准备完成.
      */
-    prepareScenarioCombat(request: unknown, tables?: CombatTables, allocateId?: () => number): StartCombatResp {
+    prepareCombat(request: unknown, tables?: CombatTables, allocateId?: () => number): StartCombatResp {
         const combat = createCombatContext(
             request,
             tables,
@@ -190,9 +201,16 @@ export class CombatManager extends ServiceBase implements ITick {
         )
         try {
             combat.prepare()
-            const {ModeType, CombatId, DungeonId, Seed, TickRate, Units} = combat.report.toResp()
+
             this.combats.set(combat.id, combat)
-            return {ModeType, CombatId, DungeonId, Seed, TickRate, Units}
+            return {
+                ModeType: combat.rules.modeType,
+                CombatId: combat.id,
+                DungeonId: combat.dungeonId,
+                Seed: combat.seed,
+                TickRate: CombatContext.tickRate,
+                Units: combat.units.map(unit => createUnitInfo(unit))
+            }
         } catch (error) {
             combat.stop()
             throw error
@@ -215,8 +233,8 @@ export class CombatManager extends ServiceBase implements ITick {
     /**
      * 创建并启动实时战斗.
      */
-    startScenarioCombat(request: unknown, tables?: CombatTables) {
-        const response = this.prepareScenarioCombat(request, tables)
+    startCombat(request: unknown, tables?: CombatTables) {
+        const response = this.prepareCombat(request, tables)
         this.startPreparedCombat(response.CombatId)
         return response
     }
@@ -224,7 +242,7 @@ export class CombatManager extends ServiceBase implements ITick {
     /**
      * 同步执行独立战斗, 实例编号和随机序列与实时战斗隔离.
      */
-    runScenarioToEnd(...args: Parameters<typeof runCombat>) {
+    runToEnd(...args: Parameters<typeof runCombat>) {
         return runCombat(...args)
     }
 

@@ -7,10 +7,11 @@ import {framesPerSecond, preferences} from '../../settings/SettingsState.ts'
 import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 const props = defineProps<{
     battle?: BattleInfo
+    live?: ReturnType<import('../../../gameplay/combat/CombatSeriesManager.ts').CombatSeries['next']>
     stage?: number
     hasNext?: boolean
 }>()
-defineEmits<{close: []}>()
+defineEmits<{close: [completed?: boolean]}>()
 const dialog = ref<HTMLDialogElement>()
 const canvas = ref<HTMLCanvasElement>()
 const {
@@ -39,11 +40,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <dialog class="combat" ref="dialog" :aria-label="stage ? '冒险战斗' : battle ? '战斗回放' : '独立试战'" @cancel.prevent="$emit('close')">
+  <dialog class="combat" ref="dialog" :aria-label="stage ? '冒险战斗' : battle ? '战斗回放' : '独立试战'" @cancel.prevent="$emit('close',!!outcome && !error)">
     <div class="bar">
       <b v-if="stage">第 {{ stage }} 场</b>
       <b v-else-if="battle">战斗回放</b>
-      <select v-else v-model="selected" aria-label="试战阵容" :disabled="!ready && !error" @change="loadAsync">
+      <select v-else v-model="selected" aria-label="试战阵容" :disabled="!ready && !error" @change="loadAsync()">
         <option value="duel">单挑 1v1</option>
         <option value="pair">小队 2v2</option>
         <option value="melee">混编 3v3</option>
@@ -73,7 +74,7 @@ onMounted(() => {
         <option value="survival">限时生存</option>
       </select>
       <time>{{ time.toFixed(2) }} 秒</time>
-      <button @click="$emit('close')">{{ stage ? (hasNext ? '下一场' : '查看结算') : battle ? '退出回放' : '退出试战' }}</button>
+      <button @click="$emit('close',!!outcome && !error)">{{ stage ? (error || !outcome ? '退出挑战' : hasNext && outcome==='胜利' ? '下一场' : '查看结算') : battle ? '退出回放' : '退出试战' }}</button>
     </div>
     <div class="arena">
       <span class="battle-fps" v-if="preferences.showFps">{{ framesPerSecond }} FPS</span>
@@ -99,7 +100,7 @@ onMounted(() => {
       <small v-else>{{ stage ? '冒险战斗' : battle ? '已结算，回放不重复发奖' : '独立演练，不计入存档' }}</small>
       <button v-if="!outcome" :disabled="!ready" @click="skip">{{ isCheering ? '跳过欢呼' : '跳过' }}</button>
       <button :disabled="!ready" @click="changeSpeed">{{ speed }}×</button>
-      <button :disabled="!ready" @click="toggle">{{ outcome ? '重播' : paused ? '继续' : '暂停' }}</button>
+      <button v-if="!stage || !outcome" :disabled="!ready" @click="toggle">{{ outcome ? '重播' : paused ? '继续' : '暂停' }}</button>
     </div>
     <small v-if="substitutes.length" class="substitutes">暂用职业模型 · {{ substitutes.join('、') }}</small>
   </dialog>

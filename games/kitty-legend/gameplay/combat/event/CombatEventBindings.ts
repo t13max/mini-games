@@ -33,7 +33,7 @@ export function registerCombatEvents(
     applyDamage: (event: OnReadyToSubHpEvent, target: Fighter, result: DamageResult) => void,
     buffs: BuffService
 ) {
-    const {units, rules, report} = context
+    const {units, rules} = context
     const byId = context.roster.byId
     const bus = context.combatEventBus
     bus.register(OnForceDeadEvent, event => {
@@ -121,7 +121,7 @@ export function registerCombatEvents(
         }
         if (beforeEnergy)
             for (const {condition} of enemy.listeners) {
-                if (condition instanceof Event_27_OutOfCombatInterval) condition.handleDamage(report.time)
+                if (condition instanceof Event_27_OutOfCombatInterval) condition.handleDamage(context.currentTime)
             }
         trigger(
             enemy,
