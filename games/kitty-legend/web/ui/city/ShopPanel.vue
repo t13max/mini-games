@@ -43,7 +43,7 @@ const orders = ref<HTMLDialogElement>()
     </div>
     <div class="goods">
       <div class="good" v-for="p in current.products" :key="p.slot">
-        <RewardLabel :id="p.rewardId"/>
+        <RewardLabel :reward="p.rewardId"/>
         <small>限购 {{ p.bought }}/{{ p.limit }}</small>
         <div class="cost">
           <em v-if="p.priceRate < 10000">{{ p.priceRate / 1000 }}折</em>
@@ -61,7 +61,7 @@ const orders = ref<HTMLDialogElement>()
     <div class="product" v-for="row in rows" :key="row.id">
       <div>
         <b>{{ row.name }}</b>
-        <small><RewardLabel :id="row.rewardId"/></small>
+        <small><RewardLabel :reward="row.rewardId"/></small>
       </div>
       <div class="price">
         <DetailIcon :id="row.itemId"><template #label>{{ formatAmount(row.cost) }}</template>价格 {{ row.cost }}</DetailIcon>
@@ -75,7 +75,7 @@ const orders = ref<HTMLDialogElement>()
   <div v-else-if="tab === '模拟充值'" role="region" aria-label="本地模拟充值">
     <div class="balance">只发放游戏道具, 不会真实扣款.<button @click="orders?.showModal()">购买记录</button></div>
     <div class="product" v-for="row in catalog.recharges" :key="row.id">
-      <b><RewardLabel :id="row.rewardId"/></b>
+      <b><RewardLabel :reward="row.rewardId"/></b>
       <button @click="emit('change', now => RechargeManager.inst().purchase({rechargeId:row.id}, now))">模拟 {{ row.price }} 元</button>
     </div>
   </div>
@@ -105,7 +105,7 @@ const orders = ref<HTMLDialogElement>()
 .product { overflow-wrap:anywhere }
 .price { display:grid; flex:none; gap:3px; font-size:13px }
 .product,.balance { display:flex; justify-content:space-between; align-items:center; gap:6px }
-dialog { background:#fff0c9; color:#502b19; border:4px solid #713f24; border-radius:18px; width:min(450px,94cqw) }
+dialog { color:#502b19; border:4px solid #713f24; border-radius:18px; width:min(450px,94cqw) }
 dialog::backdrop { background:#27160ccc }
 .history { text-align:right }
 .history button { font-size:12px; padding:6px 10px }

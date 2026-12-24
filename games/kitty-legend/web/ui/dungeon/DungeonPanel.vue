@@ -327,8 +327,8 @@ async function previewAsync() {
         <div class="reward-row">
         <div class="rewards">
           <b>通关奖励</b>
-          <RewardLabel v-if="node?.RewardId ?? dungeon.RewardId" :id="node?.RewardId ?? dungeon.RewardId"/>
-          <RewardLabel v-if="firstReward" :id="firstReward" is-first/>
+          <RewardLabel v-if="node?.RewardId ?? dungeon.RewardId" :reward="node?.RewardId ?? dungeon.RewardId"/>
+          <RewardLabel v-if="firstReward" :reward="firstReward" is-first/>
         </div>
           <TeamButtons v-if="isBattle" v-model="team" :count="dungeon.BattleCount"/>
         </div>

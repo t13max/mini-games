@@ -164,5 +164,5 @@ function useLineup(ids: number[]) {
 .faces span.chosen { color:#20644e; text-decoration:underline }
 .missing { filter:grayscale(1); opacity:.55 }
 summary { cursor:pointer; font-weight:bold; padding:8px 0; border-bottom:1px solid #dbab68 }
-input { width:100%; padding:8px; font-size:16px; border:1px solid #b68845; border-radius:8px; background:#fff9eb }
+input { width:100%; padding:8px; font-size:16px; border:1px solid #b68845; border-radius:8px }
 </style>

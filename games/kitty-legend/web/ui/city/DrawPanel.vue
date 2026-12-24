@@ -140,7 +140,7 @@ label+label progress { accent-color:#e19518 }
 .offer>button:last-child { width:100% }
 .offers { align-items:end; flex-wrap:wrap }
 .results :deep(.inspect) { padding:2px; width:100% }
-dialog { background:radial-gradient(#fff6db,#f5d69b); color:#57341c; width:min(610px,94cqw); border:5px solid #763a1e; border-radius:20px; text-align:center; padding:14px }
+dialog { color:#57341c; width:min(610px,94cqw); border:5px solid #763a1e; border-radius:20px; text-align:center; padding:14px }
 dialog::backdrop { background:#182424d9 }
 .results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; max-height:52svh; overflow:auto; padding:4px }
 .results>div:only-child { grid-column:1/-1; width:80px; justify-self:center }

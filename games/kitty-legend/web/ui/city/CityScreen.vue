@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type {RewardInfo} from '../../../gameplay/contracts/RewardContracts.ts'
+import RewardLabel from '../components/RewardLabel.vue'
 import GuidePanel from './GuidePanel.vue'
 import {FormationManager} from '../../../gameplay/formation/FormationManager.ts'
 import ChoicePanel from '../components/ChoicePanel.vue'
@@ -42,9 +44,17 @@ function handleResources() {
 }
 const {gmOutput, executeGmAsync} = props.game
 const workshop = ref<HTMLElement>()
+const isConfirmingDay = ref(false)
+const signEntries = ref<RewardInfo['entries']>()
 async function signInAsync() {
-    await applyOperationAsync(() => DailyManager.inst().signIn(), false)
-    notice.value = ''
+    let entries: RewardInfo['entries'] | undefined
+    await applyOperationAsync(() => {
+        const result = DailyManager.inst().signIn()
+        if (result.success) entries = result.entries
+        return result
+    }, false)
+    // 存档事务也成功后才展示本次实际发放的奖励.
+    if (!message.value) signEntries.value = entries
 }
 function clear() {
     draw.value = undefined
@@ -52,11 +62,8 @@ function clear() {
 }
 
 function advanceDay() {
-    const {signed, signReward, day} = props.current
-    const warning = !signed && signReward !== undefined ? '今天还没签到, 换日后将错过奖励. ' : ''
-    if (window.confirm(warning + '进入第 ' + (day + 1) + ' 天后, 体力将重置为 120, 商店会刷新. 确定继续吗?')) {
-        void applyOperationAsync(() => DailyManager.inst().advanceDay())
-    }
+    isConfirmingDay.value = false
+    void applyOperationAsync(() => DailyManager.inst().advanceDay())
 }
 
 function open(target: typeof tab.value, forming = false) {
@@ -81,14 +88,23 @@ function open(target: typeof tab.value, forming = false) {
         <button :disabled="busy" @click="$emit('settings')">设置</button>
       </div>
     </header>
+    <ChoicePanel v-if="signEntries" title="签到奖励" @close="signEntries=undefined">
+      <h2>第 {{ current.day }} 天签到成功</h2>
+      <RewardLabel :reward="signEntries"/>
+      <button class="gold" @click="signEntries=undefined">收下</button>
+    </ChoicePanel>
+    <ChoicePanel v-if="isConfirmingDay" title="下一天" confirm-label="确认换日" @close="isConfirmingDay=false" @confirm="advanceDay">
+      <p v-if="!current.signed && current.signReward" class="warning">今天还没签到, 换日后将错过奖励.</p>
+      <p>进入第 {{ current.day + 1 }} 天后, 体力将重置为 120, 商店会刷新. 确定继续吗?</p>
+    </ChoicePanel>
     <GuidePanel v-if="isGuideOpen" :current="current" :type="100" :team-index="1" @apply="applyGuide" @close="isGuideOpen=false"/>
     <ChoicePanel v-if="isGmOpen" title="Gm" @close="isGmOpen=false">
       <GmPanel is-expanded :busy="busy" :output="gmOutput" @execute="executeGmAsync"/>
     </ChoicePanel>
     <article v-if="tab === '主城'" class="home">
       <div class="daily">
-        <button :class="{available:!current.signed && current.signReward}" :disabled="busy || current.signed || !current.signReward" @click="signInAsync">{{ current.signed ? '已签到' : '领取签到' }}</button>
-        <button :disabled="busy" @click="advanceDay">下一天</button>
+        <button :class="{available:!current.signed && current.signReward}" :disabled="busy || current.signed || !current.signReward" aria-haspopup="dialog" @click="signInAsync">{{ current.signed ? '已签到' : '领取签到' }}</button>
+        <button :disabled="busy" aria-haspopup="dialog" @click="isConfirmingDay=true">下一天</button>
       </div>
       <h2>冒险队 · {{ current.unitCount }} 人</h2>
       <div class="portraits">
@@ -117,6 +133,7 @@ function open(target: typeof tab.value, forming = false) {
 </template>
 
 <style scoped>
+.warning { color:#9a3017; font-weight:bold }
 .city { width:min(500px,100%); height:100dvh; margin:auto; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:9px; padding:4px 6px max(6px,env(safe-area-inset-bottom)) }
 header,nav { border-radius:14px; padding:5px; gap:4px; width:100%; height:auto }
 header>button,nav button,.daily button { flex:none; font-size:14px; padding:8px 6px }

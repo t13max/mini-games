@@ -14,8 +14,9 @@ const browser = await chromium.launch({
 try {
     const server = await preview({preview: {host: '127.0.0.1', port: 0, open: false}})
     try {
-        const base = server.resolvedUrls?.local[0]
-        assert(base, 'Vite 预览服务未启动')
+        const lobby = server.resolvedUrls?.local[0]
+        assert(lobby, 'Vite 预览服务未启动')
+        const base = new URL('kitty-legend/', lobby).href
         const page = await browser.newPage()
         const failures: string[] = []
         page.on('pageerror', error => failures.push(error.message))
@@ -494,11 +495,7 @@ try {
         await action('强化').click()
         await action('确认强化').click()
         await panel.getByText('强化材料不足').waitFor()
-        // 错误弹窗关闭时自动复制, 测试不改动系统剪贴板.
-        await page.evaluate(() => {
-            navigator.clipboard.writeText = () => Promise.resolve()
-        })
-        await action('关闭').click()
+        assert.equal(await page.getByRole('dialog').count(), 0)
         await action('主菜单').click()
         await action('开发工具').click()
         await action('GM 工具').click()
@@ -541,17 +538,12 @@ try {
             assert.deepEqual(await panel.locator('.gear-bag .item-card .worn').allInnerTexts(), ['E'])
         }
         await category('道具').click()
-        for (const [width, columns] of [
-            [320, 4],
-            [375, 4],
-            [390, 4],
-            [430, 5],
-            [768, 5]
-        ] as const) {
+        for (const width of [320, 375, 390, 430, 768]) {
             await page.setViewportSize({width, height: 812})
             const layout = await panel.locator('.bag').evaluate(node => {
                 const first = node.firstElementChild!.getBoundingClientRect()
                 return {
+                    width: node.clientWidth,
                     columns: getComputedStyle(node).gridTemplateColumns.split(' ').length,
                     offset:
                         first.left -
@@ -560,7 +552,8 @@ try {
                     count: [...node.children].filter(child => child.getBoundingClientRect().top === first.top).length
                 }
             })
-            assert.equal(layout.columns, columns)
+            // 竖屏容器有宽度上限, 五列需要容纳 5 个 72px 格子和 4 个 6px 间隙.
+            assert.equal(layout.columns, layout.width >= 384 ? 5 : 4)
             assert(Math.abs(layout.offset) < 1 && layout.count >= 4)
         }
         await page.setViewportSize({width: 375, height: 812})
@@ -580,7 +573,14 @@ try {
         await action('主城').click()
         await action('领取签到').click()
         await action('已签到').waitFor()
-        assert.equal(await page.getByRole('dialog', {name: '签到奖励'}).count(), 0)
+        const sign = page.getByRole('dialog', {name: '签到奖励'})
+        await sign.getByText('第 1 天签到成功').waitFor()
+        assert.match(await sign.innerText(), /金币\s*×\s*1500/)
+        assert.match(await sign.innerText(), /经验胶囊\s*×\s*3/)
+        assert.equal(await sign.locator('.issued img').count(), 2)
+        assert.match(await sign.evaluate(el => getComputedStyle(el).backgroundImage), /gradient/)
+        await action('收下').click()
+        assert(await action('已签到').isDisabled())
         await action('商店').click()
         const shop = page.getByRole('region', {name: '每日商店'})
         assert(await shop.evaluate(el => el.scrollWidth <= el.clientWidth))
@@ -590,11 +590,23 @@ try {
         await panel.getByText(/购买成功/).waitFor()
         await action('刷新 · 1000 金币').click()
         await panel.getByText('已刷新商店').waitFor()
-        page.once('dialog', dialog => dialog.accept())
         await action('主城').click()
         await action('下一天').click()
+        const nextDay = page.getByRole('dialog', {name: '下一天'})
+        await nextDay.getByText(/进入第 2 天/).waitFor()
+        assert.doesNotMatch(await nextDay.innerText(), /还没签到/)
+        assert.match(await nextDay.evaluate(el => getComputedStyle(el).backgroundImage), /gradient/)
+        await nextDay.getByRole('button', {name: '取消'}).click()
+        await action('已签到').waitFor()
+        await action('下一天').click()
+        await action('确认换日').click()
         await panel.getByText('已进入第 2 天，体力重置为 120').waitFor()
         await action('领取签到').waitFor()
+        await action('下一天').click()
+        await nextDay.getByText(/今天还没签到/).waitFor()
+        await page.keyboard.press('Escape')
+        await nextDay.waitFor({state: 'hidden'})
+        await panel.getByText(/第 2 天 · 战力/).waitFor()
         await action('商店').click()
         await action('模拟充值').click()
         assert.equal(await action('下一页').count(), 0)

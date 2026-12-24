@@ -58,7 +58,7 @@ const gmCommand = ref('help')
 .gm pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:14em; overflow:auto; font-size:13px }
 button { flex:none; padding:9px 14px }
 button:disabled { opacity:.5; cursor:default }
-input,select { min-width:0; width:100%; border:2px solid #bc8b52; color:inherit; padding:10px; border-radius:9px; background:#fff9e6; font:inherit }
+input,select { min-width:0; width:100%; border:2px solid #bc8b52; color:inherit; padding:10px; border-radius:9px; font:inherit }
 form { margin-bottom:14px }
 .shortcuts,.entries { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:10px 0 }
 .entries { max-height:45dvh; overflow:auto; padding:3px }

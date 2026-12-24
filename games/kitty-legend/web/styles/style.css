@@ -44,10 +44,16 @@ html.subdued :is(.item-card,.hero .portrait,.hero-tile.empty) { box-shadow:inset
 html.subdued .hero-tile[aria-pressed=true] :is(.face,.item-card),html.subdued .rank button.empty[aria-pressed=true] { outline-color:#eee }
 html.subdued :focus-visible { outline:2px solid #eee !important; outline-offset:2px }
 /* 所有页面共用竖屏宽度, 弹窗和固定元素也按此容器计算尺寸. */
-html { --game-width:min(100vw,420px); background:#000 }
+html {
+  --game-width:min(100vw,420px);
+  --wood:repeating-linear-gradient(176deg,#ffcf820c 0 3px,transparent 4px 10px),linear-gradient(#945031,#532a20);
+  --parchment:repeating-linear-gradient(4deg,#a5631f08 0 1px,transparent 1px 5px),radial-gradient(ellipse at 50% 36%,#fff2c6,#f4d69a 76%,#dfb471);
+  --inlay:linear-gradient(#eac789,#ffe9b6);
+  background:#000;
+}
 body { container-type:inline-size; width:var(--game-width); margin:0 auto; min-height:100dvh; background:#304e48 url('../cover.svg') center/cover; font-family:"Microsoft YaHei",sans-serif; color:#4c2819 }
 header, nav, article { border:3px solid #492516; box-shadow:inset 0 0 0 2px #ca8946,0 4px 0 #301b16,0 10px 20px #20232655 }
-header, nav { background:repeating-linear-gradient(176deg,#ffffff04 0 3px,transparent 4px 10px),linear-gradient(#945031,#532a20); color:#ffe7a1; text-shadow:0 2px #351b11 }
+header, nav { background:var(--wood); color:#ffe7a1; text-shadow:0 2px #351b11 }
 header { display:flex; align-items:center; justify-content:space-between; padding:0 4%; height:54px; font-size:13px }
 header strong { font:bold 16px Georgia,"Microsoft YaHei",sans-serif; letter-spacing:4px }
 header span, a { color:#ffe9b4; text-decoration:none; width:62px; font-weight:bold }
@@ -63,7 +69,7 @@ nav { display:flex; gap:5px; padding:7px; border-radius:18px; width:min(100%,510
 button { cursor:pointer; padding:10px 0; flex:1; font-family:inherit; font-weight:bold; font-size:15px; border-radius:10px; color:#fff1cf; background:linear-gradient(#aa6235,#7c3e21); border:2px solid #472318; box-shadow:inset 0 2px #e79654; text-shadow:0 2px #633118 }
 button[aria-pressed=true] { background:linear-gradient(#ffdc71,#ee9d25); color:#552810; text-shadow:0 1px #ffec93; box-shadow:inset 0 2px #fff9b5 }
 button:hover { filter:brightness(1.12) }
-article { background:radial-gradient(#fff5d3,#f8e0ac 76%,#daaa66); border:9px solid #743e22; border-radius:25px; outline:3px solid #43271d; padding:18px 6% 26px; position:relative }
+article { background:var(--parchment); border:9px solid #743e22; border-radius:25px; outline:3px solid #43271d; padding:18px 6% 26px; position:relative }
 article:before { content:""; position:absolute; inset:7px; border:1px solid #b383495c; border-radius:9px; pointer-events:none }
 .stars,h1,.role,h2 { text-align:center }
 .stars { color:#ffb918; letter-spacing:5px; font-size:26px; -webkit-text-stroke:1px #a25a17; text-shadow:0 2px #98511b }
@@ -89,9 +95,11 @@ h2:before,h2:after { content:""; height:1px; background:#c59254; flex:1 }
 
 
 #app { overflow-x:clip }
-dialog { max-width:94cqw }
+dialog { max-width:94cqw; background:var(--parchment); color:#522e19; border:4px solid #794322; border-radius:18px; box-shadow:inset 0 0 0 2px #df9f45,0 14px 48px #100a0780 }
+:where(input:not([type=range],[type=checkbox]),select,textarea) { background:var(--inlay); color:#502b19; border:2px solid #996133; border-radius:8px; padding:6px; font:inherit }
+option { background:#f4d69a; color:#502b19 }
+input::file-selector-button { background:var(--wood); border:2px solid #472318; border-radius:7px; color:#fff1cf; padding:6px 10px; font:inherit }
 dialog::backdrop { inset-inline:calc((100vw - var(--game-width)) / 2) }
-article { background-image:radial-gradient(#fff5d3,#f8e0ac 76%,#daaa66); background-size:100% 100% }
 .fps { position:fixed; top:max(2px,env(safe-area-inset-top)); right:calc(50vw - 50cqw + max(6px,env(safe-area-inset-right))); z-index:10; color:#fff4ce; font:bold 11px/1.2 Arial,sans-serif; text-shadow:0 1px 2px #241207,0 0 3px #241207; pointer-events:none }
 html.subdued .fps { color:#eee; text-shadow:0 0 2px #000 }
 @media(max-width:410px){header {padding:0 2%} header a {width:auto} header strong {letter-spacing:0;font-size:14px} .tools {gap:3px} .tools button {padding:7px 4px}}
@@ -109,7 +117,7 @@ header .back { flex:none; padding:8px 12px; font-size:14px }
 .centered { min-height:calc(100svh - 54px); display:grid; grid-template-columns:minmax(0,1fr); place-items:center; padding:40px 14px }
 .book { width:min(100%,510px); padding:28px clamp(18px,5cqw,38px); overflow-wrap:anywhere }
 .book h1 { margin-bottom:20px }
-.book select,.book input:not([hidden]) { width:100%; padding:10px; margin-block:8px; background:#fff9e6; color:inherit; border:2px solid #bc8b52; border-radius:9px; font:inherit }
+.book select,.book input:not([hidden]) { width:100%; padding:10px; margin-block:8px; color:inherit; border:2px solid #bc8b52; border-radius:9px; font:inherit }
 .failure { position:sticky; top:0; width:min(94%,600px); z-index:2; margin:10px auto; border-radius:10px; background:#ffedd0; color:#952911; text-align:center; padding:12px; overflow-wrap:anywhere }
 .hero-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:7px; margin-block:10px; max-height:320px; overflow:auto; padding:3px }
 button.hero-tile { border:0; background:none; text-shadow:none; color:#553020; border-radius:12px; padding:5px 0; box-shadow:none; font-size:13px; min-width:0 }

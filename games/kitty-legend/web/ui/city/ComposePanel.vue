@@ -15,6 +15,7 @@ const recipeId = ref(tables.ComposeTemplate[0]?.Id)
 const recipe = computed(() => tables.ComposeTemplate.find(row => row.Id === recipeId.value))
 const materials = ref<number[]>([])
 const active = ref(0)
+const isConfirming = ref(false)
 const isChoosing = ref(false)
 const template = (id: number) => tables.UnitTemplate.find(row => row.Id === id)!
 const owned = (id: number) => props.current.units.filter(unit => unit.templateId === id)
@@ -65,7 +66,7 @@ function fill() {
 }
 function compose() {
     const rule = recipe.value!
-    if (!window.confirm('确定合成? 所选英雄及其重复数量将被消耗, 装备和饰品保留, 原阵位清空.')) return
+    isConfirming.value = false
     const req = {composeTemplateId: rule.Id, materialUnitIds: [...materials.value]}
     emit('roster', () => PromotionManager.inst().compose(req))
 }
@@ -106,7 +107,10 @@ function compose() {
       </button>
     </div>
     <p v-else>尚未获得该英雄</p>
-    <div class="actions"><button @click="fill">一键选择</button><button :disabled="!selected || selected!==slots.length" @click="compose">确认合成</button></div>
+    <ChoicePanel v-if="isConfirming" title="确认合成" confirm-label="确定合成" @close="isConfirming=false" @confirm="compose">
+      <p>确定合成{{ template(recipe.ResultUnitId).Name }}? 所选英雄及其重复数量将被消耗, 装备和饰品保留, 原阵位清空.</p>
+    </ChoicePanel>
+    <div class="actions"><button @click="fill">一键选择</button><button :disabled="!selected || selected!==slots.length" aria-haspopup="dialog" @click="isConfirming=true">确认合成</button></div>
   </div>
   <p v-else>暂无合成配方</p>
 </template>

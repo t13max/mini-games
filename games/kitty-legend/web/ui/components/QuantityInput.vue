@@ -62,7 +62,7 @@ onUnmounted(stop)
 .quantity button,.quantity input { min-width:0; height:34px; padding:0; text-align:center; font-size:16px; border-radius:8px }
 .quantity button { touch-action:none; user-select:none; -webkit-touch-callout:none }
 .quantity button:last-child { font-size:12px }
-.quantity input { width:100%; color:#532d18; background:#fff9e6; border:1px solid #bc8b52; appearance:textfield }
+.quantity input { width:100%; color:#532d18; border:1px solid #bc8b52; appearance:textfield }
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button { appearance:none }
 @media(max-width:359px){.quantity { grid-template-columns:27px 30px 27px 34px; gap:1px }}
 </style>
