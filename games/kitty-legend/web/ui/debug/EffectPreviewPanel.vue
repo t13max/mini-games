@@ -109,9 +109,11 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-fieldset {width:min(100%,550px);min-width:0;margin:0;padding:3px 8px;border:2px solid #ab7539;border-radius:12px;background:#fff1cd;color:#4f2a16;font-size:14px}
+fieldset {width:min(100%,550px);min-width:0;margin:0;padding:3px 8px;border:2px solid #ab7539;border-radius:12px;background:#40271e;color:#ffe6ac; color-scheme:dark; accent-color:#ecae4d;font-size:14px}
 div {display:flex;align-items:center;gap:6px;margin:4px 0}
 button,input:not([type=checkbox]),select {min-width:0;flex:1;padding:5px}
+select,input[type=search] { background:#271b19; color:#ffedbd; border:1px solid #b78546; border-radius:6px }
+input::placeholder { color:#dabd94 }
 select {width:100%}
 button {font-size:14px}
 @media(max-height:530px){fieldset {grid-column:2;grid-row:3;align-self:start} div{margin:2px 0} button,input:not([type=checkbox]),select{font-size:12px;padding:3px} }

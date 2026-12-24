@@ -102,7 +102,7 @@ async function showUnitAsync(index: number) {
     }
 }
 onMounted(() => {
-    void showUnitAsync(0)
+    if (!props.isStarter) void showUnitAsync(0)
 })
 onUnmounted(() => {
     view?.dispose()
@@ -112,17 +112,17 @@ onUnmounted(() => {
 
 <template>
   <CombatScreen v-if="showBattle" @close="showBattle = false" />
-  <main :class="{studio:!isStarter}">
-    <nav v-if="!isStarter" aria-label="预览工具">
+  <main v-if="!isStarter" class="studio">
+    <nav aria-label="预览工具">
       <button v-for="(name,index) in TABS" :key="name" :aria-pressed="tab===index" @click="tab=index">{{name}}</button>
     </nav>
     <ScenePreviewPanel v-if="tab===1" :unit-id="ids[selected]!" :is-paused="isPaused"/>
-    <section v-show="tab!==1" :aria-label="isStarter ? '开局角色展示' : '角色动作预览'">
+    <section v-show="tab!==1" aria-label="角色动作预览">
       <canvas ref="canvas" @pointerdown="begin" @pointermove="drag" tabindex="0"
         @keydown.left.prevent="view?.rotate(-0.24)" @keydown.right.prevent="view?.rotate(0.24)"
         aria-label="角色模型，可左右拖动或使用方向键旋转"></canvas>
       <p class="hint">{{ error || skinError || (isChangingSkin ? '正在换肤...' : ready ? '↔　拖动旋转' : '正在加载角色…') }}</p>
-      <div v-if="!isStarter" class="picker">
+      <div class="picker">
         <button aria-label="上一个角色" :disabled="isChangingSkin||(!ready&&!error)" @click="showUnitAsync((selected+ids.length-1)%ids.length)">❮</button>
         <select :value="selected" aria-label="选择预览角色" :disabled="isChangingSkin||(!ready&&!error)" @change="showUnitAsync(Number(($event.target as HTMLSelectElement).value))">
           <option v-for="(id,index) in ids" :key="id" :value="index">{{id}} · {{catalog.units.find(unit=>unit.id===id)?.name}}</option>
@@ -130,11 +130,11 @@ onUnmounted(() => {
         <button aria-label="下一个角色" :disabled="isChangingSkin||(!ready&&!error)" @click="showUnitAsync((selected+1)%ids.length)">❯</button>
       </div>
       <EffectPreviewPanel v-if="tab===2" :get-view="()=>view" :ready="ready" :is-paused="isPaused"/>
-      <nav v-if="!isStarter&&tab===0" aria-label="角色动作">
+      <nav v-if="tab===0" aria-label="角色动作">
         <button v-for="(_, motion) in actions" :key="motion" :disabled="!ready"
           :aria-pressed="active === motion" @click="play(motion)">{{ motion }}</button>
       </nav>
-      <div v-if="!isStarter&&tab===0" class="tools">
+      <div v-if="tab===0" class="tools">
         <button @click="showBattle = true">试战</button>
         <label v-if="skins.length" class="skin">换肤
           <select :value="skinId" :disabled="!ready || isChangingSkin" @change="changeSkinAsync">
@@ -147,50 +147,44 @@ onUnmounted(() => {
         </select>
       </div>
     </section>
-    <article v-if="isStarter && unitInfo">
-      <div class="switch">
-        <button aria-label="上一个角色" :disabled="busy || isChangingSkin || (!ready && !error)" @click="showUnitAsync((selected + ids.length - 1) % ids.length)">❮</button>
-        <small>{{ selected + 1 }} / {{ ids.length }}</small>
-        <button aria-label="下一个角色" :disabled="busy || isChangingSkin || (!ready && !error)" @click="showUnitAsync((selected + 1) % ids.length)">❯</button>
+  </main>
+  <main v-else-if="unitInfo" class="selection">
+    <article>
+      <div class="starters" role="group" aria-label="开局角色" :style="{gridTemplateColumns:'repeat('+Math.ceil(catalog.starters.length/2)+',minmax(0,1fr))'}">
+        <button v-for="(unit,index) in catalog.starters" :key="unit.id" :aria-label="unit.name" :aria-pressed="selected===index"
+          :disabled="busy" @click="selected=index">
+          <UnitPortrait :id="unit.id" :size="60"/>
+        </button>
       </div>
-      <div class="stars">{{ '★'.repeat(unitInfo.star) }}</div>
-      <h1>{{ unitInfo.name }}</h1>
-      <div class="choices">
-        <div class="starters">
-          <button v-for="(unit,index) in catalog.starters" :key="unit.id" :aria-label="unit.name" :aria-pressed="selected===index"
-            :disabled="busy || isChangingSkin || (!ready && !error)" @click="showUnitAsync(index)">
-            <UnitPortrait :id="unit.id" :size="36"/><small>{{ unit.name.split('·')[0] }}</small>
-          </button>
-        </div>
-        <select aria-label="开局角色" :value="selected" :disabled="busy || isChangingSkin || (!ready && !error)" @change="showUnitAsync(Number(($event.target as HTMLSelectElement).value))">
-          <option v-for="(unit,index) in catalog.starters" :key="unit.id" :value="index">{{ unit.name }} · {{ unit.star }}★</option>
-        </select>
-        <button class="gold" :disabled="busy" @click="$emit('choose', unitInfo.id)">确认选择</button>
-        <small>每个存档只能选择一次</small>
-      </div>
-      <div class="role">◆　{{ roles[unitInfo.role] ?? unitInfo.role }}　◆</div>
-      <dl>
-        <div v-for="(value, label) in { 生命: unitInfo.hp, 攻击: unitInfo.attack, 魔法: unitInfo.magic }" :key="label">
-          <dt>{{ label }}</dt><dd>{{ value }}</dd>
-        </div>
-      </dl>
-      <h2>角色技能</h2>
+      <h1>{{ unitInfo.name }} · {{ unitInfo.star }}★</h1>
+      <div class="role">{{ roles[unitInfo.role] ?? unitInfo.role }}</div>
+      <div class="abilities">
       <div v-for="skill in unitInfo.skills" :key="skill.id" class="skill">
-        <SkillIcon :id="skill.id"/>
+        <SkillIcon :id="skill.id" :size="40"/>
         <div><b>{{ skill.name }}</b><p>{{ skill.desc }}</p></div>
       </div>
+      </div>
+      <button class="gold" aria-label="确认选择" :disabled="busy" @click="$emit('choose', unitInfo.id)">确认选择 · 每个存档仅一次</button>
     </article>
   </main>
 </template>
 
 <style scoped>
-.starters { display:grid; grid-template-columns:repeat(auto-fit,minmax(60px,1fr)); max-height:140px; overflow:auto; gap:4px }
-.starters button { display:grid; justify-items:center; gap:4px; font-size:13px; padding:5px 0 }
+.selection { height:calc(100dvh - 54px); min-height:0; padding:10px 0; justify-content:center }
+.selection article { display:flex; flex-direction:column; min-height:0; padding:12px; border-width:5px }
+.starters { display:grid; gap:5px }
+.starters button { display:grid; justify-items:center; padding:3px; background:#663e26; box-shadow:none; border-radius:24% }
+.starters button[aria-pressed=true] { background:#ffbf37; border-color:#ac5410; box-shadow:0 0 0 2px #ffbc36 }
+.starters :deep(.portrait) { max-width:100%; max-height:10dvh; width:auto !important; height:min(12vw,10dvh,58px); object-fit:contain }
+.selection h1 { font-size:19px; margin:9px 0 3px }
+.abilities { min-height:0; overflow:auto; margin:6px 0 10px }
+.skill { margin:0; padding:6px 0; gap:9px; font-size:14px; border-top:1px solid #c5925480 }
+.skill p { font-size:13px; line-height:1.4; margin:2px 0 0 }
+.selection .gold { flex:none }
 .tools { margin-top:14px; flex-wrap:wrap; justify-content:center }
 .skin { display:flex; align-items:center; gap:4px; font-size:14px }
 .skin select { max-width:9em; padding:7px 4px; border-radius:8px; border:2px solid #805129; background:#392321; color:#ffe580; font:inherit }
-.choices { display:grid; gap:8px; margin:12px 0; text-align:center }
-select { width:100%; padding:10px; border-radius:8px; background:#fff9e6; color:inherit; font:inherit }
+select { width:100%; padding:10px; border-radius:8px; background:#392321; color:#ffe580; border:2px solid #ab7539; color-scheme:dark; font:inherit }
 .studio {display:flex;flex-direction:column;gap:8px;height:calc(100dvh - 54px);min-height:0;align-items:center;padding:6px 0}
 .studio section {min-height:0;flex:1;width:100%;gap:7px}
 .studio canvas {flex:1;min-height:0;height:0;touch-action:none}

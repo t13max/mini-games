@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import HeroCard from '../components/HeroCard.vue'
 import type {useFormation} from './useFormation.ts'
+const emit = defineEmits<{picked: []}>()
 defineProps<{formation: ReturnType<typeof useFormation>}>()
 </script>
 
@@ -9,9 +10,9 @@ defineProps<{formation: ReturnType<typeof useFormation>}>()
   <div class="hero-grid" role="region" aria-label="可选英雄" tabindex="0">
     <button v-for="{hero,owner,isOccupied} in formation.choices" :key="hero.id" class="hero-tile" :aria-label="'上阵角色 '+hero.id"
       :class="{occupied:!!owner}" :disabled="isOccupied"
-      @click="formation.selectHero(hero.id)">
+      @click="formation.selectHero(hero.id); emit('picked')">
       <HeroCard is-compact :id="hero.templateId" :name="hero.name" :star="hero.star" :level="hero.level">
-        <span>{{ owner ? '第 '+owner+' 队' : '可上阵' }}</span>
+        <span v-if="owner" class="team">第 {{ owner }} 队</span>
       </HeroCard>
     </button>
   </div>
@@ -24,5 +25,7 @@ h2::before,h2::after { content:''; flex:1; height:1px; background:#ba824d88 }
 @media(max-height:700px) {
   h2 { margin:5px 0 2px }
 }
-.hero-grid button.occupied { filter:grayscale(1); opacity:.65 }
+.hero-grid button.occupied { position:relative }
+.occupied :deep(.face) { filter:grayscale(1) brightness(.78) }
+.team { position:absolute; top:1px; right:0; font-size:11px; padding:2px 4px; border-radius:5px; background:#613a21; color:#ffe48b }
 </style>

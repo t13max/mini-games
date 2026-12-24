@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {isEnergyVisible} from './combatDisplay.ts'
 import UnitPortrait from '../components/UnitPortrait.vue'
 import {ref, onMounted} from 'vue'
 import {useCombatPlayback} from './useCombatPlayback.ts'
@@ -107,7 +108,7 @@ onMounted(() => {
           :style="{left:u.x+'%',top:u.y+'%'}" :title="u.name" role="meter" :aria-label="u.name" :aria-valuenow="u.hp" :aria-valuemax="u.max">
           <i :style="{width:u.hp / u.max * 100 + '%'}"></i>
           <b :style="{width:u.hp / u.max * 100 + '%'}"></b>
-          <div v-if="advanced" class="energy"><i :style="{width:u.energy*100/Constants.MAX_ENERGY+'%'}"></i></div>
+          <div v-if="advanced" v-show="isEnergyVisible(u,time)" class="energy"><i :style="{width:u.energy*100/Constants.MAX_ENERGY+'%'}"></i></div>
           <div class="effects" v-if="advanced || selected==='marks'">
             <em v-if="time<u.until" class="casting">{{ u.skill }}</em>
             <em v-for="[id,count] in u.marks" :key="id">{{ markNames[id] }}{{ count || '' }}</em>
@@ -129,7 +130,7 @@ onMounted(() => {
         :disabled="!canControl || !ally.canCast" :title="ally.name" :aria-label="ally.name+' 释放大招'" @click="cast(ally.id)">
         <UnitPortrait :id="ally.templateId" :size="54"/>
         <span><i :style="{width:ally.hp/ally.max*100+'%'}"></i></span>
-        <span><i :style="{width:ally.energy/Constants.MAX_ENERGY*100+'%'}"></i></span>
+        <span :class="{empty:!isEnergyVisible(ally,time)}"><i :style="{width:ally.energy/Constants.MAX_ENERGY*100+'%'}"></i></span>
       </button>
     </div>
     <small v-if="substitutes.length" class="substitutes">暂用职业模型 · {{ substitutes.join('、') }}</small>
@@ -183,6 +184,7 @@ canvas.interactive:active { cursor:grabbing }
 .hero :deep(.portrait) { max-width:13vw; border:0 }
 .hero>span:not(.portrait) { display:block; height:5px; background:#121821; overflow:hidden; border-radius:4px }
 .hero i { display:block; height:100%; background:#79dc69 }
+.hero .empty { visibility:hidden }
 .hero span:last-child i { background:#48cfff }
 .party .dead { filter:grayscale(1); opacity:.55 }
 .party .charged { border-color:#fff49b; box-shadow:0 0 0 2px #ffaa16,0 0 12px 3px #ffb318; cursor:pointer }

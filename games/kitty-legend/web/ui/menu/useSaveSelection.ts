@@ -38,7 +38,6 @@ export function useSaveSelection() {
         const file = importInput.value?.files?.[0]
         if (action === 'import' && !file) return
         const slot = name.value
-        if (action === 'delete' && !window.confirm('永久删除存档「' + slot + '」？此操作无法撤销。')) return
         busy.value = true
         message.value = notice.value = ''
         let refresh: string | undefined

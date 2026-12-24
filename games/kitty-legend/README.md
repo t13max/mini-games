@@ -17,6 +17,15 @@
 | 测试与迁移对照 | [验证方法](docs/testing.md), [原工程对应位置](docs/source-map.md). |
 | 后续平台计划 | [微信小游戏开发方案](docs/wechat.md), 尚未实施. |
 
+## Windows 桌面测试
+
+在游戏目录执行 `npm run desktop` 构建并启动窗口. 需要 Node.js, 已安装的项目依赖, .NET 10 SDK 和 WebView2 运行时. 后续可直接双击 `outputs/desktop/Kitty.exe`, 保持程序与工程目录的相对位置. 修改窗口源码后执行 `npm run desktop:build`.
+
+- 窗口默认 420 x 800, 可拖动缩放. 右键标题栏选择"窗口置顶", 再次点击取消.
+- 仅在 127.0.0.1:5179 启动本地开发服务, 支持 Vite 热刷新. 关闭窗口后自动退出服务.
+- EXE 默认启用深色隐蔽模式, 普通浏览器访问回环地址默认彩色. 已保存的偏好优先. 设置中可切换黑白模式和隐蔽强度.
+- 窗口通过独立的 WebView2 用户目录保存设置和存档, 路径为 `%LOCALAPPDATA%/KittyLegend/WebView2`. 可通过游戏内导入导出功能与浏览器交换存档.
+
 ## 单独打开游戏目录
 
 在 games/kitty-legend 打开终端. 独立复制后先运行 npm install. 已在仓库根目录安装过工作区依赖时可直接运行.

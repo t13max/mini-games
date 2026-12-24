@@ -56,6 +56,9 @@ async function verifyAsync() {
     cli(['-s', 'Kitty', 'tower', 'generate'])
     const route = (await readSlotAsync()).Tower.NodeIds[0]!
     const result: RunTowerNodeResp = JSON.parse(cli(['-s', 'Kitty', 'tower', 'run', String(route), '--json']))
+    // 网页继续冒险时自动生成下一层并预览首条路线, CLI 也推进到同一状态再比较存档.
+    cli(['-s', 'Kitty', 'tower', 'generate'])
+    cli(['-s', 'Kitty', 'tower', 'preview', String((await readSlotAsync()).Tower.NodeIds[0]!)])
     const expected = await readSlotAsync()
     const combat = result.Series.Combats[0]!
     assert.equal(combat.PlayerWon, true)
@@ -99,7 +102,6 @@ async function verifyAsync() {
             await tap('进入游戏')
             await tap('出发冒险')
             assert.match(await page.getByLabel('副本玩法').innerText(), /主线塔/)
-            await tap('生成当前路线')
             const firstRoute = page.getByRole('button', {name: /^路线 1/})
             const secondRoute = page.getByRole('button', {name: /^路线 2/})
             await firstRoute.tap()
@@ -116,6 +118,10 @@ async function verifyAsync() {
             await fit()
             await tap('己方阵容 第 1 队')
             assert.equal(await page.getByLabel('阵容类型').count(), 0)
+            assert.equal(await page.getByRole('region', {name: '可选英雄'}).count(), 0)
+            await tap('位置 0')
+            await page.getByRole('dialog').getByRole('region', {name: '可选英雄'}).waitFor()
+            await tap('关闭')
             await tap('一键布阵')
             await fit()
             await tap('返回关卡')
@@ -148,7 +154,6 @@ async function verifyAsync() {
             await page.getByText('需先通关主线第 2 层').waitFor()
             await tap('副本玩法')
             await tap('主线塔')
-            await tap('生成当前路线')
             await tap('开始挑战 · 0 体力')
             await tap('查看结算')
             await tap('继续冒险')
@@ -167,9 +172,25 @@ async function verifyAsync() {
             await page.setViewportSize({width: 320, height: 740})
             await tap('副本关卡')
             await tap('第 1 层')
-            await tap('最大扫荡次数')
+            await tap('满扫荡次数')
             assert.equal(await page.getByLabel('扫荡次数', {exact: true}).inputValue(), '19')
-            assert(await page.locator('.sweep').evaluate(row => row.scrollWidth <= row.clientWidth))
+            for (const width of [320, 375, 420]) {
+                await page.setViewportSize({width, height: 740})
+                assert(
+                    await page
+                        .locator('.sweep')
+                        .evaluate(
+                            row =>
+                                row.scrollWidth <= row.clientWidth &&
+                                row.clientHeight === 36 &&
+                                [...row.querySelectorAll('button')].every(
+                                    button => button.scrollWidth <= button.clientWidth
+                                )
+                        )
+                )
+            }
+            await page.getByRole('button', {name: '扫荡 · 114 体力'}).waitFor()
+            await page.setViewportSize({width: 320, height: 740})
             await tap('角色')
             await tap('养成')
             await tap('全部转换数量')
@@ -195,6 +216,15 @@ async function verifyAsync() {
             await click('新的冒险')
             await fresh.getByLabel('新存档名').fill('开局测试')
             await click('新建存档')
+            const starters = fresh.getByRole('group', {name: '开局角色'})
+            await starters.waitFor()
+            assert.equal(await fresh.locator('canvas').count(), 0)
+            assert.equal(
+                await starters.evaluate(
+                    node => new Set([...node.children].map(child => child.getBoundingClientRect().top)).size
+                ),
+                2
+            )
             await click('确认选择')
             await click('攻略')
             const guide = fresh.getByRole('dialog', {name: '冒险攻略'})
@@ -210,15 +240,17 @@ async function verifyAsync() {
             await click('十连召唤')
             await click('收下')
             await click('副本')
-            await fresh.getByText(/一键布阵补齐队伍/).waitFor()
-            await click('生成当前路线')
+            await fresh.getByLabel('敌方阵容 第 1 队').waitFor()
+            assert.equal(await fresh.locator('.faces .hero, .faces .empty').count(), 5)
+            assert.equal(await fresh.getByText(/一键布阵补齐队伍/).count(), 0)
             await click('己方阵容 第 1 队')
             await click('推荐阵容')
             assert.equal(await fresh.locator('.guide article').count(), 8)
             await click('关闭')
             await click('一键布阵')
             await click('返回关卡')
-            await fresh.getByText(/逐个升到 Lv.5/).waitFor()
+            await fresh.locator('.allies .level').nth(4).waitFor()
+            assert.equal(await fresh.getByText(/逐个升到 Lv.5/).count(), 0)
             assert.deepEqual(await fresh.locator('.allies .level').allTextContents(), Array(5).fill('Lv.1'))
             await click('角色')
             await click('养成')

@@ -5,6 +5,9 @@ coverage/
 *.log
 .env*
 /outputs/
+/tools/desktop/bin/
+/tools/desktop/obj/
+/Kitty.lnk
 /mods/vanilla/.tables-stage-*/
 /tools/battles/reports/
 /tools/cli/Mods/

@@ -176,6 +176,9 @@ export class CharacterActor {
             const bone = model.getObjectByProperty('name', 'handslot' + side)
             if (!bone) throw Error('缺少挂点 ' + side)
             if ((style === UnitCombatStyle.Rifle || id === 1018) && side === 'r') item.rotation.y = Math.PI / 2
+            // 左手挂点的 X 轴朝上, 盾牌的长轴是 Y. 弓弦在局部负 X 侧, 应朝向射手.
+            if (side === 'l' && /shield/i.test(hand.file)) item.rotation.z = -Math.PI / 2
+            if (style === UnitCombatStyle.Bow) item.rotation.z = Math.PI
             bone.add(item)
         }
         for (const side of ['l', 'r']) {

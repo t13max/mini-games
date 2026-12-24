@@ -103,7 +103,7 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
             <path :d="SLOT_PATHS[slot.part-1]"/>
           </svg>
         </ItemCard>
-        <span>{{ slot.name }}</span>
+        <span v-if="slot.item" class="stats">{{ 'attrs' in slot.item ? slot.item.attrs.join('\n') : slot.item.desc }}</span>
       </button>
     </div>
     <component v-if="isBrowsing || isPicking" :is="isPicking ? ChoicePanel : 'div'" :title="isPicking ? '选择'+PARTS[part] : undefined" @close="isPicking=false">
@@ -146,14 +146,15 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
 </template>
 <style scoped>
 .slots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:clamp(5px,1.2dvh,12px) 10px; height:100% }
-.slots .hero-tile { display:flex; align-items:center; gap:8%; padding:4px 6%; background:linear-gradient(110deg,#fff5d9,#f3d399); border:1px solid #ce9c58; box-shadow:inset 0 1px #fff9e3; font-size:14px }
-.slots :deep(.item-card) { width:min(52%,clamp(44px,7dvh,68px)) }
+.slots .hero-tile { display:flex; align-items:center; gap:6px; padding:3px 4px; min-height:0; background:linear-gradient(110deg,#fff5d9,#f3d399); border:1px solid #ce9c58; box-shadow:inset 0 1px #fff9e3; font-size:14px }
+.slots :deep(.item-card) { flex:none; width:min(49%,clamp(50px,9dvh,84px)); max-height:100% }
 @media(max-height:640px) {
   .slots { gap:4px }
   .slots .hero-tile { padding-block:2px }
-  .slots :deep(.item-card) { width:40px }
+
 }
-.empty { width:64%; color:#775535; opacity:.65 }
+.stats { white-space:pre-line; font-size:clamp(11px,3vw,13px); text-align:left; max-height:100%; overflow:auto; overflow-wrap:anywhere; line-height:1.35 }
+.empty { width:78%; color:#775535; opacity:.65 }
 .filters { display:flex; gap:8px; margin-top:10px }
 .filters :deep(.trigger) { flex:1; min-width:0 }
 .gear { background:#fff7df; border:1px solid #bc8b52; border-radius:12px; padding:10px; height:156px; overflow:auto; display:grid; grid-template-rows:auto minmax(0,1fr) auto; position:relative }

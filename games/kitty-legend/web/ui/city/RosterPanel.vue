@@ -153,8 +153,8 @@ function convertDuplicate(unitId: number, convertCount: number) {
       <template v-else-if="unit">
         <div v-if="unit.level < unit.maxLevel" class="line compact">
           <div class="upgrade-cost">
-          <QuantityInput v-model="targetLevel" label="目标等级" :min="unit.level+1" :max="affordable"/>
           <small v-if="cost"><DetailIcon v-for="[id,count] in cost" :key="id" :id="id" :size="18" :count="countOf(id)" :required="count"/></small><small v-else>等级无效</small>
+          <QuantityInput v-model="targetLevel" label="目标等级" :min="unit.level+1" :max="affordable"/>
           </div>
           <button :disabled="!cost || targetLevel>affordable" @click="levelUp(unit.id, targetLevel)">升级</button>
         </div>
@@ -167,7 +167,7 @@ function convertDuplicate(unitId: number, convertCount: number) {
           <small><DetailIcon :id="quality.UpgradeCostItemId" :count="countOf(quality.UpgradeCostItemId)" :required="quality.UpgradeCostCount"/></small>
           <button @click="upgradeQuality(unit.id)">升星</button>
         </div>
-        <div class="line">
+        <div class="line duplicate">
           <small v-if="unit.constellation>=6">命座已满</small>
           <DetailIcon v-else kind="units" :id="unit.templateId" :count="unit.duplicates" :required="1">重复角色</DetailIcon>
           <button :disabled="!unit.duplicates || unit.constellation >= 6" @click="upgradeConstellation(unit.id)">提升命座</button>
@@ -210,6 +210,7 @@ button.switcher { border:0; background:none; padding:0; box-shadow:none; text-sh
 .attributes span:nth-child(n+3) { border-top:1px solid #dfc495 }
 .attributes b { color:#462714 }
 .line.compact,.upgrade-cost { display:flex; align-items:center; flex-wrap:nowrap; gap:4px; font-size:12px }
+.duplicate :deep(.inspect) { gap:10px }
 .upgrade-cost { flex:1; justify-content:space-between; min-width:0 }
 .compact>button { font-size:13px; padding:7px 6px }
 .compact small { font-size:12px; min-width:0; flex-wrap:nowrap; overflow-x:auto }

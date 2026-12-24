@@ -23,11 +23,25 @@ try {
             if (['error', 'warning'].includes(message.type())) failures.push(message.text().slice(0, 250))
         })
         page.setDefaultTimeout(10000)
-        await page.goto(new URL('kitty-legend/', base).href)
+        await page.goto(new URL('?desktop=1', base).href)
+        await page.locator('html.subdued .menu').waitFor()
+        assert.equal(
+            await page.locator('body').evaluate(node => getComputedStyle(node).backgroundColor),
+            'rgb(9, 9, 9)'
+        )
+        assert.equal(
+            await page
+                .locator('.menu button')
+                .first()
+                .evaluate(node => getComputedStyle(node).color),
+            'rgb(242, 242, 242)'
+        )
+        await page.goto(base)
         const action = (name: string) => page.getByRole('button', {name, exact: true})
         const idle = () =>
             page.waitForSelector('nav[aria-label=角色动作] button:first-child:enabled[aria-pressed=true]')
         await action('新的冒险').waitFor()
+        assert.equal(await page.locator('html.monochrome').count(), 0)
         const versionLabel = page.getByText('v' + version, {exact: true})
         for (const width of [375, 1280]) {
             await page.setViewportSize({width, height: 800})
@@ -157,6 +171,8 @@ try {
                 ) {
                     assert.equal(await arena.locator('.energy').count(), 6)
                     await arena.locator('.casting').first().waitFor({timeout: 30000})
+                    if (value === 'ult')
+                        await arena.locator('.meter:has(.casting) .energy').first().waitFor({state: 'hidden'})
                 }
                 if (value === 'vow') await arena.getByText('分担', {exact: true}).first().waitFor({timeout: 45000})
                 if (value === 'revive') await arena.getByText('复活', {exact: true}).waitFor({timeout: 45000})
@@ -181,7 +197,7 @@ try {
         await page.getByLabel('新存档名').fill('测试档')
         await action('新建存档').click()
         await page.getByLabel('开局角色', {exact: true}).waitFor()
-        await page.waitForSelector('select[aria-label="开局角色"]:enabled')
+        await page.waitForSelector('[aria-label="开局角色"] button:enabled')
         await page.reload()
         await action('继续游戏').click()
         const starter = page.getByLabel('开局角色', {exact: true})
@@ -197,10 +213,17 @@ try {
                 assert(src.includes('/' + id + '-'), src)
             }
         }
-        await starter.selectOption({index: 1})
+        await starter.getByRole('button').nth(1).click()
+        assert.equal(await page.locator('canvas').count(), 0)
+        assert.equal(
+            await starter.evaluate(
+                node => new Set([...node.children].map(child => child.getBoundingClientRect().top)).size
+            ),
+            2
+        )
         await checkSkillIconsAsync(1002)
-        await starter.selectOption({index: 0})
-        await page.waitForSelector('select[aria-label="开局角色"]:enabled')
+        await starter.getByRole('button').first().click()
+        await page.waitForSelector('[aria-label="开局角色"] button:enabled')
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
         await action('确认选择').click()
         for (const name of ['角色', '角色装备', '养成', '装备', '召唤', '布阵', '合成', '商店', '背包', '副本']) {
@@ -375,6 +398,8 @@ try {
                 })
         assert.deepEqual(await readFrameAsync(), ['0px', 'none', 'none'])
         await action('设置').click()
+        await page.getByLabel('黑白模式').check()
+        assert.deepEqual(await readFrameAsync(), ['0px', 'none', 'none'])
         await page.getByLabel('黑白模式').uncheck()
         await action('关闭设置').click()
         assert.deepEqual(await readFrameAsync(), ['0px', 'none', 'none'])
@@ -502,7 +527,11 @@ try {
         await action('布阵').click()
         await action('位置 1').locator('.hero').waitFor()
         await action('位置 0').click()
-        assert(await action('上阵角色 2').evaluate(node => getComputedStyle(node).filter.includes('grayscale')))
+        assert(
+            await action('上阵角色 2')
+                .locator('.face')
+                .evaluate(node => getComputedStyle(node).filter.includes('grayscale'))
+        )
         assert.match(await action('上阵角色 2').innerText(), /第 1 队/)
         await action('装备').click()
         await panel.getByText(/嗜血之握 \+2/).waitFor()
@@ -517,19 +546,22 @@ try {
             [375, 4],
             [390, 4],
             [430, 5],
-            [768, 8]
+            [768, 5]
         ] as const) {
             await page.setViewportSize({width, height: 812})
             const layout = await panel.locator('.bag').evaluate(node => {
                 const first = node.firstElementChild!.getBoundingClientRect()
                 return {
                     columns: getComputedStyle(node).gridTemplateColumns.split(' ').length,
-                    inset: first.left - node.getBoundingClientRect().left,
+                    offset:
+                        first.left -
+                        node.getBoundingClientRect().left -
+                        (parseFloat(getComputedStyle(node).gridTemplateColumns) - first.width) / 2,
                     count: [...node.children].filter(child => child.getBoundingClientRect().top === first.top).length
                 }
             })
             assert.equal(layout.columns, columns)
-            assert(layout.inset < 10 && layout.count >= 4)
+            assert(Math.abs(layout.offset) < 1 && layout.count >= 4)
         }
         await page.setViewportSize({width: 375, height: 812})
         await bagItem('金币').getByText('55K', {exact: true}).waitFor()
@@ -573,7 +605,7 @@ try {
         await panel.getByText(/订单 #2/).waitFor()
         await action('副本').click()
         await action('副本玩法').click()
-        await action('金币').click()
+        await page.getByRole('dialog', {name: '副本玩法'}).getByRole('button', {name: '金币', exact: true}).click()
         await action('副本关卡').click()
         await action('第 5 层').click()
         await action('第 3 队').click()
@@ -593,7 +625,7 @@ try {
         await bagItem('钻石').getByText('30', {exact: true}).waitFor()
         await action('副本').click()
         await action('副本玩法').click()
-        await action('金币').click()
+        await page.getByRole('dialog', {name: '副本玩法'}).getByRole('button', {name: '金币', exact: true}).click()
         await action('副本关卡').click()
         await action('第 5 层').click()
         await action('第 3 队').click()
@@ -618,24 +650,30 @@ try {
         )
         await action('己方阵容 第 3 队').click()
         await panel.locator('.faces .hero .level').first().waitFor()
-        await checkFormationLayoutAsync()
+        assert.equal(await panel.getByRole('region', {name: '可选英雄'}).count(), 0)
+        await action('位置 0').click()
+        await page.getByRole('dialog').getByRole('region', {name: '可选英雄'}).waitFor()
+        await action('关闭').click()
         assert.equal(await action('阵容类型').count(), 0)
         await action('第 2 队').click()
         await action('返回关卡').click()
         await action('己方阵容 第 2 队').waitFor()
         await action('副本玩法').click()
         await action('主线塔').click()
-        await action('生成当前路线').click()
+        await page.getByLabel('敌方阵容 第 1 队').waitFor()
         await action('己方阵容 第 1 队').click()
         await action('导入阵容').click()
         await page.locator('.source').first().click()
         await action('返回关卡').click()
         await action('开始挑战 · 0 体力').click()
-        await action('查看结算').click()
+        await page.getByRole('dialog', {name: '冒险战斗'}).waitFor()
+        if (process.argv.includes('--ui-only')) await action('跳过').click()
+        await action('查看结算').click({timeout: 60000})
         await page.getByRole('button', {name: /回放第 1 场/}).click()
         const playback = page.getByRole('dialog', {name: '战斗回放'})
-        await playback.getByText('1×').click({timeout: 30000})
-        await playback.getByText(/^(胜利|落败|超时)$/).waitFor({timeout: 30000})
+        if (process.argv.includes('--ui-only')) await action('跳过').click()
+        else await playback.getByText('1×').click({timeout: 30000})
+        await playback.getByText(/^(胜利|落败|超时)$/).waitFor({timeout: 60000})
         await action('退出回放').click()
         await panel.locator('[aria-label=体力]').filter({hasText: '120'}).waitFor()
         await action('主城').click()
@@ -643,7 +681,7 @@ try {
         await action('新的冒险').click()
         await page.getByLabel('新存档名').fill('第二档')
         await action('新建存档').click()
-        await page.waitForSelector('select[aria-label="开局角色"]:enabled')
+        await page.waitForSelector('[aria-label="开局角色"] button:enabled')
         await action('主菜单').click()
         await action('读取存档').click()
         await page.getByLabel('选择存档').selectOption('测试档')
@@ -655,10 +693,23 @@ try {
         await action('读取存档').click()
         await page.getByLabel('选择存档').selectOption('第二档')
         await panel.getByText('尚未选择初始角色').waitFor()
+        await action('删除存档').click()
+        const deletion = page.getByRole('dialog', {name: '删除存档'})
+        await deletion.getByText('第二档', {exact: true}).waitFor()
+        await action('取消').click()
+        assert.equal(await page.getByLabel('选择存档').inputValue(), '第二档')
+        await action('删除存档').click()
+        await action('确认删除').click()
+        await panel.getByText(/第 2 天/).waitFor()
+        assert.equal(await page.getByLabel('选择存档').locator('option').count(), 1)
         await action('主菜单').click()
         await page.reload()
         await action('继续游戏').click()
         await action('出发冒险').waitFor()
+        // 路线奖励随种子变化, 切回原版时对比切换前的实际库存.
+        await action('背包').click()
+        const capsules = await bagItem('经验胶囊').innerText()
+        assert(Number(capsules) >= 99)
         await action('主菜单').click()
         console.log('IndexedDB 建档, 选角, 多存档切换和刷新续玩通过')
         await action('Mod').click()
@@ -681,7 +732,7 @@ try {
         await action('切回原版').click()
         await action('继续游戏').click()
         await action('背包').click()
-        await bagItem('经验胶囊').getByText('99', {exact: true}).waitFor()
+        assert.equal(await bagItem('经验胶囊').innerText(), capsules)
         await action('主菜单').click()
         await action('Mod').click()
         await action('启用已安装的 Mod').click()

@@ -1,3 +1,4 @@
+import {isEnergyVisible} from '../web/ui/combat/combatDisplay.ts'
 import {CombatSession} from '../web/ui/combat/CombatSession.ts'
 import {GameEventBus, OnCombatCreatedEvent, CombatEvents} from '../gameplay/mod/ModApi.ts'
 import {createCombatContext} from '../gameplay/combat/scenario/CombatFactory.ts'
@@ -65,6 +66,14 @@ it('印记回放按效果序号显示真实层数, 不改变结算', () => {
     expect([...stacks.values()]).toContainEqual({buffId: 102512, count: 5})
     expect([...stacks.values()]).toContainEqual({buffId: 103412, count: 3})
     for (const sequence of stacks.keys()) expect(result.Report.Entries[sequence - 1]?.EventType).toBe(13)
+})
+
+it('大招归零时隐藏蓝条, 施法期间回能在提示结束后显示', () => {
+    const unit = {energy: 0, until: 3.6}
+    expect(isEnergyVisible(unit, 3.6)).toBe(false)
+    unit.energy = 100
+    expect(isEnergyVisible(unit, 2.1)).toBe(false)
+    expect(isEnergyVisible(unit, 3.6)).toBe(true)
 })
 
 it('满能量优先施放大招, 起手扣能量, 只在普攻完成时获得攻击能量', () => {

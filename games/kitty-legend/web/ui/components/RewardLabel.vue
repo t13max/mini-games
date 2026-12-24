@@ -27,16 +27,20 @@ const labels = computed(() =>
 )
 </script>
 <template>
-  <span v-for="(entry,index) in labels" :key="index" class="reward">
+  <span class="group" :class="{first:isFirst}">
     <b v-if="isFirst">首通</b>
+  <span v-for="(entry,index) in labels" :key="index" class="reward">
     <DetailIcon v-if="entry.id!==undefined" :kind="entry.kind" :id="entry.id">
       <template #label>×{{ formatAmount(entry.count!) }}</template>
       {{ entry.text }}
     </DetailIcon>
     <template v-else>{{ entry.text }}</template>
   </span>
+  </span>
 </template>
 <style scoped>
-b { writing-mode:vertical-rl; margin-right:4px; pointer-events:none; font-size:10px; background:#a63917; color:white; padding:0 3px; border-radius:4px }
+.group { flex:none; display:inline-flex; align-items:center; gap:4px }
+.first { border:2px solid #b74c18; border-radius:9px; background:#ffdc87; overflow:hidden }
+.first b { align-self:stretch; display:grid; place-items:center; font-size:13px; background:#a63917; color:#fff5cd; padding:0 5px }
 .reward { position:relative; display:inline-flex; align-items:center; margin:3px 6px 3px 0; vertical-align:middle }
 </style>

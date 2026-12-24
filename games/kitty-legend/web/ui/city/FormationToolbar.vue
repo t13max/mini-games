@@ -20,10 +20,10 @@ function lineup(positions: Record<number, number>) {
   <div class="choices">
     <slot/>
     <TeamButtons v-model="formation.teamIndex" :count="count"/>
-    <button class="import gold" title="按职业和战力重排当前队, 保留其他队伍" @click="formation.recommend">一键布阵</button>
     <button class="import" @click="isGuideOpen=true">推荐阵容</button>
+    <button class="import gold" title="按职业和战力重排当前队, 保留其他队伍" @click="formation.recommend">一键布阵</button>
     <button class="import" @click="formation.isImporting=true">导入阵容</button>
-    <HelpButton title="布阵说明" text="一键布阵按职业和战力重排当前队, 保留其他队伍. 点击阵位, 再点下方英雄上阵. 点击列表中本队英雄可下阵. 拖动阵位头像可换位. 阵容变动后自动保存."/>
+    <HelpButton title="布阵说明" text="一键布阵按职业和战力重排当前队, 保留其他队伍. 点击阵位, 再点可选英雄上阵. 点击列表中本队英雄可下阵. 拖动阵位头像可换位. 阵容变动后自动保存."/>
   </div>
   <GuidePanel v-if="isGuideOpen" is-formation :current="formation.current" :type="formation.type" :team-index="formation.teamIndex" @apply="formation.saveTeam" @close="isGuideOpen=false"/>
   <ChoicePanel v-if="formation.isImporting" title="导入阵容" @close="formation.isImporting=false">
@@ -44,7 +44,7 @@ function lineup(positions: Record<number, number>) {
 <style scoped>
 .choices { display:flex; gap:5px; align-items:center; margin:4px 0 10px; flex-wrap:wrap }
 .choices :slotted(*) { min-width:60px; flex:1; font-size:13px; padding:8px 2px; text-align:center }
-.import { flex:none; font-size:13px; padding:8px 5px }
+.choices .import { width:auto; flex:none; font-size:13px; padding:8px 5px }
 .source { display:grid; gap:5px; width:100%; margin:7px 0; font-size:14px }
 .lineup { display:grid; grid-template-columns:repeat(5,1fr); align-items:center; justify-items:center }
 </style>

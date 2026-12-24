@@ -394,8 +394,17 @@ export class BattleView {
         const TickRate = this.session.rate
         const dt = this.paused || !this.previous ? 0 : Math.min(0.15, (time - this.previous) / 1000) * this.speed
         this.previous = time
-        // 结算后留出倒地动作的时间.
-        if (!resized && (this.paused || (this.elapsed >= this.session.end + 1.6 && !this.shouldSkip))) return
+        if (!resized && this.paused) return
+        // 欢呼和倒地结束后只播放幸存者的待机动作, 不再推进战斗或派发事件.
+        if (this.elapsed >= this.session.end + 1.6 && !this.shouldSkip && !resized) {
+            if (this.session.result?.PlayerWon && !this.session.result.Timeout) {
+                for (const [id, actor] of this.actors) {
+                    if (actor.actor.visible && !this.deaths.has(id)) actor.update(dt / this.speed)
+                }
+                this.renderer.render(this.scene, this.camera)
+            }
+            return
+        }
         this.session.advance(dt, this.shouldSkip)
         this.elapsed += dt
         if (this.actors.size < this.session.units.length) {
@@ -412,7 +421,7 @@ export class BattleView {
         if (this.shouldSkip) {
             this.audio.reset()
             this.vfx.reset()
-            this.hasCheered = true
+            this.hasCheered = false
             this.winners.clear()
             this.elapsed = end + 1.6
         }

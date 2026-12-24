@@ -6,7 +6,7 @@ const key = 'mini-games:kitty-legend:settings'
 
 function createDefaults() {
     const defaults = new SettingsData()
-    defaults.isMonochrome = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+    defaults.isMonochrome = new URLSearchParams(location.search).get('desktop') === '1'
     return defaults
 }
 

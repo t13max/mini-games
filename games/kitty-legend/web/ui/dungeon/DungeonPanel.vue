@@ -101,30 +101,20 @@ const count = ref(1)
 const sweepLimit = computed(() =>
     dungeon.value?.StaminaCost ? Math.floor(props.current.stamina / dungeon.value.StaminaCost) : 0
 )
+const sweepCost = computed(() => {
+    if (Number.isSafeInteger(count.value) && count.value >= 1 && count.value <= sweepLimit.value)
+        return count.value * dungeon.value!.StaminaCost
+})
 const result = shallowRef<{won: boolean; battles: BattleInfo[]; message: string}>()
 const replay = shallowRef<BattleInfo>()
 const challenge = shallowRef<ReturnType<DungeonManager['describeChallenge']>>()
 const enemy = computed(() => challenge.value?.find(row => row.index === team.value))
 const openingHint = computed(() => {
     if (type.value !== 100 || tower.value.Level > 5) return ''
-    const {units, items} = props.current
-    if (units.length < allies.value.length)
-        return items.some(item => item.id === 10002 && item.count >= 10)
-            ? '去召唤十连, 再点己方阵容使用一键布阵.'
-            : '先去召唤补充角色, 再点己方阵容布阵.'
-    if (allies.value.some(hero => !hero)) return '点己方阵容, 用一键布阵补齐队伍.'
-    const capsules = items.find(item => item.id === 10003)?.count ?? 0
-    if (
-        allies.value.some(
-            hero =>
-                hero &&
-                hero.level < 5 &&
-                tables.PromotionTemplate.some(
-                    row => row.Level === hero.level + 1 && row.CostItemId === 10003 && capsules >= row.CostCount
-                )
-        )
-    )
-        return '在角色页点养成, 用经验胶囊把出战角色逐个升到 Lv.5.'
+    if (props.current.units.length < allies.value.length)
+        return props.current.items.some(item => item.id === 10002 && item.count >= 10)
+            ? '去召唤十连, 补充角色.'
+            : '先去召唤补充角色.'
     if (tower.value.Level > 2 && props.current.stamina >= 6) return '经验本已解锁, 通关后可扫荡获取经验胶囊.'
     return ''
 })
@@ -277,7 +267,12 @@ async function fightAsync(dungeonId: number, nodeId?: number) {
 watch(
     [id, selected, isBattle, () => !!result.value],
     async () => {
-        if (result.value || !isBattle.value || (type.value === 100 && !selected.value)) return
+        if (result.value) return
+        if (type.value === 100 && !selected.value) {
+            if (!finished.value && !tower.value.NodeIds.length) await generateAsync()
+            return
+        }
+        if (!isBattle.value) return
         await previewAsync()
     },
     {immediate: true}
@@ -307,7 +302,7 @@ async function previewAsync() {
 <template>
   <BattleFormationPanel v-if="dungeon && isForming" v-model:team="team" :current="current" :busy="busy" :dungeon="dungeon"
     :level="type===100 ? tower.Level : dungeon.Level" @roster="emit('roster',$event)">
-    <EnemyLineup v-if="enemy" :enemy="enemy" :current="current" :type="dungeon.Type" @roster="emit('roster',$event)"/>
+    <EnemyLineup v-if="enemy" :limit="dungeon.FormationLimit" :enemy="enemy" :current="current" :type="dungeon.Type" @roster="emit('roster',$event)"/>
   </BattleFormationPanel>
   <div v-else-if="dungeon" role="region" aria-label="副本敌阵">
     <template v-if="!result">
@@ -318,7 +313,6 @@ async function previewAsync() {
         <HelpButton title="副本说明" text="选择路线或关卡后会保存敌阵, 不消耗体力. 数字按钮切换同一场的敌我阵容, 点击己方阵容进行布阵. 普通副本挑战失败也会扣除体力. 通关后可扫荡, 扫荡只发放普通奖励."/>
       </div>
       <div v-if="type === 100" class="routes">
-        <button v-if="!finished && !tower.NodeIds.length" class="gold" :disabled="loading" @click="generateAsync()">生成当前路线</button>
         <button v-for="(route, i) in routes" :key="route.nodeId" :disabled="loading" :aria-pressed="node?.Id === route.nodeId"
           @click="id = route.dungeonId">路线 {{ i + 1 }}<span v-if="route.bonus" class="bonus">{{ route.bonus }}</span></button>
       </div>
@@ -331,7 +325,7 @@ async function previewAsync() {
         </div>
           <TeamButtons v-if="isBattle" v-model="team" :count="dungeon.BattleCount"/>
         </div>
-        <EnemyLineup v-if="enemy" :enemy="enemy" :current="current" :type="dungeon.Type" @roster="emit('roster',$event)"/>
+        <EnemyLineup v-if="enemy" :limit="dungeon.FormationLimit" :enemy="enemy" :current="current" :type="dungeon.Type" @roster="emit('roster',$event)"/>
         <button v-if="isBattle" class="allies" :aria-label="'己方阵容 第 '+team+' 队'" :disabled="loading" @click="openFormation(team)">
           己方
           <span v-for="(hero,index) in allies" :key="index">
@@ -343,24 +337,30 @@ async function previewAsync() {
         <p v-if="best !== undefined">通关 {{ progress?.ClearCountMap[dungeon.Id] }} 次 · 最快 {{ best.toFixed(2) }} 秒</p>
         <p v-if="isBattle && missingTeam">第 {{ missingTeam }} 队未布阵</p>
         <p v-if="lockReason">{{ lockReason }}</p>
-        <div class="routes">
-          <button class="gold" :disabled="loading || !!lockReason" @click="missingTeam ? openFormation(missingTeam) : fightAsync(dungeon.Id,node?.Id)">
-            {{ isBattle ? '开始挑战 · '+(node?0:dungeon.StaminaCost)+' 体力':'领取奖励' }}
+        <div :class="node?'routes':'sweep'">
+          <button class="gold" :disabled="loading || !!lockReason" :aria-label="isBattle?'开始挑战 · '+(node?0:dungeon.StaminaCost)+' 体力':'领取奖励'"
+            @click="missingTeam ? openFormation(missingTeam) : fightAsync(dungeon.Id,node?.Id)">
+            <template v-if="!node">挑战<span class="cost">{{ dungeon.StaminaCost }}</span></template>
+            <template v-else>{{ isBattle ? '开始挑战 · 0 体力' : '领取奖励' }}</template>
           </button>
-        </div>
-        <div v-if="!node" class="routes sweep">
-          <QuantityInput v-model="count" label="扫荡次数" :min="1" :max="sweepLimit" :is-disabled="loading || best===undefined || !!lockReason"/>
-          <button :disabled="loading || best===undefined || !!lockReason || !Number.isSafeInteger(count) || count<1 || count>sweepLimit" @click="sweepAsync(dungeon.Id)">
-            扫荡{{ best===undefined?'':' · '+count*dungeon.StaminaCost+' 体力' }}
-          </button>
+          <template v-if="!node">
+            <QuantityInput v-model="count" label="扫荡次数" all-label="满" :min="1" :max="sweepLimit" :is-disabled="loading || best===undefined || !!lockReason"/>
+            <button :disabled="loading || best===undefined || !!lockReason || sweepCost===undefined"
+              :aria-label="sweepCost===undefined?'扫荡':'扫荡 · '+sweepCost+' 体力'" @click="sweepAsync(dungeon.Id)">
+              扫荡<span v-if="sweepCost!==undefined" class="cost">{{ sweepCost }}</span>
+            </button>
+          </template>
         </div>
       </template>
       <p v-if="openingHint">{{ openingHint }}</p>
+      <button v-if="error && type===100 && !finished && !tower.NodeIds.length" :disabled="loading" @click="generateAsync()">重试</button>
       <TipsPanel is-single-line :message="error"/>
     </template>
     <div v-else-if="!replay" class="settlement" role="status">
       <h2 v-if="settlement">{{ settlement.title }} · {{ result.won ? '胜利' : '落败' }}</h2>
-      <div v-for="item in settlement?.reward.Items" :key="item.ItemId"><DetailIcon :id="item.ItemId"><template #label>×{{ item.Count }}</template></DetailIcon></div>
+      <div v-if="settlement?.reward.Items.length" class="loot">
+        <div v-for="item in settlement.reward.Items" :key="item.ItemId"><DetailIcon :id="item.ItemId"><template #label>×{{ item.Count }}</template></DetailIcon></div>
+      </div>
       <b>{{ result.message }}</b>
       <button v-for="(battle, i) in result.battles" :key="i" @click="replay = battle">
         回放第 {{ i + 1 }} 场 · {{ battle.result.Timeout ? '超时' : battle.result.PlayerWon ? '胜利' : '落败' }} · {{ battle.result.Duration.toFixed(2) }} 秒
@@ -377,8 +377,15 @@ async function previewAsync() {
 .routes b { font-size:14px }
 .bonus { display:block; margin-top:3px; font-size:12px }
 .routes button { width:auto; min-width:66px }
-.routes.sweep { flex-wrap:nowrap }
-.routes.sweep>button { white-space:nowrap; padding-inline:2px; font-size:13px }
+.sweep { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:clamp(3px,1vw,6px); margin:6px 0 }
+.sweep>button { display:flex; align-items:center; justify-content:center; white-space:nowrap; padding:0; height:36px; font-size:clamp(12px,3.6vw,15px) }
+.sweep :deep(.quantity) { grid-template-columns:30px 36px 30px 30px }
+.sweep :deep(.quantity>*) { height:36px }
+.cost { display:inline-flex; align-items:center; margin-left:3px; font-variant-numeric:tabular-nums }
+.cost::before { content:''; width:.8em; height:1.1em; background:currentColor; clip-path:polygon(46% 0,97% 0,61% 40%,94% 40%,13% 100%,38% 56%,5% 56%) }
+@media(max-width:359px) {
+  .sweep :deep(.quantity) { grid-template-columns:25px 32px 25px 25px }
+}
 .selectors { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; text-align:center; align-items:center }
 .reward-row { display:flex; align-items:center; justify-content:space-between; gap:6px }
 .allies { display:flex; justify-content:space-evenly; align-items:center; gap:3px; background:#265447; text-shadow:none; border-color:#173e39; box-shadow:inset 0 2px #47765d }
@@ -386,6 +393,8 @@ async function previewAsync() {
 .allies :deep(.portrait) { max-width:12vw }
 .rewards { display:flex; align-items:center; white-space:nowrap; overflow-x:auto; gap:5px; padding:10px 1px 4px; font-size:13px }
 .routes .gold { flex:none; margin-inline:auto; padding-inline:22px; min-height:42px }
+.loot { display:flex; align-items:center; gap:12px; overflow-x:auto; padding:6px 0; white-space:nowrap }
+.settlement>b { display:block; overflow-x:auto; white-space:nowrap; padding-block:4px }
 .settlement button { margin-top:8px }
 button:disabled { opacity:.55; cursor:default }
 button { width:100%; padding:7px; font-size:14px }

@@ -77,7 +77,7 @@ function open(target: typeof tab.value, forming = false) {
       <span v-for="id in [10001,10015]" :key="id" :aria-label="id === 10001 ? '金币' : '钻石'"><ItemIcon :id="id"/>{{ formatAmount(current.items.find(row=>row.id===id)?.count ?? 0) }}</span>
     </button>
       <div class="tools">
-        <button v-if="tab==='主城'" :disabled="busy" @click="isGuideOpen=true">攻略</button>
+        <button :disabled="busy" @click="isGuideOpen=true">攻略</button>
         <button :disabled="busy" @click="$emit('settings')">设置</button>
       </div>
     </header>

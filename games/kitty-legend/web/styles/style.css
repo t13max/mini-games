@@ -1,42 +1,48 @@
 * { box-sizing:border-box }
 html.monochrome, html.monochrome dialog:modal, html.monochrome dialog::backdrop { filter:grayscale(1) }
 
-/* 保留边框占位, 用内描边替代原有的厚边框和投影. */
-html.monochrome.subdued {
+/* 黑白模式只在隐蔽强度大于零时使用夜间配色, 保留各面板原有的边框占位. */
+html.subdued {
+  color-scheme:dark;
   --art-opacity:calc(1 - var(--concealment));
-  --line:rgb(0 0 0 / calc(.55 - .32 * var(--concealment)));
+  --line:rgb(255 255 255 / calc(.4 - .2 * var(--concealment)));
+  --panel:#171717;
+  --raised:#292929;
+  --ink:#f2f2f2;
+  background:#090909;
 }
-html.subdued body { background:#f4f4f4; color:#292929 }
+html.subdued body { background:#090909; color:var(--ink) }
 html.subdued img { opacity:var(--art-opacity) }
 html.subdued canvas { opacity:calc(var(--art-opacity) * .8) }
-html.subdued dialog::backdrop { background:#0003 }
-html.subdued :is(header,nav,article,dialog,button,.menu,.board,.arena,.bar,.wallet,.stats,.balance,.profile,.summary,.gear,.caption,.portrait,.hint,fieldset,select,input) {
-  background:#fff !important;
-  color:#292929 !important;
-  border-color:transparent !important;
-  border-radius:4px !important;
-  box-shadow:inset 0 0 0 1px var(--line) !important;
-  accent-color:#444;
-}
-html.subdued :is(input[type=range],.portrait,.arena,.menu,button.switcher,button.target) {
+html.subdued dialog::backdrop { background:#000a !important }
+html.subdued :is(header,nav,article,dialog,button,.menu,.board,.arena,.bar,.wallet,.balance,.profile,.summary,.gear,.caption,.portrait,.hint,fieldset,select,input,option,.settlement,.party,.faces,.attributes,.warning,.failure,.first,.preview,.item-card,.tips>div) {
+  background:var(--panel) !important;
+  border-color:var(--line) !important;
+  border-radius:6px !important;
   box-shadow:none !important;
+  accent-color:#ccc;
 }
-html.subdued :is(.portrait,.portrait img) { background:transparent !important }
+html.subdued body :is(header,article,section,dialog,nav,fieldset,div,span,p,li,b,strong,small,em,h1,h2,h3,label,output,summary,a,button,input,select,option,dt,dd) {
+  color:var(--ink) !important;
+  text-shadow:none !important;
+  -webkit-text-stroke:0 !important;
+}
+html.subdued :is(button,select,.caption,.item-card,.attributes,.first,.warning,.tips>div,.allies>span,.faces>.empty,.swap) { background:var(--raised) !important }
+html.subdued :is(input:not([type=range]),option,.arena,.portrait,.first>b,.face small,.team,.effects em) { background:#090909 !important }
+html.subdued input::placeholder { color:#bcbcbc }
 html.subdued article { outline:none }
 html.subdued article::before { border-color:transparent }
-html.subdued :is(header,button,h1,.stars,.version,.meter span) { text-shadow:none !important; -webkit-text-stroke:0 !important }
-html.monochrome.subdued :is(header a,header span,h1,.version,.stars,.status strong,.status small,.substitutes,summary,.meter span,.empty) { color:#333 !important }
-html.subdued .effects em { color:#fff; background:#444; text-shadow:none }
-html.subdued button:enabled:hover { background:#eee !important; filter:none }
-html.subdued button:is([aria-pressed=true],[aria-selected=true],.enabled,:active) {
-  background:#ddd !important;
-  box-shadow:inset 0 0 0 2px #444 !important;
+html.subdued button:enabled:hover { background:#383838 !important; filter:none }
+html.subdued button:is([aria-pressed=true],[aria-selected=true],[aria-checked=true],.enabled,:active),
+html.subdued input[type=checkbox]:checked {
+  background:#505050 !important;
+  box-shadow:inset 0 0 0 1px #ddd !important;
 }
-html.subdued button:disabled { color:#666 !important; background:#eee !important; opacity:1 }
+html.subdued body button:disabled:not([aria-pressed=true]) { color:#aaa !important; background:#1d1d1d !important; opacity:.75 }
 html.subdued button:is(.hero-tile,.inspect,.target,.switcher) { background:transparent !important; box-shadow:none !important }
-html.subdued :is(.item-card,.hero .portrait,.hero-tile.empty) { background:white !important; box-shadow:inset 0 0 0 1px #888 !important; border-color:transparent !important }
-html.subdued .hero-tile[aria-pressed=true] :is(.face,.item-card),html.subdued .rank button.empty[aria-pressed=true] { outline-color:#444 }
-html.subdued :focus-visible { outline:2px solid #222 !important; outline-offset:2px }
+html.subdued :is(.item-card,.hero .portrait,.hero-tile.empty) { box-shadow:inset 0 0 0 1px #777 !important }
+html.subdued .hero-tile[aria-pressed=true] :is(.face,.item-card),html.subdued .rank button.empty[aria-pressed=true] { outline-color:#eee }
+html.subdued :focus-visible { outline:2px solid #eee !important; outline-offset:2px }
 body { background:#304e48 url('../cover.svg') center center/cover fixed; font-family:"Microsoft YaHei",sans-serif; color:#4c2819 }
 header, nav, article { border:3px solid #492516; box-shadow:inset 0 0 0 2px #ca8946,0 4px 0 #301b16,0 10px 20px #20232655 }
 header, nav { background:repeating-linear-gradient(176deg,#ffffff04 0 3px,transparent 4px 10px),linear-gradient(#945031,#532a20); color:#ffe7a1; text-shadow:0 2px #351b11 }
@@ -84,7 +90,7 @@ h2:before,h2:after { content:""; height:1px; background:#c59254; flex:1 }
 body { background-image:url('../cover.svg') }
 article { background-image:radial-gradient(#fff5d3,#f8e0ac 76%,#daaa66); background-size:100% 100% }
 .fps { position:fixed; top:max(2px,env(safe-area-inset-top)); right:max(6px,env(safe-area-inset-right)); z-index:10; color:#fff4ce; font:bold 11px/1.2 Arial,sans-serif; text-shadow:0 1px 2px #241207,0 0 3px #241207; pointer-events:none }
-html.subdued .fps { color:#222; text-shadow:0 0 2px #fff }
+html.subdued .fps { color:#eee; text-shadow:0 0 2px #000 }
 @media(max-width:410px){header {padding:0 2%} header a {width:auto} header strong {letter-spacing:0;font-size:14px} .tools {gap:3px} .tools button {padding:7px 4px}}
 @media(max-width:345px){header strong {display:none}}
 
