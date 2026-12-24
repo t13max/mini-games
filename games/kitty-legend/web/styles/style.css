@@ -1,4 +1,5 @@
-* { box-sizing:border-box }
+* { box-sizing:border-box; scrollbar-width:none }
+*::-webkit-scrollbar { display:none }
 html.monochrome, html.monochrome dialog:modal, html.monochrome dialog::backdrop { filter:grayscale(1) }
 
 /* 黑白模式只在隐蔽强度大于零时使用夜间配色, 保留各面板原有的边框占位. */
