@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "Id": 10001,
     "Key": "",
@@ -12,7 +12,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10102,
-    "RewardId": 20001,
+    "RewardId": 20100,
     "FirstClearRewardId": 20002
   },
   {
@@ -28,7 +28,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10104,
-    "RewardId": 20004,
+    "RewardId": 20100,
     "FirstClearRewardId": 20005
   },
   {
@@ -44,7 +44,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10106,
-    "RewardId": 20007,
+    "RewardId": 20100,
     "FirstClearRewardId": 20008
   },
   {
@@ -60,7 +60,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10108,
-    "RewardId": 20010,
+    "RewardId": 20100,
     "FirstClearRewardId": 20011
   },
   {
@@ -76,7 +76,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10110,
-    "RewardId": 20013,
+    "RewardId": 20100,
     "FirstClearRewardId": 20014
   },
   {
@@ -92,7 +92,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10112,
-    "RewardId": 20016,
+    "RewardId": 20100,
     "FirstClearRewardId": 20017
   },
   {
@@ -108,7 +108,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10114,
-    "RewardId": 20019,
+    "RewardId": 20100,
     "FirstClearRewardId": 20020
   },
   {
@@ -124,7 +124,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10116,
-    "RewardId": 20022,
+    "RewardId": 20100,
     "FirstClearRewardId": 20023
   },
   {
@@ -140,7 +140,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10118,
-    "RewardId": 20025,
+    "RewardId": 20100,
     "FirstClearRewardId": 20026
   },
   {
@@ -156,7 +156,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10120,
-    "RewardId": 20028,
+    "RewardId": 20100,
     "FirstClearRewardId": 20029
   },
   {
@@ -172,7 +172,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10122,
-    "RewardId": 20031,
+    "RewardId": 20100,
     "FirstClearRewardId": 20032
   },
   {
@@ -188,7 +188,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10124,
-    "RewardId": 20034,
+    "RewardId": 20100,
     "FirstClearRewardId": 20035
   },
   {
@@ -204,7 +204,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10126,
-    "RewardId": 20037,
+    "RewardId": 20100,
     "FirstClearRewardId": 20038
   },
   {
@@ -220,7 +220,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10128,
-    "RewardId": 20040,
+    "RewardId": 20100,
     "FirstClearRewardId": 20041
   },
   {
@@ -236,7 +236,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10130,
-    "RewardId": 20043,
+    "RewardId": 20100,
     "FirstClearRewardId": 20044
   },
   {
@@ -252,7 +252,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10132,
-    "RewardId": 20046,
+    "RewardId": 20100,
     "FirstClearRewardId": 20047
   },
   {
@@ -268,7 +268,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10134,
-    "RewardId": 20049,
+    "RewardId": 20100,
     "FirstClearRewardId": 20050
   },
   {
@@ -284,7 +284,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10136,
-    "RewardId": 20052,
+    "RewardId": 20100,
     "FirstClearRewardId": 20053
   },
   {
@@ -300,7 +300,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10138,
-    "RewardId": 20055,
+    "RewardId": 20100,
     "FirstClearRewardId": 20056
   },
   {
@@ -316,7 +316,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10140,
-    "RewardId": 20058,
+    "RewardId": 20100,
     "FirstClearRewardId": 20059
   },
   {
@@ -332,7 +332,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10142,
-    "RewardId": 20061,
+    "RewardId": 20100,
     "FirstClearRewardId": 20062
   },
   {
@@ -348,7 +348,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10144,
-    "RewardId": 20064,
+    "RewardId": 20100,
     "FirstClearRewardId": 20065
   },
   {
@@ -364,7 +364,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10146,
-    "RewardId": 20067,
+    "RewardId": 20100,
     "FirstClearRewardId": 20068
   },
   {
@@ -380,7 +380,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10148,
-    "RewardId": 20070,
+    "RewardId": 20100,
     "FirstClearRewardId": 20071
   },
   {
@@ -396,7 +396,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10150,
-    "RewardId": 20073,
+    "RewardId": 20100,
     "FirstClearRewardId": 20074
   },
   {
@@ -412,7 +412,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10152,
-    "RewardId": 20076,
+    "RewardId": 20100,
     "FirstClearRewardId": 20077
   },
   {
@@ -428,7 +428,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10154,
-    "RewardId": 20079,
+    "RewardId": 20100,
     "FirstClearRewardId": 20080
   },
   {
@@ -444,7 +444,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10156,
-    "RewardId": 20082,
+    "RewardId": 20100,
     "FirstClearRewardId": 20083
   },
   {
@@ -460,7 +460,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10158,
-    "RewardId": 20085,
+    "RewardId": 20100,
     "FirstClearRewardId": 20086
   },
   {
@@ -476,7 +476,7 @@
     "Key": "",
     "Type": 1,
     "DungeonId": 10160,
-    "RewardId": 20088,
+    "RewardId": 20100,
     "FirstClearRewardId": 20089
   }
 ]

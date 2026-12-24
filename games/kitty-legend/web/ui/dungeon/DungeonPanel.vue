@@ -12,6 +12,7 @@ import OptionPanel from '../components/OptionPanel.vue'
 import {PlayerManager, type GameOverview} from '../../../gameplay/player/PlayerManager.ts'
 import {DungeonManager} from '../../../gameplay/dungeon/DungeonManager.ts'
 import {TowerManager} from '../../../gameplay/tower/TowerManager.ts'
+import {describeReward} from '../../../gameplay/reward/RewardManager.ts'
 import {AdventureText} from '../../../presentation/AdventureText.ts'
 import type {Result} from '../../../gameplay/defines/Result.ts'
 import type {RewardResp} from '../../../gameplay/contracts/RewardContracts.ts'
@@ -86,6 +87,12 @@ function openFormation(index: number) {
 const progress = computed(() => props.current.dungeons[type.value!])
 const node = computed(() => tables.TowerNodeTemplate.find(row => row.DungeonId === id.value))
 const tower = computed(() => props.current.tower)
+const routes = computed(() =>
+    tower.value.NodeIds.map(nodeId => {
+        const route = tables.TowerNodeTemplate.find(row => row.Id === nodeId)!
+        return {nodeId, dungeonId: route.DungeonId, bonus: describeReward(tables, route.RewardId)}
+    })
+)
 const finished = computed(() => !tables.TowerTemplate.some(row => row.Level === tower.value.Level))
 const selected = computed(() => node.value && tower.value.NodeIds.includes(node.value.Id))
 const best = computed(() => progress.value?.BestDurationMap[id.value!])
@@ -94,6 +101,29 @@ const result = shallowRef<{won: boolean; battles: BattleInfo[]; message: string}
 const replay = shallowRef<BattleInfo>()
 const challenge = shallowRef<ReturnType<DungeonManager['describeChallenge']>>()
 const enemy = computed(() => challenge.value?.find(row => row.index === team.value))
+const openingHint = computed(() => {
+    if (type.value !== 100 || tower.value.Level > 5) return ''
+    const {units, items} = props.current
+    if (units.length < allies.value.length)
+        return items.some(item => item.id === 10002 && item.count >= 10)
+            ? '去召唤十连, 再点己方阵容使用一键布阵.'
+            : '先去召唤补充角色, 再点己方阵容布阵.'
+    if (allies.value.some(hero => !hero)) return '点己方阵容, 用一键布阵补齐队伍.'
+    const capsules = items.find(item => item.id === 10003)?.count ?? 0
+    if (
+        allies.value.some(
+            hero =>
+                hero &&
+                hero.level < 5 &&
+                tables.PromotionTemplate.some(
+                    row => row.Level === hero.level + 1 && row.CostItemId === 10003 && capsules >= row.CostCount
+                )
+        )
+    )
+        return '在角色页点养成, 用经验胶囊把出战角色逐个升到 Lv.5.'
+    if (tower.value.Level > 2 && props.current.stamina >= 6) return '经验本已解锁, 通关后可扫荡获取经验胶囊.'
+    return ''
+})
 const error = ref('')
 const loading = ref(false)
 
@@ -285,8 +315,8 @@ async function previewAsync() {
       </div>
       <div v-if="type === 100" class="routes">
         <button v-if="!finished && !tower.NodeIds.length" class="gold" :disabled="loading" @click="generateAsync()">生成当前路线</button>
-        <button v-for="(route, i) in tower.NodeIds" :key="route" :disabled="loading" :aria-pressed="node?.Id === route"
-          @click="id = tables.TowerNodeTemplate.find(row => row.Id === route)?.DungeonId">路线 {{ i + 1 }}</button>
+        <button v-for="(route, i) in routes" :key="route.nodeId" :disabled="loading" :aria-pressed="node?.Id === route.nodeId"
+          @click="id = route.dungeonId">路线 {{ i + 1 }}<span v-if="route.bonus" class="bonus">{{ route.bonus }}</span></button>
       </div>
       <template v-if="type !== 100 || selected">
         <div class="reward-row">
@@ -321,6 +351,7 @@ async function previewAsync() {
           </button>
         </div>
       </template>
+      <p v-if="openingHint">{{ openingHint }}</p>
       <TipsPanel is-single-line :message="error"/>
     </template>
     <div v-else-if="!replay" class="settlement" role="status">
@@ -340,6 +371,7 @@ async function previewAsync() {
 <style scoped>
 .routes { display:flex; align-items:center; gap:6px; margin:5px 0; flex-wrap:wrap }
 .routes b { font-size:14px }
+.bonus { display:block; margin-top:3px; font-size:12px }
 .routes button { width:auto; min-width:66px }
 .routes input { width:55px; padding:8px; border:1px solid #bc8b52; border-radius:7px }
 .selectors { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; text-align:center; align-items:center }

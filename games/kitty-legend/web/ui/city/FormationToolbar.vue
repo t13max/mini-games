@@ -17,8 +17,9 @@ function lineup(positions: Record<number, number>) {
   <div class="choices">
     <slot/>
     <TeamButtons v-model="formation.teamIndex" :count="count"/>
+    <button class="import gold" title="按职业和战力重排当前队, 保留其他队伍" @click="formation.recommend">一键布阵</button>
     <button class="import" @click="formation.isImporting=true">导入阵容</button>
-    <HelpButton title="布阵说明" text="点击阵位, 再点下方英雄上阵. 点击列表中本队英雄可下阵. 拖动阵位头像可换位. 阵容变动后自动保存."/>
+    <HelpButton title="布阵说明" text="一键布阵按职业和战力重排当前队, 保留其他队伍. 点击阵位, 再点下方英雄上阵. 点击列表中本队英雄可下阵. 拖动阵位头像可换位. 阵容变动后自动保存."/>
   </div>
   <ChoicePanel v-if="formation.isImporting" title="导入阵容" @close="formation.isImporting=false">
     <p v-if="!formation.sources.length">其他玩法暂无已保存阵容</p>

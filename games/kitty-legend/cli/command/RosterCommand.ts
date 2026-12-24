@@ -98,6 +98,9 @@ export function rosterCommand(
     if (group === 'formation' || group === 'frm') {
         if (!args[0] || !numeric(args[0])) return invalid()
         const type = Number(args[0])
+        if (verb === 'auto' && (args.length === 1 || (args.length === 2 && numeric(args[1]!)))) {
+            return change(() => FormationManager.inst().recommend({type, teamIndex: Number(args[1] ?? 1)}))
+        }
         const teams = current.teams.filter(team => team.type === type)
         if (verb === 'set' && args.length === 2) args.splice(1, 0, '1')
         if (verb === 'set' && args.length === 3 && numeric(args[1]!)) {

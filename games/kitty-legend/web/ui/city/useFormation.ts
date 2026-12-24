@@ -80,6 +80,10 @@ export function useFormation(
             if (empty >= 0) active.value = empty
         }
     }
+    function recommend() {
+        const req = {type: type.value, teamIndex: teamIndex.value}
+        save(() => FormationManager.inst().recommend(req))
+    }
     function saveTeam(next: number[]) {
         const entries = next.flatMap((id, slot) => (id ? [[slot, id]] : []))
         const req = {type: type.value, teamIndex: teamIndex.value, positions: Object.fromEntries(entries)}
@@ -97,6 +101,7 @@ export function useFormation(
         isImporting,
         hasConflict,
         importTeam,
+        recommend,
         choices,
         place,
         selectHero

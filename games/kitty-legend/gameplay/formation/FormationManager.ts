@@ -3,6 +3,8 @@ import {DataManager} from '../data/DataManager.ts'
 import {ServiceBase} from '../../framework/service/ServiceBase.ts'
 import {ErrorCode} from '../defines/ErrorCode.ts'
 import {PromotionManager} from '../promotion/PromotionManager.ts'
+import {PlayerManager} from '../player/PlayerManager.ts'
+import {UnitTemplate} from '../template/Templates.ts'
 import type {UnitData, FormationData} from '../data/Datas.ts'
 import {fail, type Result} from '../defines/Result.ts'
 import type {SetFormationReq, GetFormationReq, FormationResp} from '../contracts/FormationContracts.ts'
@@ -31,6 +33,40 @@ export class FormationManager extends ServiceBase {
             success: true as const,
             data: result.data.map(row => PromotionManager.inst().describeUnit(row, TemplateManager.inst().tables))
         }
+    }
+
+    /**
+     * 重排当前队, 优先两个前排和一个辅助, 其余按战力补齐. 不动同玩法其他队伍.
+     */
+    recommend({type, teamIndex = 1}: GetFormationReq): Result<string> {
+        const templates = TemplateManager.inst()
+        const limit = templates.tables.FormationTemplate.find(row => row.Type === type)?.MaxUnits
+        if (!limit || ![1, 2, 3].includes(teamIndex)) return fail(ErrorCode.InvalidArgument, '玩法或队伍序号无效')
+        const occupied = new Set(
+            this.getData(type)?.Teams.flatMap(team =>
+                team.TeamIndex === teamIndex ? [] : Object.values(team.UnitIdMap)
+            )
+        )
+        const available = Object.values(DataManager.inst().save.UnitMap)
+            .filter(unit => !occupied.has(unit.Id))
+            .map(unit => ({
+                id: unit.Id,
+                role: templates.get(UnitTemplate, unit.TemplateId)!.Role,
+                power: PlayerManager.inst().getUnitPower(unit)
+            }))
+            .sort((a, b) => b.power - a.power || a.id - b.id)
+        if (!available.length) return fail(ErrorCode.InvalidState, '没有可上阵的角色')
+        const ids: number[] = []
+        const take = (...roles: string[]) => {
+            const index = available.findIndex(unit => roles.includes(unit.role))
+            if (index >= 0 && ids.length < limit) ids.push(available.splice(index, 1)[0]!.id)
+        }
+        take('Tank', 'Warrior')
+        take('Tank', 'Warrior', 'Assassin')
+        take('Marksman', 'Mage')
+        take('Support')
+        ids.push(...available.slice(0, limit - ids.length).map(unit => unit.id))
+        return this.set({type, teamIndex, positions: Object.fromEntries(ids.entries())})
     }
 
     /**

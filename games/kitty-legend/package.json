@@ -1,6 +1,6 @@
 {
   "name": "@mini-games/kitty-legend",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +10,7 @@
     "format:check": "node tools/format.mjs",
     "cli": "node --import tsx cli/standalone.ts",
     "verify": "npm run cli -- combat verify all",
+    "balance": "node --import tsx tools/verification/balance.ts",
     "report": "npm run cli -- report parse",
     "check:interop": "node --import tsx tools/verification/check-interoperability.ts",
     "models:prepare": "node --import tsx tools/models/prepare.ts",

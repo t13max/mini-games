@@ -41,6 +41,44 @@ function start() {
     return {run, load, slot}
 }
 
+it('一键布阵只重排当前队, 不升级和消耗资源, 无人可用时保留存档', () => {
+    const {run, slot, load} = start()
+    const before = structuredClone(slot())
+    expect(() => run('frm auto 100 2')).toThrow('没有可上阵的角色')
+    expect(slot()).toEqual(before)
+    for (const id of [1002, 1009, 1017, 1028, 1005]) run('u new ' + id)
+    const units = structuredClone(slot().UnitMap)
+    run('frm auto 100 2')
+    const teams = slot().FormationMap[100]!.Teams
+    expect(teams[0]!.UnitIdMap).toEqual({0: 1})
+    expect(Object.values(teams[1]!.UnitIdMap).sort()).toEqual([2, 3, 4, 5, 6])
+    expect(slot().UnitMap).toEqual(units)
+    expect(slot().ItemMap).toEqual(before.ItemMap)
+    const saved = structuredClone(slot())
+    load()
+    expect(FormationManager.inst().recommend({type: 100, teamIndex: 4}).success).toBe(false)
+    expect(slot()).toEqual(saved)
+})
+
+it('新档只用开局十连和经验胶囊就能解锁并打通首个经验本', () => {
+    const {run, slot} = start()
+    run('draw ten')
+    run('frm auto 100 1')
+    const positions = slot().FormationMap[100]!.Teams[0]!.UnitIdMap
+    expect(Object.keys(positions)).toHaveLength(5)
+    for (const id of Object.values(positions)) run('pro lvl ' + id + ' 5')
+    expect(slot().ItemMap[10003]).toBe(10)
+    run('twr run 10001 123')
+    run('twr run 10005 124')
+    expect(slot().Tower.Level).toBe(3)
+    expect(slot().ItemMap).toMatchObject({10003: 20, 10001: 500})
+    run('frm auto 2 1')
+    run('dgn run 10006 125')
+    expect(slot().DungeonMap[2]!.ClearedIds).toContain(10006)
+    expect(slot().ItemMap[10003]).toBeGreaterThanOrEqual(50)
+    expect(slot().Daily).toMatchObject({Day: 1, Stamina: 114})
+})
+
 const setup = [
     'inv add 10003 100000',
     'u new 1002',
@@ -114,6 +152,8 @@ it('三场连续战斗与原版 CLI 的子种子, 战斗编号, 帧数, 击杀�
         run(command)
     const save = slot()
     save.Tower.Level = 21
+    // 固定原版三连战开始时的实例编号, 避免前两层敌方人数影响战报对照.
+    save.NextInstanceId = 124
     save.DungeonMap[1]!.UnlockedLevel = 5
     const teams = save.FormationMap[1]!.Teams
     teams.length = 0

@@ -68,6 +68,7 @@ const help: Record<string, string[]> = {
         'remove         rm     移除饰品: remove <饰品ID>'
     ],
     formation: [
+        'auto           auto   一键布阵: auto <玩法类型> [队伍序号]',
         'show           sh     查看阵容: show <玩法类型>',
         'units          u      查看阵容单位: units <玩法类型> [队伍序号]',
         'set            set    设置阵容: set <玩法类型> <队伍序号> <位置映射>'
@@ -185,6 +186,7 @@ export const HELP = `小猫猫传奇 · 开局与图鉴
   promote constellation 1 / promote convert 1 2  升命座或转换重复角色
   promote compose 10001 1,2,3,4  消耗指定角色实例合成
   formation show 1 / formation units 1 / formation set 1 1 0:1,2:2  查询或设置阵容
+  formation auto 100 1  按职业和战力重排主线第 1 队, 保留其他队伍
   gm execute duplicate 1 9  测试设置重复角色数量
   inventory list     查看背包
   inventory show 10006 / inventory use 10006 1 / inventory consume 10006 1  查询, 使用或消耗道具

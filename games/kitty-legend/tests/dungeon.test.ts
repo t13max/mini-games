@@ -17,6 +17,21 @@ it('战前布阵定位当前玩法首支空队, 忽略其他玩法和超出场�
     expect(firstEmptyTeam([first, second], dungeon)).toBeUndefined()
 })
 
+it('主线两路的主题池互斥, 首通奖励一致, 路线资源不同', () => {
+    const tables = getVanillaTables()
+    const themes = new Map(tables.EnemyGroupTemplate.map(row => [row.Id, row.Theme]))
+    for (const floor of tables.TowerTemplate) {
+        const nodes = floor.NodeIds.map(id => tables.TowerNodeTemplate.find(row => row.Id === id)!)
+        expect(nodes).toHaveLength(2)
+        const pools = nodes.map(node =>
+            tables.DungeonTemplate.find(row => row.Id === node.DungeonId)!.EnemyGroupIds.map(id => themes.get(id))
+        )
+        expect(pools[0]!.some(theme => pools[1]!.includes(theme))).toBe(false)
+        expect(nodes[0]!.FirstClearRewardId).toBe(nodes[1]!.FirstClearRewardId)
+        expect(nodes[0]!.RewardId).not.toBe(nodes[1]!.RewardId)
+    }
+})
+
 it('全部关卡固定敌阵的场次数和等级取整符合配置', () => {
     const save = SaveManager.inst().createNew('Cli', 42, 1)
     const tables = getVanillaTables()
