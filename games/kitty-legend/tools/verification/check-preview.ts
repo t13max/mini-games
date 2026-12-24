@@ -387,6 +387,22 @@ try {
         assert(await action('确认合成').isDisabled())
         await materials.locator('.level.short').first().waitFor()
         await action('布阵').click()
+        async function checkFormationLayoutAsync() {
+            const list = panel.getByRole('region', {name: '可选英雄'})
+            await list.waitFor()
+            assert(
+                await list.evaluate(node => {
+                    const workshop = node.closest('.workshop')!
+                    return (
+                        getComputedStyle(node).overflowY === 'auto' &&
+                        node.clientHeight > 0 &&
+                        workshop.scrollHeight <= workshop.clientHeight &&
+                        node.getBoundingClientRect().bottom <= workshop.getBoundingClientRect().bottom
+                    )
+                })
+            )
+        }
+        await checkFormationLayoutAsync()
         assert.doesNotMatch(await panel.locator('.board').innerText(), /敌方/)
         await action('上阵角色 1').waitFor()
         assert.deepEqual(await panel.locator('.choices .teams button').allInnerTexts(), ['1', '2', '3'])
@@ -433,6 +449,13 @@ try {
         await action('角色').click()
         await action('角色装备').click()
         assert.equal(await panel.locator('.slots button').count(), 8)
+        assert(
+            await panel.locator('.slots').evaluate(node => {
+                const bottom = node.closest('.workshop')!.getBoundingClientRect().bottom
+                const gap = bottom - node.getBoundingClientRect().bottom
+                return gap >= 0 && gap < 24
+            })
+        )
         await action('握').click()
         assert.deepEqual(await readIconsAsync('.gear b img'), gearIcons.slice(0, 1))
         await action('穿戴').click()
@@ -554,7 +577,8 @@ try {
         await action('副本关卡').click()
         await action('第 5 层').click()
         await action('第 3 队').click()
-        await panel.getByText(/敌阵 3 ·/).waitFor()
+        await panel.getByRole('group', {name: '敌方阵容 第 3 队'}).waitFor()
+        assert.doesNotMatch(await panel.innerText(), /敌阵 |每队最多/)
         const challenge = page.getByRole('region', {name: '副本敌阵'})
         const enemies = await challenge.innerText()
         await page.reload()
@@ -573,7 +597,8 @@ try {
         await action('副本关卡').click()
         await action('第 5 层').click()
         await action('第 3 队').click()
-        await panel.getByText(/敌阵 3 ·/).waitFor()
+        await panel.getByRole('group', {name: '敌方阵容 第 3 队'}).waitFor()
+        assert.doesNotMatch(await panel.innerText(), /敌阵 |每队最多/)
         assert.equal(await challenge.innerText(), enemies)
         const enemyFace = challenge.locator('.faces .face').first()
         await enemyFace.waitFor()
@@ -593,6 +618,7 @@ try {
         )
         await action('己方阵容 第 3 队').click()
         await panel.locator('.faces .hero .level').first().waitFor()
+        await checkFormationLayoutAsync()
         assert.equal(await action('阵容类型').count(), 0)
         await action('第 2 队').click()
         await action('返回关卡').click()

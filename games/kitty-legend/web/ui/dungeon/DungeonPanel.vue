@@ -307,7 +307,7 @@ async function previewAsync() {
           ›
         </button>
         <p v-if="best !== undefined">通关 {{ progress?.ClearCountMap[dungeon.Id] }} 次 · 最快 {{ best.toFixed(2) }} 秒</p>
-        <p v-if="isBattle">{{ dungeon.BattleCount }} 场 · 每队最多 {{ dungeon.FormationLimit }} 人 {{ missingTeam ? ' · 第 '+missingTeam+' 队未布阵':'' }}</p>
+        <p v-if="isBattle && missingTeam">第 {{ missingTeam }} 队未布阵</p>
         <p v-if="lockReason">{{ lockReason }}</p>
         <div class="routes">
           <button class="gold" :disabled="loading || !!lockReason" @click="missingTeam ? openFormation(missingTeam) : fightAsync(dungeon.Id,node?.Id)">
@@ -323,7 +323,7 @@ async function previewAsync() {
       </template>
       <TipsPanel is-single-line :message="error"/>
     </template>
-    <div v-else-if="!replay" class="enemy" role="status">
+    <div v-else-if="!replay" class="settlement" role="status">
       <h2 v-if="settlement">{{ settlement.title }} · {{ result.won ? '胜利' : '落败' }}</h2>
       <div v-for="item in settlement?.reward.Items" :key="item.ItemId"><DetailIcon :id="item.ItemId"><template #label>×{{ item.Count }}</template></DetailIcon></div>
       <b>{{ result.message }}</b>
@@ -348,15 +348,15 @@ async function previewAsync() {
 .allies>span { display:grid; place-items:center; width:min(46px,12vw); aspect-ratio:1; border-radius:26%; background:#163f35; font-size:20px }
 .allies :deep(.portrait) { max-width:12vw }
 .rewards { display:flex; align-items:center; white-space:nowrap; overflow-x:auto; gap:5px; padding:10px 1px 4px; font-size:13px }
-.routes .gold { flex:1 }
-.enemy button { margin-top:8px }
+.routes .gold { flex:none; margin-inline:auto; padding-inline:22px; min-height:42px }
+.settlement button { margin-top:8px }
 button:disabled { opacity:.55; cursor:default }
 button { width:100%; padding:7px; font-size:14px }
 p { font-size:14px; line-height:1.6; margin:7px 0 }
 small { display:block; margin:6px 0; color:#744527 }
-.enemy { background:#fff6dc; border:1px solid #c39357; border-radius:10px; margin:10px 0; padding:10px }
+.settlement { background:#fff6dc; border:1px solid #c39357; border-radius:10px; margin:10px 0; padding:10px }
 @media(max-height:740px) {
-  .enemy { margin:4px 0; padding:4px; font-size:13px }
+  .settlement { margin:4px 0; padding:4px; font-size:13px }
   .rewards { padding:2px 0 }
   p { margin:3px 0; font-size:13px }
 }

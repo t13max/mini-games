@@ -91,7 +91,7 @@ function open(target: typeof tab.value, forming = false) {
       <p>主线第 {{ current.tower.Level }} 层</p>
       <button class="gold" :disabled="busy" @click="open('副本')">出发冒险</button>
     </article>
-    <article v-else ref="workshop" class="workshop" :class="{composing:tab==='合成'}">
+    <article v-else ref="workshop" class="workshop" :class="{composing:tab==='合成', forming:isForming || tab==='布阵'}">
 
       <DungeonPanel v-if="tab === '副本'" :current="current" :is-forming="isForming" :busy="busy"
         @sync="game.current.value = $event" @loading="busy = $event" @formation="open('副本',true)" @roster="applyOperationAsync($event)" />
@@ -107,7 +107,7 @@ function open(target: typeof tab.value, forming = false) {
 </template>
 
 <style scoped>
-.city { width:min(680px,100%); height:100dvh; margin:auto; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:9px; padding:4px 6px max(6px,env(safe-area-inset-bottom)) }
+.city { width:min(500px,100%); height:100dvh; margin:auto; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:9px; padding:4px 6px max(6px,env(safe-area-inset-bottom)) }
 header,nav { border-radius:14px; padding:5px; gap:4px; width:100%; height:auto }
 header>button,nav button,.daily button { flex:none; font-size:14px; padding:8px 6px }
 .tools { display:grid; gap:2px }
@@ -117,7 +117,9 @@ header>button,nav button,.daily button { flex:none; font-size:14px; padding:8px 
 .status .identity { width:100%; justify-content:center; gap:10px }
 .identity b { color:#ffdc70; overflow:hidden; text-overflow:ellipsis }
 article { padding:10px 12px; border-width:5px; border-radius:16px; overflow:auto; overscroll-behavior:contain; min-width:0 }
-.composing { overflow:hidden }
+.composing,.forming { overflow:hidden }
+.forming > :deep(fieldset) { height:100%; min-height:0; display:flex; flex-direction:column }
+.forming > :deep(fieldset > *) { flex-shrink:0 }
 .composing :deep(fieldset) { height:100%; min-height:0 }
 .home { text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px }
 .daily,.portraits { display:flex; align-items:center; justify-content:space-between; gap:6px }

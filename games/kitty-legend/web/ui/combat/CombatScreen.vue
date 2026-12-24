@@ -92,7 +92,7 @@ onMounted(() => {
       <button @click="$emit('close',!!outcome && !error)">{{ stage ? (error || !outcome ? '退出挑战' : hasNext && outcome==='胜利' ? '下一场' : '查看结算') : battle ? '退出回放' : '退出试战' }}</button>
     </div>
     <div class="arena">
-      <span class="battle-fps" v-if="preferences.showFps">{{ framesPerSecond }} FPS</span>
+      <span class="fps" v-if="preferences.showFps">{{ framesPerSecond }} FPS</span>
       <div class="field">
         <canvas ref="canvas" aria-label="战斗画面" :class="{interactive:canControl}"
           @pointerdown="beginDrag" @pointermove="moveDrag" @pointerup="endDrag"
@@ -137,7 +137,7 @@ onMounted(() => {
 </template>
 
 <style scoped>
-dialog.combat { width:min(96vw,900px); max-width:96vw; padding:0; background:#502d22; color:#fff2c8; border:3px solid #bc8246; border-radius:19px; box-shadow:0 14px 50px #160b08a1 }
+dialog.combat { width:min(96vw,500px); max-width:96vw; padding:0; background:#502d22; color:#fff2c8; border:3px solid #bc8246; border-radius:19px; box-shadow:0 14px 50px #160b08a1 }
 .combat::backdrop { background:#14242bd1 }
 .bar { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .bar { padding:10px 3%; background:linear-gradient(#844629,#502d22) }
@@ -188,6 +188,6 @@ canvas.interactive:active { cursor:grabbing }
 .party .charged { border-color:#fff49b; box-shadow:0 0 0 2px #ffaa16,0 0 12px 3px #ffb318; cursor:pointer }
 .party .charged:active { transform:scale(.94) }
 @media(max-width:600px){ .bar { flex-wrap:wrap } select { max-width:38vw } }
-.battle-fps{position:absolute;bottom:5px;left:8px;background:#182e31bd;color:#fff6d3;padding:4px 8px;border-radius:6px;pointer-events:none}
+.arena .fps { position:absolute; top:5px; right:6px }
 @media(max-width:450px){.bar{gap:4px;padding:8px 2%}.bar button{padding:7px 8px}.bar small{font-size:11px}}
 </style>

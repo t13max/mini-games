@@ -191,7 +191,7 @@ onUnmounted(() => {
 .skin select { max-width:9em; padding:7px 4px; border-radius:8px; border:2px solid #805129; background:#392321; color:#ffe580; font:inherit }
 .choices { display:grid; gap:8px; margin:12px 0; text-align:center }
 select { width:100%; padding:10px; border-radius:8px; background:#fff9e6; color:inherit; font:inherit }
-.studio {display:flex;flex-direction:column;gap:8px;height:calc(100dvh - 68px);min-height:0;align-items:center;padding:10px 0 12px;max-width:1160px}
+.studio {display:flex;flex-direction:column;gap:8px;height:calc(100dvh - 54px);min-height:0;align-items:center;padding:6px 0}
 .studio section {min-height:0;flex:1;width:100%;gap:7px}
 .studio canvas {flex:1;min-height:0;height:0;touch-action:none}
 .studio .hint {margin:0;font-size:12px;padding:3px 14px}
@@ -201,7 +201,6 @@ select { width:100%; padding:10px; border-radius:8px; background:#fff9e6; color:
 .picker select {width:65%;text-align:center;font-weight:bold}
 .studio .tools select {width:auto;max-width:32vw}
 .studio .skin {color:#fff5ce;background:#392321;border-radius:10px;padding-left:6px}
-@media(max-width:800px){.studio {height:calc(100dvh - 54px);padding:6px 0}}
 @media(max-height:530px) and (orientation:landscape){
 .studio {padding:3px 0;gap:4px}
 .studio button,.studio select {padding:5px}

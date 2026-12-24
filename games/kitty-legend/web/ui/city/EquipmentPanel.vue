@@ -103,6 +103,7 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
             <path :d="SLOT_PATHS[slot.part-1]"/>
           </svg>
         </ItemCard>
+        <span>{{ slot.name }}</span>
       </button>
     </div>
     <component v-if="isBrowsing || isPicking" :is="isPicking ? ChoicePanel : 'div'" :title="isPicking ? '选择'+PARTS[part] : undefined" @close="isPicking=false">
@@ -144,8 +145,14 @@ function toggleAccessory(accessoryId: number, isWorn: boolean) {
   </fieldset>
 </template>
 <style scoped>
-.slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
-.slots .hero-tile { width:min(100%,50px); justify-self:center; padding:0 }
+.slots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:clamp(5px,1.2dvh,12px) 10px; height:100% }
+.slots .hero-tile { display:flex; align-items:center; gap:8%; padding:4px 6%; background:linear-gradient(110deg,#fff5d9,#f3d399); border:1px solid #ce9c58; box-shadow:inset 0 1px #fff9e3; font-size:14px }
+.slots :deep(.item-card) { width:min(52%,clamp(44px,7dvh,68px)) }
+@media(max-height:640px) {
+  .slots { gap:4px }
+  .slots .hero-tile { padding-block:2px }
+  .slots :deep(.item-card) { width:40px }
+}
 .empty { width:64%; color:#775535; opacity:.65 }
 .filters { display:flex; gap:8px; margin-top:10px }
 .filters :deep(.trigger) { flex:1; min-width:0 }

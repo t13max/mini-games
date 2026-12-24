@@ -30,4 +30,10 @@ defineProps<{formation: ReturnType<typeof useFormation>}>()
 .rank button.empty { background:#16392e80; box-shadow:inset 0 0 0 1px #ffe3a999; color:#ffe7aa }
 .rank button.empty[aria-pressed=true] { outline:3px solid #ffbe42; background:#8d682d }
 .rank :deep(img) { pointer-events:none }
+@media(max-height:700px) {
+  .board { padding:4px; font-size:14px }
+  .rank { margin:5px 0 0 }
+  .rank button { flex-basis:48px; height:48px }
+  .rank :deep(.portrait) { max-width:48px }
+}
 </style>

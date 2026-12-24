@@ -142,7 +142,7 @@ label+label progress { accent-color:#e19518 }
 .results :deep(.inspect) { padding:2px; width:100% }
 dialog { background:radial-gradient(#fff6db,#f5d69b); color:#57341c; width:min(610px,94vw); border:5px solid #763a1e; border-radius:20px; text-align:center; padding:14px }
 dialog::backdrop { background:#182424d9 }
-.results { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; max-height:52svh; overflow:auto; padding:4px }
+.results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; max-height:52svh; overflow:auto; padding:4px }
 .results>div:only-child { grid-column:1/-1; width:80px; justify-self:center }
 .pool-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto; align-items:center; gap:5px }
 .pool-row :deep(.trigger) { font-size:13px; padding:8px 2px }
@@ -156,7 +156,6 @@ dialog::backdrop { background:#182424d9 }
 .pool-preview :deep(.caption button) { border-radius:18px; padding:5px 14px }
 .badge { position:absolute; bottom:3px; background:#553621; color:white; padding:1px 5px; border-radius:5px; font-size:12px }
 .fresh { background:#b63218 }
-@media(max-width:520px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-height:740px) {
   .offers,label,h2,p { margin:5px 0 }
   p { font-size:13px }

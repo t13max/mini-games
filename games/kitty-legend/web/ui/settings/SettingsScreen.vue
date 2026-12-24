@@ -92,7 +92,13 @@ dialog::backdrop {background:#13211dcc}
 .actions {justify-content:flex-end; margin-top:16px}
 label {display:grid; grid-template-columns:6em minmax(0,1fr) 3em; gap:8px; align-items:center; margin:14px 0}
 input,select {accent-color:#945031; max-width:100%; min-width:0}
-input[type=checkbox]{justify-self:start; width:21px; height:21px}
+select,input[type=checkbox] { appearance:none; justify-self:start; margin:0; border:2px solid #8a5129; border-radius:7px; background:#edcb8c; color:#542c19; box-shadow:inset 0 2px 3px #703c2133; cursor:pointer }
+select { grid-column:2/-1; padding:6px 32px 6px 10px; font:inherit; font-weight:bold; background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 14px center/6px 6px no-repeat,linear-gradient(135deg,currentColor 50%,transparent 50%) right 8px center/6px 6px no-repeat,#edcb8c }
+option { background:#ffebbf; color:#542c19 }
+input[type=checkbox] { display:grid; place-content:center; width:24px; height:24px }
+input[type=checkbox]:checked { background:#35624c; border-color:#1c4234; color:#ffe69e }
+input[type=checkbox]:checked::after { content:""; width:10px; height:5px; border:solid currentColor; border-width:0 0 3px 3px; transform:translateY(-1px) rotate(-45deg) }
+html.subdued select { appearance:auto }
 output {text-align:right; font-variant-numeric:tabular-nums}
 p {font-size:14px; line-height:1.5}
 button {flex:none; padding:7px 12px; font-size:15px}

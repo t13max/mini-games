@@ -99,7 +99,7 @@ function convertDuplicate(unitId: number, convertCount: number) {
 </script>
 
 <template>
-  <fieldset :disabled="busy">
+  <fieldset :disabled="busy" :class="{dressing:tab==='角色' && section==='装备'}">
     <template v-if="tab === '角色'">
       <template v-if="unit">
         <div class="profile">
@@ -185,6 +185,7 @@ function convertDuplicate(unitId: number, convertCount: number) {
 
 <style scoped>
 fieldset { padding:0; border:0; min-width:0; margin:0 }
+.dressing { height:100%; display:grid; grid-template-rows:auto auto 1fr }
 .line { display:flex; align-items:center; justify-content:space-between; gap:6px }
 button { padding:9px 5px; font-size:14px }
 button:disabled { opacity:.55; cursor:default }
