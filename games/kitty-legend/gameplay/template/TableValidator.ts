@@ -1,8 +1,17 @@
 import {BATTLE_SCENES} from '../defines/BattleScenes.ts'
-import {UnitStage} from '../defines/Enums.ts'
+import {ItemUseType, UnitStage} from '../defines/Enums.ts'
 import {CombatModeType} from '../combat/rule/CombatRuleTypes.ts'
-import type {BuffEffectTemplate, Tables} from './Templates.ts'
+import type {BuffEffectTemplate, ItemTemplate, Tables} from './Templates.ts'
 import {BuffEffectType} from '../combat/unit/buff/effect/BuffEffectType.ts'
+
+/**
+ * 解析特殊券限定的卡池和最低星级, 卡池 0 表示通用.
+ */
+export function parseTicketRule(ticket: ItemTemplate) {
+    const parts = /^(\d+)\*([0-5])$/.exec(ticket.UseParams)
+    if (!parts) throw Error('召唤券参数无效 ' + ticket.Id)
+    return {poolId: Number(parts[1]), minimum: Number(parts[2])}
+}
 
 /**
  * 对照原表工具校验怪物等级, 副本, 奖励, 卡池, 开局和商店规则.
@@ -61,6 +70,12 @@ export function validateCrossTableRules(t: Tables) {
         ) {
             throw Error('DrawPoolTemplate 权重总和或去重抽数无效 ' + pool.Id)
         }
+    }
+    for (const ticket of t.ItemTemplate) {
+        if (ticket.UseType !== ItemUseType.DrawTicket) continue
+        const rule = parseTicketRule(ticket)
+        if (rule.poolId && !t.DrawPoolTemplate.some(pool => pool.Id === rule.poolId))
+            throw Error('召唤券卡池不存在 ' + ticket.Id)
     }
     for (const row of t.StarterUnitTemplate) {
         if (!units.has(row.UnitId) || !rewards.has(row.RewardId))

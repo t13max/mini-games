@@ -1,6 +1,7 @@
 import {UnitManager} from '../unit/UnitManager.ts'
 import {InventoryManager} from '../inventory/InventoryManager.ts'
 import {TemplateManager} from '../template/TemplateManager.ts'
+import {parseTicketRule} from '../template/TableValidator.ts'
 import {DataManager} from '../data/DataManager.ts'
 import {ServiceBase} from '../../framework/service/ServiceBase.ts'
 import {ErrorCode} from '../defines/ErrorCode.ts'
@@ -62,11 +63,12 @@ export class DrawManager extends ServiceBase {
         let minimum = 0
         if (req.ticketItemId) {
             const ticket = tables.ItemTemplate.find(item => item.Id === req.ticketItemId)
-            const parts = ticket?.UseType === ItemUseType.DrawTicket && /^(\d+)\*([0-5])$/.exec(ticket.UseParams)
-            if (!ticket || !parts || (Number(parts[1]) && Number(parts[1]) !== id))
+            if (ticket?.UseType !== ItemUseType.DrawTicket)
                 return fail(ErrorCode.TemplateNotFound, '特殊抽卡券配置不存在')
-            minimum = Number(parts[2])
-            costId = ticket.Id
+            const rule = parseTicketRule(ticket)
+            if (rule.poolId && rule.poolId !== id) return fail(ErrorCode.InvalidArgument, '该召唤券不适用于当前卡池')
+            minimum = rule.minimum
+            costId = req.ticketItemId
             cost = req.count
         } else if (!InventoryManager.inst().hasEnough(costId, cost)) {
             if (req.allowDiamond !== true || pool.AlternativeCostItemId <= 0 || pool.AlternativeCostCount <= 0) {

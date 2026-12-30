@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {TemplateManager} from '../../../gameplay/template/TemplateManager.ts'
+import {parseTicketRule} from '../../../gameplay/template/TableValidator.ts'
 import HelpButton from '../components/HelpButton.vue'
 import ChoicePanel from '../components/ChoicePanel.vue'
 import OptionPanel from '../components/OptionPanel.vue'
@@ -19,7 +20,11 @@ const poolId = ref(props.current.poolId)
 const pool = computed(() => tables.DrawPoolTemplate.find(row => row.Id === poolId.value)!)
 const progress = computed(() => props.current.pools.find(row => row.id === poolId.value)!)
 const special = ref(0)
-const tickets = tables.ItemTemplate.filter(item => item.UseType === ItemUseType.DrawTicket)
+const tickets = tables.ItemTemplate.filter(item => item.UseType === ItemUseType.DrawTicket).map(item => ({
+    item,
+    poolId: parseTicketRule(item).poolId
+}))
+const availableTickets = computed(() => tickets.filter(ticket => !ticket.poolId || ticket.poolId === poolId.value))
 const countOf = (id: number) => props.current.items.find(item => item.id === id)?.count ?? 0
 const nameOf = (id: number) => tables.ItemTemplate.find(item => item.Id === id)!.Name
 const pending = ref<DrawType>()
@@ -79,9 +84,14 @@ function summon(count: DrawType) {
 <template>
   <div class="pool-row">
   <OptionPanel v-model="poolId" title="召唤卡池" :options="current.pools" @update:model-value="special=0"/>
-  <OptionPanel v-model="special" title="召唤券类型" :options="[0,...tickets.map(ticket=>ticket.Id)].map(id=>({id,name:nameOf(id||pool.CostItemId)+' × '+countOf(id||pool.CostItemId)}))"/>
+  <OptionPanel v-model="special" title="召唤券类型" :options="[0,...availableTickets.map(ticket=>ticket.item.Id)].map(id=>({id,name:nameOf(id||pool.CostItemId)+' × '+countOf(id||pool.CostItemId)}))"/>
   <HelpButton :text="pool.Desc+'\n本卡池累计召唤 '+progress.total+' 次'" title="召唤说明"/>
   </div>
+  <template v-for="ticket in tickets" :key="ticket.item.Id">
+    <small v-if="ticket.poolId && ticket.poolId!==poolId && countOf(ticket.item.Id)">
+      {{ ticket.item.Name }}仅限{{ tables.DrawPoolTemplate.find(row=>row.Id===ticket.poolId)?.Name }}使用
+    </small>
+  </template>
   <button class="preview" aria-label="卡池预览" aria-haspopup="dialog" @click="isPreviewOpen=true">
     <span class="portraits">
       <HeroCard v-for="hero in poolUnits.slice(0,3)" :key="hero.Id" is-compact :id="hero.Id" :size="76" :name="hero.Name" :star="hero.Star"/>

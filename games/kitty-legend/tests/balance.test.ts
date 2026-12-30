@@ -3,6 +3,7 @@ import {SaveManager} from '../gameplay/save/SaveManager.ts'
 import {PlayerManager} from '../gameplay/player/PlayerManager.ts'
 import {InventoryManager} from '../gameplay/inventory/InventoryManager.ts'
 import {DrawManager} from '../gameplay/draw/DrawManager.ts'
+import {ErrorCode} from '../gameplay/defines/ErrorCode.ts'
 import {expect, it} from 'vitest'
 import {createCombatContext} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {DamageSource, DamageType, DotType} from '../gameplay/combat/damage/Enums.ts'
@@ -29,6 +30,31 @@ it('原版全部怪物的等级上限和主线第 29 层难度', () => {
             BattleCount: 3,
             EnemyLevelRates: [100, 92, 82]
         })
+})
+
+it('五星券在其他池拒绝且不扣券, 常驻池单抽和十连只给五星', () => {
+    const saves = SaveManager.inst().open({load: () => null, save: () => {}, now: () => 1})
+    expect(saves.create({name: 'Ticket', seed: 42}).success).toBe(true)
+    const inventory = InventoryManager.inst()
+    const ticketItemId = 10005
+    expect(inventory.add({itemId: ticketItemId, count: 11}).success).toBe(true)
+    const before = inventory.getCount(ticketItemId)
+    const tables = getVanillaTables()
+    for (const pool of tables.DrawPoolTemplate.filter(row => row.Id !== 10001)) {
+        expect(DrawManager.inst().draw({poolId: pool.Id, count: 1, ticketItemId})).toMatchObject({
+            success: false,
+            errorCode: ErrorCode.InvalidArgument
+        })
+        expect(inventory.getCount(ticketItemId)).toBe(before)
+    }
+    for (const count of [1, 10] as const) {
+        const result = DrawManager.inst().draw({poolId: 10001, count, ticketItemId})
+        if (!result.success) throw Error(result.message)
+        const units = [...result.draw.Reward.Units, ...result.draw.Duplicates]
+        expect(units).toHaveLength(count)
+        for (const unit of units) expect(tables.UnitTemplate.find(row => row.Id === unit.TemplateId)!.Star).toBe(5)
+    }
+    expect(inventory.getCount(ticketItemId)).toBe(before - 11)
 })
 
 it('原版首通 20 组种子各抽 181 次, 核对骷髅占比, 重复星辉和角色广度', () => {
