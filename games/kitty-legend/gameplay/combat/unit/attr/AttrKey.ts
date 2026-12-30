@@ -328,12 +328,12 @@ export enum AttrKey {
     DamageDealtV = 281,
 
     /**
-     * 受到伤害增加.
+     * 受到伤害减免, 负数表示易伤.
      */
     DamageTaken = 290,
 
     /**
-     * 受到伤害增加固定加成.
+     * 受到伤害减免固定加成.
      */
     DamageTakenV = 291,
 

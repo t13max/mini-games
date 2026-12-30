@@ -409,15 +409,17 @@ export class BuffService {
     /**
      * 按生效的技能修改效果替换本次技能的效果列表.
      */
-    modifySkillImpacts(target: Fighter, type: SkillType, source: Fighter['impacts']): Fighter['impacts'] {
+    modifySkillImpacts(target: Fighter, type: SkillType, source: Fighter['impacts']) {
         const boxes = this.moduleFor(target).getBuffMap()
+        let isReplaced = false
         let ids: number[] | undefined
         for (const box of [...boxes.values()].sort((a, b) => a.slot - b.slot)) {
             const modifier = box.getEffect(BuffEffect_65_SkillImpactModifier)
             if (!modifier || modifier.template.Param1 !== type) continue
+            isReplaced ||= modifier.replacesOriginal
             ids = modifier.modify(type, ids ?? source.map(impact => impact.Id))
         }
-        return ids ? ids.map(id => target.effect(id)) : source
+        return {impacts: ids ? ids.map(id => target.effect(id)) : source, isReplaced}
     }
 
     /**

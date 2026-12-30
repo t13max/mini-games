@@ -14,6 +14,18 @@ const f = Math.fround
 export class SummonModule extends CombatModuleBase {
     private readonly expireTimes = new Map<number, number>()
 
+    private readonly sources = new Map<number, {owner: Fighter; action: CombatAction}>()
+
+    /**
+     * 召唤物提前阵亡也要取消到期事件, 每个实例只触发一次死亡效果.
+     */
+    takeSource(id: number) {
+        const source = this.sources.get(id)
+        this.sources.delete(id)
+        this.expireTimes.delete(id)
+        return source
+    }
+
     /**
      * 清理到期的召唤单位, 没有伤害来源, 不产生扣血事件.
      */
@@ -21,7 +33,7 @@ export class SummonModule extends CombatModuleBase {
         for (const [id, expires] of [...this.expireTimes].sort(([a], [b]) => a - b)) {
             if (this.context.currentTime < expires) continue
             const unit = this.context.getUnit(id)
-            if (unit) this.context.handlers.expireSummon(unit)
+            if (unit?.hp) this.context.handlers.expireSummon(unit)
             this.expireTimes.delete(id)
         }
     }
@@ -45,6 +57,7 @@ export class SummonModule extends CombatModuleBase {
         summon.pos = position
         if (inheritRate > 0) this.applyInheritedAttributes(generator, summon, inheritRate, action)
         context.units.push(summon)
+        this.sources.set(summon.id, {owner: generator, action})
         context.roster.notifyUnitAdded(summon, true, action, true)
         if (duration > 0) this.expireTimes.set(summon.id, f(context.currentTime + duration))
         return summon
@@ -72,6 +85,7 @@ export class SummonModule extends CombatModuleBase {
      * 清空召唤记录.
      */
     override destroy() {
+        this.sources.clear()
         this.expireTimes.clear()
     }
 }

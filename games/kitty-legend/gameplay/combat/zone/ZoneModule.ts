@@ -48,12 +48,13 @@ export class ZoneModule extends CombatModuleBase {
      */
     override tick(deltaTime: number) {
         for (const zone of [...this.zones]) {
-            zone.remaining = Math.fround(zone.remaining - deltaTime)
-            zone.timer = Math.fround(zone.timer - deltaTime)
+            // 在帧起点结算, 到期边界不再额外触发一次. 用双精度累计避免提前一帧.
             if (zone.timer <= 0) {
-                zone.timer = Math.fround(zone.timer + zone.interval)
+                zone.timer += zone.interval
                 this.execute(zone)
             }
+            zone.remaining -= deltaTime
+            zone.timer -= deltaTime
             if (zone.remaining <= 0) this.zones.delete(zone)
         }
     }

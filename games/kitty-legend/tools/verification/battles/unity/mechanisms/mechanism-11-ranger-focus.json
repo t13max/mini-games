@@ -20,7 +20,7 @@
   "Expectations": [
     { "Name": "平A施加专注标记", "EventType": "BuffAdded", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "BuffId": 102512, "MinCount": 1 },
     { "Name": "平A增加专注层数", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 102513, "MinCount": 2 },
-    { "Name": "专注提高目标受到伤害", "EventType": "AttributeChanged", "TargetUnitIndex": 1, "AttributeKey": "DamageTaken", "ValueChange": "Increase", "MinCount": 2 },
+    { "Name": "专注降低目标伤害减免", "EventType": "AttributeChanged", "TargetUnitIndex": 1, "AttributeKey": "DamageTaken", "ValueChange": "Decrease", "MinCount": 2 },
     { "Name": "大招清除专注", "EventType": "Impact", "SourceUnitIndex": 0, "ImpactId": 102523, "MinCount": 1 }
   ]
 }

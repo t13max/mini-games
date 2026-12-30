@@ -10,7 +10,7 @@ const f = Math.fround
  */
 export class Impact_17_Energy extends ImpactBase {
     /**
-     * 执行能量修改. Param2 为 0 固定值, 1 触发值比例, 2 目标属性比例.
+     * 执行能量修改. Param2 指定来源, 见 EnergyValueSource.
      */
     override execute() {
         const {context, targets, energy, action} = this.execution
@@ -18,6 +18,9 @@ export class Impact_17_Energy extends ImpactBase {
         for (const target of targets) {
             let value = template.Param1
             switch (template.Param2) {
+                case EnergyValueSource.TriggerCount:
+                    value = f(context.trigger.current.value * value)
+                    break
                 case EnergyValueSource.Fixed:
                     break
                 case EnergyValueSource.TriggerValue:
@@ -27,7 +30,7 @@ export class Impact_17_Energy extends ImpactBase {
                     value = f(f(this.attributeOf(target, template.Param3) * value) / Constants.MAX_RATE)
                     break
                 default:
-                    throw Error('能量数值来源必须为 0-2')
+                    throw Error('能量数值来源无效 ' + template.Id)
             }
             if (value >= 0) energy(target, value)
             else context.roster.attrs(target.id).consumeEnergy(-value, action)

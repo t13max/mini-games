@@ -10,6 +10,7 @@
     ],
     "TriggerEvery": 0,
     "TriggerImpacts": [],
+    "StartBuffId": 0,
     "CastTime": 0.57414,
     "Cooldown": 0,
     "UnlockStage": 0,

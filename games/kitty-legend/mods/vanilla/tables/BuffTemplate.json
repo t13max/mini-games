@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "Id": 10002,
     "Key": "",
@@ -423,7 +423,8 @@
     "Key": "",
     "Effects": [
       1009311,
-      1009312
+      1009312,
+      1009313
     ],
     "Purpose": 1,
     "DisposedRule": 1,
@@ -578,7 +579,6 @@
     "Key": "",
     "Effects": [
       1015311,
-      1015312,
       1015313
     ],
     "Purpose": 1,
@@ -597,9 +597,7 @@
     "Key": "",
     "Effects": [
       1016311,
-      1016312,
-      1016313,
-      1016314
+      1016313
     ],
     "Purpose": 1,
     "DisposedRule": 1,
@@ -721,7 +719,8 @@
     "Id": 102131,
     "Key": "",
     "Effects": [
-      1021311
+      1021311,
+      1021312
     ],
     "Purpose": 1,
     "DisposedRule": 1,
@@ -789,7 +788,8 @@
     "Id": 102621,
     "Key": "",
     "Effects": [
-      1026211
+      1026211,
+      1026212
     ],
     "Purpose": 1,
     "DisposedRule": 1,
@@ -926,9 +926,6 @@
     "Id": 103231,
     "Key": "",
     "Effects": [
-      1032311,
-      1032312,
-      1032313,
       1032314
     ],
     "Purpose": 1,
@@ -1017,7 +1014,8 @@
     "Id": 103721,
     "Key": "",
     "Effects": [
-      1037211
+      1037211,
+      1037212
     ],
     "Purpose": 1,
     "DisposedRule": 1,
@@ -1085,9 +1083,6 @@
     "Id": 103931,
     "Key": "",
     "Effects": [
-      1039311,
-      1039312,
-      1039313,
       1039314
     ],
     "Purpose": 1,
@@ -1122,12 +1117,7 @@
     "Id": 104231,
     "Key": "",
     "Effects": [
-      1042311,
-      1042312,
-      1042313,
-      1042314,
-      1042315,
-      1042316
+      1042314
     ],
     "Purpose": 1,
     "DisposedRule": 1,
@@ -1138,7 +1128,7 @@
     "CanBreak": 0,
     "ReplaceRule": 1,
     "Mutes": [],
-    "Desc": "保存补给并在消耗时兑现. 击杀或助攻时增加1层."
+    "Desc": "远行准备暴击加成."
   },
   {
     "Id": 104331,
@@ -1581,8 +1571,7 @@
     "Key": "",
     "Effects": [
       1024121,
-      1024122,
-      1024123
+      1024122
     ],
     "Purpose": 2,
     "DisposedRule": 1,
@@ -2016,5 +2005,150 @@
     "ReplaceRule": 2,
     "Mutes": [],
     "Desc": "燃烧不叠层, 重复施加刷新2s持续时间."
+  },
+  {
+    "Id": 103024,
+    "Key": "",
+    "Effects": [
+      1030241
+    ],
+    "Purpose": 2,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "荆棘减速."
+  },
+  {
+    "Id": 102733,
+    "Key": "",
+    "Effects": [
+      1027331
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "老司机."
+  },
+  {
+    "Id": 101523,
+    "Key": "",
+    "Effects": [
+      1015312
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "主动技能计数与结算."
+  },
+  {
+    "Id": 101614,
+    "Key": "",
+    "Effects": [
+      1016312,
+      1016314
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "主动技能计数与结算."
+  },
+  {
+    "Id": 103913,
+    "Key": "",
+    "Effects": [
+      1039311,
+      1039312,
+      1039313
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "主动技能计数与结算."
+  },
+  {
+    "Id": 104213,
+    "Key": "",
+    "Effects": [
+      1042311,
+      1042312,
+      1042313,
+      1042315,
+      1042316
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "主动技能计数与结算."
+  },
+  {
+    "Id": 103223,
+    "Key": "",
+    "Effects": [
+      1032311,
+      1032312,
+      1032313
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 0,
+    "ReplaceRule": 1,
+    "Mutes": [],
+    "Desc": "主动技能计数与结算."
+  },
+  {
+    "Id": 102132,
+    "Key": "",
+    "Effects": [
+      1021321
+    ],
+    "Purpose": 1,
+    "DisposedRule": 1,
+    "Priority": 0,
+    "BubbleTipsId": 0,
+    "MaxStack": 1,
+    "Visible": 1,
+    "CanBreak": 1,
+    "ReplaceRule": 2,
+    "Mutes": [],
+    "Desc": "掠夺本能攻速加成."
   }
 ]

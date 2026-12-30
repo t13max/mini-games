@@ -115,5 +115,15 @@ export enum TargetSelectorType {
     /**
      * 拥有指定 Buff 模板的友方单位, ImpactTemplate.Param5 为 BuffTemplate ID.
      */
-    AlliesWithBuff = 22
+    AlliesWithBuff = 22,
+
+    /**
+     * 生命上限最低的友军, 上限相同时按单位编号选择.
+     */
+    LowestMaxHpAlly = 23,
+
+    /**
+     * 原目标当前位置周围的友军, 包括以阵亡位置为中心的效果.
+     */
+    AlliesAroundTarget = 24
 }

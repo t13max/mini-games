@@ -16,6 +16,7 @@ import type {BuffEffectBase} from './effect/BuffEffectBase.ts'
 import {BuffEffect_4_Dot} from './effect/BuffEffect_4_Dot.ts'
 import {BuffEffect_10_BuffResist} from './effect/BuffEffect_10_BuffResist.ts'
 import {BuffEffect_11_Shield} from './effect/BuffEffect_11_Shield.ts'
+import {BuffEffect_64_Stack} from './effect/BuffEffect_64_Stack.ts'
 import type {Buff} from './BuffService.ts'
 
 /**
@@ -190,10 +191,14 @@ export class BuffModule extends UnitModuleBase {
     }
 
     /**
-     * 判断是否持有指定增益.
+     * 选敌时已消耗完的印记不再命中, 容器留给下次叠层.
      */
     hasBuff(id: number) {
-        for (const box of this.buffMap.values()) if (box.config.id === id) return true
+        for (const box of this.buffMap.values()) {
+            if (box.config.id !== id) continue
+            const stack = box.getEffect(BuffEffect_64_Stack)
+            if (!stack || stack.count > 0) return true
+        }
         return false
     }
 }

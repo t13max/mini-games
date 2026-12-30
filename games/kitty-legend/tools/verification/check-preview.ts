@@ -130,27 +130,30 @@ try {
             assert.equal(await arena.locator('time').innerText(), at)
             await action('继续').click()
             await arena.getByText('胜利', {exact: true}).waitFor({timeout: 20000})
-            assert.match(await arena.innerText(), /0 \/ 200/)
+            const enemyMeter = arena.locator('.meter.enemy')
+            assert.equal(await enemyMeter.getAttribute('aria-valuenow'), '0')
+            assert.equal(await arena.locator('.energy').count(), 0)
+            assert.equal(await arena.locator('.hero .energyBar, .hero small').count(), 0)
             assert.equal(await arena.locator('time').innerText(), '8.57 秒')
             await action('重播').click()
             await action('暂停').click()
-            assert.match(await arena.innerText(), /200 \/ 200/)
+            assert.equal(await enemyMeter.getAttribute('aria-valuenow'), await enemyMeter.getAttribute('aria-valuemax'))
             for (const [value, size, duration] of [
                 ['pair', 2, '10.60'],
-                ['melee', 3, '14.83'],
+                ['melee', 3, '16.30'],
                 ['ranged', 3, '29.80'],
-                ['marks', 3, '26.37'],
-                ['ult', 3, '22.60'],
-                ['storm', 3, '14.77'],
-                ['clash', 3, '24.27'],
-                ['ambush', 3, '17.33'],
-                ['revive', 3, '23.33'],
-                ['vow', 3, '22.70'],
-                ['power2', 3, '22.40'],
-                ['formation2', 3, '20.40'],
-                ['armory', 3, '18.90'],
-                ['thorns', 3, '19.17'],
-                ['aegis', 3, '26.60'],
+                ['marks', 3, '23.73'],
+                ['ult', 3, '19.70'],
+                ['storm', 3, '14.60'],
+                ['clash', 3, '25.20'],
+                ['ambush', 3, '18.27'],
+                ['revive', 3, '25.50'],
+                ['vow', 3, '40.80'],
+                ['power2', 3, '16.17'],
+                ['formation2', 3, '17.77'],
+                ['armory', 3, '17.47'],
+                ['thorns', 3, '19.30'],
+                ['aegis', 3, '22.10'],
                 ['army', 5, '14.10']
             ] as const) {
                 await page.getByLabel('试战阵容').selectOption(value)
@@ -170,14 +173,17 @@ try {
                         'aegis'
                     ].includes(value)
                 ) {
-                    assert.equal(await arena.locator('.energy').count(), 6)
+                    assert.equal(
+                        await arena.locator('.energy').count(),
+                        value === 'ult' ? 4 : value === 'storm' ? 5 : 6
+                    )
                     await arena.locator('.casting').first().waitFor({timeout: 30000})
                     if (value === 'ult')
                         await arena.locator('.meter:has(.casting) .energy').first().waitFor({state: 'hidden'})
                 }
                 if (value === 'vow') await arena.getByText('分担', {exact: true}).first().waitFor({timeout: 45000})
                 if (value === 'revive') await arena.getByText('复活', {exact: true}).waitFor({timeout: 45000})
-                const lost = value === 'formation2'
+                const lost = ['formation2', 'clash', 'revive'].includes(value)
                 await arena.getByText(lost ? '落败' : '胜利', {exact: true}).waitFor({timeout: 60000})
                 assert.equal(await arena.locator('time').innerText(), duration + ' 秒')
                 assert.equal(await arena.locator('.field .meter').count(), size * 2)
@@ -189,6 +195,10 @@ try {
                 assert(await arena.evaluate(node => node.scrollWidth <= node.clientWidth))
                 console.log(value, '试战切换和结算通过')
             }
+            await page.getByLabel('试战阵容').selectOption('parade')
+            const toys = arena.locator('.summon:visible').filter({hasText: '玩具兵'})
+            await toys.nth(3).waitFor({timeout: 30000})
+            assert.equal(await toys.count(), 4)
             await action('退出试战').click()
             await arena.waitFor({state: 'detached'})
             console.log('试战暂停, 倍速, 结算和重播通过')

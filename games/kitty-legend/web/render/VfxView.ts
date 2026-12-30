@@ -75,11 +75,9 @@ export class VfxView {
                 style = this.catalog.casts.get(event.SkillId)
                 unitId = event.SourceUnitId
                 break
-            case CombatReportEventType.ProjectileLaunched:
-                this.projectiles.add(event.ActionId)
-                break
             case CombatReportEventType.ProjectileHit:
                 style = this.catalog.hits.get(event.ProjectileTemplateId)
+                if (style) this.projectiles.add(event.ActionId)
                 break
             case CombatReportEventType.Impact:
                 if (!this.projectiles.has(event.ActionId)) style = this.catalog.impacts.get(event.ImpactId)

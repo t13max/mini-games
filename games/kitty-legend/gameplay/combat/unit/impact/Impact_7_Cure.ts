@@ -7,7 +7,7 @@ const f = Math.fround
 
 /**
  * 治疗
- * 创建治疗效果. Param1 为 0 目标属性, 1 发起者属性, 2 触发上下文数值, 3 目标属性乘触发值.
+ * Param1 指定治疗来源, 见 CureValueSource.
  */
 export class Impact_7_Cure extends ImpactBase {
     /**
@@ -19,6 +19,9 @@ export class Impact_7_Cure extends ImpactBase {
         for (const target of targets) {
             let amount: number
             switch (template.Param1) {
+                case CureValueSource.HpLimitIncrease:
+                    amount = unit.maxHp - this.execution.initialMaxHp
+                    break
                 case CureValueSource.TargetAttribute:
                     amount = this.attributeOf(target, template.Param3)
                     break

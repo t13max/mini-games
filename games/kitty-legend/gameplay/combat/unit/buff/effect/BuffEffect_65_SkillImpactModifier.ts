@@ -35,10 +35,17 @@ export class BuffEffect_65_SkillImpactModifier extends BuffEffectBase {
     }
 
     /**
+     * 替换时同时取消原技能的弹道.
+     */
+    get replacesOriginal() {
+        return this.template.Param2 === ModifyMode.Replace
+    }
+
+    /**
      * 根据技能类型返回修改后的 Impact ID 列表.
      */
     modify(skillType: SkillType, source: number[]) {
         if (skillType !== this.template.Param1) return source
-        return this.template.Param2 === ModifyMode.Replace ? [...this.impactIds] : source.concat(this.impactIds)
+        return this.replacesOriginal ? [...this.impactIds] : source.concat(this.impactIds)
     }
 }

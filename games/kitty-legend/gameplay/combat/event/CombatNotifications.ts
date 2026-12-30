@@ -76,6 +76,7 @@ export function createUnitInfo(unit: Fighter, isSummon = false): CombatReportUni
         FactionId: unit.faction,
         CampIndex: unit.campIndex,
         IsSummon: isSummon,
+        HasUltimate: !!unit.ultimate,
 
         InitialPosition: {...unit.pos},
         InitialHp: unit.hp,

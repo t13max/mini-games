@@ -61,15 +61,17 @@ it('逐帧回放轨迹与战报发射, 命中时间和位置一致', () => {
 
 it('印记回放按效果序号显示真实层数, 不改变结算', () => {
     const stacks = new Map<number, {buffId: number; count: number}>()
-    const result = runCombat(marks, undefined, undefined, stacks)
-    expect(result).toEqual(runCombat(marks))
+    // 专注提高承伤后需要更耐打的对手才能观察到满层.
+    const request = {...marks, Units: marks.Units.map(unit => (unit.FactionId === 2 ? {...unit, Level: 5} : unit))}
+    const result = runCombat(request, undefined, undefined, stacks)
+    expect(result).toEqual(runCombat(request))
     expect([...stacks.values()]).toContainEqual({buffId: 102512, count: 5})
     expect([...stacks.values()]).toContainEqual({buffId: 103412, count: 3})
     for (const sequence of stacks.keys()) expect(result.Report.Entries[sequence - 1]?.EventType).toBe(13)
 })
 
 it('大招归零时隐藏蓝条, 施法期间回能在提示结束后显示', () => {
-    const unit = {energy: 0, until: 3.6}
+    const unit = {hasUltimate: true, energy: 0, until: 3.6}
     expect(isEnergyVisible(unit, 3.6)).toBe(false)
     unit.energy = 100
     expect(isEnergyVisible(unit, 2.1)).toBe(false)
@@ -79,7 +81,7 @@ it('大招归零时隐藏蓝条, 施法期间回能在提示结束后显示', ()
 it('满能量优先施放大招, 起手扣能量, 只在普攻完成时获得攻击能量', () => {
     const {Entries} = runCombat(ult).Report
     const casts = Entries.filter(e => e.EventType === 12 && [10402, 10102, 10252].includes(e.SkillId))
-    expect(casts.map(e => e.Tick)).toEqual([214, 260, 416, 458, 480, 665])
+    expect(casts.map(e => e.Tick)).toEqual([214, 260, 416, 478, 506])
     for (const cast of casts) {
         expect(Entries[cast.Sequence]).toMatchObject({
             Tick: cast.Tick,

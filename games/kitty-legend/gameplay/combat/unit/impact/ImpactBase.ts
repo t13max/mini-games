@@ -34,6 +34,11 @@ export interface ImpactExecution {
     readonly unit: Fighter
 
     /**
+     * 本组效果开始前施放者的生命上限.
+     */
+    readonly initialMaxHp: number
+
+    /**
      * 原始目标.
      */
     readonly enemy: Fighter

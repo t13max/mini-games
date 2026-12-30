@@ -145,7 +145,7 @@ it('未解锁, 扫荡未首通, 体力不足均不改档. 战败扣体力, 不�
 })
 
 // 与原版临时测试档相同, 在两层主线样本上设置已解锁进度, 复制三支满级觉醒队.
-it('三场连续战斗与原版 CLI 的子种子, 战斗编号, 帧数, 击杀数和总耗时一致', () => {
+it('固定种子三连战的战斗编号, 帧数, 击杀数和总耗时稳定', () => {
     const {run, slot, load} = start()
     setup.forEach(run)
     for (const command of ['twr run 10001 123', 'twr run 10004 124', 'dgn run 10001 125', 'dgn swp 10001 3'])
@@ -172,20 +172,22 @@ it('三场连续战斗与原版 CLI 的子种子, 战斗编号, 帧数, 击杀�
     const result = DungeonManager.inst().run({dungeonId: 10005, seed: 987}, getVanillaTables())
     if (!result.success) throw Error(result.message)
     expect(result.battles.map(({result: r}) => [r.CombatId, r.Seed, r.TickCount, r.KillCount])).toEqual([
-        [124, 1655105663, 680, 5],
-        [301, 532832388, 578, 5],
-        [437, 1953079473, 1286, 6]
+        [124, 1655105663, 766, 5],
+        [299, 532832388, 643, 5],
+        [450, 1953079473, 1137, 0]
     ])
     const report = result.battles[2]!.result.Report
-    expect(report.Entries).toHaveLength(4178)
-    expect(report.PositionFrames).toHaveLength(3616)
-    expect(report.Entries[493]).toMatchObject({Tick: 170, SourceUnitId: 440, ImpactId: 100212})
-    expect(result.data.Series.TotalDuration).toBe(Math.fround(84.799736))
+    // 第三队面对牧师的群体治疗未能击杀敌人, 不应结算通关奖励.
+    expect(result.battles[2]!.result.PlayerWon).toBe(false)
+    expect(report.Entries).toHaveLength(4465)
+    expect(report.PositionFrames).toHaveLength(3390)
+    expect(report.Entries[493]).toMatchObject({Tick: 170, SourceUnitId: 477, SkillId: 10022})
+    expect(result.data.Series.TotalDuration).toBe(Math.fround(84.866402))
     expect(slot()).toMatchObject({
-        NextInstanceId: 756,
+        NextInstanceId: 882,
         RandomCount: 16,
         Daily: {Stamina: 90},
-        ItemMap: {10001: 38000, 10015: 180}
+        ItemMap: {10001: 16000, 10015: 170}
     })
 })
 

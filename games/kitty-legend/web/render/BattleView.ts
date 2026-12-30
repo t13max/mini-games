@@ -189,7 +189,7 @@ export class BattleView {
         const Units = this.session.units
         this.onUnits()
         const actors = Units.slice(this.actors.size).map(unit => {
-            const id = unit.UnitTemplateId
+            const {modelId: id, spawnTick} = this.session.presentation(unit)
             // 暂未接入专属模型时只替换表现层, 战报中的实体和模板编号保持不变.
             const model = hasModel(id) ? id : (models[this.roles.get(id) ?? ''] ?? 1001)
             const actor = new CharacterActor()
@@ -216,7 +216,7 @@ export class BattleView {
             this.shields.set(unit.UnitId, shield)
             const track = this.session.track(unit.UnitId)
             this.tracks.push(track)
-            if (unit.IsSummon || track[0]?.Tick) this.spawnTicks.set(unit.UnitId, track[0]?.Tick ?? Infinity)
+            if (spawnTick) this.spawnTicks.set(unit.UnitId, spawnTick)
             if (Units.length > 2) {
                 const marker = new Mesh(
                     new RingGeometry(0.47, 0.55, 24),
@@ -234,7 +234,9 @@ export class BattleView {
                 this.scene.add(marker)
             }
             this.scene.add(actor.actor, shield)
-            return actor.load(model)
+            return actor.load(model).then(() => {
+                if (unit.IsSummon) actor.actor.scale.multiplyScalar(0.75)
+            })
         })
         await Promise.all(actors)
     }
@@ -274,8 +276,12 @@ export class BattleView {
                 break
             case CombatReportEventType.SkillCast:
                 if (!event.Tick) break // 开场加载被动, 保持待机动作.
-                actor?.play('攻击')
+                actor?.startAttack()
                 if (this.ultimates.has(event.SkillId)) this.pulse(event.SourceUnitId, event.Tick, 0xffc132)
+                break
+            case CombatReportEventType.SkillReleased:
+            case CombatReportEventType.SkillInterrupted:
+                actor?.finishAttack(event.EventType === CombatReportEventType.SkillInterrupted)
                 break
             case CombatReportEventType.Damage:
                 if (event.Missed) break
@@ -289,6 +295,10 @@ export class BattleView {
                 break
             case CombatReportEventType.BuffAdded:
             case CombatReportEventType.BuffRemoved:
+                if (event.BuffId === 102423)
+                    this.actors
+                        .get(event.TargetUnitId)!
+                        .setBladeMode(event.EventType === CombatReportEventType.BuffAdded)
                 // 普攻盾和全队圣盾可以同时存在, 其中一层消失时仍保留另一层.
                 if (this.effects.shields.has(event.BuffId)) {
                     const ids = this.shieldBuffs.get(event.TargetUnitId) ?? new Set<number>()

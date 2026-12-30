@@ -4,6 +4,9 @@ import {expect, it, vi, afterEach} from 'vitest'
 import {getVanillaTables} from '../gameplay/template/TemplateManager.ts'
 import {EffectCatalog, effectStyle, EFFECT_PATHS} from '../web/render/EffectCatalog.ts'
 import {BattleAudio} from '../web/render/BattleAudio.ts'
+import {VfxView} from '../web/render/VfxView.ts'
+import {CharacterActor} from '../web/render/CharacterActor.ts'
+import {Scene, Texture, TextureLoader} from 'three'
 import {runCombat} from '../gameplay/combat/scenario/CombatFactory.ts'
 import {CombatReportEventType} from '../gameplay/combat/report/CombatReportEventType.ts'
 import ranged from '../assets/battles/ranged.json'
@@ -68,6 +71,27 @@ it('弹道发射和命中读取各自配置, 不重复播放同一行动的普�
     audio.apply({...entry, EventType: CombatReportEventType.ProjectileHit}, false)
     audio.apply({...entry, EventType: CombatReportEventType.Impact}, false)
     expect(play.mock.calls).toEqual([[projectile.LaunchSound], [projectile.ImpactSound]])
+})
+
+it.each([103411, 103811, 102511])('弹道 %i 使用独立命中或技能命中特效, 只显示一次', id => {
+    const tables = getVanillaTables()
+    const scene = new Scene()
+    const view = new VfxView(scene, new EffectCatalog(tables))
+    const actor = new CharacterActor()
+    vi.spyOn(TextureLoader.prototype, 'load').mockReturnValue(new Texture())
+    const projectile = tables.ProjectileTemplate.find(row => row.Id === id)!
+    const entry = runCombat(ranged).Report.Entries.find(e => e.EventType === CombatReportEventType.ProjectileLaunched)!
+    const event = {...entry, ProjectileTemplateId: id, ImpactId: projectile.Impacts[0]!}
+    for (const EventType of [
+        CombatReportEventType.ProjectileLaunched,
+        CombatReportEventType.ProjectileHit,
+        CombatReportEventType.Impact
+    ])
+        view.apply({...event, EventType})
+    view.render(event.Tick, 30, new Map([[event.TargetUnitId, actor]]))
+    expect(scene.children).toHaveLength(1)
+    view.dispose()
+    actor.dispose()
 })
 
 it('同类型副本可独立选景, 拒绝未定义的场景编号', () => {

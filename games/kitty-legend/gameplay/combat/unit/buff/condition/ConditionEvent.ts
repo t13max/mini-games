@@ -59,5 +59,10 @@ export enum DeathRelation {
     /**
      * 敌方死亡.
      */
-    Enemy = 3
+    Enemy = 3,
+
+    /**
+     * 自己召唤的单位阵亡.
+     */
+    Summon = 4
 }

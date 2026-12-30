@@ -108,7 +108,8 @@ onMounted(() => {
           :style="{left:u.x+'%',top:u.y+'%'}" :title="u.name" role="meter" :aria-label="u.name" :aria-valuenow="u.hp" :aria-valuemax="u.max">
           <i :style="{width:u.hp / u.max * 100 + '%'}"></i>
           <b :style="{width:u.hp / u.max * 100 + '%'}"></b>
-          <div v-if="advanced" v-show="isEnergyVisible(u,time)" class="energy"><i :style="{width:u.energy*100/Constants.MAX_ENERGY+'%'}"></i></div>
+          <div v-if="u.isSummon" class="summon">{{ u.name==='玩具小兵' ? '玩具兵' : '召唤' }}</div>
+          <div v-if="u.hasUltimate" v-show="isEnergyVisible(u,time)" class="energy"><i :style="{width:u.energy*100/Constants.MAX_ENERGY+'%'}"></i></div>
           <div class="effects" v-if="advanced || selected==='marks'">
             <em v-if="time<u.until" class="casting">{{ u.skill }}</em>
             <em v-for="[id,count] in u.marks" :key="id">{{ markNames[id] }}{{ count || '' }}</em>
@@ -127,10 +128,11 @@ onMounted(() => {
     </div>
     <div v-if="allies.length" class="party" aria-label="己方角色">
       <button v-for="ally in allies" :key="ally.id" class="hero" :class="{charged:ally.canCast,dead:!ally.hp}"
-        :disabled="!canControl || !ally.canCast" :title="ally.name" :aria-label="ally.name+' 释放大招'" @click="cast(ally.id)">
+        :disabled="!canControl || !ally.canCast" :title="ally.name" :aria-label="ally.hasUltimate?ally.name+' 释放大招':ally.name" @click="cast(ally.id)">
         <UnitPortrait :id="ally.templateId" :size="54"/>
         <span><i :style="{width:ally.hp/ally.max*100+'%'}"></i></span>
-        <span :class="{empty:!isEnergyVisible(ally,time)}"><i :style="{width:ally.energy/Constants.MAX_ENERGY*100+'%'}"></i></span>
+        <span v-if="ally.hasUltimate" class="energyBar" :class="{empty:!isEnergyVisible(ally,time)}"><i :style="{width:ally.energy/Constants.MAX_ENERGY*100+'%'}"></i></span>
+        <small v-if="ally.hasUltimate && ally.hp && ally.energy>=Constants.MAX_ENERGY">{{ ally.canCast?'点击释放':'待释放' }}</small>
       </button>
     </div>
     <small v-if="substitutes.length" class="substitutes">暂用职业模型 · {{ substitutes.join('、') }}</small>
@@ -178,7 +180,11 @@ canvas.interactive:active { cursor:grabbing }
 .hero>span:not(.portrait) { display:block; height:5px; background:#121821; overflow:hidden; border-radius:4px }
 .hero i { display:block; height:100%; background:#79dc69 }
 .hero .empty { visibility:hidden }
-.hero span:last-child i { background:#48cfff }
+.hero .energyBar i { background:#48cfff }
+.party .hero { position:relative }
+.hero small,.summon { position:absolute; left:50%; translate:-50% 0; padding:1px 4px; color:#fff3c3; background:#28180ee6; border-radius:4px; font-size:10px; white-space:nowrap }
+.hero small { bottom:20% }
+.summon { top:9px; color:#fff; background:#245746e6 }
 .party .dead { filter:grayscale(1); opacity:.55 }
 .party .charged { border-color:#fff49b; box-shadow:0 0 0 2px #ffaa16,0 0 12px 3px #ffb318; cursor:pointer }
 .party .charged:active { transform:scale(.94) }

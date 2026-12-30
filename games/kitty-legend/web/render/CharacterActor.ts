@@ -87,6 +87,10 @@ export class CharacterActor {
 
     private current?: AnimationAction
 
+    private bowString?: number[]
+
+    private bladeMode?: (isActive: boolean) => void
+
     private animations = new Map<Motion, AnimationAction>()
 
     private disposed = false
@@ -176,9 +180,16 @@ export class CharacterActor {
             const bone = model.getObjectByProperty('name', 'handslot' + side)
             if (!bone) throw Error('缺少挂点 ' + side)
             if ((style === UnitCombatStyle.Rifle || id === 1018) && side === 'r') item.rotation.y = Math.PI / 2
-            // 左手挂点的 X 轴朝上, 盾牌的长轴是 Y. 弓弦在局部负 X 侧, 应朝向射手.
+            // 盾牌长轴为 Y. 弓的负 X 轴指向弓弦, 绕竖直长轴 Z 翻转后朝向射手.
             if (side === 'l' && /shield/i.test(hand.file)) item.rotation.z = -Math.PI / 2
-            if (style === UnitCombatStyle.Bow) item.rotation.z = Math.PI
+            if (style === UnitCombatStyle.Bow) {
+                item.rotation.z = Math.PI
+                item.traverse(node => {
+                    if (node instanceof Mesh && node.morphTargetDictionary?.Draw === 0)
+                        this.bowString = node.morphTargetInfluences
+                })
+                if (!this.bowString) throw Error('弓缺少拉弦形变 ' + hand.file)
+            }
             bone.add(item)
         }
         for (const side of ['l', 'r']) {
@@ -195,6 +206,14 @@ export class CharacterActor {
         this.actor.traverse(node => {
             if (node instanceof Mesh) node.castShadow = true
         })
+        const createAction = (name: string) => {
+            const data = clips.find(clip => clip.name === name)
+            if (!data) throw Error('缺少动画 ' + name)
+            const clip = AnimationClip.parse({...data, uuid: MathUtils.generateUUID()} as Parameters<
+                typeof AnimationClip.parse
+            >[0])
+            return this.mixer.clipAction(clip)
+        }
         for (const motion of Object.keys(actions) as Motion[]) {
             let name = actions[motion]
             if (motion === '攻击') {
@@ -219,12 +238,26 @@ export class CharacterActor {
             if (motion === '待机' && (style === UnitCombatStyle.Rifle || style === UnitCombatStyle.CrossbowTwoHanded))
                 name = 'Ranged_2H_Aiming'
             if (motion === '待机' && style === UnitCombatStyle.Bow) name = 'Ranged_Bow_Idle'
-            const data = clips.find(clip => clip.name === name)
-            if (!data) throw Error('缺少动画 ' + motion)
-            const clip = AnimationClip.parse({...data, uuid: MathUtils.generateUUID()} as Parameters<
-                typeof AnimationClip.parse
-            >[0])
-            this.animations.set(motion, this.mixer.clipAction(clip))
+            this.animations.set(motion, createAction(name))
+        }
+        if (id === 1024) {
+            const blade = scenes[hands.findIndex(hand => hand.side === 'l') + 1]!
+            const rifle = scenes[hands.findIndex(hand => hand.side === 'r') + 1]!
+            const left = blade.parent!
+            const right = rifle.parent!
+            const shoot = this.animations.get('攻击')!
+            const aim = this.animations.get('待机')!
+            const slash = createAction(actions.攻击)
+            const idle = createAction(actions.待机)
+            this.bladeMode = isActive => {
+                const isIdle = this.current === this.animations.get('待机')
+                rifle.visible = !isActive
+                const socket = isActive ? right : left
+                socket.add(blade)
+                this.animations.set('攻击', isActive ? slash : shoot)
+                this.animations.set('待机', isActive ? idle : aim)
+                if (isIdle) this.play('待机')
+            }
         }
         this.play('待机')
         this.update(0)
@@ -271,11 +304,42 @@ export class CharacterActor {
     }
 
     /**
+     * 太空游侠在光剑期间用右手挥剑, 结束后恢复持枪.
+     */
+    setBladeMode(isActive: boolean) {
+        this.bladeMode?.(isActive)
+    }
+
+    /**
+     * 放箭动作从满弓开始, 等待战报确认释放后再松弦.
+     */
+    startAttack() {
+        this.play('攻击')
+        if (this.bowString) {
+            this.current!.paused = true
+            this.bowString[0] = 1
+        }
+    }
+
+    /**
+     * 释放或中断时结束蓄力, 不影响已切换的移动和死亡动作.
+     */
+    finishAttack(isInterrupted: boolean) {
+        if (this.current !== this.animations.get('攻击')) return
+        if (isInterrupted) this.play('待机')
+        else if (this.bowString) {
+            this.bowString[0] = 0
+            this.current!.paused = false
+        }
+    }
+
+    /**
      * 移动和待机循环播放, 死亡停在最后一帧.
      */
     play(motion: Motion) {
         const next = this.animations.get(motion)
         if (!next) throw Error('动作未加载')
+        if (this.bowString) this.bowString[0] = 0
         if (this.current !== next) this.current?.fadeOut(0.12)
         next.reset()
         if (motion !== '移动' && motion !== '待机') {

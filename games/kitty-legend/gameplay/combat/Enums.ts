@@ -20,7 +20,12 @@ export enum CureValueSource {
     /**
      * 目标属性乘触发值.
      */
-    TargetAttributeTimesTrigger = 3
+    TargetAttributeTimesTrigger = 3,
+
+    /**
+     * 本次施放增加的自身生命上限.
+     */
+    HpLimitIncrease = 4
 }
 
 /**
@@ -40,7 +45,12 @@ export enum EnergyValueSource {
     /**
      * 目标属性比例.
      */
-    TargetAttribute = 2
+    TargetAttribute = 2,
+
+    /**
+     * 每层固定能量乘以触发层数.
+     */
+    TriggerCount = 3
 }
 
 /**

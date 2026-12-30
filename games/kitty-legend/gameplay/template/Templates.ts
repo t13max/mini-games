@@ -1076,6 +1076,11 @@ export class SkillTemplate extends TemplateBase {
     TriggerImpacts: number[] = []
 
     /**
+     * 解锁主动技能时随入场挂载的自身增益, 用于维护该技能独立的计数和触发条件.
+     */
+    StartBuffId = 0
+
+    /**
      * 施法时间, 单位为秒.
      */
     CastTime = 0

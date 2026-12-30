@@ -2,6 +2,7 @@ import {TickManager, TICK_RATE} from '../../../framework/tick/TickManager.ts'
 import type {CombatContext} from '../../../gameplay/combat/CombatContext.ts'
 import {OnCombatEntryEvent, OnUnitAddedEvent} from '../../../gameplay/combat/event/Events.ts'
 import {createUnitInfo} from '../../../gameplay/combat/event/CombatNotifications.ts'
+import {CombatReportEventType} from '../../../gameplay/combat/report/CombatReportEventType.ts'
 import type {BattleInfo} from '../../../gameplay/contracts/DungeonContracts.ts'
 import type {
     CombatReportEntryInfo,
@@ -23,6 +24,8 @@ export class CombatSession {
 
     private readonly positions = new Map<number, CombatReportPositionInfo[]>()
 
+    private readonly arrivals = new Map<number, CombatReportEntryInfo>()
+
     /**
      * 按首次入场顺序保存模型加载信息.
      */
@@ -30,7 +33,8 @@ export class CombatSession {
 
     constructor(readonly source: Source) {
         if ('result' in source) {
-            const {Units, PositionFrames} = source.result.Report
+            const {Units, PositionFrames, Entries} = source.result.Report
+            for (const entry of Entries) this.recordArrival(entry)
             this.units.push(...Units)
             for (const frame of PositionFrames) {
                 const track = this.track(frame.UnitId)
@@ -40,7 +44,10 @@ export class CombatSession {
         }
         const {context} = source
         const bus = context.combatEventBus
-        bus.register(OnCombatEntryEvent, ({entry}) => this.pending.push(entry))
+        bus.register(OnCombatEntryEvent, ({entry}) => {
+            this.recordArrival(entry)
+            this.pending.push(entry)
+        })
         bus.register(OnUnitAddedEvent, ({unit, isSummon}) => {
             if (!this.units.some(row => row.UnitId === unit.id)) this.units.push(createUnitInfo(unit, isSummon))
         })
@@ -58,6 +65,23 @@ export class CombatSession {
         } catch (error) {
             context.stop()
             throw error
+        }
+    }
+
+    private recordArrival(entry: CombatReportEntryInfo) {
+        if (entry.EventType === CombatReportEventType.UnitSpawned) this.arrivals.set(entry.TargetUnitId, entry)
+    }
+
+    /**
+     * 实时和回放按相同的入场事件选择模型和显示帧, 不依赖位置采样间隔.
+     */
+    presentation(unit: CombatReportUnitInfo) {
+        const arrival = this.arrivals.get(unit.UnitId)
+        const isToySoldier = unit.IsSummon && arrival?.SkillId === 10292
+        return {
+            modelId: isToySoldier ? 1029 : unit.UnitTemplateId,
+            name: isToySoldier ? '玩具小兵' : unit.Name,
+            spawnTick: arrival?.Tick ?? 0
         }
     }
 

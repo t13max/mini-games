@@ -84,6 +84,9 @@ export function select(
         case TargetSelectorType.AlliesAroundSelf:
             selected = allies().filter(unit => inRadius(unit, origin, radius))
             break
+        case TargetSelectorType.AlliesAroundTarget:
+            selected = allies().filter(unit => inRadius(unit, original.pos, radius))
+            break
         case TargetSelectorType.AlliesWithBuff:
             selected = allies().filter(unit => hasBuff(unit, impact.Param5))
             break
@@ -92,6 +95,11 @@ export function select(
             selected = candidates.length ? [candidates[context.random.next(candidates.length)]!] : []
             break
         }
+        case TargetSelectorType.LowestMaxHpAlly:
+            selected = allies()
+                .sort((a, b) => a.maxHp - b.maxHp || a.id - b.id)
+                .slice(0, 1)
+            break
         case TargetSelectorType.LowestHpAlly:
             selected = allies()
                 .sort((a, b) => f(a.hp / a.maxHp) - f(b.hp / b.maxHp) || a.id - b.id)

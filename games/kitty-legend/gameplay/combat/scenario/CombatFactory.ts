@@ -2,6 +2,7 @@ import {DamageMode} from '../damage/Enums.ts'
 import {
     OnAttackEffectEvent,
     OnForceDeadEvent,
+    OnUnitDeadEvent,
     OnImpactExecutedEvent,
     OnSkillExecutedEvent,
     OnAttributeUpdateEvent,
@@ -13,6 +14,7 @@ import * as UnitFactory from '../unit/UnitFactory.ts'
 import {BuffAffectType} from '../unit/buff/BuffAffectType.ts'
 import {ConditionKey} from '../unit/buff/condition/ConditionKey.ts'
 import {ConditionType} from '../unit/buff/condition/ConditionType.ts'
+import {DeathRelation} from '../unit/buff/condition/ConditionEvent.ts'
 import {SkillType} from '../unit/skill/SkillType.ts'
 import {Constants} from '../Constants.ts'
 import {ImpactType} from '../unit/impact/ImpactType.ts'
@@ -248,18 +250,9 @@ export function createCombatContext(
             context.combatEventBus.on(
                 new OnSkillReleasedEvent(action.ActionId, unit.id, enemy.id, action.SkillId, unit.recovery)
             )
-            if (!ultimate && unit.projectile)
-                projectiles.launch(
-                    unit.projectile,
-                    unit.id,
-                    enemy.id,
-                    enemy.pos,
-                    unit.actionId,
-                    unit.skill.Id,
-                    unit.pos
-                )
         }
         function applyImpacts(impacts: Fighter['impacts']) {
+            const initialMaxHp = unit.maxHp
             for (const template of impacts) {
                 if (
                     !triggered?.targets &&
@@ -267,12 +260,12 @@ export function createCombatContext(
                     random.next(Constants.MAX_RATE) >= template.Probability
                 )
                     continue
-                // 原版弹道直接把碰撞单位传给效果, 不经过技能选敌器.
+                // 弹道碰撞对象作为原目标, 弹跳等额外选敌仍按配置执行.
                 const beforeDeath =
                     triggered?.condition.startsWith(ConditionKey.attackDamage) &&
                     unit.id < enemy.id &&
                     template.Selector === TargetSelectorType.Original
-                const direct = onHit || beforeDeath
+                const direct = (onHit && template.Selector === TargetSelectorType.Original) || beforeDeath
                 const targets =
                     triggered?.targets ??
                     (direct ? [enemy] : TargetSelector.select(context, unit, enemy, template, hasBuff))
@@ -283,6 +276,7 @@ export function createCombatContext(
                     triggered?.condition === ConditionKey.received && template.Impact === ImpactType.Energy
                 const allowDead = beforeDeath || dying || receivingHit || template.Impact === ImpactType.Respawn
                 const execution = {
+                    initialMaxHp,
                     context,
                     unit,
                     enemy,
@@ -310,29 +304,38 @@ export function createCombatContext(
         if (passive && unit.passive) return applyImpacts(unit.passive.impacts)
         if (triggered) return applyImpacts([triggered.impact])
         if (ultimate) {
-            applyImpacts(buffs.modifySkillImpacts(unit, SkillType.Ultimate, ultimate.impacts))
+            applyImpacts(buffs.modifySkillImpacts(unit, SkillType.Ultimate, ultimate.impacts).impacts)
             trigger(unit, {type: ConditionType.ActionEnd, skillType: SkillType.Ultimate}, enemy, action)
             return
         }
         if (onHit) return applyImpacts(projectileImpacts?.map(unit.effect) ?? unit.impacts)
-        if (!unit.projectile) applyImpacts(buffs.modifySkillImpacts(unit, SkillType.Common, unit.impacts))
-        if (!onHit) {
-            const skills = context.roster.skills(unit.id)
-            skills.onSkillExecuted(SkillType.Common)
-            bus.on(new OnAttackEffectEvent(unit.id, action.SkillId, [enemy.id], false, action))
-            trigger(unit, {type: ConditionType.ActionEnd, skillType: SkillType.Common}, enemy, action, 0, true)
-            context.combatEventBus.on(new OnSkillExecutedEvent(unit.id, SkillType.Common, action))
-            trigger(unit, {type: ConditionType.ActionEnd, skillType: SkillType.Common}, enemy, action)
-            if (unit.skill.TriggerEvery > 0 && skills.getCommonAttackCount() % unit.skill.TriggerEvery === 0)
-                applyImpacts(unit.triggers)
-        }
+        // 弹道自带命中效果. 释放时只执行即时效果, 光剑等替换模式不再发射原弹道.
+        const common = buffs.modifySkillImpacts(unit, SkillType.Common, unit.projectile ? [] : unit.impacts)
+        if (unit.projectile && !common.isReplaced)
+            projectiles.launch(unit.projectile, unit.id, enemy.id, enemy.pos, unit.actionId, unit.skill.Id, unit.pos)
+        applyImpacts(common.impacts)
+        const skills = context.roster.skills(unit.id)
+        skills.onSkillExecuted(SkillType.Common)
+        bus.on(new OnAttackEffectEvent(unit.id, action.SkillId, [enemy.id], false, action))
+        trigger(unit, {type: ConditionType.ActionEnd, skillType: SkillType.Common}, enemy, action, 0, true)
+        context.combatEventBus.on(new OnSkillExecutedEvent(unit.id, SkillType.Common, action))
+        trigger(unit, {type: ConditionType.ActionEnd, skillType: SkillType.Common}, enemy, action)
+        if (unit.skill.TriggerEvery > 0 && skills.getCommonAttackCount() % unit.skill.TriggerEvery === 0)
+            applyImpacts(unit.triggers)
     }
 
-    // 单位按加入顺序初始化. 被动在出生状态前对自身施放, 此时只可选择已注册的队友.
+    // 先注册全体初始单位, 再按入场顺序挂载技能, 避免全队被动只覆盖前排.
     const starters = new Map<Fighter, CombatAction>()
-    function initializeUnit(unit: Fighter, spawned = false) {
+    function registerUnit(unit: Fighter) {
         unit.id = nextId()
         context.roster.addUnit(unit)
+    }
+
+    function initializeUnit(unit: Fighter, spawned = false) {
+        for (const skill of [unit.skill, unit.ultimate?.skill]) {
+            if (skill?.StartBuffId)
+                attach(unit, unit, readBuff(skill.StartBuffId, config), {ActionId: 0, SkillId: skill.Id}, true)
+        }
         context.roster.skills(unit.id).activatePassive()
         context.roster.stateMachine(unit.id).initialize()
         context.roster.notifyUnitAdded(unit, spawned, {ActionId: 0, SkillId: 0})
@@ -354,6 +357,7 @@ export function createCombatContext(
         zones,
         {
             prepare() {
+                for (const unit of units) registerUnit(unit)
                 for (const unit of units) initializeUnit(unit)
                 if (setupBuffs.length) {
                     const ordered = [...units].sort((a, b) => a.id - b.id)
@@ -427,6 +431,7 @@ export function createCombatContext(
                 const campIndex = units.filter(unit => unit.faction === CombatFactionIds.Enemy).length + 1
                 const unit = UnitFactory.createMonster(monster, pos, instanceId, campIndex, config)
                 units.push(unit)
+                registerUnit(unit)
                 initializeUnit(unit, true)
             }
         }
@@ -436,6 +441,17 @@ export function createCombatContext(
     const {trigger, attributeChanged, checkHpRate} = createCombatTriggers(context)
     const {heal, dodge, dealDamage, applyDamage} = createDamageSettlement(context, damageModule, buffs, trigger)
     registerCombatEvents(context, trigger, applyDamage, buffs)
+    bus.register(OnUnitDeadEvent, ({targetId}) => {
+        const source = summons.takeSource(targetId)
+        if (source?.owner.hp) {
+            trigger(
+                source.owner,
+                {type: ConditionType.UnitDead, relation: DeathRelation.Summon},
+                context.roster.byId.get(targetId)!,
+                source.action
+            )
+        }
+    })
     try {
         GameEventBus.inst().on(new OnCombatCreatedEvent(context))
         return context

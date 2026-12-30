@@ -14,8 +14,8 @@
   },
   "SetupBuffs": [],
   "Expectations": [
-    { "Name": "鬼刀触发额外攻击特效结算", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 910051, "MinCount": 2, "MaxCount": 2 },
+    { "Name": "司机六次额外子弹和鬼刀两次额外结算", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 910051, "MinCount": 8, "MaxCount": 8 },
     { "Name": "鬼刀保留额外物理伤害", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 90005, "MinCount": 2, "MaxCount": 2 },
-    { "Name": "特效刀参与普通与额外结算", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 90009, "MinCount": 8, "MaxCount": 8 }
+    { "Name": "特效刀参与六次普通和八次额外结算", "EventType": "Impact", "SourceUnitIndex": 0, "TargetUnitIndex": 1, "ImpactId": 90009, "MinCount": 14, "MaxCount": 14 }
   ]
 }

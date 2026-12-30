@@ -75,7 +75,8 @@
     "Count": 1,
     "Impacts": [
       102411,
-      102412
+      102412,
+      102413
     ],
     "Model": "vfx/trail/ArrowMissileBlue.json",
     "ModelScale": 1,
@@ -523,7 +524,8 @@
     "LifeTime": 2,
     "Count": 1,
     "Impacts": [
-      102732
+      102732,
+      910051
     ],
     "Model": "vfx/trail/Bullet.json",
     "ModelScale": 1,
@@ -532,5 +534,26 @@
     "LaunchSound": "gun",
     "ImpactSound": "metal",
     "Desc": "每次普攻额外发射一颗子弹."
+  },
+  {
+    "Id": 102622,
+    "Key": "",
+    "Name": "全自动射击",
+    "Type": 2,
+    "Speed": 10,
+    "Range": 8,
+    "Radius": 0.25,
+    "LifeTime": 2,
+    "Count": 1,
+    "Impacts": [
+      102623
+    ],
+    "Model": "vfx/trail/Bullet.json",
+    "ModelScale": 1,
+    "ImpactEffect": "vfx/burst/ArrowExplosionRed.json",
+    "ImpactEffectScale": 0.65,
+    "LaunchSound": "gun",
+    "ImpactSound": "metal",
+    "Desc": "每发造成22%物理伤害."
   }
 ]

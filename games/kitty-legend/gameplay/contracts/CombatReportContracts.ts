@@ -247,6 +247,11 @@ export interface CombatReportUnitInfo {
     IsSummon: boolean
 
     /**
+     * 该单位是否已解锁大招.
+     */
+    HasUltimate: boolean
+
+    /**
      * 战斗开始时的单位位置.
      */
     InitialPosition: Position

@@ -16,14 +16,9 @@ export class Impact_24_ContextAttribute extends ImpactBase {
         const {context, action, targets, enemy} = this.execution
         const template = this.template
         for (const target of targets) {
-            // 处决后目标已从场上移除, 原版读取其属性时按 0 计算.
-
+            // 处决事件保留了原目标, 零生命不影响其生命上限等属性.
             const basis =
-                template.Param2 === 1
-                    ? enemy.hp
-                        ? this.attributeOf(enemy, template.Param4)
-                        : 0
-                    : context.trigger.current.value
+                template.Param2 === 1 ? this.attributeOf(enemy, template.Param4) : context.trigger.current.value
             const value = f(f(basis * template.Param3) / Constants.MAX_RATE)
             const attrs = context.roster.attrs(target.id)
             if (template.Param1 === AttrKey.Hp) attrs.addHp(value, action)

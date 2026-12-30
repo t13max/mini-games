@@ -54,6 +54,8 @@ export function useCombatPlayback(
     const units = ref<
         {
             templateId: number
+            hasUltimate: boolean
+            isSummon: boolean
             canCast: boolean
             spawned: boolean
             marks: Map<number, number>
@@ -72,7 +74,9 @@ export function useCombatPlayback(
         }[]
     >([])
     const visibleUnits = computed(() => units.value.filter(unit => unit.spawned))
-    const allies = computed(() => visibleUnits.value.filter(unit => unit.faction === CombatFactionIds.Player))
+    const allies = computed(() =>
+        visibleUnits.value.filter(unit => unit.faction === CombatFactionIds.Player && !unit.isSummon)
+    )
     const isAutomatic = ref(true)
     const isLive = ref(false)
     const canControl = computed(
@@ -207,34 +211,34 @@ export function useCombatPlayback(
             const current = new CombatSession(source)
             session = current
             isLive.value = 'context' in source
-            const arrivals = new Set(
-                ('context' in current.source ? [] : current.source.result.Report.Entries)
-                    .filter(e => e.EventType === CombatReportEventType.UnitSpawned)
-                    .map(e => e.TargetUnitId)
-            )
             const syncUnits = () => {
                 substitutes.value = [
                     ...new Set(current.units.filter(u => !hasModel(u.UnitTemplateId)).map(u => u.Name.split('·')[0]!))
                 ]
                 units.value.push(
-                    ...current.units.slice(units.value.length).map(u => ({
-                        templateId: u.UnitTemplateId,
-                        canCast: false,
-                        spawned: !arrivals.has(u.UnitId),
-                        energy: 0,
-                        skill: '',
-                        until: 0,
-                        marks: new Map<number, number>(),
-                        id: u.UnitId,
-                        faction: u.FactionId,
-                        name: u.Name,
-                        x: 50,
-                        y: -100,
-                        hp: u.InitialHp,
-                        max: u.InitialHpLimit,
-                        hit: '',
-                        sequence: 0
-                    }))
+                    ...current.units.slice(units.value.length).map(u => {
+                        const presentation = current.presentation(u)
+                        return {
+                            templateId: u.UnitTemplateId,
+                            hasUltimate: u.HasUltimate,
+                            isSummon: u.IsSummon,
+                            canCast: false,
+                            spawned: presentation.spawnTick === 0,
+                            energy: 0,
+                            skill: '',
+                            until: 0,
+                            marks: new Map<number, number>(),
+                            id: u.UnitId,
+                            faction: u.FactionId,
+                            name: presentation.name,
+                            x: 50,
+                            y: -100,
+                            hp: u.InitialHp,
+                            max: u.InitialHpLimit,
+                            hit: '',
+                            sequence: 0
+                        }
+                    })
                 )
             }
             view = new BattleView(
@@ -252,6 +256,8 @@ export function useCombatPlayback(
                     if (event.EventType === CombatReportEventType.WaveStarted) wave.value = event.Value
                     if (unit) {
                         if (event.EventType === CombatReportEventType.UnitSpawned) unit.spawned = true
+                        // 召唤到期只发送阵亡事件, 没有扣血通知.
+                        if (event.EventType === CombatReportEventType.UnitDied) unit.hp = 0
                         const stack = stacks.get(event.Sequence)
                         if (stack && markNames[stack.buffId]) unit.marks.set(stack.buffId, stack.count)
                         if (

@@ -89,6 +89,7 @@ export class AttrModule extends UnitModuleBase {
         const current = AttrModule.finalValue(unit.base.get(attr) ?? 0, unit.rates.get(percent) ?? 0)
         unit.attributes.set(attr, current)
         if (attr === AttrKey.HpLimit) unit.maxHp = current
+        if (attr === AttrKey.HpLimit && unit.hp > current) this.setCurHp(current, action)
         if (Math.abs(f(current - old)) > 0.001) this.context.handlers.attribute(unit, action, attr, old, current)
     }
 

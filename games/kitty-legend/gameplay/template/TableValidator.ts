@@ -19,6 +19,10 @@ export function parseTicketRule(ticket: ItemTemplate) {
 export function validateCrossTableRules(t: Tables) {
     const units = new Map(t.UnitTemplate.map(row => [row.Id, row]))
     const skills = new Set(t.SkillTemplate.map(row => row.Id))
+    for (const skill of t.SkillTemplate) {
+        if (skill.StartBuffId && !t.BuffTemplate.some(buff => buff.Id === skill.StartBuffId))
+            throw Error('技能入场增益不存在 ' + skill.Id)
+    }
     const levels = new Map(t.QualityRuleTemplate.map(row => [row.Quality, row.MaxLevel]))
     if (levels.size !== t.QualityRuleTemplate.length) throw Error('QualityRuleTemplate 星级重复')
     for (const unit of units.values()) {

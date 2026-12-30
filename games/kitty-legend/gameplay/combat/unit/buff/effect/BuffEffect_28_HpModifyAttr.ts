@@ -25,7 +25,10 @@ export class BuffEffect_28_HpModifyAttr extends BuffEffectBase {
     private updateAttribute() {
         const unit = this.host.target
         if (unit.maxHp <= 0 || unit.hp <= 0) return
-        const next = Math.fround(Math.fround(1 - Math.fround(unit.hp / unit.maxHp)) * this.template.Param1)
+        const {Param1: bonus, Param3: step, Param4: limit} = this.template
+        const lost = (unit.maxHp - unit.hp) / unit.maxHp
+        const count = step > 0 ? Math.min(limit, Math.floor((lost * 100 + 1e-5) / step)) : lost
+        const next = Math.fround(count * bonus)
         const delta = Math.fround(next - this.applied)
         if (Math.abs(delta) <= 0.001) return
         this.applyDelta(delta)
