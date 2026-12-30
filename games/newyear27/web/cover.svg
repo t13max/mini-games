@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#15164b"/><stop offset="1" stop-color="#7856ae"/></linearGradient><path id="burst" d="M0-18V-46 M0 18V46 M18 0H46 M-18 0H-46 M13 13L33 33 M-13-13L-33-33 M-13 13L-33 33 M13-13L33-33" stroke-linecap="round" stroke-width="5"/></defs>
+<path fill="url(#sky)" d="M0 0H400V240H0z"/><use href="#burst" x="68" y="62" stroke="#ff9873"/><use href="#burst" x="330" y="88" stroke="#81faff"/><use href="#burst" transform="translate(240 47) scale(.6)" stroke="#ffe693"/>
+<text x="200" y="158" font-family="Georgia" font-weight="bold" font-size="94" text-anchor="middle" fill="#fff0bf">2027</text><path d="M0 180Q120 234 230 202T400 187V240H0" fill="#def6ff"/></svg>
