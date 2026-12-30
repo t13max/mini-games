@@ -2,6 +2,7 @@ import config from '../config/language.json' with { type: 'json' }
 import { readFileSync } from 'node:fs'
 import {
   formatProbability,
+  perfect,
   names,
   materials,
   mutagens,
@@ -58,7 +59,6 @@ function createLanguage(language = config.defaultLanguage) {
   }
   return { translate, change, message }
 }
-
 
 const describe = (x, t) =>
   [
@@ -239,10 +239,12 @@ for (const [key, [short, chinese]] of Object.entries(config.commands))
   for (const alias of [key, short, chinese]) ALIASES.set(alias.toLowerCase(), key)
 
 function help(t) {
-  console.log(t('名称和图鉴编号可混用, 数量默认1. 空行重复上条成功命令, 重置除外.'))
+  console.log(t('可混用中文, 拼音首字母和图鉴编号. 数量默认1. 空行重复上条成功命令, 重置除外.'))
   for (const [key, [short, chinese, usage]] of Object.entries(config.commands))
     console.log([...new Set([short, key, chinese])].join('/'), t(usage))
-  console.log(t('例') + ':  b 100 | b 8 1 | z 10 | g 8 9 2 | m 狼 2 | i g | p 1 2 | f 1 2')
+  console.log(
+    t('例') + ': b hl 10 | z 10 | g hl | g hl sqs 2 | m l 2 | i hl 1 | i 55 | p 1 2 | f 1 2',
+  )
 }
 
 function describeGodItem(x, t) {
@@ -257,32 +259,79 @@ function describeGodItem(x, t) {
     .trim()
 }
 
-function resolveName(kind, value) {
-  const entries = CATALOG[kind]
-  if (entries.includes(value)) return value
-  if (/^[1-9]\d*$/.test(value) && entries[Number(value) - 1]) return entries[Number(value) - 1]
-  throw Error('未知名称或编号 ' + value + ' (l / lg / lm)')
+const INITIALS = new Map()
+for (const [letter, characters] of Object.entries(config.initials))
+  for (const character of characters) INITIALS.set(character, letter)
+
+function initials(name) {
+  return [...name]
+    .map((c) => INITIALS.get(c) ?? c)
+    .join('')
+    .replace(/[^a-z0-9]/gi, '')
+    .toLowerCase()
+}
+
+function catalogEntries(kind, species) {
+  return CATALOG[kind]
+    .map((name, index) => ({ name, id: index + 1, code: initials(name) }))
+    .filter((entry) => !species || canEquipGold(species, entry.name))
+}
+
+function printEntries(entries, kind) {
+  for (const { id, name, code } of entries)
+    console.log(id, name, code, kind === 'material' ? materials[name] || '' : '')
+}
+
+async function chooseAsync(kind, query, ask, t, species) {
+  let entries = catalogEntries(kind, species)
+  const title = { blank: '请选择种类', gold: '请选择金词条', material: '请选择材料' }[kind]
+  while (true) {
+    if (query) {
+      const token = query.toLowerCase()
+      // 优先完整简写, 让 l 直接选狼, 不与落地灯等前缀混淆.
+      const exact = entries.filter(
+        (x) => String(x.id) === token || x.name === token || x.code === token,
+      )
+      const matches = exact.length
+        ? exact
+        : entries.filter(
+            (x) => !/^\d+$/.test(token) && (x.name.includes(token) || x.code.startsWith(token)),
+          )
+      if (matches.length === 1) return matches[0].name
+      if (!matches.length) throw Error(t('没有匹配项') + ' ' + query)
+      entries = matches
+    }
+    console.log(t(title), species || '')
+    printEntries(entries, kind)
+    query = (await ask(t('按编号, 名称或拼音首字母选择, 回车取消'))).trim()
+    if (!query) return
+  }
 }
 
 function checkArgs(key, args, min, max = min) {
   if (args.length < min || args.length > max) throw Error('用法 ' + key)
 }
 
-function purchase(game, key, args, t) {
+async function purchaseAsync(game, key, args, t, ask) {
   const params = [...args]
   const order = {}
   if (key === 'blank') {
     checkArgs(key, args, 0, 2)
-    if (args.length === 2 || (args.length && !/^\d+$/.test(args[0])))
-      order.name = resolveName('blank', params.shift())
+    if (args.length === 2 || (args.length && !/^\d+$/.test(args[0]))) {
+      order.name = await chooseAsync('blank', params.shift(), ask, t)
+      if (!order.name) return false
+    }
   } else if (key === 'junk') checkArgs(key, args, 0, 1)
   else if (key === 'gold') {
-    checkArgs(key, args, 2, 3)
-    order.name = resolveName('blank', params.shift())
-    order.trait = resolveName('gold', params.shift())
+    checkArgs(key, args, 0, 3)
+    order.name = await chooseAsync('blank', params.shift(), ask, t)
+    if (!order.name) return false
+    order.trait = await chooseAsync('gold', params.shift(), ask, t, order.name)
+    if (!order.trait) return false
   } else {
-    checkArgs(key, args, 1, 2)
-    order.name = resolveName('material', params.shift())
+    checkArgs(key, args, 0, 2)
+    order.name = await chooseAsync('material', params.shift(), ask, t)
+    if (!order.name) return false
   }
   if (params.length) {
     if (!/^\d+$/.test(params[0])) throw Error('数量必须为正整数')
@@ -302,16 +351,37 @@ function purchase(game, key, args, t) {
           '#' + items[0].id + '-#' + items.at(-1).id,
         ].join(' '),
   )
+  return true
 }
 
-function showCatalog(key, args) {
+async function showCatalogAsync(key, args, ask, t) {
   checkArgs(key, args, 0, key === 'golds' ? 1 : 0)
-  const name = args.length ? resolveName('blank', args[0]) : undefined
-  const entries = key === 'list' ? CATALOG.blank : key === 'golds' ? CATALOG.gold : CATALOG.material
-  entries.forEach((value, i) => {
-    if (name && !canEquipGold(name, value)) return
-    console.log(i + 1, value, key === 'materials' ? materials[value] || '' : '')
-  })
+  const name = args.length ? await chooseAsync('blank', args[0], ask, t) : undefined
+  if (args.length && !name) return
+  const kind = key === 'list' ? 'blank' : key === 'golds' ? 'gold' : 'material'
+  printEntries(catalogEntries(kind, name), kind)
+}
+
+function searchInventory(game, args) {
+  let items = game.bag
+  for (const arg of args) {
+    const token = arg.toLowerCase()
+    const filter = ALIASES.get(token) || token
+    if (['blank', 'junk', 'gold', 'material', '1', '0'].includes(filter))
+      items = inventory({ bag: items }, filter)
+    else if (token === '55') items = items.filter(perfect)
+    else
+      items = items.filter((x) =>
+        [x.n, ...x.t].some(
+          (name) =>
+            name &&
+            (name.includes(token) ||
+              initials(name) === token ||
+              initials(name).replace(/\d+$/, '') === token),
+        ),
+      )
+  }
+  return items
 }
 
 function selectItems(game, args) {
@@ -334,40 +404,36 @@ async function runGodAsync({ ask, load, save, language }) {
   let game = stored === null ? createGodGame() : restoreGodGame(stored)
   const { translate: t, change, message } = createLanguage(language ?? game.language)
   let previous = ''
-  console.log(t('融合上帝模式 | 免费领取 | 背包'), game.bag.length, '|', ruleStatus(game, t))
-  const menu = () =>
-    console.log(
-      t('h 帮助 | b 白板 | z 55杂 | g 单金 | m 材料 | i 背包 | p 预览 | f 融合 | q 退出'),
-      '| lang en/zh',
-    )
-  menu()
+  console.log(t('融合 | 上帝模式'))
   while (true) {
-    const line = (await ask('god')).trim() || previous
+    const line = (await ask('')).trim() || previous
     if (!line) continue
     const [command, ...args] = line.split(/\s+/)
     const key = ALIASES.get(command.toLowerCase())
     let hasChanged = false
     try {
       if (['blank', 'junk', 'gold', 'material'].includes(key)) {
-        purchase(game, key, args, t)
-        hasChanged = true
-      } else if (['list', 'golds', 'materials'].includes(key)) showCatalog(key, args)
+        hasChanged = await purchaseAsync(game, key, args, t, ask)
+        if (!hasChanged) continue
+      } else if (['list', 'golds', 'materials'].includes(key))
+        await showCatalogAsync(key, args, ask, t)
       else if (key === 'inventory') {
-        checkArgs(key, args, 0, 1)
-        const token = args[0]?.toLowerCase()
-        const filter = ALIASES.get(token) || token
-        if (filter && !['blank', 'junk', 'gold', 'material', '1', '0'].includes(filter))
-          throw Error('可筛选 g/b/z/m/1/0')
-        const items = inventory(game, filter)
+        const items = searchInventory(game, args)
         for (const x of items) console.log(describeGodItem(x, t))
         console.log(t('共'), items.length, t('件'))
       } else if (key === 'preview' || key === 'fuse') {
         checkArgs(key, args, 2, 5)
         const set = selectItems(game, args)
-        if (key === 'preview') {
-          for (const [label, p] of previewGod(game, set))
-            console.log(t(label), formatProbability(p, 2))
-        } else {
+        const odds = previewGod(game, set)
+        set.forEach((x, i) => console.log(t(i < 2 ? '主体' : '辅料'), describeGodItem(x, t)))
+        for (const [label, p] of odds) console.log(t(label), formatProbability(p, 2))
+        if (key === 'fuse') {
+          previous = ''
+          const answer = (await ask(t('确认融合? [Y/n]'))).trim().toLowerCase()
+          if (!['', 'y', 'yes', '是'].includes(answer)) {
+            console.log(t('已取消'))
+            continue
+          }
           console.log(t('融合产物'), describeGodItem(fuseGod(game, set), t))
           hasChanged = true
         }
@@ -375,7 +441,7 @@ async function runGodAsync({ ask, load, save, language }) {
         checkArgs(key, args, 1)
         game.language = change(args[0])
         hasChanged = true
-        menu()
+        console.log(t('融合 | 上帝模式'))
       } else if (key === 'rule') {
         checkArgs(key, args, 0, 1)
         if (args.length) {
@@ -392,6 +458,7 @@ async function runGodAsync({ ask, load, save, language }) {
         if (key === 'help') help(t)
         if (key === 'stats') {
           const s = game.stats
+          console.log(t('背包'), game.bag.length, '|', ruleStatus(game, t))
           console.log(
             t('融合'),
             s.fusions,

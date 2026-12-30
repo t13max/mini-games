@@ -90,9 +90,11 @@ test('真实命令行双语切换, 空行重复, 独立读档, 重置与普通�
   try {
     expect(run(['play'], 'lang zh\n0')).toContain('1 Bag')
     const original = readFileSync(normal, 'utf8')
+    expect(run(['god'], 'q')).toBe('Fusion | God Mode\n> ')
+    expect(run(['god'], 'h\nq')).toContain('g/gold/单金')
     const output = run(
       ['god'],
-      'g 8 4\ngold 1 天性乐观5\n单金 红龙 4\np 1 2 3\nf 1 2 3\nb 2\n\nz 2\nm 狼\ni 0\ns\nr off\nlang zh\n统计\nq',
+      'g 8 4\ngold 1 天性乐观5\n单金 红龙 4\np 1 2 3\nf 1 2 3\n\nb 2\n\nz 2\nm 狼\ni 0\ns\nr off\nlang zh\n统计\nq',
     )
     expect(output).toContain('66.7% guarantee on')
     expect(output).toContain('红龙 66.7%')
@@ -103,9 +105,29 @@ test('真实命令行双语切换, 空行重复, 独立读档, 重置与普通�
     expect(saved.serial).toBe(11)
     expect(saved.bag).toHaveLength(10)
     expect(saved.shouldGuarantee).toBe(false)
-    expect(run(['god'], 'reset\nn\n退出')).toContain('背包 10')
+    expect(run(['god'], 'reset\nn\ns\n退出')).toContain('背包 10 | 66.7%模拟保底 关')
     expect(run(['god'], '语言 英文\nreset\nRESET\ns\nquit')).toContain('Fusions 0')
     expect(JSON.parse(readFileSync(god, 'utf8')).bag).toEqual([])
+    const selected = run(['god'], 'b HL 2\ng hl\nsqs\nm l\nm gyfdd\n14\ng\n红龙\n9\nz 2\ng hl\n\nq')
+    expect(selected).toContain('Choose gold trait')
+    expect(selected).toContain('9 神枪手 sqs')
+    expect(selected).toContain('13 工业风吊灯')
+    expect(selected).toContain('14 工业风地灯')
+    const before = readFileSync(god, 'utf8')
+    expect(
+      JSON.parse(before)
+        .bag.map((x) => x.n)
+        .slice(0, 6),
+    ).toEqual(['红龙', '红龙', '红龙', '狼', '工业风地灯', '红龙'])
+    expect(JSON.parse(before).serial).toBe(8)
+    expect(run(['god'], 'i hl sqs 1\nq')).toContain('Total 2 items')
+    expect(run(['god'], 'i 55 z\nq')).toContain('Total 2 items')
+    const cancelled = run(['god'], 'f 1 3 4\nn\nq')
+    expect(cancelled).toContain('Parent #1 红龙')
+    expect(cancelled).toContain('Extra #4 狼')
+    expect(cancelled).toContain('Cancelled')
+    expect(readFileSync(god, 'utf8')).toBe(before)
+    expect(run(['god', '--lang', 'zh'], '融合 1 3 4\ny\n退出')).toContain('融合产物 #9 红龙')
     expect(readFileSync(normal, 'utf8')).toBe(original)
   } finally {
     for (const file of [normal, god]) if (existsSync(file)) unlinkSync(file)

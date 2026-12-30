@@ -26,7 +26,7 @@ const rl = createInterface({
 const lines = rl[Symbol.asyncIterator]()
 const exit = Symbol('exit')
 async function ask(prompt) {
-  process.stdout.write(prompt + ' › ')
+  process.stdout.write(prompt === '' ? '> ' : prompt + ' › ')
   const line = await lines.next()
   if (line.done) throw exit
   return line.value.trim()
