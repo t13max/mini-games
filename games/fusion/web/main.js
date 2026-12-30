@@ -18,6 +18,7 @@ import {
   fmt,
   valid,
   distribution,
+  formatProbability,
   draw,
   recipes,
   matches,
@@ -804,7 +805,7 @@ function example() {
   render()
 }
 const pct = (p) =>
-  p > 0 && p < 0.000001 ? '＜0.0001%' : +(p * 100).toFixed(4) + '%'
+  p > 0 && p < 0.000001 ? '＜0.0001%' : formatProbability(p)
 function preview() {
   $('main').innerHTML =
     '<div class="row"><h2>融合预测 <small>模拟概率</small></h2><button data-action="example">载入示例</button></div><p class="muted">可自由配置两个主体与三件材料。评级与异色使用估算模型，详见指南。</p><div id="report"></div>'
@@ -868,7 +869,7 @@ function help() {
       fmt(SHOP.refresh) +
       ' 电池。报价浮动 ±' +
       Math.round(SHOP.spread * 100) +
-      '%，回收价按买价折算。金色分类、价格和初始资金属于本地游戏设定。进度保存在此浏览器。K 为千，M 为百万。普通白板约 60–80K，单 5 和热门品种有溢价。双五杂词条基价 1M，普通双五三金 5M，异象专属双五三金 25M。求购单只收 553 金或 554 金，必须匹配全部指定词条，允许交付已耗尽次数的异常物。</p><p>每次可选一份事件诱变剂。仅在产出匹配品种时赋予对应特性，其他品种不会获得，材料仍会消耗。月之预兆与逆轨星临不能遗传，其他事件特性也暂按此模拟。</p><h3>模型范围</h3><p>主体种类平分基础概率，同种材料提高对应权重。通用、类型、家具或动物分组计算，单份基础 50%，无竞争时每只白板材料加 10 个百分点。组内不同词条按份数竞争。异能和活性分别抽取。</p><p>评级参考社区模型，第四槽将部分异色独立计算，属于模拟扩展。暂未模拟全部异色、剧本技能、鱼类与技能诱变剂。预测与抽取使用同一模型，无法保证与游戏服务器一致。</p><p><a target="_blank" rel="noopener" href="https://www.taptap.cn/moment/718132234715924386">官方说明</a> · <a target="_blank" rel="noopener" href="https://www.taptap.cn/moment/732686739834930353">异象规则</a> · <a target="_blank" rel="noopener" href="https://www.oncehub.de/en/fusion">OnceHub 模型</a> · <a target="_blank" rel="noopener" href="https://xingchuan.wiki/once-human/deviants/traits/">特性表</a> · <a target="_blank" rel="noopener" href="https://xingchuan.wiki/once-human/deviants/fusion/">材料表</a></p><button id="restart">重新开局</button>',
+      '%，回收价按买价折算。金色分类、价格和初始资金属于本地游戏设定。进度保存在此浏览器。K 为千，M 为百万。普通白板约 60–80K，单 5 和热门品种有溢价。双五杂词条基价 1M，普通双五三金 5M，异象专属双五三金 25M。求购单只收 553 金或 554 金，必须匹配全部指定词条，允许交付已耗尽次数的异常物。</p><p>每次可选一份事件诱变剂。仅在产出匹配品种时赋予对应特性，其他品种不会获得，材料仍会消耗。月之预兆与逆轨星临不能遗传，其他事件特性也暂按此模拟。</p><h3>模型范围</h3><p>主体种类平分基础概率，同种材料提高对应权重。通用、类型、家具或动物分组计算，单份基础 50%，无竞争时每只白板材料加 10 个百分点。组内不同词条按份数竞争。异能和活性分别抽取。</p><p>评级参考社区模型，第四槽将部分异色独立计算，属于模拟扩展。暂未模拟全部异色、剧本技能、鱼类与技能诱变剂。种类或同组词条恰好为两份对一份时, 面板显示 66.7%, 抽取时必出多数项. 这是本地模拟规则.</p><p><a target="_blank" rel="noopener" href="https://www.taptap.cn/moment/718132234715924386">官方说明</a> · <a target="_blank" rel="noopener" href="https://www.taptap.cn/moment/732686739834930353">异象规则</a> · <a target="_blank" rel="noopener" href="https://www.oncehub.de/en/fusion">OnceHub 模型</a> · <a target="_blank" rel="noopener" href="https://xingchuan.wiki/once-human/deviants/traits/">特性表</a> · <a target="_blank" rel="noopener" href="https://xingchuan.wiki/once-human/deviants/fusion/">材料表</a></p><button id="restart">重新开局</button>',
   )
   $('restart').onclick = restartGame
 }

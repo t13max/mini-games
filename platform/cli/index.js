@@ -33,7 +33,8 @@ async function ask(prompt) {
 }
 async function start(g, args) {
   const dir = process.env.MINI_GAMES_HOME || join(homedir(), '.mini-games')
-  const path = join(dir, g.id + '.json')
+  const slot = g.cliSaveSlots?.find((name) => name === args[0])
+  const path = join(dir, (slot ? g.id + '-' + slot : g.id) + '.json')
   const load = () => {
     if (!existsSync(path)) return null
     const value = JSON.parse(readFileSync(path, 'utf8'))

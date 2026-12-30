@@ -1,4 +1,9 @@
 {
+  "GOD": {
+    "maxBatch": 10000,
+    "junkSlots": [0, 1],
+    "productGoldCount": 3
+  },
   "DATA": {
     "names": [
       "远归之蝶",
@@ -268,7 +273,7 @@
     ],
     "base": 0.5,
     "cleanBonus": 0.1,
-    "matchingBonus": 0.1,
+    "shouldGuarantee": true,
     "cap": 5,
     "variants": {
       "冬灵": [

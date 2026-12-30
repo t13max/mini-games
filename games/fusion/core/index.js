@@ -1,14 +1,20 @@
 import config from '../config/game.json' with { type: 'json' }
-const { DATA, mutagens, RULES, WILD, SHOP, builds } = config
+const { DATA, mutagens, RULES, WILD, SHOP, GOD, builds } = config
 const mutation = (n) => n.split('诱变剂-')[0]
 const targetName = (n) => n.split('诱变剂-')[1]
 const animals = Object.keys(DATA.materials).slice(-12)
 const furniture = Object.keys(DATA.materials).filter(
   (n) => !animals.includes(n),
 )
-function captureWild() {
+/**
+ * 按野外评级分布生成指定种类的白板.
+ */
+function randomBlank(name = pick(names)) {
   const rank = () => draw(WILD.ratings.map((p, i) => ({ p, x: i + 1 })))
-  const x = item(pick(names), rank(), rank()),
+  return item(name, rank(), rank())
+}
+function captureWild() {
+  const x = randomBlank(),
     roll = Math.random()
   if (roll >= WILD.blank) {
     const slot = pick([0, 1]),
@@ -123,7 +129,16 @@ function rating(values, weights) {
   })
   return [...out]
 }
-function traits(n, slot, all, extras) {
+// 种类和词条共用份数规则, 仅在恰好两份对一份时保底.
+function voteDistribution(votes, shouldGuarantee) {
+  const total = [...votes.values()].reduce((a, b) => a + b)
+  const isGuaranteed = shouldGuarantee && total === 3 && votes.size === 2
+  return [...votes].map(([value, amount]) => {
+    const p = amount / total
+    return [value, p, isGuaranteed ? Number(amount === 2) : p]
+  })
+}
+function traits(n, slot, all, extras, shouldGuarantee) {
   if (slot === 3) {
     const reagent = extras.find((x) => x.mut && targetName(x.n) === n)
     if (reagent) return [[mutation(reagent.n), 1]]
@@ -146,8 +161,8 @@ function traits(n, slot, all, extras) {
     for (const x of extras) if (v && x.n === v[0]) add(v[1])
   }
   if (!votes.size) return [['', 1]]
-  const total = [...votes.values()].reduce((a, b) => a + b)
-  if (votes.size > 1) return [...votes].map(([t, c]) => [t, c / total])
+  if (votes.size > 1) return voteDistribution(votes, shouldGuarantee)
+  const total = votes.values().next().value
   const clean = extras.filter((x) => !x.mat && !x.t.some(Boolean)).length
   const p = Math.min(1, total * RULES.base + clean * RULES.cleanBonus)
   return [
@@ -155,43 +170,58 @@ function traits(n, slot, all, extras) {
     ['', 1 - p],
   ].filter((x) => x[1] > 0)
 }
-function distribution([a, b, ...rest]) {
+/**
+ * 枚举融合结果. p 用于面板展示, drawWeight 用于实际抽取.
+ */
+function distribution([a, b, ...rest], { shouldGuarantee = RULES.shouldGuarantee } = {}) {
   const extras = rest.filter(Boolean),
     all = [a, b, ...extras]
   const matches = (n) => extras.filter((x) => x.n === n).length
-  const p = 0.5 + RULES.matchingBonus * (matches(a.n) - matches(b.n))
   const species =
     a.n === b.n
       ? [[a.n, 1]]
-      : [
-          [a.n, p],
-          [b.n, 1 - p],
-        ]
+      : voteDistribution(new Map([[a.n, 1 + matches(a.n)], [b.n, 1 + matches(b.n)]]), shouldGuarantee)
   const h = Math.max(a.a, b.a)
   const skill = rating([a.a, b.a, h + 1, h - 1, h - 2], RULES.skill)
   const activity = rating([a.b, b.b, a.b + 1, b.b + 1], RULES.activity)
   const results = []
-  function expand(n, axes, values, prob) {
+  function expand(n, axes, values, prob, drawWeight) {
     if (!axes.length) {
-      results.push({ x: item(n, ...values), p: prob })
+      results.push({ x: item(n, ...values), p: prob, drawWeight })
       return
     }
     const [axis, ...tail] = axes
-    for (const [v, w] of axis) expand(n, tail, [...values, v], prob * w)
+    for (const [v, w, weight = w] of axis)
+      expand(n, tail, [...values, v], prob * w, drawWeight * weight)
   }
-  for (const [n, w] of species)
+  for (const [n, w, weight = w] of species)
     expand(
       n,
-      [skill, activity, ...[0, 1, 2, 3].map((j) => traits(n, j, all, extras))],
+      [skill, activity, ...[0, 1, 2, 3].map((j) => traits(n, j, all, extras, shouldGuarantee))],
       [],
       w,
+      weight,
     )
   return results.sort((a, b) => b.p - a.p)
 }
+/**
+ * 按实际权重抽样, 不让浮点尾差落到被保底规则排除的结果上.
+ */
 function draw(results) {
   let r = Math.random()
-  for (const row of results) if ((r -= row.p) < 0) return row.x
-  return results.at(-1).x
+  let last
+  for (const { x, p, drawWeight = p } of results) {
+    if (!drawWeight) continue
+    last = x
+    if ((r -= drawWeight) < 0) return x
+  }
+  return last
+}
+/**
+ * 面板的二比一份额显示为 66.7%, 其他概率保留原有精度.
+ */
+function formatProbability(p, digits = 4) {
+  return Math.abs(p - 2 / 3) < 1e-10 ? '66.7%' : +(p * 100).toFixed(digits) + '%'
 }
 function fmt(v) {
   return v >= 1e6
@@ -337,9 +367,12 @@ function refreshMarket(g, replaceOrders = false) {
   } else g.shop = stock(g, g.orders[g.tracked])
   g.cash -= cost
 }
-function combine(g, set) {
+/**
+ * 校验背包配方并返回实际抽取使用的概率分布.
+ */
+function previewFusion(g, set, options) {
   const inputs = set.filter(Boolean),
-    [a, b, ...rest] = set
+    [a, b] = set
   if (
     !a ||
     !b ||
@@ -353,13 +386,174 @@ function combine(g, set) {
   )
     throw Error('请使用两个可融合主体和至多三件不同的背包物品')
   if (valid(set)) throw Error(valid(set))
-  const x = register(g, draw(distribution(set)))
+  return distribution(set, options)
+}
+/**
+ * 执行一次背包融合, 保留用过的主体并消耗辅料.
+ */
+function combine(g, set, options) {
+  const [a, b, ...rest] = set
+  const x = register(g, draw(previewFusion(g, set, options)))
   a.used = b.used = x.bred = true
   g.bag = g.bag.filter((y) => !rest.includes(y))
   g.bag.unshift(x)
   return x
 }
+
+const isProduct = (x) => perfect(x) && count(x) >= GOD.productGoldCount
+
+/**
+ * 上帝模式图鉴, 下标加一为命令行编号.
+ */
+export const CATALOG = {
+  blank: names,
+  gold: RULES.gold,
+  material: [...supply, ...mutagens],
+}
+
+/**
+ * 创建独立的空背包和累计统计.
+ */
+export function createGodGame() {
+  return {
+    bag: [],
+    serial: 0,
+    shouldGuarantee: RULES.shouldGuarantee,
+    stats: { fusions: 0, blanks: 0, junk: 0, extras: 0, products: 0 },
+  }
+}
+
+/**
+ * 恢复上帝模式, 防止错误存档被自动覆盖.
+ */
+export function restoreGodGame(game) {
+  if (
+    !Array.isArray(game?.bag) ||
+    typeof game.shouldGuarantee !== 'boolean' ||
+    !Number.isSafeInteger(game.serial) ||
+    game.serial < 0 ||
+    !Object.keys(createGodGame().stats).every(
+      (key) => Number.isSafeInteger(game.stats?.[key]) && game.stats[key] >= 0,
+    ) ||
+    !game.bag.every(
+      (x) =>
+        Number.isSafeInteger(x?.id) &&
+        x.id > 0 &&
+        x.id <= game.serial &&
+        Array.isArray(x.t) &&
+        x.t.length === 4,
+    ) ||
+    new Set(game.bag.map((x) => x.id)).size !== game.bag.length
+  )
+    throw Error('上帝模式存档格式无效, 已保留原文件')
+  return game
+}
+
+/**
+ * 检查指定种类能否持有该金词条.
+ */
+export function canEquipGold(name, trait) {
+  return RULES.gold.includes(trait) && pools(name).some((pool) => pool.includes(trait))
+}
+
+function makeJunk() {
+  const x = item(pick(names), RULES.cap, RULES.cap)
+  const slot = pick(GOD.junkSlots)
+  x.t[slot] = pick(pools(x.n)[slot].filter((t) => !gold(t, slot)))
+  return x
+}
+
+/**
+ * 免费批量领取物品. 所有异常物均有完整主体次数.
+ */
+export function grantItems(game, kind, { name, trait, amount = 1 }) {
+  if (!Number.isSafeInteger(amount) || amount < 1 || amount > GOD.maxBatch)
+    throw Error('单次数量应为 1 到 ' + GOD.maxBatch + ' 的整数')
+  let make
+  if (kind === 'material' && CATALOG.material.includes(name)) make = () => item(name)
+  else if (kind === 'junk') make = makeJunk
+  else if (kind === 'blank' && (name === undefined || names.includes(name)))
+    make = () => randomBlank(name)
+  else if (kind === 'gold' && names.includes(name)) {
+    if (!canEquipGold(name, trait)) throw Error('该种类不支持此金词条, 输入 lg ' + name + ' 查看')
+    const slot = pools(name).findIndex((pool) => pool.includes(trait))
+    make = () => {
+      const x = randomBlank(name)
+      x.t[slot] = trait
+      return x
+    }
+  } else throw Error('无效的购买品种或材料')
+  const items = Array.from({ length: amount }, () => ({ ...make(), id: ++game.serial }))
+  game.bag.push(...items)
+  return items
+}
+
+function category(x) {
+  if (x.mat) return 'material'
+  if (count(x)) return 'gold'
+  if (!x.t.some(Boolean)) return 'blank'
+  if (perfect(x)) return 'junk'
+  return 'other'
+}
+
+/**
+ * 按物品类别或剩余主体次数筛选背包.
+ */
+export function inventory(game, filter) {
+  if (!filter) return game.bag
+  if (filter === '1' || filter === '0')
+    return game.bag.filter((x) => !x.mat && Number(!x.used) === Number(filter))
+  return game.bag.filter((x) => category(x) === filter)
+}
+
+/**
+ * 统计库存中仍然持有的双五三金及以上成品.
+ */
+export function productCount(game) {
+  return game.bag.filter(isProduct).length
+}
+
+function options(game) {
+  return { shouldGuarantee: game.shouldGuarantee }
+}
+
+/**
+ * 汇总各品种, 词条, 双五和成品的边际概率.
+ */
+export function previewGod(game, set) {
+  const totals = new Map()
+  function add(label, p) {
+    totals.set(label, (totals.get(label) || 0) + p)
+  }
+  for (const { x, p } of previewFusion(game, set, options(game))) {
+    add(x.n, p)
+    for (const trait of x.t) if (trait) add(trait, p)
+    if (perfect(x)) add('55', p)
+    if (isProduct(x)) add('55成品', p)
+  }
+  return totals
+}
+
+/**
+ * 统计主体机会和辅料消耗. 已使用的主体再次作为辅料时不重复计入主体.
+ */
+export function fuseGod(game, set) {
+  const result = combine(game, set, options(game))
+  const stats = game.stats
+  stats.fusions++
+  stats.extras += set.length - 2
+  for (const x of set.slice(0, 2)) {
+    if (category(x) === 'blank') stats.blanks++
+    if (category(x) === 'junk') stats.junk++
+  }
+  if (isProduct(result)) stats.products++
+  return result
+}
+
 export {
+  formatProbability,
+  randomBlank,
+  previewFusion,
   names,
   groups,
   materials,
