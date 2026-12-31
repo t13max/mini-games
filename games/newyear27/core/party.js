@@ -1,50 +1,45 @@
 /**
- * 根据本轮已过毫秒数计算倒数, 庆祝和下一轮就绪状态.
+ * 先留时间给白霜归队, 再倒数, 依次展示愿望, 最后停在合照.
  */
-export function phaseAt(elapsed) {
-  if (elapsed < 3000) return Math.ceil((3000 - elapsed) / 1000)
-  return elapsed < 8500 ? '2027' : ''
+export function phaseAt(elapsed, wishCount) {
+  if (elapsed < 3000) return 'gather'
+  if (elapsed < 6000) return Math.ceil((6000 - elapsed) / 1000)
+  const index = Math.floor((elapsed - 6000) / 1800)
+  return index < wishCount ? 'wish' + index : 'photo'
 }
 
 /**
- * 触屏允许更大抖动, 长按进入蓄力, 只有拖动后才能投球.
+ * 每段小剧场按出场顺序给出角色和台词, 第一位负责触发动作.
  */
-export function gesture(distance, elapsed, isTouch) {
-  if (distance >= (isTouch ? 16 : 8)) return 'throw'
-  return elapsed >= 350 ? 'charge' : 'tap'
-}
-
-/**
- * 蓄力提高初速, 抛物线两端始终经过起点和落点.
- */
-export function snowArc(from, to, charge) {
-  const duration = 440 - 210 * Math.min(1, charge / 900)
-  const height = Math.min(120, Math.hypot(to.x - from.x, to.y - from.y) * 0.32)
-  return {
-    duration,
-    point: (t) => ({
-      x: from.x + (to.x - from.x) * t,
-      y: from.y + (to.y - from.y) * t - 4 * height * t * (1 - t),
-    }),
-  }
-}
-
-/**
- * 预览和松手共用同一落点. 球心在透明处时检查球边, 拖回投手或移出画面取消.
- */
-export function planShot(aim, thrower, width, height, actorAt) {
-  if (aim.x < 0 || aim.y < 0 || aim.x >= width || aim.y >= height) return
-  const direct = actorAt(aim)
-  if (direct === thrower) return
-  if (direct >= 0) return { index: direct, to: aim }
-  for (const [dx, dy] of [
-    [0, -9],
-    [0, 9],
-    [-9, 0],
-    [9, 0],
-  ]) {
-    const index = actorAt({ x: aim.x + dx, y: aim.y + dy })
-    if (index >= 0 && index !== thrower) return { index, to: aim }
-  }
-  return { index: -1, to: aim }
-}
+export const STORIES = [
+  [
+    ['wubao', '还差一点木头!'],
+    ['afan', '来了来了!'],
+    ['wubao', '要不拆了重建吧?'],
+    ['afan', '......'],
+  ],
+  [
+    ['shoushou', '又炸了!'],
+    ['doctor', '医疗箱来了!'],
+    ['tongyao', '嗯? 放烟花了?'],
+  ],
+  [
+    ['caimao', '又丰收啦!'],
+    ['afan', '放着吧, 我来!'],
+    ['caimao', '那我再种一批!'],
+  ],
+  [
+    ['baishuang', '......'],
+    ['red', '要烤烤火吗?'],
+    ['baishuang', '嗯? 你刚说什么?'],
+  ],
+  [
+    ['tongyao', '躺着也是一种贡献~'],
+    ['chaos-cat', '喵~'],
+    ['tongyao', '看, 它也同意.'],
+  ],
+  [
+    ['green', '我来浇水!'],
+    ['caimao', '够啦, 要变鱼塘了!'],
+  ],
+]

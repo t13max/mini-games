@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import manifest from '../manifest.js'
 import { it, expect } from 'vitest'
-import { phaseAt, gesture, snowArc, planShot } from '../core/party.js'
+import { phaseAt, STORIES } from '../core/party.js'
 import { isOpaque } from '../web/sprite.js'
 
 it('透明区域和图像外部不响应, 可见部分按显示尺寸命中', () => {
@@ -24,42 +24,30 @@ it('隐藏大厅入口, 开发短网址下仍能定位游戏资源', () => {
   }
 })
 
-it('完整倒数后庆祝, 结束可重开', () => {
-  expect([0, 999, 1000, 2999, 3000, 8499, 8500].map(phaseAt)).toEqual([
-    3,
+it('归队后完整倒数, 六人各许一次愿后停在合照', () => {
+  expect(
+    [0, 2999, 3000, 4000, 5999, 6000, 7799, 7800, 16799, 16800, 60000].map(
+      (t) => phaseAt(t, 6),
+    ),
+  ).toEqual([
+    'gather',
+    'gather',
     3,
     2,
     1,
-    '2027',
-    '2027',
-    '',
+    'wish0',
+    'wish0',
+    'wish1',
+    'wish5',
+    'photo',
+    'photo',
   ])
 })
-it('轻触容许手指抖动, 长按不误触, 拖动才投球', () => {
-  expect(gesture(10, 220, true)).toBe('tap')
-  expect(gesture(10, 350, true)).toBe('charge')
-  expect(gesture(16, 360, true)).toBe('throw')
-  expect(gesture(8, 150, false)).toBe('throw')
-})
-it('蓄力缩短飞行时间但不改变落点', () => {
-  const from = { x: 0, y: 15 },
-    to = { x: 100, y: 15 }
-  const arc = snowArc(from, to, 1500)
-  expect(arc.duration).toBeLessThan(snowArc(from, to, 0).duration)
-  expect(arc.duration).toBe(snowArc(from, to, 900).duration)
-  expect(arc.point(0)).toEqual(from)
-  expect(arc.point(0.5).y).toBeLessThan(15)
-  expect(arc.point(1)).toEqual(to)
-})
-
-it('雪球擦边命中仍落在手指位置, 拖回投手或移出画面取消', () => {
-  const aimAt = (x) =>
-    planShot({ x, y: 30 }, 0, 200, 100, (p) =>
-      p.x < 30 ? 0 : p.x >= 100 ? 1 : -1,
-    )
-  expect(aimAt(110)).toEqual({ index: 1, to: { x: 110, y: 30 } })
-  expect(aimAt(95)).toEqual({ index: 1, to: { x: 95, y: 30 } })
-  expect(aimAt(50)).toEqual({ index: -1, to: { x: 50, y: 30 } })
-  expect(aimAt(15)).toBeUndefined()
-  expect(aimAt(200)).toBeUndefined()
+it('融合事故由兽兽开场, 熊医生接话', () => {
+  expect(
+    STORIES.find((story) => story[0][0] === 'shoushou').slice(0, 2),
+  ).toEqual([
+    ['shoushou', '又炸了!'],
+    ['doctor', '医疗箱来了!'],
+  ])
 })

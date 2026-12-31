@@ -1,4 +1,4 @@
-const IMAGES = import.meta.glob('../assets/*.webp', {
+const IMAGES = import.meta.glob(['../assets/*.webp', '!../assets/night.webp'], {
   eager: true,
   import: 'default',
 })
