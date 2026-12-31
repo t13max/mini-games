@@ -1,11 +1,24 @@
 import { readFileSync } from 'node:fs'
 import manifest from '../manifest.js'
 import { it, expect } from 'vitest'
-import { phaseAt, findTarget, snowArc } from '../core/party.js'
+import { phaseAt, gesture, snowArc } from '../core/party.js'
+import { isOpaque } from '../web/sprite.js'
+
+it('透明区域和图像外部不响应, 可见部分按显示尺寸命中', () => {
+  const mask = new Uint8ClampedArray(192 * 192 * 4)
+  mask[192 * 4 + 3] = 255
+  const rect = { left: 10, top: 20, width: 96, height: 384 }
+  expect(isOpaque(mask, rect, 10, 20)).toBe(false)
+  expect(isOpaque(mask, rect, 10, 22)).toBe(true)
+  expect(isOpaque(mask, rect, 106, 20)).toBe(false)
+})
 
 it('隐藏大厅入口, 开发短网址下仍能定位游戏资源', () => {
   expect(manifest.hidden).toBe(true)
-  const html = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8')
+  const html = readFileSync(
+    new URL('../web/index.html', import.meta.url),
+    'utf8',
+  )
   for (const file of ['web/main.js', 'web/style.css', 'assets/winter.wav']) {
     expect(html).toContain('"/games/newyear27/' + file + '"')
   }
@@ -22,11 +35,11 @@ it('完整倒数后庆祝, 结束可重开', () => {
     '',
   ])
 })
-it('雪球不命中自己, 重叠选最近, 空地允许落空', () => {
-  const points = [0, 10, 13].map((x) => ({ x, y: 0, radius: 6 }))
-  expect([0, 8, 12, 30].map((x) => findTarget(points, 0, { x, y: 0 }))).toEqual(
-    [-1, 1, 2, -1],
-  )
+it('轻触容许手指抖动, 长按不误触, 拖动才投球', () => {
+  expect(gesture(10, 220, true)).toBe('tap')
+  expect(gesture(10, 350, true)).toBe('charge')
+  expect(gesture(16, 360, true)).toBe('throw')
+  expect(gesture(8, 150, false)).toBe('throw')
 })
 it('蓄力缩短飞行时间但不改变落点', () => {
   const from = { x: 0, y: 15 },

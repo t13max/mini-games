@@ -7,19 +7,11 @@ export function phaseAt(elapsed) {
 }
 
 /**
- * 取落点覆盖范围内最近的伙伴, 排除投手.
+ * 触屏允许更大抖动, 长按进入蓄力, 只有拖动后才能投球.
  */
-export function findTarget(points, thrower, aim) {
-  let nearest = -1
-  let distance = Infinity
-  points.forEach(({ x, y, radius }, i) => {
-    const gap = Math.hypot(x - aim.x, y - aim.y)
-    if (i !== thrower && gap <= radius && gap < distance) {
-      nearest = i
-      distance = gap
-    }
-  })
-  return nearest
+export function gesture(distance, elapsed, isTouch) {
+  if (distance >= (isTouch ? 16 : 8)) return 'throw'
+  return elapsed >= 350 ? 'charge' : 'tap'
 }
 
 /**

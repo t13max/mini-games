@@ -1,4 +1,5 @@
-import { findTarget, phaseAt, snowArc } from '../core/party.js'
+import { gesture, phaseAt, snowArc } from '../core/party.js'
+import { mountSprite, pick } from './sprite.js'
 
 const PEOPLE = [
   ['tongyao', '童谣', '拍照啦!', 10, 63, 17, 50],
@@ -21,31 +22,16 @@ const fire = document.querySelector('#fire')
 const count = document.querySelector('#count')
 const music = document.querySelector('#music')
 const audio = document.querySelector('audio')
-const images = import.meta.glob('../assets/*.webp', {
-  eager: true,
-  import: 'default',
-})
+mountSprite(clock, 'clock')
+mountSprite(fire, 'fire')
 const actors = PEOPLE.map(([id, name, , x, y, mobile, row], i) => {
   const button = document.createElement('button')
   button.className = 'actor ' + id + (i >= 6 ? ' pet' : '')
-  button.style.cssText =
-    '--x:' +
-    x +
-    '%;--y:' +
-    y +
-    '%;--mobile:' +
-    mobile +
-    '%;--row:' +
-    row +
-    '%;--delay:' +
-    -i * 0.37 +
-    's'
-  button.innerHTML = '<i></i><b>' + name + '</b>'
-  if (images['../assets/' + id + '.webp'])
-    button.firstChild.style.backgroundImage =
-      'url(' + images['../assets/' + id + '.webp'] + ')'
+  button.style.cssText = `--x:${x}%;--y:${y}%;--mobile:${mobile}%;--row:${row}%;--delay:${-i * 0.37}s`
+  button.setAttribute('aria-label', name)
+  button.innerHTML = '<i></i>'
+  mountSprite(button, id)
   document.querySelector('#actors').append(button)
-  button.onpointerdown = (e) => start(e, i)
   button.onclick = (e) => {
     if (e.detail === 0) activate(i)
   }
@@ -83,30 +69,49 @@ function cursor(e) {
   return { x: e.clientX, y: e.clientY }
 }
 function target(aim) {
-  return findTarget(actors.map(center), drag.i, aim)
+  const index = actors.indexOf(pick(aim))
+  return index === drag.i ? -1 : index
 }
-function start(e, i) {
-  if (drag || e.button !== 0) return
-  actors[i].setPointerCapture(e.pointerId)
-  actors[i].classList.add('aim')
+function actionAt(now) {
+  return gesture(drag.distance, now - drag.begin, drag.isTouch)
+}
+function cancel() {
+  if (drag) drag.button?.classList.remove('aim')
+  drag = undefined
+}
+stage.onpointerdown = (e) => {
+  if (
+    drag ||
+    e.button !== 0 ||
+    !e.isPrimary ||
+    stage.classList.contains('dark')
+  )
+    return
+  const origin = cursor(e)
+  const button = pick(origin)
+  if (button?.classList.contains('broken')) {
+    button.querySelector('img').src = button.querySelector('img').src
+    return
+  }
+  stage.setPointerCapture(e.pointerId)
   drag = {
-    i,
+    button,
+    i: actors.indexOf(button),
     id: e.pointerId,
     begin: performance.now(),
-    origin: cursor(e),
-    aim: cursor(e),
-    hasMoved: false,
+    origin,
+    aim: origin,
+    distance: 0,
+    isTouch: e.pointerType === 'touch',
   }
 }
 function move(e) {
   if (e.pointerId !== drag?.id) return
   drag.aim = cursor(e)
-  drag.hasMoved ||=
-    Math.hypot(drag.origin.x - e.clientX, drag.origin.y - e.clientY) > 7
-}
-function cancel() {
-  if (drag) actors[drag.i].classList.remove('aim')
-  drag = undefined
+  drag.distance = Math.max(
+    drag.distance,
+    Math.hypot(drag.origin.x - e.clientX, drag.origin.y - e.clientY),
+  )
 }
 stage.onpointermove = move
 stage.onlostpointercapture = stage.onpointercancel = (e) => {
@@ -115,13 +120,18 @@ stage.onlostpointercapture = stage.onpointercancel = (e) => {
 stage.onpointerup = (e) => {
   if (e.pointerId !== drag?.id) return
   move(e)
-  const { i, aim, begin, hasMoved } = drag
-  if (hasMoved) launch(i, target(aim), performance.now() - begin, 3, aim)
-  else activate(i)
+  const { i, button, aim, begin } = drag
+  const now = performance.now()
+  const action = actionAt(now)
+  if (i >= 0) {
+    if (action === 'throw' && pick(aim) !== button)
+      launch(i, target(aim), now - begin, 3, aim)
+    if (action === 'tap') activate(i)
+  } else if (action !== 'throw') {
+    if (button) button.click()
+    else burst(aim)
+  }
   cancel()
-}
-stage.onclick = (e) => {
-  if (e.target === stage) burst(cursor(e))
 }
 function launch(i, j, charge, remaining, aim) {
   const to = j < 0 ? aim : center(actors[j])
@@ -138,8 +148,9 @@ function react(button, note, isHit = false) {
   clearTimeout(button.timer)
   timers.delete(button.timer)
   button.classList.toggle('hit', isHit)
-  button.dataset.note = note
-  button.animate(
+  button.dataset.note = button.getAttribute('aria-label') + ' · ' + note
+  // 外层按钮的 transform 负责场景定位, 反馈动作只作用于内层图案.
+  button.firstElementChild.animate(
     [
       { transform: 'rotate(-8deg)' },
       { transform: 'translateY(-16%) rotate(7deg)' },
@@ -362,11 +373,12 @@ function draw(now) {
   }
   ctx.globalAlpha = 1
   ctx.fillStyle = 'white'
-  if (drag) {
+  if (drag && drag.i >= 0 && actionAt(now) !== 'tap') {
+    drag.button.classList.add('aim')
     const from = center(actors[drag.i])
     const charge = now - drag.begin
     dot(from, 6 + Math.min(1, charge / 900) * 10)
-    if (drag.hasMoved) {
+    if (actionAt(now) === 'throw') {
       const j = target(drag.aim)
       const to = j < 0 ? drag.aim : center(actors[j])
       const arc = snowArc(from, to, charge)
@@ -407,6 +419,7 @@ window.onpageshow = () => {
   frame = requestAnimationFrame(draw)
 }
 window.onpagehide = () => {
+  cancel()
   cancelAnimationFrame(frame)
   audio.pause()
   music.setAttribute('aria-pressed', 'false')

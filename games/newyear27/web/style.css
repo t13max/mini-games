@@ -146,8 +146,7 @@ main.party #count {
   width: min(14vh, 14vw);
   z-index: 2;
 }
-#clock b,
-.actor b {
+#clock b {
   position: absolute;
   white-space: nowrap;
   left: 50%;
@@ -156,10 +155,6 @@ main.party #count {
   padding: 0.23em 0.76em;
   border-radius: 20px;
   font-size: clamp(11px, 1.65vmin, 18px);
-  background: #25325cdc;
-  box-shadow: 0 2px 4px #10285533;
-}
-#clock b {
   color: #822d18;
   background: linear-gradient(#fff8c0, #ffc14c);
   border: 2px solid ivory;
@@ -171,32 +166,21 @@ main.party #count {
   filter: drop-shadow(0 0 20px orange);
 }
 i {
-  display: block;
   width: 100%;
   height: 100%;
-  background: center bottom/contain no-repeat;
   pointer-events: none;
   transform-origin: bottom;
+  display: flex;
+  justify-content: center;
+  align-items: end;
 }
-#clock i,
-#fire i,
-.afan i,
-.wubao i {
-  background-image: url(../assets/party.png);
-  background-size: 200% 200%;
-}
-#clock i {
-  background-position: 0 100%;
+i img {
+  max-width: 100%;
+  max-height: 100%;
+  -webkit-touch-callout: none;
 }
 #fire i {
-  background-position: 100% 100%;
   animation: burn 0.46s infinite alternate;
-}
-.afan i {
-  background-position: 0 0;
-}
-.wubao i {
-  background-position: 100% 0;
 }
 .actor {
   left: var(--x);
@@ -219,10 +203,19 @@ i {
   animation: breathe 2s var(--delay) infinite alternate;
   filter: drop-shadow(0 4px 3px #44305d40);
 }
-.actor:after {
+button.broken:after {
+  content: '点此重新加载';
+  position: absolute;
+  inset: 25% 0 auto;
+  background: #25325c;
+  padding: 5px;
+  font-size: 12px;
+}
+.actor[data-note]:after {
   content: attr(data-note);
   position: absolute;
   bottom: 96%;
+  pointer-events: none;
   left: 50%;
   transform: translateX(-50%);
   background: ivory;
@@ -230,10 +223,7 @@ i {
   padding: 5px 10px;
   border-radius: 16px;
   white-space: nowrap;
-  font-size: 14px;
-}
-.actor:not([data-note]):after {
-  display: none;
+  font-size: clamp(10px, 2.9vw, 14px);
 }
 .actor.hit i:after {
   content: '';
@@ -247,14 +237,9 @@ i {
   background: white;
   box-shadow: 0 4px #b4deff;
 }
-.actor:hover b,
-.actor:focus-visible b,
-.actor.aim b {
-  color: #66381d;
-  background: #ffe9a9;
-}
 .actor.aim {
   cursor: grabbing;
+  filter: drop-shadow(0 0 6px #ffe39d);
 }
 .party .actor i {
   animation: jump 0.58s infinite alternate ease-out;
@@ -275,24 +260,31 @@ i {
   }
 }
 @media (max-aspect-ratio: 1/1) {
+  main {
+    background-position: 76% bottom;
+    background-size: auto 124%;
+  }
   header {
-    top: 7%;
+    top: 5%;
+  }
+  h1 {
+    font-size: min(11vw, 6.5vh);
   }
   #clock {
     top: 30%;
-    width: min(20vw, 12vh);
+    width: min(20vw, 11vh);
   }
   .actor {
     left: var(--mobile);
     top: var(--row);
-    width: min(30vw, 20vh);
+    width: min(32vw, 17vh);
   }
   .actor.pet {
     width: min(22vw, 15vh);
   }
   #fire {
-    top: 77%;
-    width: min(26vw, 14vh);
+    top: 79%;
+    width: min(24vw, 12vh);
   }
   footer {
     bottom: max(2%, env(safe-area-inset-bottom));
@@ -305,8 +297,5 @@ i {
   footer {
     padding: 0.25em 0.8em;
     bottom: 1%;
-  }
-  .actor b {
-    padding: 0 0.55em;
   }
 }
