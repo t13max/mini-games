@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import manifest from '../manifest.js'
 import { it, expect } from 'vitest'
-import { phaseAt, gesture, snowArc } from '../core/party.js'
+import { phaseAt, gesture, snowArc, planShot } from '../core/party.js'
 import { isOpaque } from '../web/sprite.js'
 
 it('透明区域和图像外部不响应, 可见部分按显示尺寸命中', () => {
@@ -25,10 +25,10 @@ it('隐藏大厅入口, 开发短网址下仍能定位游戏资源', () => {
 })
 
 it('完整倒数后庆祝, 结束可重开', () => {
-  expect([0, 999, 1000, 9999, 10000, 15499, 15500].map(phaseAt)).toEqual([
-    10,
-    10,
-    9,
+  expect([0, 999, 1000, 2999, 3000, 8499, 8500].map(phaseAt)).toEqual([
+    3,
+    3,
+    2,
     1,
     '2027',
     '2027',
@@ -50,4 +50,16 @@ it('蓄力缩短飞行时间但不改变落点', () => {
   expect(arc.point(0)).toEqual(from)
   expect(arc.point(0.5).y).toBeLessThan(15)
   expect(arc.point(1)).toEqual(to)
+})
+
+it('雪球擦边命中仍落在手指位置, 拖回投手或移出画面取消', () => {
+  const aimAt = (x) =>
+    planShot({ x, y: 30 }, 0, 200, 100, (p) =>
+      p.x < 30 ? 0 : p.x >= 100 ? 1 : -1,
+    )
+  expect(aimAt(110)).toEqual({ index: 1, to: { x: 110, y: 30 } })
+  expect(aimAt(95)).toEqual({ index: 1, to: { x: 95, y: 30 } })
+  expect(aimAt(50)).toEqual({ index: -1, to: { x: 50, y: 30 } })
+  expect(aimAt(15)).toBeUndefined()
+  expect(aimAt(200)).toBeUndefined()
 })

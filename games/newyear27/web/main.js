@@ -1,17 +1,18 @@
-import { gesture, phaseAt, snowArc } from '../core/party.js'
+import { gesture, phaseAt, snowArc, planShot } from '../core/party.js'
 import { mountSprite, pick } from './sprite.js'
 
+// 每组位置为脚底中心的横纵坐标和高度, 依次为横屏和竖屏.
 const PEOPLE = [
-  ['tongyao', '童谣', '拍照啦!', 10, 63, 17, 50],
-  ['afan', '阿凡', '看我的!', 26, 60, 17, 69],
-  ['shoushou', '兽兽', '干杯!', 42, 64, 50, 49],
-  ['caimao', '菜猫', '接招!', 58, 64, 50, 66],
-  ['wubao', '雾宝', '起飞啦!', 74, 60, 83, 69],
-  ['baishuang', '白霜', '下雪啦!', 90, 63, 83, 50],
-  ['chaos-cat', '混沌猫', '喵!', 13, 85, 12, 88],
-  ['green', '青龙', '暴风雪!', 31, 87, 36, 90],
-  ['red', '红龙', '喷火!', 69, 87, 64, 90],
-  ['doctor', '熊医生', '满血复活!', 87, 85, 88, 88],
+  ['tongyao', '童谣', '拍照啦!', 28, 57, 22, 19, 47, 15],
+  ['baishuang', '白霜', '下雪啦!', 71, 56, 22, 81, 47, 15],
+  ['shoushou', '兽兽', '干杯!', 42, 64, 26, 37, 57, 18],
+  ['caimao', '菜猫', '接招!', 58, 63, 25, 63, 56, 17],
+  ['afan', '阿凡', '看我的!', 19, 77, 29, 16, 67, 18],
+  ['wubao', '雾宝', '起飞啦!', 80, 76, 28, 84, 66, 18],
+  ['chaos-cat', '混沌猫', '喵!', 10, 89, 17, 15, 81, 12],
+  ['green', '青龙', '暴风雪!', 34, 84, 18, 32, 88, 14],
+  ['red', '红龙', '喷火!', 65, 88, 19, 69, 86, 14],
+  ['doctor', '熊医生', '满血复活!', 89, 86, 18, 87, 79, 13],
 ]
 const COLORS = ['#ff849a', '#fff695', '#65fff6', '#ffc678', '#dbacff']
 const stage = document.querySelector('main')
@@ -24,26 +25,28 @@ const music = document.querySelector('#music')
 const audio = document.querySelector('audio')
 mountSprite(clock, 'clock')
 mountSprite(fire, 'fire')
-const actors = PEOPLE.map(([id, name, , x, y, mobile, row], i) => {
-  const button = document.createElement('button')
-  button.className = 'actor ' + id + (i >= 6 ? ' pet' : '')
-  button.style.cssText = `--x:${x}%;--y:${y}%;--mobile:${mobile}%;--row:${row}%;--delay:${-i * 0.37}s`
-  button.setAttribute('aria-label', name)
-  button.innerHTML = '<i></i>'
-  mountSprite(button, id)
-  document.querySelector('#actors').append(button)
-  button.onclick = (e) => {
-    if (e.detail === 0) activate(i)
-  }
-  button.onkeydown = (e) => {
-    if (e.key.startsWith('Arrow')) {
-      e.preventDefault()
-      const step = ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1
-      launch(i, (i + step + actors.length) % actors.length, 500, 2)
+const actors = PEOPLE.map(
+  ([id, name, , x, y, size, mobile, row, phoneSize], i) => {
+    const button = document.createElement('button')
+    button.className = 'actor ' + id
+    button.style.cssText = `--x:${x}%;--y:${y}%;--mobile:${mobile}%;--row:${row}%;--size:${size};--phone:${phoneSize};--delay:${-i * 0.37}s`
+    button.setAttribute('aria-label', name)
+    button.innerHTML = '<i></i>'
+    mountSprite(button, id)
+    document.querySelector('#actors').append(button)
+    button.onclick = (e) => {
+      if (e.detail === 0) activate(i)
     }
-  }
-  return button
-})
+    button.onkeydown = (e) => {
+      if (e.key.startsWith('Arrow')) {
+        e.preventDefault()
+        const step = ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1
+        launch(i, (i + step + actors.length) % actors.length, 500, 2)
+      }
+    }
+    return button
+  },
+)
 let drag,
   frame,
   started,
@@ -68,9 +71,10 @@ function center(element) {
 function cursor(e) {
   return { x: e.clientX, y: e.clientY }
 }
-function target(aim) {
-  const index = actors.indexOf(pick(aim))
-  return index === drag.i ? -1 : index
+function shot() {
+  return planShot(drag.aim, drag.i, innerWidth, innerHeight, (point) =>
+    actors.indexOf(pick(point)),
+  )
 }
 function actionAt(now) {
   return gesture(drag.distance, now - drag.begin, drag.isTouch)
@@ -113,6 +117,7 @@ function move(e) {
     Math.hypot(drag.origin.x - e.clientX, drag.origin.y - e.clientY),
   )
 }
+stage.oncontextmenu = (e) => e.preventDefault()
 stage.onpointermove = move
 stage.onlostpointercapture = stage.onpointercancel = (e) => {
   if (e.pointerId === drag?.id) cancel()
@@ -124,8 +129,10 @@ stage.onpointerup = (e) => {
   const now = performance.now()
   const action = actionAt(now)
   if (i >= 0) {
-    if (action === 'throw' && pick(aim) !== button)
-      launch(i, target(aim), now - begin, 3, aim)
+    if (action === 'throw') {
+      const plan = shot()
+      if (plan) launch(i, plan.index, now - begin, 3, plan.to)
+    }
     if (action === 'tap') activate(i)
   } else if (action !== 'throw') {
     if (button) button.click()
@@ -134,7 +141,7 @@ stage.onpointerup = (e) => {
   cancel()
 }
 function launch(i, j, charge, remaining, aim) {
-  const to = j < 0 ? aim : center(actors[j])
+  const to = aim ?? center(actors[j])
   balls.push({
     arc: snowArc(center(actors[i]), to, charge),
     to,
@@ -248,6 +255,7 @@ music.onclick = async () => {
 }
 clock.onclick = () => {
   if (started !== undefined) return
+  cancel()
   started = performance.now()
   clock.disabled = true
   stage.classList.add('dark')
@@ -255,6 +263,13 @@ clock.onclick = () => {
 function tick(now) {
   if (started === undefined) return
   const phase = String(phaseAt(Math.max(0, now - started)))
+  if (!phase) {
+    started = undefined
+    clock.disabled = false
+    stage.className = ''
+    count.textContent = ''
+    return
+  }
   if (count.textContent !== phase) {
     count.textContent = phase
     count.animate(
@@ -277,10 +292,6 @@ function tick(now) {
           gravity: 55,
           size: 5,
         })
-    } else if (!phase) {
-      started = undefined
-      clock.disabled = false
-      stage.className = ''
     }
   }
   if (phase === '2027' && now >= nextBurst) {
@@ -330,6 +341,12 @@ function dot({ x, y }, radius) {
   ctx.arc(x, y, radius, 0, Math.PI * 2)
   ctx.fill()
 }
+function snowball(point, radius) {
+  ctx.fillStyle = '#79baf0'
+  dot(point, radius + 2)
+  ctx.fillStyle = 'white'
+  dot(point, radius)
+}
 function draw(now) {
   const dt = Math.min(0.05, (now - last) / 1000)
   last = now
@@ -377,17 +394,21 @@ function draw(now) {
     drag.button.classList.add('aim')
     const from = center(actors[drag.i])
     const charge = now - drag.begin
-    dot(from, 6 + Math.min(1, charge / 900) * 10)
-    if (actionAt(now) === 'throw') {
-      const j = target(drag.aim)
-      const to = j < 0 ? drag.aim : center(actors[j])
-      const arc = snowArc(from, to, charge)
+    const size = 7 + Math.min(1, charge / 900) * 6
+    const plan = actionAt(now) === 'throw' ? shot() : undefined
+    if (plan) {
+      const arc = snowArc(from, plan.to, charge)
       for (let t = 0; t < 1; t += 0.05) dot(arc.point(t), 2.5)
-      ctx.beginPath()
-      ctx.arc(to.x, to.y, j < 0 ? 12 : to.radius * 0.8, 0, Math.PI * 2)
-      ctx.strokeStyle = j < 0 ? 'white' : '#ffdf63'
-      ctx.stroke()
+      if (plan.index >= 0) {
+        const mark = center(actors[plan.index])
+        ctx.beginPath()
+        ctx.arc(mark.x, mark.y, mark.radius * 0.8, 0, Math.PI * 2)
+        ctx.strokeStyle = '#ffdf63'
+        ctx.lineWidth = 3
+        ctx.stroke()
+      }
     }
+    snowball(drag.aim, size)
   }
   for (let i = balls.length - 1; i >= 0; i--) {
     const ball = balls[i]
@@ -396,17 +417,14 @@ function draw(now) {
       balls.splice(i, 1)
       land(ball)
     } else {
-      const p = ball.arc.point(t)
-      ctx.fillStyle = '#89cdff'
-      dot(p, 12)
-      ctx.fillStyle = 'white'
-      dot(p, 10)
+      snowball(ball.arc.point(Math.max(0, t)), 10)
     }
   }
   frame = requestAnimationFrame(draw)
 }
 function resize() {
   cancel()
+  balls.length = 0
   const ratio = Math.min(devicePixelRatio, 2)
   canvas.width = innerWidth * ratio
   canvas.height = innerHeight * ratio
